@@ -48,6 +48,8 @@ struct PhaseDetailView: View {
                         }
                     }
 
+                    PhaseRitualsSection(phase: phase)
+
                     if store.seedCycling {
                         VStack(alignment: .leading, spacing: 12) {
                             Eyebrow("seed cycling")

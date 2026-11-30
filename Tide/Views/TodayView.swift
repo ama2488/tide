@@ -56,6 +56,7 @@ struct TodayView: View {
                     VStack(spacing: 0) {
                         prompt
                         intro(page)
+                        rituals(page)
                         readings(page, accent: accent)
                         forecast(page)
                         hormones(page)
@@ -64,7 +65,6 @@ struct TodayView: View {
                         movement(page)
                         expect(page)
                         words(page, accent: accent)
-                        rituals(page)
                         footer
                     }
                     .padding(.horizontal, 26)
@@ -317,7 +317,7 @@ struct TodayView: View {
     private func rituals(_ page: DayPage) -> some View {
         if !page.rituals.isEmpty {
             VStack(alignment: .leading, spacing: 12) {
-                Eyebrow("yours today")
+                SectionTitle(title: "yours today")
                 ForEach(page.rituals) { ritual in
                     RitualCard(ritual: ritual) { sheet = .support(ritual.suggestion) }
                 }
