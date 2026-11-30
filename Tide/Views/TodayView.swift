@@ -134,6 +134,17 @@ struct TodayView: View {
             .padding(.horizontal, 24)
             .multilineTextAlignment(.center)
 
+            // the mermaid swims at the bottom of the painting; tap her to dive deeper
+            VStack {
+                Spacer()
+                HStack {
+                    Spacer()
+                    MermaidButton(tail: Color(hex: 0x7FA3A8), hair: painting.colors[1]) { sheet = .depth }
+                }
+            }
+            .padding(.trailing, 18)
+            .padding(.bottom, 26)
+
             HStack {
                 Spacer()
                 Button { sheet = .settings } label: {
@@ -249,7 +260,6 @@ struct TodayView: View {
 
     private var footer: some View {
         VStack(spacing: 18) {
-            InkLink(title: "today in depth →") { sheet = .depth }
             InkLink(title: "your cycle") { sheet = .cycle }
         }
         .frame(maxWidth: .infinity)
