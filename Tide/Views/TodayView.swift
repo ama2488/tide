@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// One page per day, built as a quick, beautiful reference:
-/// the painting, four recommendations, and the "why" tucked away until you want it.
+/// One page per day, made as a piece of art and a quick reference for how to
+/// support your hormones today. The detail lives one tap away, in "today in depth".
 struct TodayView: View {
     @EnvironmentObject private var store: CycleStore
     @Environment(\.scenePhase) private var scenePhase
@@ -9,15 +9,11 @@ struct TodayView: View {
     @State private var today = Date()
     @State private var sheet: TodaySheet?
     @State private var scrolledPastArt = false
-    @State private var showDetail = false
-    @State private var detailTab: DetailTab = .body
-
-    enum DetailTab: String, CaseIterable { case body, hormones, food, movement }
 
     enum Reading: String { case energy, attention, hormones }
 
     enum TodaySheet: Identifiable {
-        case phase, cycle, settings, logStart, logEnd
+        case depth, cycle, settings, logStart, logEnd
         case reading(Reading)
         case support(Suggestion)
         case signal(BodySignal)
@@ -25,7 +21,7 @@ struct TodayView: View {
 
         var id: String {
             switch self {
-            case .phase: "phase"
+            case .depth: "depth"
             case .cycle: "cycle"
             case .settings: "settings"
             case .logStart: "logStart"
@@ -58,15 +54,8 @@ struct TodayView: View {
 
                     VStack(spacing: 0) {
                         prompt
-                        // what to do today: the heart of the page
-                        recommendations(page)
-                        // the why, closed until you want it
-                        detailToggle
-                        if showDetail {
-                            detailTabs
-                            detailPanel(page, accent: accent)
-                                .transition(.opacity)
-                        }
+                        overview(page, accent: accent)
+                        support(page)
                         footer
                     }
                     .padding(.horizontal, 20)
@@ -186,154 +175,81 @@ struct TodayView: View {
         }
     }
 
-    /// The four painted recommendations. Seeds ride along with nourish, and
-    /// your own rituals ride along with their kind, so nothing floats on its own.
-    private func recommendations(_ page: DayPage) -> some View {
-        LazyVGrid(columns: [GridItem(.flexible(), spacing: 14, alignment: .top),
-                            GridItem(.flexible(), spacing: 14, alignment: .top)],
-                  alignment: .leading, spacing: 18) {
-            ForEach(page.support) { item in
-                SupportTile(
-                    suggestion: item,
-                    extras: extras(for: item, page: page),
-                    action: { sheet = .support(item) },
-                    onExtra: { sheet = .support($0) }
-                )
+    // MARK: - Overview, painted
+
+    private func overview(_ page: DayPage, accent: Color) -> some View {
+        let r = page.content.readings
+        return VStack(spacing: 30) {
+            VStack(spacing: 12) {
+                Text(page.content.body)
+                    .font(TideFont.body(18))
+                    .lineSpacing(5)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(page.content.focus)
+                    .font(TideFont.body(15))
+                    .italic()
+                    .foregroundStyle(Palette.soft)
             }
+            .padding(.horizontal, 8)
+
+            HStack(alignment: .top, spacing: 8) {
+                PaintedReading(title: "energy", value: r.energyLabel, action: { sheet = .reading(.energy) }) {
+                    EnergyOrb(level: r.energy)
+                }
+                PaintedReading(title: "attention", value: r.attentionLabel, action: { sheet = .reading(.attention) }) {
+                    AttentionOrb(value: r.attention, color: accent)
+                }
+                PaintedReading(title: "hormones", value: r.hormoneLabel, action: { sheet = .reading(.hormones) }) {
+                    HormoneWisp(calendar: store.cycle, day: page.cycleDay)
+                }
+            }
+
+            SignalBlooms(page: page) { sheet = .signal($0) }
         }
-        .padding(.bottom, 34)
+        .padding(.bottom, 44)
     }
 
-    private func extras(for item: Suggestion, page: DayPage) -> [Suggestion] {
-        var list: [Suggestion] = []
-        if item.kind == .nourish, let seeds = page.seeds { list.append(seeds) }
-        list += page.rituals.filter { $0.kind == item.kind }.map(\.suggestion)
-        return list
-    }
+    // MARK: - How to support today
 
-    // MARK: - The why, on request
-
-    private var detailToggle: some View {
-        Button {
-            withAnimation(.easeInOut(duration: 0.35)) { showDetail.toggle() }
-        } label: {
+    private func support(_ page: DayPage) -> some View {
+        VStack(spacing: 22) {
             VStack(spacing: 8) {
                 WobblyLine(seed: 61, amplitude: 1.2)
                     .stroke(Palette.faint, lineWidth: 1)
-                    .frame(width: 120, height: 5)
-                Text(showDetail ? "close ↑" : "why today looks like this ↓")
-                    .font(TideFont.body(16))
+                    .frame(width: 110, height: 5)
+                Text("how to support today")
+                    .font(TideFont.display(26))
                     .italic()
                     .foregroundStyle(Palette.ink)
-                if !showDetail {
-                    Eyebrow("body · hormones · food · movement")
-                }
             }
-            .frame(maxWidth: .infinity)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(PressStyle())
-        .padding(.bottom, showDetail ? 22 : 40)
-    }
-
-    private var detailTabs: some View {
-        HStack(spacing: 22) {
-            ForEach(DetailTab.allCases, id: \.self) { tab in
-                Button {
-                    withAnimation(.easeInOut(duration: 0.25)) { detailTab = tab }
-                } label: {
-                    Text(tab.rawValue)
-                        .font(TideFont.label(12))
-                        .tracking(1.2)
-                        .foregroundStyle(detailTab == tab ? Palette.ink : Palette.soft)
-                        .padding(.bottom, 6)
-                        .overlay(alignment: .bottom) {
-                            if detailTab == tab {
-                                WobblyLine(seed: UInt64(tab.rawValue.count), amplitude: 0.8)
-                                    .stroke(Palette.ink.opacity(0.6), lineWidth: 1)
-                                    .frame(height: 3)
-                            }
-                        }
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.bottom, 30)
-    }
-
-    @ViewBuilder
-    private func detailPanel(_ page: DayPage, accent: Color) -> some View {
-        switch detailTab {
-        case .body:
-            VStack(spacing: 0) {
-                intro(page)
-                readings(page, accent: accent)
-                VStack(alignment: .leading, spacing: 18) {
-                    SectionTitle(title: "your body today", subtitle: "tap any one to see it across your cycle")
-                    BodyForecastGrid(page: page) { sheet = .signal($0) }
-                }
-                .padding(.bottom, 40)
-            }
-        case .hormones:
-            VStack(alignment: .leading, spacing: 18) {
-                SectionTitle(title: "hormones", subtitle: "where each one is today, and which way it's heading")
-                HormonePanel(model: HormoneModel(calendar: store.cycle), day: page.cycleDay) { sheet = .hormones }
-            }
-            .padding(.bottom, 40)
-        case .food:
-            PlateCard(detail: page.detail)
-                .padding(.bottom, 40)
-        case .movement:
-            VStack(alignment: .leading, spacing: 0) {
-                MovementCard(detail: page.detail)
-                    .padding(.bottom, 32)
-                VStack(alignment: .leading, spacing: 14) {
-                    SectionTitle(title: "what you might notice", subtitle: "common around this point in the cycle")
-                    ChipCloud(items: page.detail.expect, color: page.phase.color)
-                }
-                .padding(.bottom, 40)
-            }
-        }
-    }
-
-    private func intro(_ page: DayPage) -> some View {
-        VStack(spacing: 14) {
-            Text(page.content.body)
-                .font(TideFont.body(18))
-                .lineSpacing(4)
-                .multilineTextAlignment(.center)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            Text(page.content.focus)
-                .font(TideFont.body(15))
-                .italic()
-                .foregroundStyle(Palette.soft)
-        }
-        .padding(.horizontal, 4)
-        .padding(.bottom, 32)
-    }
-
-    private func readings(_ page: DayPage, accent: Color) -> some View {
-        let r = page.content.readings
-        return HStack(alignment: .top, spacing: 6) {
-            ReadingTile(title: "energy", value: r.energyLabel, action: { sheet = .reading(.energy) }) {
-                TideGauge(level: r.energy)
-            }
-            ReadingTile(title: "attention", value: r.attentionLabel, action: { sheet = .reading(.attention) }) {
-                AttentionDial(value: r.attention, color: accent)
-            }
-            ReadingTile(title: "hormones", value: r.hormoneLabel, action: { sheet = .reading(.hormones) }) {
-                HormoneMini(calendar: store.cycle, day: page.cycleDay, color: accent)
-            }
+            SupportMosaic(items: mosaic(page),
+                          onPick: { sheet = .support($0) },
+                          onEaseOff: { sheet = .depth })
         }
         .padding(.bottom, 40)
     }
 
+    /// Tide's first pick of each kind, then seeds and your rituals, then the
+    /// second picks, then what to ease off.
+    private func mosaic(_ page: DayPage) -> [MosaicItem] {
+        let picks = page.content.picks(forDay: page.cycleDay)
+        let kinds: [SuggestionKind] = [.nourish, .steep, .move, .tend]
+        var items: [MosaicItem] = kinds.compactMap { picks[$0]?.first }.map { MosaicItem.pick($0) }
+        if let seeds = page.seeds { items.append(.pick(seeds)) }
+        items += page.rituals.map { MosaicItem.pick($0.suggestion) }
+        items += kinds.compactMap { kind -> Suggestion? in
+            guard let list = picks[kind], list.count > 1 else { return nil }
+            return list[1]
+        }.map { MosaicItem.pick($0) }
+        if !page.detail.easeOff.isEmpty { items.append(.easeOff(page.detail.easeOff)) }
+        return items
+    }
+
     private var footer: some View {
-        HStack(spacing: 26) {
-            InkLink(title: "about this phase") { sheet = .phase }
+        VStack(spacing: 18) {
+            InkLink(title: "today in depth →") { sheet = .depth }
             InkLink(title: "your cycle") { sheet = .cycle }
         }
         .frame(maxWidth: .infinity)
@@ -347,8 +263,8 @@ struct TodayView: View {
         let r = page.content.readings
         let accent = page.painting.colors[1]
         switch which {
-        case .phase:
-            PhaseDetailView(phase: page.phase, calendar: store.cycle, today: page.cycleDay)
+        case .depth:
+            TodayDepthView(page: page)
         case .cycle:
             CycleView(today: today)
         case .settings:
@@ -367,17 +283,17 @@ struct TodayView: View {
         case .reading(.energy):
             ReadingSheet(title: "energy", value: r.energyLabel, explanation: r.energyWhy,
                          scale: "low tide → high tide over the cycle", accent: accent) {
-                TideGauge(level: r.energy)
+                EnergyOrb(level: r.energy)
             }
         case .reading(.attention):
             ReadingSheet(title: "attention", value: r.attentionLabel, explanation: r.attentionWhy,
-                         scale: "outward ↔ inward", accent: accent) {
-                AttentionDial(value: r.attention, color: accent)
+                         scale: "a wide halo when outward · a dense core when inward", accent: accent) {
+                AttentionOrb(value: r.attention, color: accent)
             }
         case .reading(.hormones):
             ReadingSheet(title: "hormones", value: r.hormoneLabel, explanation: r.hormoneWhy,
-                         scale: "estrogen — solid · progesterone — dashed", accent: accent) {
-                HormoneMini(calendar: store.cycle, day: page.cycleDay, color: accent)
+                         scale: "estrogen — gold · progesterone — plum", accent: accent) {
+                HormoneWisp(calendar: store.cycle, day: page.cycleDay)
             }
         }
     }

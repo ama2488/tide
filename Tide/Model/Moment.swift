@@ -132,4 +132,17 @@ struct MomentContent {
     }
 
     func words(forDay day: Int) -> String { words[day % words.count] }
+
+    /// Up to two picks of each kind for today, starting from today's rotation,
+    /// so the page can show a fuller set of support.
+    func picks(forDay day: Int) -> [SuggestionKind: [Suggestion]] {
+        var out: [SuggestionKind: [Suggestion]] = [:]
+        let lists: [(SuggestionKind, [Suggestion])] = [(.nourish, nourish), (.steep, steep), (.move, move), (.tend, tend)]
+        for (kind, list) in lists {
+            guard !list.isEmpty else { continue }
+            let start = day % list.count
+            out[kind] = (0..<min(2, list.count)).map { list[(start + $0) % list.count] }
+        }
+        return out
+    }
 }

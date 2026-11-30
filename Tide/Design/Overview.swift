@@ -1,0 +1,246 @@
+import SwiftUI
+
+// The overview at the top of the day, painted rather than charted:
+// energy as a pool, attention as a bloom, hormones as two flowing strokes,
+// and the nine body signals as blooms that swell with their level.
+
+/// Energy as a soft watercolor pool, gently moving.
+struct EnergyOrb: View {
+    let level: Double
+    var color: Color = Color(hex: 0x7FA3A8)
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { context, size in
+                let d = Double(min(size.width, size.height))
+                let rect = CGRect(x: (Double(size.width) - d) / 2, y: (Double(size.height) - d) / 2, width: d, height: d)
+                let blob = WobblyCircle(seed: 12, wobble: 0.06, closed: true).path(in: rect)
+                context.fill(blob, with: .color(color.opacity(0.1)))
+
+                var water = Path()
+                let x0 = Double(rect.minX), bottom = Double(rect.maxY)
+                let top = bottom - level * d * 0.9 - d * 0.05
+                water.move(to: CGPoint(x: x0, y: bottom))
+                for i in 0...30 {
+                    let x = x0 + d * Double(i) / 30
+                    water.addLine(to: CGPoint(x: x, y: top + 3 * sin(Double(i) / 30 * 2 * .pi * 1.3 + t * 1.4)))
+                }
+                water.addLine(to: CGPoint(x: x0 + d, y: bottom))
+                water.closeSubpath()
+
+                var pool = context
+                pool.clip(to: blob)
+                pool.addFilter(.blur(radius: 1.4))
+                pool.fill(water, with: .color(color.opacity(0.5)))
+
+                context.stroke(WobblyCircle(seed: 13, wobble: 0.06).path(in: rect),
+                               with: .color(color.opacity(0.35)), lineWidth: 1.4)
+            }
+        }
+    }
+}
+
+/// Attention as a bloom: a dense core when you're turned inward, a wide soft
+/// halo when you're turned outward.
+struct AttentionOrb: View {
+    /// 0 = outward, 1 = inward
+    let value: Double
+    let color: Color
+
+    var body: some View {
+        Canvas { context, size in
+            let d = Double(min(size.width, size.height))
+            let cx = Double(size.width) / 2, cy = Double(size.height) / 2
+            func rect(_ r: Double) -> CGRect { CGRect(x: cx - r, y: cy - r, width: r * 2, height: r * 2) }
+
+            let halo = d * 0.5 * (0.62 + 0.38 * (1 - value))
+            var soft = context
+            soft.addFilter(.blur(radius: 2))
+            soft.fill(WobblyCircle(seed: 4, wobble: 0.12, closed: true).path(in: rect(halo)),
+                      with: .color(color.opacity(0.1 + 0.16 * (1 - value))))
+
+            let core = d * 0.5 * (0.16 + 0.42 * value)
+            var dense = context
+            dense.addFilter(.blur(radius: 0.8))
+            dense.fill(WobblyCircle(seed: 5, wobble: 0.14, closed: true).path(in: rect(core)),
+                       with: .color(color.opacity(0.6)))
+        }
+    }
+}
+
+/// Estrogen (gold) and progesterone (plum) as flowing painted strokes across
+/// the cycle, with a glowing dot for today.
+struct HormoneWisp: View {
+    let calendar: CycleCalendar
+    let day: Int
+
+    var body: some View {
+        Canvas { context, size in
+            let model = HormoneModel(calendar: calendar)
+            let w = Double(size.width), h = Double(size.height)
+            let left = 2.0, right = w - 2, top = h * 0.12, bottom = h * 0.88
+
+            func stroke(_ base: GraphicsContext, _ hormone: HormoneModel.Hormone, _ color: Color) {
+                var path = Path()
+                for i in 0...60 {
+                    let x = Double(i) / 60
+                    let p = CGPoint(x: left + x * (right - left), y: bottom - model.level(hormone, at: x) * (bottom - top))
+                    if i == 0 { path.move(to: p) } else { path.addLine(to: p) }
+                }
+                var paint = base
+                paint.addFilter(.blur(radius: 1.1))
+                paint.stroke(path, with: .color(color.opacity(0.75)), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+            }
+            stroke(context, .estrogen, HormoneModel.Hormone.estrogen.color)
+            stroke(context, .progesterone, HormoneModel.Hormone.progesterone.color)
+
+            let x = (Double(min(day, calendar.cycleLength)) - 0.5) / Double(calendar.cycleLength)
+            let v = max(model.level(.estrogen, at: x), model.level(.progesterone, at: x))
+            let p = CGPoint(x: left + x * (right - left), y: bottom - v * (bottom - top))
+            context.fill(Path(ellipseIn: CGRect(x: Double(p.x) - 10, y: Double(p.y) - 10, width: 20, height: 20)),
+                         with: .radialGradient(Gradient(colors: [Color(hex: 0xF1C98E).opacity(0.8), Color(hex: 0xF1C98E).opacity(0)]),
+                                               center: p, startRadius: 0, endRadius: 10))
+            context.fill(Path(ellipseIn: CGRect(x: Double(p.x) - 3, y: Double(p.y) - 3, width: 6, height: 6)),
+                         with: .color(Palette.ink.opacity(0.8)))
+        }
+    }
+}
+
+/// One painted reading with its word and name. Tap for the explanation.
+struct PaintedReading<Art: View>: View {
+    let title: String
+    let value: String
+    let action: () -> Void
+    @ViewBuilder let art: Art
+
+    var body: some View {
+        Button(action: action) {
+            VStack(spacing: 8) {
+                art.frame(width: 84, height: 84)
+                Text(value)
+                    .font(TideFont.body(15))
+                    .italic()
+                    .foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.85)
+                    .fixedSize(horizontal: false, vertical: true)
+                Eyebrow(title)
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+    }
+}
+
+/// The nine body signals as blooms that swell with their level.
+struct SignalBlooms: View {
+    let page: DayPage
+    let onSelect: (BodySignal) -> Void
+
+    var body: some View {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 10, alignment: .top), count: 3),
+                  spacing: 22) {
+            ForEach(BodySignal.allCases) { signal in
+                let v = page.value(signal)
+                let seed = UInt64(signal.rawValue.count * 11)
+                Button { onSelect(signal) } label: {
+                    VStack(spacing: 6) {
+                        ZStack {
+                            WobblyCircle(seed: seed, wobble: 0.14, closed: true)
+                                .fill(signal.color.opacity(0.12))
+                                .frame(width: 46, height: 46)
+                            WobblyCircle(seed: seed &+ 1, wobble: 0.16, closed: true)
+                                .fill(signal.color.opacity(0.6))
+                                .frame(width: 12 + 32 * v, height: 12 + 32 * v)
+                                .blur(radius: 0.8)
+                        }
+                        .frame(height: 48)
+                        Eyebrow(signal.label)
+                        Text(signal.word(for: v))
+                            .font(TideFont.body(14))
+                            .italic()
+                            .foregroundStyle(Palette.ink)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(PressStyle())
+            }
+        }
+    }
+}
+
+// MARK: - The support mosaic
+
+enum MosaicItem: Identifiable {
+    case pick(Suggestion)
+    case easeOff([String])
+
+    var id: String {
+        switch self {
+        case .pick(let s): s.id
+        case .easeOff: "easeOff"
+        }
+    }
+}
+
+/// A soft swatch listing what to ease off today.
+struct EaseOffSwatch: View {
+    let items: [String]
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 8) {
+                Eyebrow("ease off")
+                Text(items.joined(separator: "\n"))
+                    .font(TideFont.body(16))
+                    .lineSpacing(4)
+                    .foregroundStyle(Palette.soft)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.vertical, 22)
+            .padding(.horizontal, 18)
+            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .background(WatercolorBloom(color: Color(hex: 0x9C9088), seed: 77))
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+    }
+}
+
+/// Recommendations laid out as a staggered, two-column mosaic of swatches.
+struct SupportMosaic: View {
+    let items: [MosaicItem]
+    let onPick: (Suggestion) -> Void
+    let onEaseOff: () -> Void
+
+    var body: some View {
+        let left = items.enumerated().filter { $0.offset % 2 == 0 }.map(\.element)
+        let right = items.enumerated().filter { $0.offset % 2 == 1 }.map(\.element)
+
+        HStack(alignment: .top, spacing: 14) {
+            column(left)
+            column(right)
+                .padding(.top, 48)
+        }
+    }
+
+    private func column(_ list: [MosaicItem]) -> some View {
+        VStack(spacing: 16) {
+            ForEach(list) { item in
+                switch item {
+                case .pick(let s):
+                    SupportTile(suggestion: s, action: { onPick(s) })
+                case .easeOff(let things):
+                    EaseOffSwatch(items: things, action: onEaseOff)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .top)
+    }
+}

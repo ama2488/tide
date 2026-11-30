@@ -103,13 +103,15 @@ struct SupportTile: View {
                         .foregroundStyle(Palette.ink)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text(suggestion.action)
-                        .font(TideFont.body(13.5))
-                        .italic()
-                        .foregroundStyle(Palette.soft)
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text("why →")
+                    if let subline {
+                        Text(subline)
+                            .font(TideFont.body(13.5))
+                            .italic()
+                            .foregroundStyle(Palette.soft)
+                            .multilineTextAlignment(.leading)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Text(suggestion.isRitual ? "open →" : "why →")
                         .font(TideFont.label(10))
                         .tracking(1)
                         .foregroundStyle(Palette.soft)
@@ -148,6 +150,13 @@ struct SupportTile: View {
         .padding(.horizontal, 18)
         .frame(maxWidth: .infinity, alignment: .topLeading)
         .background(WatercolorBloom(color: suggestion.kind.color, seed: UInt64(suggestion.name.count * 7 + 3)))
+    }
+
+    /// The short line under the name: the action for tide's picks; the
+    /// protocol's items (or nothing) for your own rituals.
+    private var subline: String? {
+        guard suggestion.isRitual else { return suggestion.action }
+        return suggestion.details.isEmpty ? nil : suggestion.details.joined(separator: " · ")
     }
 
     private func label(for extra: Suggestion) -> String {

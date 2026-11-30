@@ -52,6 +52,17 @@ final class DetailTests: XCTestCase {
         XCTAssertEqual(Moment.earlyFollicular.detail.calories, .usual)
     }
 
+    func testPicksGiveUpToTwoOfEachKind() {
+        for moment in Moment.allCases {
+            let picks = moment.content.picks(forDay: 3)
+            XCTAssertEqual(Set(picks.keys), [.nourish, .steep, .move, .tend], "\(moment)")
+            for (_, list) in picks {
+                XCTAssertTrue((1...2).contains(list.count))
+                XCTAssertEqual(Set(list.map(\.id)).count, list.count) // no repeats
+            }
+        }
+    }
+
     func testHormoneModelShapes() {
         let m = HormoneModel(calendar: cycle())
         // LH surges just before ovulation (day 14 in a 28-day cycle)
