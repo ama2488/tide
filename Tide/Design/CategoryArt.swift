@@ -187,6 +187,12 @@ struct SupportRow: View {
         }
     }
 
+    /// The corner note (e.g. today's intensity) and the detail, as one line.
+    private var detailLine: String? {
+        let parts = [corner, detail].compactMap { $0 }.filter { !$0.isEmpty }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
+    }
+
     private var illustration: some View {
         CategoryArt(kind: art)
             .frame(width: 104, height: 104)
@@ -195,19 +201,10 @@ struct SupportRow: View {
 
     private var words: some View {
         VStack(alignment: .leading, spacing: 8) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(title)
-                    .font(TideFont.display(28))
-                    .italic()
-                    .foregroundStyle(Palette.ink)
-                Spacer()
-                if let corner {
-                    Text(corner)
-                        .font(TideFont.body(13))
-                        .italic()
-                        .foregroundStyle(Palette.soft)
-                }
-            }
+            Text(title)
+                .font(TideFont.display(28))
+                .italic()
+                .foregroundStyle(Palette.ink)
 
             if let pick {
                 Button { onSelect(pick) } label: {
@@ -244,8 +241,9 @@ struct SupportRow: View {
                 .buttonStyle(PressStyle())
             }
 
-            if let detail {
-                Text(detail)
+            // every category puts its extra line in the same place: under the pick
+            if let detailLine {
+                Text(detailLine)
                     .font(TideFont.body(14))
                     .italic()
                     .foregroundStyle(art.color)
