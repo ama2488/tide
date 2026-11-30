@@ -93,7 +93,7 @@ compliance on each upload).
 > tidaily offers suggestions to support your cycle. It is not medical advice and not a contraceptive or fertility tool.
 
 **Keywords** (100 max, commas, no spaces; don't repeat words already in the name or subtitle)
-> period,hormones,luteal,follicular,ovulation,pms,seed cycling,herbal tea,menstrual,phase,wellness
+> period,hormones,luteal,follicular,ovulation,pms,seed,herbal,tea,menstrual,phase,tracker,balance,moon
 
 **Support URL** → https://tidaily.netlify.app/
 **Privacy Policy URL** → https://tidaily.netlify.app/
