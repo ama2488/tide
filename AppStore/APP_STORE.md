@@ -58,36 +58,34 @@ compliance on each upload).
 > Primary: Health & Fitness · Secondary: Lifestyle
 
 **Promotional text** (170 max, can be changed anytime without review)
-> what to eat, sip, move and do today, painted for exactly where you are in your cycle.
+> what to eat, sip, move and do today, for exactly where you are in your cycle.
 
 **Description**
-> tidaily is a daily page for your cycle, painted in watercolor.
+> tidaily answers one question every day: what can I do today to support my hormones?
 >
-> each morning there's a new painting: a sky and sea in the colors of where you are, a moon that follows your cycle from dark to full, and a tide that rises toward ovulation and ebbs toward your period.
+> open it and you'll see exactly where you are in your cycle, and what helps right now:
 >
-> on it, the day's answer to one question: what do I do today to support my hormones?
->
-> · eat: a food chosen for this exact day
+> · eat: a food for this day
 > · sip: an herb or tea
 > · move: the kind of movement your body is ready for
 > · do: one small task that fits the day
 > · ease off: what to go lighter on
 >
-> tap anything to see why it's there. tap the mermaid to dive deeper into today: your hormones, how your body is likely to feel, what to eat more and less of, and how hard to train.
+> tap anything to see why. go deeper for your hormones, how you're likely to feel, how to adjust what you eat and how hard to train.
 >
-> made around your rhythm
-> · every day of your cycle has its own picks, not a random list
-> · log your periods and tidaily learns your real cycle length
+> built around your real cycle
+> · every day of your cycle has its own picks
+> · log your periods and tidaily learns your cycle length
 > · optionally read period days from Apple Health
 > · seed cycling, if you practice it
 >
-> your rituals, too
-> · add the teas, foods and practices you already love, for the days they belong to
-> · group several into one protocol, like a set of cycle-sync teas
-> · they appear alongside tidaily's pick on the right days
+> your own rituals
+> · add the teas, foods and practices you already use, for the days they belong to
+> · group several into one protocol
+> · they show up alongside tidaily's pick on the right days
 >
-> private by design
-> · no account, no login, no ads
+> private
+> · no account, no ads
 > · everything stays on your phone
 >
 > tidaily offers suggestions to support your cycle. it is not medical advice and not a contraceptive or fertility tool.
