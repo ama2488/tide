@@ -238,14 +238,21 @@ struct SupportRow: View {
             // your rituals and seeds, each on its own quiet line
             ForEach(extras) { extra in
                 Button { onSelect(extra) } label: {
-                    VStack(spacing: 2) {
-                        (Text(extraLabel(extra) + "  ").font(TideFont.label(10)).foregroundColor(Palette.soft)
-                         + Text(extra.name).font(TideFont.body(15)).foregroundColor(Palette.ink))
+                    // set off on its own: a small label naming it yours (or seed
+                    // cycling), then the name, then what's in it
+                    VStack(spacing: 3) {
+                        Text(extraLabel(extra))
+                            .font(TideFont.label(9))
+                            .tracking(1.8)
+                            .foregroundStyle(Palette.ink.opacity(0.5))
+                        Text(extra.name)
+                            .font(TideFont.body(16))
+                            .foregroundStyle(Palette.ink)
                         if !extra.details.isEmpty {
                             Text(extra.details.map { $0.lowercased() }.joined(separator: " · "))
                                 .font(TideFont.body(13))
                                 .italic()
-                                .foregroundStyle(Palette.soft)
+                                .foregroundStyle(Palette.ink.opacity(0.6))
                         }
                     }
                     .multilineTextAlignment(.center)
@@ -254,7 +261,7 @@ struct SupportRow: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(PressStyle())
-                .padding(.top, 4)
+                .padding(.top, 12)
             }
 
         }

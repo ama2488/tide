@@ -16,7 +16,7 @@ import CoreGraphics
 struct WatercolorPage: View, Equatable {
     let state: PaintingState
     /// Height of the sky. The horizon sits near the bottom of it, higher at high tide.
-    var skyHeight: CGFloat = 480
+    var skyHeight: CGFloat = 540
 
     static func == (a: WatercolorPage, b: WatercolorPage) -> Bool {
         a.state.seed == b.state.seed && a.state.hexes == b.state.hexes
@@ -158,8 +158,8 @@ private struct WatercolorPainter {
 
         // --- the moon, in your cycle's phase
         let lit = 0.5 - 0.5 * cos(2 * .pi * phase)
-        let mr = 24.0
-        let mx = w * (0.22 + 0.56 * phase), my = horizon - 82
+        let mr = 40.0
+        let mx = w * (0.26 + 0.48 * phase), my = horizon - 100
         paintMoon(&context, x: mx, y: my, r: mr, phase: phase, lit: lit, palette: p)
 
         // --- the sea: long horizontal strokes, deepening, fuller at high tide
@@ -176,7 +176,7 @@ private struct WatercolorPainter {
         }
 
         // --- moonlight on the water: broken strokes of bare paper
-        paintReflection(&context, x: mx, horizon: horizon, lit: lit)
+        paintReflection(&context, x: mx, horizon: horizon, lit: lit, scale: mr / 24)
 
         // --- a flick of the brush: pigment drops
         for i in 0..<Int(30 + 30 * state.weatherAmount) {
@@ -195,15 +195,15 @@ private struct WatercolorPainter {
     private mutating func paintMoon(_ context: inout GraphicsContext, x mx: Double, y my: Double, r mr: Double,
                                     phase: Double, lit: Double, palette p: [RGB]) {
         // a soft darker sky around it, so the bare paper reads as light
-        wash(&context, x: mx, y: my, rx: mr * 2.4, ry: mr * 2.2, color: p[1].mix(p[0], 0.3),
-             alpha: 0.018, layers: 18, wet: true)
+        wash(&context, x: mx, y: my, rx: mr * 2.2, ry: mr * 2.0, color: p[1].mix(p[0], 0.3),
+             alpha: 0.014, layers: 18, wet: true)
         wash(&context, x: mx, y: my, rx: mr * 3, ry: mr * 2.6, color: Self.moonGlow.mix(p[3], 0.4),
              alpha: 0.025 * lit, layers: 16, wet: true)
 
         // the disc, left nearly as bare paper, with pigment pooled at its rim
         var disc: [Point] = []
-        for i in 0..<12 {
-            let t = Double(i) / 12 * 2 * .pi
+        for i in 0..<16 {
+            let t = Double(i) / 16 * 2 * .pi
             disc.append(Point(x: mx + cos(t) * mr, y: my + sin(t) * mr, v: 0.12))
         }
         let rim = RGB(210, 170, 120).color(0.18)
@@ -217,7 +217,7 @@ private struct WatercolorPainter {
         let waxing = phase < 0.5
         let side: Double = waxing ? 1 : -1
         let k = waxing ? cos(2 * .pi * phase) : -cos(2 * .pi * (phase - 0.5))
-        let steps = 10
+        let steps = 14
         var shadow: [Point] = []
         for i in 0...steps {
             let a = -Double.pi / 2 + Double.pi * Double(i) / Double(steps)
@@ -233,11 +233,11 @@ private struct WatercolorPainter {
         }
     }
 
-    private mutating func paintReflection(_ context: inout GraphicsContext, x mx: Double, horizon: Double, lit: Double) {
+    private mutating func paintReflection(_ context: inout GraphicsContext, x mx: Double, horizon: Double, lit: Double, scale: Double) {
         for j in 0..<7 {
             let jj = Double(j)
             let y = horizon + 14 + jj * 14 + jj * jj * 2
-            let half = (36 - jj * 4) * (0.4 + lit)
+            let half = (36 - jj * 4) * (0.4 + lit) * scale
             if half < 4 { break }
             for _ in 0..<6 {
                 var stroke: [Point] = []

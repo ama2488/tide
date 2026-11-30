@@ -35,7 +35,7 @@ struct TodayView: View {
         }
     }
 
-    private let artHeight: CGFloat = 480
+    private let artHeight: CGFloat = 540
 
     var body: some View {
         let page = store.page(for: today)
@@ -142,7 +142,8 @@ struct TodayView: View {
             .padding(.top, 50)
             .padding(.horizontal, 12)
         }
-        .frame(height: artHeight)
+        .frame(maxWidth: .infinity)
+        .frame(height: artHeight, alignment: .top)
     }
 
     // MARK: - The quick reference
@@ -219,7 +220,7 @@ struct TodayView: View {
                 }
                 if !page.detail.easeOff.isEmpty {
                     SupportRow(art: .easeOff, title: "ease off", pick: nil,
-                               plain: page.detail.easeOff.joined(separator: " · "),
+                               plain: page.detail.easeOff.joined(separator: "\n"),
                                onSelect: { sheet = .support($0) },
                                onPlain: { sheet = .depth })
                 }
@@ -255,7 +256,6 @@ struct TodayView: View {
                    chips: detail.bestFor,
                    extras: mine(.move)),
             Swatch(art: .task, title: "do", pick: page.support[3],
-                   note: page.content.focus,
                    extras: mine(.tend)),
         ]
     }

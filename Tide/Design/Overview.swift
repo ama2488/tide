@@ -118,14 +118,15 @@ struct PaintedReading<Art: View>: View {
         Button(action: action) {
             VStack(spacing: 8) {
                 art.frame(width: 84, height: 84)
+                // same height for every reading, so the labels line up
                 Text(value)
-                    .font(TideFont.body(15))
+                    .font(TideFont.body(14))
                     .italic()
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
-                    .lineLimit(2)
-                    .minimumScaleFactor(0.85)
-                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(3)
+                    .minimumScaleFactor(0.8)
+                    .frame(height: 56, alignment: .top)
                 Eyebrow(title)
             }
             .frame(maxWidth: .infinity)
@@ -190,9 +191,9 @@ enum MosaicItem: Identifiable {
 /// The small label for a line riding along in a swatch: seeds, or your own ritual.
 func extraLabel(_ extra: Suggestion) -> String {
     if extra.kind == .seeds {
-        return extra.action.hasPrefix("time to switch") || extra.action.hasPrefix("new cycle") ? "seeds · switch today" : "seeds"
+        return extra.action.hasPrefix("time to switch") || extra.action.hasPrefix("new cycle") ? "seed cycling · switch today" : "seed cycling"
     }
-    return "yours"
+    return "your ritual"
 }
 
 /// One answer to "what do I do today?": a full-width watercolor swatch with
