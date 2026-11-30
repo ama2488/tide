@@ -187,7 +187,7 @@ enum MosaicItem: Identifiable {
     }
 }
 
-/// A soft swatch listing what to ease off today.
+/// A slim, full-width swatch listing what to ease off today.
 struct EaseOffSwatch: View {
     let items: [String]
     let action: () -> Void
@@ -196,16 +196,16 @@ struct EaseOffSwatch: View {
         Button(action: action) {
             VStack(alignment: .leading, spacing: 8) {
                 Eyebrow("ease off")
-                Text(items.joined(separator: "\n"))
-                    .font(TideFont.body(16))
-                    .lineSpacing(4)
+                Text(items.joined(separator: "  ·  "))
+                    .font(TideFont.body(15))
+                    .lineSpacing(3)
                     .foregroundStyle(Palette.soft)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.vertical, 22)
-            .padding(.horizontal, 18)
-            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .padding(.vertical, 18)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: .infinity, alignment: .leading)
             .background(WatercolorBloom(color: Color(hex: 0x9C9088), seed: 77))
             .contentShape(Rectangle())
         }
@@ -213,34 +213,34 @@ struct EaseOffSwatch: View {
     }
 }
 
-/// Recommendations laid out as a staggered, two-column mosaic of swatches.
+/// Recommendations as a calm swatch card: pairs side by side with equal
+/// heights, and "ease off" as one slim swatch at the end.
 struct SupportMosaic: View {
     let items: [MosaicItem]
     let onPick: (Suggestion) -> Void
     let onEaseOff: () -> Void
 
     var body: some View {
-        let left = items.enumerated().filter { $0.offset % 2 == 0 }.map(\.element)
-        let right = items.enumerated().filter { $0.offset % 2 == 1 }.map(\.element)
+        let picks: [Suggestion] = items.compactMap { if case .pick(let s) = $0 { return s } else { return nil } }
+        let easeOff: [String]? = items.compactMap { if case .easeOff(let e) = $0 { return e } else { return nil } }.first
+        let rows = stride(from: 0, to: picks.count, by: 2).map { Array(picks[$0..<min($0 + 2, picks.count)]) }
 
-        HStack(alignment: .top, spacing: 14) {
-            column(left)
-            column(right)
-                .padding(.top, 48)
-        }
-    }
-
-    private func column(_ list: [MosaicItem]) -> some View {
-        VStack(spacing: 16) {
-            ForEach(list) { item in
-                switch item {
-                case .pick(let s):
-                    SupportTile(suggestion: s, action: { onPick(s) })
-                case .easeOff(let things):
-                    EaseOffSwatch(items: things, action: onEaseOff)
+        VStack(spacing: 14) {
+            ForEach(rows.indices, id: \.self) { r in
+                HStack(alignment: .top, spacing: 14) {
+                    ForEach(rows[r]) { pick in
+                        SupportTile(suggestion: pick, action: { onPick(pick) })
+                            .frame(maxHeight: .infinity, alignment: .top)
+                    }
+                    if rows[r].count == 1 {
+                        Color.clear.frame(maxWidth: .infinity)
+                    }
                 }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            if let easeOff, !easeOff.isEmpty {
+                EaseOffSwatch(items: easeOff, action: onEaseOff)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .top)
     }
 }

@@ -146,9 +146,9 @@ struct SupportTile: View {
                 .padding(.top, 14)
             }
         }
-        .padding(.vertical, 24)
+        .padding(.vertical, 22)
         .padding(.horizontal, 18)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(WatercolorBloom(color: suggestion.kind.color, seed: UInt64(suggestion.name.count * 7 + 3)))
     }
 
@@ -167,7 +167,8 @@ struct SupportTile: View {
     }
 }
 
-/// A loose, uneven wash of color with pigment pooling at the edge.
+/// A loose, uneven wash of color that fills the whole swatch, with a second
+/// layer where the paint pooled and darker pigment collecting at the rim.
 struct WatercolorBloom: View {
     let color: Color
     let seed: UInt64
@@ -176,24 +177,20 @@ struct WatercolorBloom: View {
         GeometryReader { geo in
             let w = geo.size.width, h = geo.size.height
             ZStack {
-                // main wash, stretched to the tile
-                WobblyCircle(seed: seed, wobble: 0.12, closed: true)
-                    .fill(color.opacity(0.2))
-                    .frame(width: w * 1.04, height: h * 1.0)
-                // a second, smaller layer, slightly off-center, where the paint pooled
-                WobblyCircle(seed: seed &+ 9, wobble: 0.18, closed: true)
-                    .fill(color.opacity(0.14))
-                    .frame(width: w * 0.62, height: h * 0.55)
-                    .offset(x: w * 0.16, y: h * 0.18)
-                // darker pigment collecting at the rim
-                WobblyCircle(seed: seed, wobble: 0.12)
-                    .stroke(color.opacity(0.28), lineWidth: 2)
-                    .frame(width: w * 1.04, height: h * 1.0)
-                    .blur(radius: 1.2)
+                WobblyBlob(seed: seed, wobble: 0.05)
+                    .fill(color.opacity(0.17))
+                WobblyBlob(seed: seed &+ 9, wobble: 0.1)
+                    .fill(color.opacity(0.12))
+                    .frame(width: w * 0.6, height: h * 0.55)
+                    .offset(x: w * 0.14, y: h * 0.16)
+                WobblyBlob(seed: seed, wobble: 0.05)
+                    .stroke(color.opacity(0.26), lineWidth: 1.8)
+                    .blur(radius: 1)
             }
             .frame(width: w, height: h)
-            .blur(radius: 2.5)
+            .blur(radius: 1.5)
         }
+        .padding(-4)
         .allowsHitTesting(false)
     }
 }

@@ -46,11 +46,11 @@ struct TodayView: View {
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     header(page)
-                        .background(
-                            GeometryReader { geo in
-                                Color.clear.preference(key: ArtOffsetKey.self, value: geo.frame(in: .named("today")).maxY)
-                            }
-                        )
+                        .onGeometryChange(for: Bool.self) { proxy in
+                            proxy.frame(in: .global).maxY < 110
+                        } action: { past in
+                            withAnimation(.easeInOut(duration: 0.25)) { scrolledPastArt = past }
+                        }
 
                     VStack(spacing: 0) {
                         prompt
@@ -63,12 +63,7 @@ struct TodayView: View {
                     .padding(.bottom, 64)
                 }
             }
-            .coordinateSpace(name: "today")
             .ignoresSafeArea(edges: .top)
-            .onPreferenceChange(ArtOffsetKey.self) { maxY in
-                let past = maxY < 90
-                if past != scrolledPastArt { withAnimation(.easeInOut(duration: 0.25)) { scrolledPastArt = past } }
-            }
 
             // once the painting scrolls away, keep text from sitting under the clock
             VStack(spacing: 0) {
@@ -309,7 +304,3 @@ struct TodayView: View {
     }
 }
 
-private struct ArtOffsetKey: PreferenceKey {
-    static var defaultValue: CGFloat = .infinity
-    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
-}

@@ -61,6 +61,38 @@ struct WobblyCircle: Shape {
     }
 }
 
+// MARK: - Blob
+
+/// An uneven, painterly shape that fills its whole rect (an ellipse traced by
+/// hand), for watercolor swatches of any proportion.
+struct WobblyBlob: Shape {
+    var seed: UInt64 = 1
+    var wobble: Double = 0.06
+
+    func path(in rect: CGRect) -> Path {
+        var rng = SeededRandom(seed: seed)
+        let cx = Double(rect.midX), cy = Double(rect.midY)
+        let rx = Double(rect.width) / 2 * (1 - wobble), ry = Double(rect.height) / 2 * (1 - wobble)
+        let a1 = wobble * (0.6 + rng.unit() * 0.4), p1 = rng.unit() * 2 * .pi
+        let a2 = wobble * 0.5 * rng.unit(), p2 = rng.unit() * 2 * .pi
+        let a3 = wobble * 0.3 * rng.unit(), p3 = rng.unit() * 2 * .pi
+        var path = Path()
+        let steps = 80
+        for i in 0...steps {
+            let theta = Double(i) / Double(steps) * 2 * .pi
+            let k = 1 + a1 * sin(2 * theta + p1) + a2 * sin(3 * theta + p2) + a3 * sin(5 * theta + p3)
+            // a squarer ellipse, so text near the corners stays on the paint
+            let c = cos(theta), s = sin(theta)
+            let x = cx + rx * k * copysign(pow(abs(c), 0.7), c)
+            let y = cy + ry * k * copysign(pow(abs(s), 0.7), s)
+            let point = CGPoint(x: x, y: y)
+            if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
+        }
+        path.closeSubpath()
+        return path
+    }
+}
+
 // MARK: - Arc
 
 /// A section of a hand-drawn ring. `start`/`end` are fractions of a turn,

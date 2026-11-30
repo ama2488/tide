@@ -172,7 +172,7 @@ enum MomentDetails {
                     N(name: "omega-3", foods: ["salmon", "walnuts", "sardines"]),
                     N(name: "sodium", foods: ["salty broth before hot workouts"])
                 ],
-                easeOff: ["long hot workouts without salt", "late nights"],
+                easeOff: ["sweaty workouts without electrolytes", "late nights"],
                 intensity: 0.45,
                 bestFor: ["yoga", "pilates", "long walks", "easy cardio"],
                 expect: ["early bloating", "breast tenderness", "bigger appetite", "lighter sleep"]
