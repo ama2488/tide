@@ -13,7 +13,7 @@ struct TodayView: View {
     enum Reading: String { case energy, attention, hormones }
 
     enum TodaySheet: Identifiable {
-        case depth, cycle, settings, logStart, logEnd
+        case depth, cycle, settings, logStart, logEnd, logToday
         case reading(Reading)
         case support(Suggestion)
         case signal(BodySignal)
@@ -26,6 +26,7 @@ struct TodayView: View {
             case .settings: "settings"
             case .logStart: "logStart"
             case .logEnd: "logEnd"
+            case .logToday: "logToday"
             case .reading(let r): "reading.\(r.rawValue)"
             case .support(let s): "support.\(s.id)"
             case .signal(let b): "signal.\(b.rawValue)"
@@ -276,8 +277,11 @@ struct TodayView: View {
             WaveFooter(color: Color(hex: 0x7FA3A8))
                 .frame(height: 26)
                 .padding(.horizontal, -20)
-            InkLink(title: "your cycle") { sheet = .cycle }
-                .padding(.top, 18)
+            HStack(spacing: 26) {
+                InkLink(title: "see your whole cycle") { sheet = .cycle }
+                InkLink(title: "log a period") { sheet = .logToday }
+            }
+            .padding(.top, 18)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 20)
@@ -301,6 +305,8 @@ struct TodayView: View {
                            suggestedStart: Calendar.current.date(byAdding: .day, value: -1, to: today) ?? today)
         case .logEnd:
             LogPeriodSheet(existing: store.latestPeriod, endedByDefault: true)
+        case .logToday:
+            LogPeriodSheet(existing: nil, suggestedStart: today)
         case .support(let item):
             SupportSheet(suggestion: item, moment: page.moment)
         case .signal(let signal):
