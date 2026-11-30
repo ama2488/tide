@@ -17,6 +17,8 @@ struct TodayView: View {
         case phase, cycle, settings, logStart, logEnd
         case reading(Reading)
         case support(Suggestion)
+        case signal(BodySignal)
+        case hormones
 
         var id: String {
             switch self {
@@ -27,6 +29,8 @@ struct TodayView: View {
             case .logEnd: "logEnd"
             case .reading(let r): "reading.\(r.rawValue)"
             case .support(let s): "support.\(s.id)"
+            case .signal(let b): "signal.\(b.rawValue)"
+            case .hormones: "hormones"
             }
         }
     }
@@ -53,7 +57,12 @@ struct TodayView: View {
                         prompt
                         intro(page)
                         readings(page, accent: accent)
+                        forecast(page)
+                        hormones(page)
                         support(page)
+                        plate(page)
+                        movement(page)
+                        expect(page)
                         words(page, accent: accent)
                         rituals(page)
                         footer
@@ -202,6 +211,54 @@ struct TodayView: View {
         .padding(.bottom, 44)
     }
 
+    private func divider(_ seed: UInt64) -> some View {
+        WobblyLine(seed: seed, amplitude: 1)
+            .stroke(Palette.faint, lineWidth: 1)
+            .frame(height: 4)
+            .padding(.bottom, 32)
+    }
+
+    private func forecast(_ page: DayPage) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
+            SectionTitle(title: "your body today", subtitle: "tap any one to see it across your cycle")
+            BodyForecastGrid(page: page) { sheet = .signal($0) }
+        }
+        .padding(.bottom, 40)
+    }
+
+    private func hormones(_ page: DayPage) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
+            SectionTitle(title: "hormones", subtitle: "where each one is today, and which way it's heading")
+            HormonePanel(model: HormoneModel(calendar: store.cycle), day: page.cycleDay) { sheet = .hormones }
+        }
+        .padding(.bottom, 44)
+    }
+
+    private func plate(_ page: DayPage) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
+            divider(31)
+            SectionTitle(title: "today's plate", subtitle: "what to lean on, and what to ease off")
+            PlateCard(detail: page.detail)
+        }
+        .padding(.bottom, 40)
+    }
+
+    private func movement(_ page: DayPage) -> some View {
+        VStack(alignment: .leading, spacing: 18) {
+            SectionTitle(title: "movement")
+            MovementCard(detail: page.detail)
+        }
+        .padding(.bottom, 40)
+    }
+
+    private func expect(_ page: DayPage) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SectionTitle(title: "what you might notice", subtitle: "common around this point in the cycle")
+            ChipCloud(items: page.detail.expect, color: page.phase.color)
+        }
+        .padding(.bottom, 44)
+    }
+
     private func support(_ page: DayPage) -> some View {
         VStack(spacing: 22) {
             Eyebrow("for this moment")
@@ -297,6 +354,10 @@ struct TodayView: View {
             LogPeriodSheet(existing: store.latestPeriod, endedByDefault: true)
         case .support(let item):
             SupportSheet(suggestion: item, moment: page.moment)
+        case .signal(let signal):
+            SignalSheet(signal: signal, page: page, calendar: store.cycle)
+        case .hormones:
+            HormoneSheet(model: HormoneModel(calendar: store.cycle), day: page.cycleDay)
         case .reading(.energy):
             ReadingSheet(title: "energy", value: r.energyLabel, explanation: r.energyWhy,
                          scale: "low tide → high tide over the cycle", accent: accent) {

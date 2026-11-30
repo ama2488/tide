@@ -18,7 +18,16 @@ struct DayPage {
     /// How today is painted: unique to this cycle day.
     let painting: PaintingState
 
+    /// Today's body forecast, one value per `BodySignal`, blended day by day.
+    let forecast: [Double]
+
     var moonPhase: Double { painting.moonPhase }
+    var detail: MomentDetail { moment.detail }
+
+    func value(_ signal: BodySignal) -> Double {
+        guard let i = BodySignal.allCases.firstIndex(of: signal), i < forecast.count else { return 0.5 }
+        return forecast[i]
+    }
 
     var content: MomentContent { moment.content }
 
@@ -59,7 +68,8 @@ struct DayPage {
             seeds: includeSeeds ? Library.seeds(forDay: day, ovulationDay: calendar.ovulationDay) : nil,
             words: content.words(forDay: day),
             rituals: rituals.filter { $0.windows.contains(window) },
-            painting: PaintingState.make(day: day, calendar: calendar)
+            painting: PaintingState.make(day: day, calendar: calendar),
+            forecast: CycleBlend.values(day: day, calendar: calendar) { $0.detail.forecast }
         )
     }
 }
