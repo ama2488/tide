@@ -1,39 +1,110 @@
 import SwiftUI
 
 /// A small hand-drawn mermaid who swims at the bottom of each day's painting.
-/// Tap her to dive into "today in depth".
+/// Tap her and she dives, with a splash, before "today in depth" opens.
+/// She quietly resurfaces while the page is open.
 struct MermaidButton: View {
     /// Colors for her tail and hair, taken from today's painting.
     let tail: Color
     let hair: Color
     let action: () -> Void
 
+    @State private var diveStart: Date?
+    @State private var surfaceStart: Date?
+
+    private let diveDuration = 0.9
+    private let surfaceDuration = 1.1
+
     var body: some View {
-        Button(action: action) {
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            let d = diveAmount(at: timeline.date)
+            let bob = sin(t * 1.1) * 4
+            let sway = sin(t * 0.8) * 5
+
             VStack(spacing: 2) {
-                TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
-                    let t = timeline.date.timeIntervalSinceReferenceDate
-                    ZStack {
-                        Bubbles(t: t)
-                            .frame(width: 30, height: 60)
-                            .offset(x: -6, y: -46)
-                        Mermaid(tail: tail, hair: hair)
-                            .frame(width: 74, height: 88)
-                            .rotationEffect(.degrees(sin(t * 0.8) * 5), anchor: .top)
-                            .offset(y: sin(t * 1.1) * 4)
-                    }
-                    .frame(width: 84, height: 100)
+                ZStack {
+                    Bubbles(t: t, burst: d)
+                        .frame(width: 30, height: 60)
+                        .offset(x: -6, y: -46)
+                    Splash(progress: d)
+                        .frame(width: 90, height: 24)
+                        .offset(y: 46)
+                    Mermaid(tail: tail, hair: hair)
+                        .frame(width: 74, height: 88)
+                        // head-first: tip over and sink as she dives
+                        .rotationEffect(.degrees(sway * (1 - d) + 150 * d))
+                        .scaleEffect(1 - 0.35 * d)
+                        .offset(x: -8 * d, y: bob * (1 - d) + 64 * d)
+                        .opacity(1 - d)
                 }
+                .frame(width: 84, height: 100)
+
                 Text("dive deeper")
                     .font(TideFont.label(9))
                     .tracking(1.2)
                     .foregroundStyle(Palette.soft)
+                    .opacity(1 - d)
             }
             .contentShape(Rectangle())
+            .onTapGesture { dive() }
         }
-        .buttonStyle(PressStyle())
+        .accessibilityElement()
         .accessibilityLabel("today in depth")
         .accessibilityHint("opens the detail behind today")
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction { dive() }
+    }
+
+    /// 0 = swimming, 1 = fully under.
+    private func diveAmount(at now: Date) -> Double {
+        func progress(_ start: Date, _ duration: Double) -> Double {
+            min(max(now.timeIntervalSince(start) / duration, 0), 1)
+        }
+        if let s = surfaceStart {
+            let p = progress(s, surfaceDuration)
+            return 1 - (1 - (1 - p) * (1 - p))          // ease out as she comes back up
+        }
+        if let s = diveStart {
+            let p = progress(s, diveDuration)
+            return p * p                                  // ease in as she dives
+        }
+        return 0
+    }
+
+    private func dive() {
+        guard diveStart == nil else { return }
+        diveStart = Date()
+        DispatchQueue.main.asyncAfter(deadline: .now() + diveDuration - 0.05) {
+            action()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + diveDuration + 0.6) {
+            surfaceStart = Date()
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + diveDuration + 0.6 + surfaceDuration + 0.1) {
+            diveStart = nil
+            surfaceStart = nil
+        }
+    }
+}
+
+/// Rings spreading on the water where she went under.
+private struct Splash: View {
+    let progress: Double
+
+    var body: some View {
+        Canvas { context, size in
+            guard progress > 0.25 else { return }
+            let p = (progress - 0.25) / 0.75
+            let w = Double(size.width), h = Double(size.height)
+            for k in 0..<3 {
+                let q = min(max(p - Double(k) * 0.15, 0), 1)
+                guard q > 0 else { continue }
+                let rw = w * (0.2 + 0.8 * q), rh = h * (0.25 + 0.6 * q)
+                let rect = CGRect(x: (w - rw) / 2, y: (h - rh) / 2, width: rw, height: rh)
+                context.stroke(Path(ellipseIn: rect), with: .color(Palette.ink.opacity(0.35 * (1 - q))), lineWidth: 0.9)
+            }
+        }
     }
 }
 
@@ -144,12 +215,15 @@ private struct Mermaid: View {
 /// Tiny bubbles drifting up from her.
 private struct Bubbles: View {
     let t: Double
+    /// 0–1: extra bubbles as she dives.
+    var burst: Double = 0
 
     var body: some View {
         Canvas { context, size in
             let h = Double(size.height), w = Double(size.width)
-            for i in 0..<4 {
-                let phase = (t * 0.35 + Double(i) * 0.25).truncatingRemainder(dividingBy: 1)
+            let count = 4 + Int(burst * 6)
+            for i in 0..<count {
+                let phase = (t * (0.35 + burst * 0.5) + Double(i) / Double(count)).truncatingRemainder(dividingBy: 1)
                 let y = h * (1 - phase)
                 let x = w * 0.5 + sin(t * 1.3 + Double(i) * 2) * 5
                 let r = 1.6 + Double(i % 2) * 1.2
