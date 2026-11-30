@@ -29,7 +29,7 @@ enum Library {
         case .luteal:
             PhaseContent(
                 tagline: "slow down and finish.",
-                hormones: "the empty follicle becomes the corpus luteum and releases progesterone, which warms and calms. estrogen rises a second time. both peak about five days before your period, then fall, and the fall sets off pms.",
+                hormones: "the empty follicle becomes the corpus luteum and releases progesterone, which warms and calms. estrogen dips after ovulation, then makes a second, smaller rise. progesterone peaks about a week before your period, then both fall, and that fall sets off pms.",
                 feel: "first steady and focused, then more sensitive, hungrier and slower as hormones drop. metabolism runs higher, muscle is harder to build, heat feels hotter, and hard exercise feels harder."
             )
         }

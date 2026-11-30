@@ -389,7 +389,7 @@ enum MomentLibrary {
             attention: 0.55, attentionLabel: "balanced",
             attentionWhy: "attention settles toward detail and completion. finishing comes easier than starting.",
             hormoneLabel: "progesterone high",
-            hormoneWhy: "progesterone climbs and estrogen rises a second time. progesterone raises body temperature, speeds muscle breakdown and slows digestion."
+            hormoneWhy: "estrogen dipped right after ovulation and is now rising again, more gently this time, while progesterone climbs. progesterone raises body temperature, speeds muscle breakdown and slows digestion."
         ),
         nourish: [
             n("protein at every meal", "protect your muscle",
@@ -421,15 +421,15 @@ enum MomentLibrary {
     )
 
     static let midLuteal = MomentContent(
-        body: "both hormones climb toward their peak, about five days before your period. this is the week to get ahead of cramps.",
+        body: "progesterone reaches its peak and estrogen makes a second, smaller rise. this is the week to get ahead of cramps.",
         focus: "prepare · edit",
         readings: MomentReadings(
             energy: 0.5, energyLabel: "ebbing",
             energyWhy: "energy is ebbing. hard efforts start to feel harder from here.",
             attention: 0.7, attentionLabel: "mostly inward",
             attentionWhy: "attention turns inward and gets more discerning. you see what isn't working more clearly.",
-            hormoneLabel: "both near their peak",
-            hormoneWhy: "estrogen and progesterone are both high. this is when bloating starts and plasma volume drops, which makes exercise feel harder."
+            hormoneLabel: "progesterone peak · estrogen's second rise",
+            hormoneWhy: "progesterone is at its highest point of the cycle. estrogen dipped after ovulation and has risen again, but only to a second, smaller hump, well below its pre-ovulation peak. with both elevated, bloating starts and plasma volume drops, which makes exercise feel harder. in a few days both will fall."
         ),
         nourish: [
             n("magnesium: greens, pumpkin seeds, cacao", "head off cramps",
