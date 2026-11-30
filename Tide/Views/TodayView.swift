@@ -1,8 +1,7 @@
 import SwiftUI
 
-/// One page per day: a painting of this moment in the cycle, three readings,
-/// four curated kinds of support, and your own rituals. Nothing to check off;
-/// tap anything to see why.
+/// One page per day, built as a quick, beautiful reference:
+/// the painting, four recommendations, and the "why" tucked away until you want it.
 struct TodayView: View {
     @EnvironmentObject private var store: CycleStore
     @Environment(\.scenePhase) private var scenePhase
@@ -10,6 +9,10 @@ struct TodayView: View {
     @State private var today = Date()
     @State private var sheet: TodaySheet?
     @State private var scrolledPastArt = false
+    @State private var showDetail = false
+    @State private var detailTab: DetailTab = .body
+
+    enum DetailTab: String, CaseIterable { case body, hormones, food, movement }
 
     enum Reading: String { case energy, attention, hormones }
 
@@ -35,7 +38,7 @@ struct TodayView: View {
         }
     }
 
-    private let artHeight: CGFloat = 470
+    private let artHeight: CGFloat = 460
 
     var body: some View {
         let page = store.page(for: today)
@@ -54,25 +57,20 @@ struct TodayView: View {
                         )
 
                     VStack(spacing: 0) {
-                        // what to do today: the heart of the page
-                        support(page)
                         prompt
-                        rituals(page)
-                        words(page, accent: accent)
-
-                        // why today looks like this: the supporting detail
-                        whyHeader(page)
-                        intro(page)
-                        readings(page, accent: accent)
-                        forecast(page)
-                        hormones(page)
-                        plate(page)
-                        movement(page)
-                        expect(page)
+                        // what to do today: the heart of the page
+                        recommendations(page)
+                        // the why, closed until you want it
+                        detailToggle
+                        if showDetail {
+                            detailTabs
+                            detailPanel(page, accent: accent)
+                                .transition(.opacity)
+                        }
                         footer
                     }
-                    .padding(.horizontal, 22)
-                    .padding(.top, -96)   // recommendations tuck up into the painting
+                    .padding(.horizontal, 20)
+                    .padding(.top, -20)
                     .padding(.bottom, 64)
                 }
             }
@@ -121,7 +119,7 @@ struct TodayView: View {
             VStack {
                 Spacer()
                 LinearGradient(colors: [Palette.paper.opacity(0), Palette.paper], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 150)
+                    .frame(height: 140)
             }
 
             VStack(spacing: 8) {
@@ -137,8 +135,13 @@ struct TodayView: View {
                     .font(TideFont.label(10))
                     .tracking(1.2)
                     .foregroundStyle(titleColor.opacity(0.6))
+                Text(page.words)
+                    .font(TideFont.body(16))
+                    .italic()
+                    .foregroundStyle(titleColor.opacity(0.85))
+                    .padding(.top, 8)
             }
-            .padding(.top, 74)
+            .padding(.top, 96)
             .padding(.horizontal, 24)
             .multilineTextAlignment(.center)
 
@@ -160,7 +163,7 @@ struct TodayView: View {
         .frame(height: artHeight)
     }
 
-    // MARK: - Sections
+    // MARK: - The quick reference
 
     @ViewBuilder
     private var prompt: some View {
@@ -178,26 +181,138 @@ struct TodayView: View {
                 onEarlier: { sheet = prompt == .started ? .logStart : .logEnd },
                 onNotYet: { withAnimation(.easeInOut(duration: 0.3)) { store.dismiss(prompt, on: today) } }
             )
-            .padding(.bottom, 32)
+            .padding(.bottom, 24)
             .transition(.opacity.combined(with: .scale(scale: 0.97)))
         }
     }
 
+    /// The four painted recommendations. Seeds ride along with nourish, and
+    /// your own rituals ride along with their kind, so nothing floats on its own.
+    private func recommendations(_ page: DayPage) -> some View {
+        LazyVGrid(columns: [GridItem(.flexible(), spacing: 14, alignment: .top),
+                            GridItem(.flexible(), spacing: 14, alignment: .top)],
+                  alignment: .leading, spacing: 18) {
+            ForEach(page.support) { item in
+                SupportTile(
+                    suggestion: item,
+                    extras: extras(for: item, page: page),
+                    action: { sheet = .support(item) },
+                    onExtra: { sheet = .support($0) }
+                )
+            }
+        }
+        .padding(.bottom, 34)
+    }
+
+    private func extras(for item: Suggestion, page: DayPage) -> [Suggestion] {
+        var list: [Suggestion] = []
+        if item.kind == .nourish, let seeds = page.seeds { list.append(seeds) }
+        list += page.rituals.filter { $0.kind == item.kind }.map(\.suggestion)
+        return list
+    }
+
+    // MARK: - The why, on request
+
+    private var detailToggle: some View {
+        Button {
+            withAnimation(.easeInOut(duration: 0.35)) { showDetail.toggle() }
+        } label: {
+            VStack(spacing: 8) {
+                WobblyLine(seed: 61, amplitude: 1.2)
+                    .stroke(Palette.faint, lineWidth: 1)
+                    .frame(width: 120, height: 5)
+                Text(showDetail ? "close ↑" : "why today looks like this ↓")
+                    .font(TideFont.body(16))
+                    .italic()
+                    .foregroundStyle(Palette.ink)
+                if !showDetail {
+                    Eyebrow("body · hormones · food · movement")
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .padding(.bottom, showDetail ? 22 : 40)
+    }
+
+    private var detailTabs: some View {
+        HStack(spacing: 22) {
+            ForEach(DetailTab.allCases, id: \.self) { tab in
+                Button {
+                    withAnimation(.easeInOut(duration: 0.25)) { detailTab = tab }
+                } label: {
+                    Text(tab.rawValue)
+                        .font(TideFont.label(12))
+                        .tracking(1.2)
+                        .foregroundStyle(detailTab == tab ? Palette.ink : Palette.soft)
+                        .padding(.bottom, 6)
+                        .overlay(alignment: .bottom) {
+                            if detailTab == tab {
+                                WobblyLine(seed: UInt64(tab.rawValue.count), amplitude: 0.8)
+                                    .stroke(Palette.ink.opacity(0.6), lineWidth: 1)
+                                    .frame(height: 3)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.bottom, 30)
+    }
+
+    @ViewBuilder
+    private func detailPanel(_ page: DayPage, accent: Color) -> some View {
+        switch detailTab {
+        case .body:
+            VStack(spacing: 0) {
+                intro(page)
+                readings(page, accent: accent)
+                VStack(alignment: .leading, spacing: 18) {
+                    SectionTitle(title: "your body today", subtitle: "tap any one to see it across your cycle")
+                    BodyForecastGrid(page: page) { sheet = .signal($0) }
+                }
+                .padding(.bottom, 40)
+            }
+        case .hormones:
+            VStack(alignment: .leading, spacing: 18) {
+                SectionTitle(title: "hormones", subtitle: "where each one is today, and which way it's heading")
+                HormonePanel(model: HormoneModel(calendar: store.cycle), day: page.cycleDay) { sheet = .hormones }
+            }
+            .padding(.bottom, 40)
+        case .food:
+            PlateCard(detail: page.detail)
+                .padding(.bottom, 40)
+        case .movement:
+            VStack(alignment: .leading, spacing: 0) {
+                MovementCard(detail: page.detail)
+                    .padding(.bottom, 32)
+                VStack(alignment: .leading, spacing: 14) {
+                    SectionTitle(title: "what you might notice", subtitle: "common around this point in the cycle")
+                    ChipCloud(items: page.detail.expect, color: page.phase.color)
+                }
+                .padding(.bottom, 40)
+            }
+        }
+    }
+
     private func intro(_ page: DayPage) -> some View {
-        VStack(spacing: 18) {
+        VStack(spacing: 14) {
             Text(page.content.body)
-                .font(TideFont.body(19))
+                .font(TideFont.body(18))
                 .lineSpacing(4)
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
             Text(page.content.focus)
-                .font(TideFont.body(16))
+                .font(TideFont.body(15))
                 .italic()
                 .foregroundStyle(Palette.soft)
         }
         .padding(.horizontal, 4)
-        .padding(.bottom, 36)
+        .padding(.bottom, 32)
     }
 
     private func readings(_ page: DayPage, accent: Color) -> some View {
@@ -213,147 +328,15 @@ struct TodayView: View {
                 HormoneMini(calendar: store.cycle, day: page.cycleDay, color: accent)
             }
         }
-        .padding(.bottom, 44)
-    }
-
-    private func divider(_ seed: UInt64) -> some View {
-        WobblyLine(seed: seed, amplitude: 1)
-            .stroke(Palette.faint, lineWidth: 1)
-            .frame(height: 4)
-            .padding(.bottom, 32)
-    }
-
-    private func forecast(_ page: DayPage) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            SectionTitle(title: "your body today", subtitle: "tap any one to see it across your cycle")
-            BodyForecastGrid(page: page) { sheet = .signal($0) }
-        }
         .padding(.bottom, 40)
-    }
-
-    private func hormones(_ page: DayPage) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            SectionTitle(title: "hormones", subtitle: "where each one is today, and which way it's heading")
-            HormonePanel(model: HormoneModel(calendar: store.cycle), day: page.cycleDay) { sheet = .hormones }
-        }
-        .padding(.bottom, 44)
-    }
-
-    private func plate(_ page: DayPage) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            divider(31)
-            SectionTitle(title: "today's plate", subtitle: "what to lean on, and what to ease off")
-            PlateCard(detail: page.detail)
-        }
-        .padding(.bottom, 40)
-    }
-
-    private func movement(_ page: DayPage) -> some View {
-        VStack(alignment: .leading, spacing: 18) {
-            SectionTitle(title: "movement")
-            MovementCard(detail: page.detail)
-        }
-        .padding(.bottom, 40)
-    }
-
-    private func expect(_ page: DayPage) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            SectionTitle(title: "what you might notice", subtitle: "common around this point in the cycle")
-            ChipCloud(items: page.detail.expect, color: page.phase.color)
-        }
-        .padding(.bottom, 44)
-    }
-
-    private func support(_ page: DayPage) -> some View {
-        VStack(spacing: 16) {
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12, alignment: .top),
-                                GridItem(.flexible(), spacing: 12, alignment: .top)],
-                      alignment: .leading, spacing: 12) {
-                ForEach(page.support) { item in
-                    SupportTile(suggestion: item) { sheet = .support(item) }
-                }
-            }
-
-            if let seeds = page.seeds {
-                Button { sheet = .support(seeds) } label: {
-                    HStack(spacing: 12) {
-                        KindIcon(kind: .seeds, size: 34)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Eyebrow("seeds today")
-                            Text(seeds.action)
-                                .font(TideFont.body(15))
-                                .foregroundStyle(Palette.ink)
-                                .multilineTextAlignment(.leading)
-                        }
-                        Spacer(minLength: 8)
-                        Text("why →")
-                            .font(TideFont.label(10))
-                            .foregroundStyle(SuggestionKind.seeds.color)
-                    }
-                    .contentShape(Rectangle())
-                }
-                .buttonStyle(PressStyle())
-                .padding(.horizontal, 6)
-                .padding(.top, 4)
-            }
-        }
-        .padding(.bottom, 36)
-    }
-
-    /// Divides the quick reference from the detail beneath it.
-    private func whyHeader(_ page: DayPage) -> some View {
-        VStack(spacing: 10) {
-            WobblyLine(seed: 61, amplitude: 1.2)
-                .stroke(Palette.faint, lineWidth: 1)
-                .frame(width: 120, height: 5)
-            Eyebrow("why today looks like this")
-            Text("the hormones, body signals and food behind today's picks")
-                .font(TideFont.body(14))
-                .italic()
-                .foregroundStyle(Palette.soft)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.top, 8)
-        .padding(.bottom, 30)
-    }
-
-    private func words(_ page: DayPage, accent: Color) -> some View {
-        Text(page.words)
-            .font(TideFont.display(26))
-            .italic()
-            .multilineTextAlignment(.center)
-            .foregroundStyle(Palette.ink)
-            .padding(.vertical, 34)
-            .padding(.horizontal, 20)
-            .frame(maxWidth: .infinity)
-            .background {
-                WobblyCircle(seed: UInt64(page.cycleDay), wobble: 0.12, closed: true)
-                    .fill(RadialGradient(colors: [accent.opacity(0.32), accent.opacity(0)],
-                                         center: .center, startRadius: 0, endRadius: 170))
-                    .blur(radius: 8)
-            }
-            .padding(.bottom, 36)
-    }
-
-    @ViewBuilder
-    private func rituals(_ page: DayPage) -> some View {
-        if !page.rituals.isEmpty {
-            VStack(alignment: .leading, spacing: 12) {
-                SectionTitle(title: "yours today")
-                ForEach(page.rituals) { ritual in
-                    RitualCard(ritual: ritual) { sheet = .support(ritual.suggestion) }
-                }
-            }
-            .padding(.bottom, 40)
-        }
     }
 
     private var footer: some View {
-        VStack(spacing: 20) {
+        HStack(spacing: 26) {
             InkLink(title: "about this phase") { sheet = .phase }
-            InkLink(title: "see your whole cycle") { sheet = .cycle }
+            InkLink(title: "your cycle") { sheet = .cycle }
         }
+        .frame(maxWidth: .infinity)
         .padding(.top, 8)
     }
 

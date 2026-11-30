@@ -74,7 +74,7 @@ private struct Washes: View {
                 size: w * (0.55 + rng.unit() * 0.55),
                 dx: (rng.unit() - 0.5) * 36,
                 dy: (rng.unit() - 0.5) * 26,
-                opacity: 0.45 + rng.unit() * 0.4,
+                opacity: 0.32 + rng.unit() * 0.33,
                 color: colors[(i + 1) % colors.count],
                 seed: UInt64(i * 31 + seed)
             )
@@ -105,10 +105,10 @@ private struct Washes: View {
                     .frame(width: b.size, height: b.size * 0.82)
                     .position(x: b.x, y: b.y)
                     .offset(x: drift ? b.dx : -b.dx, y: drift ? b.dy : -b.dy)
-                    .blendMode(dark ? .screen : .multiply)
+                    .blendMode(dark ? .screen : .normal)
                 }
             }
-            .blur(radius: 14)
+            .blur(radius: 11)
             .drawingGroup()
         }
         .onAppear {

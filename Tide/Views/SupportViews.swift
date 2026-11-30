@@ -81,59 +81,111 @@ struct KindGlyph: Shape {
     }
 }
 
-/// One curated recommendation, as a painted card. Tap to read the reasoning.
+/// One curated recommendation on a loose watercolor bloom. Tap to read the reasoning.
+/// `extras` (today's seeds, your own rituals of this kind) sit quietly beneath it.
 struct SupportTile: View {
     let suggestion: Suggestion
+    var extras: [Suggestion] = []
     let action: () -> Void
+    var onExtra: (Suggestion) -> Void = { _ in }
 
     var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 8) {
-                HStack(alignment: .top) {
-                    KindIcon(kind: suggestion.kind, size: 44)
-                    Spacer()
-                    Text("why")
+        VStack(alignment: .leading, spacing: 0) {
+            Button(action: action) {
+                VStack(alignment: .leading, spacing: 6) {
+                    KindGlyph(kind: suggestion.kind)
+                        .stroke(Palette.ink.opacity(0.75), style: StrokeStyle(lineWidth: 1.2, lineCap: .round, lineJoin: .round))
+                        .frame(width: 26, height: 26)
+                        .padding(.bottom, 6)
+                    Eyebrow(suggestion.kind.label)
+                    Text(suggestion.name)
+                        .font(TideFont.body(19))
+                        .foregroundStyle(Palette.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(suggestion.action)
+                        .font(TideFont.body(13.5))
+                        .italic()
+                        .foregroundStyle(Palette.soft)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("why →")
                         .font(TideFont.label(10))
                         .tracking(1)
                         .foregroundStyle(Palette.soft)
                         .padding(.top, 4)
                 }
-                .padding(.bottom, 2)
-                Eyebrow(suggestion.kind.label)
-                Text(suggestion.name)
-                    .font(TideFont.body(18))
-                    .foregroundStyle(Palette.ink)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(suggestion.action)
-                    .font(TideFont.body(13.5))
-                    .italic()
-                    .foregroundStyle(Palette.soft)
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                Spacer(minLength: 0)
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+                .contentShape(Rectangle())
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, minHeight: 190, alignment: .topLeading)
-            .background {
-                let card = WobblyCapsule(seed: UInt64(suggestion.kind.rawValue.count * 13), amount: 1.2, cornerRadius: 24)
-                ZStack(alignment: .bottomTrailing) {
-                    Palette.paper
-                    // a soft wash of the kind's color pooling in one corner
-                    WobblyCircle(seed: UInt64(suggestion.name.count), wobble: 0.14, closed: true)
-                        .fill(RadialGradient(colors: [suggestion.kind.color.opacity(0.3), suggestion.kind.color.opacity(0)],
-                                             center: .center, startRadius: 0, endRadius: 120))
-                        .frame(width: 220, height: 200)
-                        .offset(x: 60, y: 60)
-                        .blur(radius: 6)
+            .buttonStyle(PressStyle())
+
+            if !extras.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    WobblyLine(seed: UInt64(suggestion.name.count), amplitude: 0.6)
+                        .stroke(suggestion.kind.color.opacity(0.45), lineWidth: 1)
+                        .frame(width: 40, height: 3)
+                    ForEach(extras) { extra in
+                        Button { onExtra(extra) } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Eyebrow(label(for: extra))
+                                Text(extra.name)
+                                    .font(TideFont.body(14.5))
+                                    .foregroundStyle(Palette.ink)
+                                    .multilineTextAlignment(.leading)
+                                    .fixedSize(horizontal: false, vertical: true)
+                            }
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressStyle())
+                    }
                 }
-                .clipShape(card)
-                .overlay(card.stroke(Palette.ink.opacity(0.18), lineWidth: 1))
-                .shadow(color: Color.black.opacity(0.06), radius: 12, y: 6)
+                .padding(.top, 14)
             }
-            .contentShape(Rectangle())
         }
-        .buttonStyle(PressStyle())
+        .padding(.vertical, 24)
+        .padding(.horizontal, 18)
+        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .background(WatercolorBloom(color: suggestion.kind.color, seed: UInt64(suggestion.name.count * 7 + 3)))
+    }
+
+    private func label(for extra: Suggestion) -> String {
+        if extra.kind == .seeds {
+            return extra.action.hasPrefix("time to switch") || extra.action.hasPrefix("new cycle") ? "seeds · switch today" : "seeds"
+        }
+        return extra.details.isEmpty ? "yours" : "yours · \(extra.details.count) \(extra.kind.itemNoun(extra.details.count))"
+    }
+}
+
+/// A loose, uneven wash of color with pigment pooling at the edge.
+struct WatercolorBloom: View {
+    let color: Color
+    let seed: UInt64
+
+    var body: some View {
+        GeometryReader { geo in
+            let w = geo.size.width, h = geo.size.height
+            ZStack {
+                // main wash, stretched to the tile
+                WobblyCircle(seed: seed, wobble: 0.12, closed: true)
+                    .fill(color.opacity(0.2))
+                    .frame(width: w * 1.04, height: h * 1.0)
+                // a second, smaller layer, slightly off-center, where the paint pooled
+                WobblyCircle(seed: seed &+ 9, wobble: 0.18, closed: true)
+                    .fill(color.opacity(0.14))
+                    .frame(width: w * 0.62, height: h * 0.55)
+                    .offset(x: w * 0.16, y: h * 0.18)
+                // darker pigment collecting at the rim
+                WobblyCircle(seed: seed, wobble: 0.12)
+                    .stroke(color.opacity(0.28), lineWidth: 2)
+                    .frame(width: w * 1.04, height: h * 1.0)
+                    .blur(radius: 1.2)
+            }
+            .frame(width: w, height: h)
+            .blur(radius: 2.5)
+        }
+        .allowsHitTesting(false)
     }
 }
 
