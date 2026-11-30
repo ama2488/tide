@@ -4,54 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tidaily · privacy</title>
+<meta name="description" content="tidaily collects nothing. everything you enter stays on your phone.">
 <style>
-  :root { --paper: #F3ECE0; --ink: #1F1B17; --soft: rgba(31,27,23,.6); --clay: #B4523A; }
-  @media (prefers-color-scheme: dark) { :root { --paper: #141210; --ink: #EEE6D8; --soft: rgba(238,230,216,.6); --clay: #D9785E; } }
-  body { background: var(--paper); color: var(--ink); margin: 0;
-         font: 17px/1.65 "New York", "Iowan Old Style", Georgia, serif; }
-  main { max-width: 620px; margin: 0 auto; padding: 56px 20px 80px; }
-  h1 { font-style: italic; font-weight: 400; font-size: 44px; margin: 0 0 4px; }
-  h2 { font: 500 12px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .14em;
-       color: var(--soft); text-transform: lowercase; margin: 40px 0 8px; }
-  p, li { margin: 0 0 12px; }
-  .lede { font-size: 22px; margin: 28px 0; }
-  .muted { color: var(--soft); font: 12px/1.5 ui-monospace, Menlo, monospace; }
-  hr { border: 0; height: 1px; background: var(--soft); opacity: .3; margin: 36px 0; }
-  a { color: var(--clay); }
+  :root {
+    --paper: #F5EEE3;
+    --ink: #2A2420;
+    --soft: rgba(42, 36, 32, .58);
+    --clay: #C2654C;
+    --sage: #8FA37A;
+    --marigold: #E2AE52;
+    --plum: #9A6B88;
+    --wash: .68;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #17130F;
+      --ink: #EEE6D8;
+      --soft: rgba(238, 230, 216, .6);
+      --clay: #D9785E;
+      --sage: #A9C08E;
+      --marigold: #EDB851;
+      --plum: #B88AA6;
+      --wash: .28;
+    }
+  }
+
+  html { background: var(--paper); }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 17px/1.7 "New York", "Iowan Old Style", "Palatino", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ---------- watercolor washes ---------- */
+  .washes {
+    position: fixed; inset: -10%;
+    z-index: 0; pointer-events: none;
+    filter: url(#watercolor);
+    opacity: var(--wash);
+  }
+  .bloom {
+    position: absolute; border-radius: 50%;
+    mix-blend-mode: multiply;
+  }
+  @media (prefers-color-scheme: dark) { .bloom { mix-blend-mode: screen; } }
+  .b1 { width: 62vmax; height: 52vmax; left: -14vmax; top: -12vmax;
+        background: radial-gradient(closest-side, var(--clay) 0%, transparent 72%); }
+  .b2 { width: 54vmax; height: 46vmax; right: -16vmax; top: 18vh;
+        background: radial-gradient(closest-side, var(--marigold) 0%, transparent 70%); opacity: .8; }
+  .b3 { width: 58vmax; height: 50vmax; left: -18vmax; bottom: -8vh;
+        background: radial-gradient(closest-side, var(--sage) 0%, transparent 70%); opacity: .85; }
+  .b4 { width: 50vmax; height: 44vmax; right: -14vmax; bottom: -16vmax;
+        background: radial-gradient(closest-side, var(--plum) 0%, transparent 70%); opacity: .8; }
+
+  /* paper grain */
+  .grain {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    opacity: .35; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  @media (prefers-color-scheme: dark) { .grain { mix-blend-mode: screen; opacity: .18; } }
+
+  /* ---------- layout ---------- */
+  main {
+    position: relative; z-index: 2;
+    max-width: 600px; margin: 0 auto;
+    padding: 64px 24px 96px;
+  }
+
+  header { text-align: center; margin-bottom: 44px; }
+  .moon { width: 132px; height: 132px; display: block; margin: 0 auto 18px; }
+  h1 {
+    font-weight: 400; font-style: italic;
+    font-size: 54px; line-height: 1; letter-spacing: -.01em;
+    margin: 0 0 10px;
+  }
+  .label, h2 {
+    font: 500 11.5px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+    letter-spacing: .16em; text-transform: lowercase;
+    color: var(--soft);
+  }
+  .label { margin: 0; line-height: 1.9; }
+
+  .lede {
+    position: relative;
+    font-size: 24px; line-height: 1.45;
+    text-align: center;
+    margin: 0 auto 52px; max-width: 30ch;
+    padding: 30px 26px;
+  }
+  .lede::before {               /* a soft painted wash behind the promise */
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: radial-gradient(60% 70% at 50% 50%, var(--marigold), transparent 75%);
+    opacity: .28; filter: url(#watercolor-soft);
+    border-radius: 48%;
+  }
+
+  section { margin: 0 0 34px; }
+  h2 {
+    display: flex; align-items: center; gap: 12px;
+    margin: 0 0 10px;
+  }
+  h2 .dot {
+    width: 15px; height: 15px; flex: none;
+    border-radius: 52% 48% 55% 45% / 48% 55% 45% 52%;
+    filter: url(#watercolor-soft);
+    opacity: .85;
+  }
+  .c-clay { background: var(--clay); }
+  .c-sage { background: var(--sage); }
+  .c-marigold { background: var(--marigold); }
+  .c-plum { background: var(--plum); }
+
+  p { margin: 0 0 12px; }
+  em { font-style: italic; }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(transparent 62%, color-mix(in srgb, var(--clay) 38%, transparent) 62%);
+    padding: 0 2px;
+  }
+
+  .wave { display: block; width: 100%; max-width: 260px; height: 22px; margin: 52px auto 44px; color: var(--soft); }
+
+  footer { text-align: center; }
+  footer p { margin: 0 0 6px; }
+  .signoff { margin-top: 36px; font-style: italic; color: var(--soft); }
 </style>
 </head>
 <body>
+
+<!-- filters that give edges a soft, bleeding, painted feel -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="watercolor" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency=".006" numOctaves="4" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G" result="bled"/>
+    <feGaussianBlur in="bled" stdDeviation="14"/>
+  </filter>
+  <filter id="watercolor-soft" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="3" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G" result="bled"/>
+    <feGaussianBlur in="bled" stdDeviation=".8"/>
+  </filter>
+  <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="11" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<div class="washes" aria-hidden="true">
+  <div class="bloom b1"></div>
+  <div class="bloom b2"></div>
+  <div class="bloom b3"></div>
+  <div class="bloom b4"></div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
 <main>
-  <h1>tidaily</h1>
-  <p class="muted">privacy policy · effective november 25, 2026</p>
+  <header>
+    <!-- a painted waning moon in a soft halo -->
+    <svg class="moon" viewBox="0 0 120 120" aria-hidden="true">
+      <defs>
+        <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--clay)" stop-opacity=".32"/>
+          <stop offset="100%" stop-color="var(--clay)" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="body" cx="40%" cy="38%" r="70%">
+          <stop offset="0%" stop-color="var(--marigold)" stop-opacity=".9"/>
+          <stop offset="70%" stop-color="var(--clay)" stop-opacity=".85"/>
+          <stop offset="100%" stop-color="var(--clay)" stop-opacity=".95"/>
+        </radialGradient>
+        <mask id="crescent">
+          <rect width="120" height="120" fill="white"/>
+          <circle cx="78" cy="56" r="33" fill="black"/>
+        </mask>
+      </defs>
+      <circle cx="60" cy="60" r="56" fill="url(#halo)" filter="url(#watercolor-soft)"/>
+      <circle cx="58" cy="60" r="34" fill="url(#body)" mask="url(#crescent)" filter="url(#watercolor-soft)"/>
+      <circle cx="58" cy="60" r="34" fill="none" stroke="var(--ink)" stroke-opacity=".7" stroke-width="1.1" filter="url(#pencil)"/>
+      <circle cx="59" cy="59.5" r="35.2" fill="none" stroke="var(--ink)" stroke-opacity=".22" stroke-width=".8" filter="url(#pencil)"/>
+    </svg>
+    <h1>tidaily</h1>
+    <p class="label">privacy policy</p>
+    <p class="label">effective november 25, 2026</p>
+  </header>
 
   <p class="lede">tidaily collects nothing. everything you enter stays on your phone.</p>
 
-  <h2>what tidaily stores</h2>
-  <p>Your cycle settings, the periods you log, the rituals you add and the actions you check off are saved only on your device, inside the app. They are never sent to us or to anyone else. tidaily has no accounts, no servers, no analytics and no advertising.</p>
+  <section>
+    <h2><span class="dot c-clay"></span>what tidaily stores</h2>
+    <p>Your cycle settings, the periods you log, the rituals you add and the actions you check off are saved only on your device, inside the app. They are never sent to us or to anyone else. tidaily has no accounts, no servers, no analytics and no advertising.</p>
+  </section>
 
-  <h2>apple health</h2>
-  <p>If you choose to connect Apple Health, tidaily <em>reads</em> the menstrual flow days stored there to estimate where you are in your cycle. tidaily never writes to Apple Health. Health data is used only inside the app, on your device. It is never shared, sold, or used for advertising or marketing, and it is never stored in iCloud.</p>
-  <p>You can turn off tidaily's access at any time in Settings → Health → Data Access &amp; Devices → tidaily.</p>
+  <section>
+    <h2><span class="dot c-sage"></span>apple health</h2>
+    <p>If you choose to connect Apple Health, tidaily <em>reads</em> the menstrual flow days stored there to estimate where you are in your cycle. tidaily never writes to Apple Health. Health data is used only inside the app, on your device. It is never shared, sold, or used for advertising or marketing, and it is never stored in iCloud.</p>
+    <p>You can turn off tidaily's access at any time in Settings → Health → Data Access &amp; Devices → tidaily.</p>
+  </section>
 
-  <h2>tracking</h2>
-  <p>tidaily does not track you across apps or websites, and contains no third-party code that does.</p>
+  <section>
+    <h2><span class="dot c-marigold"></span>tracking</h2>
+    <p>tidaily does not track you across apps or websites, and contains no third-party code that does.</p>
+  </section>
 
-  <h2>deleting your data</h2>
-  <p>Use "start over" in tidaily's settings, or delete the app. Both remove everything tidaily has stored. If you back up your iPhone, your tidaily data is included in that backup, which Apple protects under your own account.</p>
+  <section>
+    <h2><span class="dot c-plum"></span>deleting your data</h2>
+    <p>Use "start over" in tidaily's settings, or delete the app. Both remove everything tidaily has stored. If you back up your iPhone, your tidaily data is included in that backup, which Apple protects under your own account.</p>
+  </section>
 
-  <h2>children</h2>
-  <p>tidaily does not knowingly collect any information from anyone, including children.</p>
+  <section>
+    <h2><span class="dot c-clay"></span>children</h2>
+    <p>tidaily does not knowingly collect any information from anyone, including children.</p>
+  </section>
 
-  <h2>not medical advice</h2>
-  <p>tidaily offers general wellness ideas. It is not a medical device, a contraceptive or a fertility tool. Talk with a clinician before starting any new herb or supplement.</p>
+  <section>
+    <h2><span class="dot c-sage"></span>not medical advice</h2>
+    <p>tidaily offers general wellness ideas. It is not a medical device, a contraceptive or a fertility tool. Talk with a clinician before starting any new herb or supplement.</p>
+  </section>
 
-  <h2>changes</h2>
-  <p>If this policy ever changes, the new version will be posted here with a new effective date.</p>
+  <section>
+    <h2><span class="dot c-marigold"></span>changes</h2>
+    <p>If this policy ever changes, the new version will be posted here with a new effective date.</p>
+  </section>
 
-  <hr>
-  <h2>contact</h2>
-  <p>Questions? Email <a href="mailto:tidaily.suport@gmail.com">tidaily.suport@gmail.com</a>.</p>
+  <!-- a hand-drawn tide line -->
+  <svg class="wave" viewBox="0 0 260 22" aria-hidden="true">
+    <path d="M2 12 C 22 2, 38 2, 58 11 S 96 21, 116 11 S 154 1, 174 11 S 212 21, 232 11 S 252 5, 258 8"
+          fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" filter="url(#pencil)"/>
+  </svg>
+
+  <footer>
+    <h2 style="justify-content:center"><span class="dot c-plum"></span>contact</h2>
+    <p>Questions? Email <a href="mailto:tidaily.suport@gmail.com">tidaily.suport@gmail.com</a>.</p>
+    <p class="signoff">the tide goes out so it can come back in.</p>
+  </footer>
 </main>
+
 </body>
 </html>
