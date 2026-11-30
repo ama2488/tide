@@ -82,7 +82,7 @@ compliance on each upload).
 > • Log your periods and tidaily learns your cycle length
 > • Import period days from Apple Health
 > • Gentler suggestions in the days before your period, when PMS hits
-> • Seed cycling guidance, with reminders when it's time to switch
+> • Seed cycling guidance, flagged on the day it's time to switch
 >
 > YOUR RITUALS, INCLUDED
 > Add the teas, supplements, and practices you already use, for the phases they belong to. They appear alongside tidaily's pick on the right days.
