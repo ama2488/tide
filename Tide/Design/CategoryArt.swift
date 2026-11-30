@@ -165,9 +165,8 @@ struct CategoryArt: View {
     }
 }
 
-/// One answer on the day's page, set like a vignette in an illustrated book:
-/// the drawing, then the words beneath it, all on one centered axis so every
-/// category reads the same way down the page.
+/// One answer on the day's page, lettered quietly onto the painting:
+/// the category, today's pick and how, then any of your own. Tap for the why.
 struct SupportRow: View {
     let art: CategoryArtKind
     let title: String
@@ -187,25 +186,22 @@ struct SupportRow: View {
 
     var body: some View {
         VStack(spacing: 6) {
-            CategoryArt(kind: art)
-                .frame(width: 92, height: 92)
-
             Text(title)
-                .font(TideFont.label(11))
-                .tracking(2)
-                .foregroundStyle(art.color)
-                .padding(.bottom, 2)
+                .font(TideFont.label(10))
+                .tracking(2.2)
+                .foregroundStyle(Palette.ink.opacity(0.55))
 
             if let pick {
                 Button { onSelect(pick) } label: {
                     VStack(spacing: 4) {
                         Text(pick.name)
-                            .font(TideFont.display(24))
+                            .font(TideFont.display(23))
                             .italic()
                             .foregroundStyle(Palette.ink)
                         Text(pick.action)
-                            .font(TideFont.body(15))
-                            .foregroundStyle(Palette.soft)
+                            .font(TideFont.body(14))
+                            .italic()
+                            .foregroundStyle(Palette.ink.opacity(0.62))
                     }
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -231,9 +227,9 @@ struct SupportRow: View {
 
             if let detailLine {
                 Text(detailLine)
-                    .font(TideFont.body(14))
+                    .font(TideFont.body(13))
                     .italic()
-                    .foregroundStyle(art.color)
+                    .foregroundStyle(Palette.ink.opacity(0.55))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 2)
@@ -261,13 +257,6 @@ struct SupportRow: View {
                 .padding(.top, 4)
             }
 
-            if pick != nil {
-                Text("why →")
-                    .font(TideFont.body(13))
-                    .italic()
-                    .foregroundStyle(Palette.faint)
-                    .padding(.top, 2)
-            }
         }
         .padding(.horizontal, 12)
         .frame(maxWidth: .infinity)

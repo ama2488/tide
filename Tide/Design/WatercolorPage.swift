@@ -1,0 +1,286 @@
+import SwiftUI
+import CoreGraphics
+
+// The whole day page is one watercolor painting, laid down the way a painter
+// would: many thin, slightly shifted glazes of pigment, some bleeding wet into
+// wet, some drying with a darker edge, on cold-press paper.
+//
+// It is painted from the cycle:
+// - the sky is today's palette, drifting from day to day
+// - the moon is in your cycle's phase: dark as you bleed, full near ovulation,
+//   left as bare paper the way watercolorists paint a moon
+// - the tide rises toward ovulation and ebbs toward your period: the horizon
+//   climbs and the waves grow fuller, then the sea settles and flattens
+// - the water takes today's colors, deepening as you scroll down
+
+struct WatercolorPage: View, Equatable {
+    let state: PaintingState
+    /// Height of the sky. The horizon sits near the bottom of it, higher at high tide.
+    var skyHeight: CGFloat = 480
+
+    static func == (a: WatercolorPage, b: WatercolorPage) -> Bool {
+        a.state.seed == b.state.seed && a.state.hexes == b.state.hexes
+            && a.state.moonPhase == b.state.moonPhase && a.skyHeight == b.skyHeight
+    }
+
+    var body: some View {
+        Canvas(rendersAsynchronously: true) { context, size in
+            var painter = WatercolorPainter(state: state, skyHeight: Double(skyHeight))
+            painter.paint(in: &context, size: size)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+// MARK: - Color
+
+private struct RGB {
+    var r: Double, g: Double, b: Double
+
+    init(_ r: Double, _ g: Double, _ b: Double) { self.r = r; self.g = g; self.b = b }
+    init(hex: UInt32) {
+        r = Double((hex >> 16) & 0xFF); g = Double((hex >> 8) & 0xFF); b = Double(hex & 0xFF)
+    }
+
+    func mix(_ o: RGB, _ t: Double) -> RGB {
+        RGB(r + (o.r - r) * t, g + (o.g - g) * t, b + (o.b - b) * t)
+    }
+
+    func color(_ alpha: Double) -> Color {
+        Color(.sRGB, red: r / 255, green: g / 255, blue: b / 255, opacity: alpha)
+    }
+}
+
+// MARK: - The painter
+
+private struct WatercolorPainter {
+    let state: PaintingState
+    let skyHeight: Double
+    var rng: SeededRandom
+
+    init(state: PaintingState, skyHeight: Double) {
+        self.state = state
+        self.skyHeight = skyHeight
+        rng = SeededRandom(seed: UInt64(max(state.seed, 0)) &* 7919 &+ 13)
+    }
+
+    private struct Point { var x: Double, y: Double, v: Double }
+
+    static let paper = RGB(hex: 0xF6F1E7)
+    static let sea = RGB(hex: 0x86A2B4)
+    static let moonWhite = RGB(252, 247, 238)
+    static let moonGlow = RGB(hex: 0xF8EBD2)
+
+    mutating func unit() -> Double { rng.unit() }
+
+    /// A bell-curve random number, clamped so no edge shoots off.
+    mutating func gauss() -> Double {
+        let u = max(unit(), 1e-9), v = unit()
+        return min(max(sqrt(-2 * log(u)) * cos(2 * .pi * v), -2.2), 2.2)
+    }
+
+    /// Splits every edge and nudges the new point out or in: the classic way
+    /// to grow a soft, organic watercolor edge from a simple polygon.
+    private mutating func deform(_ points: [Point], depth: Int, variance: Double, squash: Double = 1) -> [Point] {
+        var pts = points
+        for _ in 0..<depth {
+            var out: [Point] = []
+            out.reserveCapacity(pts.count * 2)
+            for i in pts.indices {
+                let a = pts[i], b = pts[(i + 1) % pts.count]
+                out.append(a)
+                let len = hypot(b.x - a.x, b.y - a.y)
+                let v = (a.v + b.v) / 2
+                out.append(Point(x: (a.x + b.x) / 2 + gauss() * len * v * variance,
+                                 y: (a.y + b.y) / 2 + gauss() * len * v * variance * squash,
+                                 v: v * (0.7 + unit() * 0.5)))
+            }
+            pts = out
+        }
+        return pts
+    }
+
+    private func path(_ pts: [Point]) -> Path {
+        var p = Path()
+        guard let first = pts.first else { return p }
+        p.move(to: CGPoint(x: first.x, y: first.y))
+        for q in pts.dropFirst() { p.addLine(to: CGPoint(x: q.x, y: q.y)) }
+        p.closeSubpath()
+        return p
+    }
+
+    /// One wash: a soft shape built from many faint glazes.
+    /// Wet washes bleed out softly; dry ones keep a crisper, darker edge.
+    private mutating func wash(_ context: inout GraphicsContext,
+                               x cx: Double, y cy: Double, rx: Double, ry: Double,
+                               color: RGB, alpha: Double,
+                               layers: Int = 22, wet: Bool? = nil, sides: Int = 10, squash: Double = 1) {
+        let coin = unit() < 0.5
+        let isWet = wet ?? coin
+        var base: [Point] = []
+        for i in 0..<sides {
+            let t = Double(i) / Double(sides) * 2 * .pi + unit() * 0.3
+            base.append(Point(x: cx + cos(t) * rx, y: cy + sin(t) * ry, v: 0.4 + unit() * 0.6))
+        }
+        base = deform(base, depth: 3, variance: 0.4, squash: squash)
+        let edge = color.mix(RGB(40, 30, 30), 0.15).color(0.06)
+        for layer in 0..<layers {
+            let shape = path(deform(base, depth: isWet ? 3 : 2, variance: isWet ? 0.5 : 0.3, squash: squash))
+            context.fill(shape, with: .color(color.color(alpha)))
+            if !isWet && layer % 8 == 0 {
+                context.stroke(shape, with: .color(edge), lineWidth: 0.7)
+            }
+        }
+    }
+
+    // MARK: paint
+
+    mutating func paint(in context: inout GraphicsContext, size: CGSize) {
+        let w = Double(size.width), h = Double(size.height)
+        guard w > 0, h > 0 else { return }
+
+        context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Self.paper.color(1)))
+
+        let p = state.hexes.map { RGB(hex: $0) }   // deepest first
+        guard p.count >= 4 else { return }
+        let phase = state.moonPhase
+        let tide = sin(.pi * phase)                  // low as you bleed, high near ovulation
+        let horizon = skyHeight * 0.98 - 110 * tide
+        let paper = Self.paper
+
+        // --- sky: deepest at the top, glowing toward the horizon
+        wash(&context, x: w * 0.3, y: 40, rx: 300, ry: 150, color: p[0].mix(paper, 0.15), alpha: 0.05)
+        wash(&context, x: w * 0.8, y: 90, rx: 260, ry: 140, color: p[1].mix(paper, 0.15), alpha: 0.05)
+        wash(&context, x: w * 0.5, y: horizon * 0.55, rx: 320, ry: 120, color: p[2].mix(paper, 0.1), alpha: 0.05)
+        wash(&context, x: w * 0.2, y: horizon - 60, rx: 260, ry: 90, color: p[3].mix(paper, 0.05), alpha: 0.06)
+        wash(&context, x: w * 0.8, y: horizon - 40, rx: 240, ry: 70, color: p[3].mix(paper, 0.05), alpha: 0.05)
+
+        // --- the moon, in your cycle's phase
+        let lit = 0.5 - 0.5 * cos(2 * .pi * phase)
+        let mr = 24.0
+        let mx = w * (0.22 + 0.56 * phase), my = horizon - 82
+        paintMoon(&context, x: mx, y: my, r: mr, phase: phase, lit: lit, palette: p)
+
+        // --- the sea: long horizontal strokes, deepening, fuller at high tide
+        let order = [3, 2, 1, 2, 0, 1]
+        let rows = Int(ceil((h - horizon) / 100)) + 1
+        for i in 0..<max(rows, 1) {
+            let f = rows > 1 ? Double(i) / Double(rows - 1) : 0
+            let color = p[order[i % order.count]].mix(Self.sea, 0.2 + 0.45 * f)
+            wash(&context, x: w * (0.5 + (unit() - 0.5) * 0.4), y: horizon + 30 + Double(i) * 100,
+                 rx: 420, ry: 34 + 26 * tide + 14 * f, color: color, alpha: 0.04, sides: 14, squash: 0.35)
+            wash(&context, x: w * (0.5 + (unit() - 0.5) * 0.8), y: horizon + 80 + Double(i) * 100,
+                 rx: 260, ry: 16 + 10 * tide, color: color.mix(Self.sea, 0.3), alpha: 0.035,
+                 wet: false, sides: 12, squash: 0.3)
+        }
+
+        // --- moonlight on the water: broken strokes of bare paper
+        paintReflection(&context, x: mx, horizon: horizon, lit: lit)
+
+        // --- a flick of the brush: pigment drops
+        for i in 0..<Int(30 + 30 * state.weatherAmount) {
+            let x = unit() * w, y = unit() * h
+            let r = unit() < 0.85 ? unit() * 1.4 + 0.4 : unit() * 3 + 1.5
+            let c = i % 3 == 0 ? Self.moonGlow : p[i % 4]
+            context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
+                         with: .color(c.color(0.35)))
+        }
+
+        // --- cold-press paper
+        context.fill(Path(CGRect(origin: .zero, size: size)),
+                     with: .tiledImage(PaperGrain.image, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: 1))
+    }
+
+    private mutating func paintMoon(_ context: inout GraphicsContext, x mx: Double, y my: Double, r mr: Double,
+                                    phase: Double, lit: Double, palette p: [RGB]) {
+        // a soft darker sky around it, so the bare paper reads as light
+        wash(&context, x: mx, y: my, rx: mr * 2.4, ry: mr * 2.2, color: p[1].mix(p[0], 0.3),
+             alpha: 0.018, layers: 18, wet: true)
+        wash(&context, x: mx, y: my, rx: mr * 3, ry: mr * 2.6, color: Self.moonGlow.mix(p[3], 0.4),
+             alpha: 0.025 * lit, layers: 16, wet: true)
+
+        // the disc, left nearly as bare paper, with pigment pooled at its rim
+        var disc: [Point] = []
+        for i in 0..<12 {
+            let t = Double(i) / 12 * 2 * .pi
+            disc.append(Point(x: mx + cos(t) * mr, y: my + sin(t) * mr, v: 0.12))
+        }
+        let rim = RGB(210, 170, 120).color(0.18)
+        for layer in 0..<18 {
+            let shape = path(deform(disc, depth: 3, variance: 0.12))
+            context.fill(shape, with: .color(Self.moonWhite.color(0.16)))
+            if layer % 6 == 0 { context.stroke(shape, with: .color(rim), lineWidth: 0.8) }
+        }
+
+        // the shadowed part, glazed in the deep sky color
+        let waxing = phase < 0.5
+        let side: Double = waxing ? 1 : -1
+        let k = waxing ? cos(2 * .pi * phase) : -cos(2 * .pi * (phase - 0.5))
+        let steps = 10
+        var shadow: [Point] = []
+        for i in 0...steps {
+            let a = -Double.pi / 2 + Double.pi * Double(i) / Double(steps)
+            shadow.append(Point(x: mx - side * mr * cos(a) * 1.02, y: my + mr * sin(a) * 1.02, v: 0.1))
+        }
+        for i in stride(from: steps, through: 0, by: -1) {
+            let a = -Double.pi / 2 + Double.pi * Double(i) / Double(steps)
+            shadow.append(Point(x: mx + side * mr * cos(a) * k, y: my + mr * sin(a), v: 0.08))
+        }
+        let shade = p[1].mix(p[0], 0.4)
+        for _ in 0..<14 {
+            context.fill(path(deform(shadow, depth: 3, variance: 0.1)), with: .color(shade.color(0.05)))
+        }
+    }
+
+    private mutating func paintReflection(_ context: inout GraphicsContext, x mx: Double, horizon: Double, lit: Double) {
+        for j in 0..<7 {
+            let jj = Double(j)
+            let y = horizon + 14 + jj * 14 + jj * jj * 2
+            let half = (36 - jj * 4) * (0.4 + lit)
+            if half < 4 { break }
+            for _ in 0..<6 {
+                var stroke: [Point] = []
+                let dx = (unit() - 0.5) * 8
+                for i in 0..<8 {
+                    let t = Double(i) / 8 * 2 * .pi
+                    stroke.append(Point(x: mx + dx + cos(t) * half, y: y + sin(t) * 2.6, v: 0.3))
+                }
+                context.fill(path(deform(stroke, depth: 2, variance: 0.25)),
+                             with: .color(Self.moonGlow.color(0.12 * (1 - jj / 8))))
+            }
+        }
+    }
+}
+
+// MARK: - Paper
+
+/// A small tile of cold-press grain: faint dark and light flecks.
+private enum PaperGrain {
+    static let image: Image = {
+        let size = 128
+        var bytes = [UInt8](repeating: 0, count: size * size * 4)
+        var rng = SeededRandom(seed: 42)
+        for i in 0..<(size * size) {
+            let n = rng.unit()
+            let a: UInt8
+            if n < 0.5 {
+                // dark fleck (premultiplied black)
+                a = UInt8(rng.unit() * 16)
+                bytes[i * 4 + 3] = a
+            } else {
+                // light fleck (premultiplied white)
+                a = UInt8(rng.unit() * 14)
+                bytes[i * 4] = a; bytes[i * 4 + 1] = a; bytes[i * 4 + 2] = a; bytes[i * 4 + 3] = a
+            }
+        }
+        let space = CGColorSpaceCreateDeviceRGB()
+        let info = CGImageAlphaInfo.premultipliedLast.rawValue
+        guard let provider = CGDataProvider(data: Data(bytes) as CFData),
+              let cg = CGImage(width: size, height: size, bitsPerComponent: 8, bitsPerPixel: 32,
+                               bytesPerRow: size * 4, space: space, bitmapInfo: CGBitmapInfo(rawValue: info),
+                               provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+        else { return Image(systemName: "circle") }
+        return Image(decorative: cg, scale: 1)
+    }()
+}

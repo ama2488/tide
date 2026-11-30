@@ -35,7 +35,7 @@ struct TodayView: View {
         }
     }
 
-    private let artHeight: CGFloat = 500
+    private let artHeight: CGFloat = 480
 
     var body: some View {
         let page = store.page(for: today)
@@ -63,18 +63,25 @@ struct TodayView: View {
                     .padding(.top, -20)
                     .padding(.bottom, 64)
                 }
+                // the whole page is one painting, scrolling with you from sky to sea
+                .background(alignment: .top) {
+                    WatercolorPage(state: page.painting, skyHeight: artHeight)
+                        .equatable()
+                }
             }
             .ignoresSafeArea(edges: .top)
 
             // once the painting scrolls away, keep text from sitting under the clock
             VStack(spacing: 0) {
-                Palette.paper.frame(height: 0).ignoresSafeArea(edges: .top)
-                LinearGradient(colors: [Palette.paper, Palette.paper.opacity(0)], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 18)
+                Rectangle().fill(.ultraThinMaterial).frame(height: 0).ignoresSafeArea(edges: .top)
+                Rectangle().fill(.ultraThinMaterial)
+                    .frame(height: 14)
+                    .mask(LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom))
             }
             .opacity(scrolledPastArt ? 1 : 0)
             .allowsHitTesting(false)
         }
+        .environment(\.colorScheme, .light)
         .sheet(item: $sheet) { which in
             sheetContent(which, page: page)
                 .environmentObject(store)
@@ -97,16 +104,6 @@ struct TodayView: View {
         let titleColor: Color = painting.lightText ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420)
 
         return ZStack(alignment: .top) {
-            DayPainting(state: painting)
-                .id(page.cycleDay)
-
-            // melt the painting into the page
-            VStack {
-                Spacer()
-                LinearGradient(colors: [Palette.paper.opacity(0), Palette.paper], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 140)
-            }
-
             VStack(spacing: 8) {
                 Text(page.eyebrow.lowercased())
                     .font(TideFont.label(11))
@@ -126,7 +123,7 @@ struct TodayView: View {
                     .foregroundStyle(titleColor.opacity(0.85))
                     .padding(.top, 8)
             }
-            .padding(.top, 84)
+            .padding(.top, 78)
             .padding(.horizontal, 24)
             .multilineTextAlignment(.center)
 
@@ -202,7 +199,6 @@ struct TodayView: View {
                 }
             }
 
-            SignalBlooms(page: page) { sheet = .signal($0) }
         }
         .padding(.bottom, 44)
     }
@@ -211,21 +207,15 @@ struct TodayView: View {
 
     private func support(_ page: DayPage) -> some View {
         VStack(spacing: 22) {
-            VStack(spacing: 8) {
-                WobblyLine(seed: 61, amplitude: 1.2)
-                    .stroke(Palette.faint, lineWidth: 1)
-                    .frame(width: 110, height: 5)
-                Text("how to support today")
-                    .font(TideFont.display(26))
-                    .italic()
-                    .foregroundStyle(Palette.ink)
-            }
-            VStack(spacing: 26) {
+            Text("how to support today")
+                .font(TideFont.display(19))
+                .italic()
+                .foregroundStyle(Palette.ink.opacity(0.7))
+            VStack(spacing: 52) {
                 ForEach(swatches(page), id: \.title) { s in
                     SupportRow(art: s.art, title: s.title, pick: s.pick, corner: s.note,
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
                                extras: s.extras) { sheet = .support($0) }
-                    divider
                 }
                 if !page.detail.easeOff.isEmpty {
                     SupportRow(art: .easeOff, title: "ease off", pick: nil,
@@ -236,14 +226,6 @@ struct TodayView: View {
             }
         }
         .padding(.bottom, 40)
-    }
-
-    private var divider: some View {
-        HStack(spacing: 7) {
-            ForEach(0..<3, id: \.self) { _ in
-                Circle().fill(Palette.faint).frame(width: 3, height: 3)
-            }
-        }
     }
 
     private struct Swatch {
@@ -282,9 +264,6 @@ struct TodayView: View {
     private func footer(_ page: DayPage) -> some View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
-            WaveFooter(color: Color(hex: 0x7FA3A8))
-                .frame(height: 26)
-                .padding(.horizontal, -20)
             HStack(spacing: 26) {
                 InkLink(title: "see your whole cycle") { sheet = .cycle }
                 InkLink(title: "log a period") { sheet = .logToday }
