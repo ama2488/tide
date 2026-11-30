@@ -51,14 +51,14 @@ enum Library {
                 kind: .seeds,
                 name: "flax + pumpkin",
                 action: "a tablespoon each of ground flax and pumpkin seeds",
-                why: "in the first half of the cycle, seed cycling uses flax and pumpkin. flax's lignans help your body balance rising estrogen, and pumpkin seeds bring zinc for the follicle as it matures. grind the flax, or buy it ground, so your body can use it. you'll switch to sunflower and sesame after ovulation."
+                why: "seed cycling pairs flax and pumpkin seeds with the first, estrogen-building half of the cycle. flax brings fiber, lignans and omega-3s; pumpkin seeds bring zinc, which the developing follicle uses. grind the flax, or buy it ground, so your body can absorb it. you'll switch to sunflower and sesame after ovulation."
             )
         case .second:
             Suggestion(
                 kind: .seeds,
                 name: "sunflower + sesame",
                 action: "a tablespoon each of sunflower and sesame seeds",
-                why: "after ovulation, seed cycling switches to sunflower and sesame. sunflower seeds bring vitamin e and selenium, and sesame brings zinc and its own lignans, all used to support progesterone in the second half of the cycle. you'll switch back to flax and pumpkin when your next period starts."
+                why: "after ovulation, seed cycling switches to sunflower and sesame for the progesterone half of the cycle. sunflower seeds bring vitamin e and selenium; sesame brings zinc, calcium and lignans. you'll switch back to flax and pumpkin when your next period starts."
             )
         }
     }

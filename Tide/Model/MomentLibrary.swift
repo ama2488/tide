@@ -4,9 +4,12 @@ import SwiftUI
 // support (each with a short line and the full reasoning), daily lines, and how
 // the day is painted.
 //
-// Sources the guidance draws on (ideas only, in our own words): Stacy Sims,
-// ROAR; Alexandra Pope & Sjanie Hugo Wurlitzer, Wild Power; Heng Ou, The First
-// Forty Days and Awakening Fertility.
+// Guidance draws on ideas from (in our own words, no quoted text):
+//   Stacy Sims, ROAR — training, fueling, hydration, heat and sleep by phase
+//   Alexandra Pope & Sjanie Hugo Wurlitzer, Wild Power — inner seasons, crossover days
+//   Heng Ou, Awakening Fertility & The First Forty Days — warmth, rest, traditional foods
+// Traditional practices are described as traditional; physiology as physiology.
+// The one disclaimer lives in settings.
 
 enum MomentLibrary {
     static func content(for moment: Moment) -> MomentContent {
@@ -49,35 +52,37 @@ enum MomentLibrary {
         focus: "rest · warmth · less",
         readings: MomentReadings(
             energy: 0.15, energyLabel: "low tide",
-            energyWhy: "with both hormones at the bottom and your body doing the work of shedding, energy is at its lowest point of the cycle. it comes back over the next few days.",
+            energyWhy: "both hormones are at the bottom and your body is doing the work of shedding, so energy is at its lowest point of the cycle. it climbs back over the next few days.",
             attention: 0.92, attentionLabel: "inward",
-            attentionWhy: "the first day of bleeding pulls attention inward. it's the natural time to cancel, retreat and do as little as your life allows.",
+            attentionWhy: "the first day of bleeding pulls attention inward. it's the natural day to cancel, retreat and do as little as your life allows.",
             hormoneLabel: "both at their lowest",
-            hormoneWhy: "the drop in progesterone at the end of last cycle triggered your period. prostaglandins make the uterus contract to release the lining, which is what causes cramps."
+            hormoneWhy: "progesterone fell at the end of last cycle, which triggered your period. prostaglandins make the uterus contract to release the lining, and those contractions are what you feel as cramps."
         ),
         nourish: [
             n("warm broth or soup", "warm, easy, mineral-rich",
-              "warm, cooked food is the easiest thing to digest today, and broth replaces minerals and fluid you're losing. keep everything warm and skip icy drinks; cold makes cramping worse."),
-            n("chicken, ginger & red date soup", "a classic warming soup",
-              "a traditional soup for bleeding days. chicken for protein and iron, ginger to warm and ease cramping, red dates to nourish the blood.")
+              "broth replaces fluid and minerals, and warm, cooked food takes the least effort to digest. chinese and ayurvedic tradition keeps everything warm while you bleed and skips iced drinks."),
+            n("chicken, ginger & red date soup", "a traditional warming soup",
+              "a classic chinese soup for bleeding days: chicken for protein and iron, fresh ginger for warmth and cramps, red dates for sweetness and minerals."),
+            n("dark chocolate, 70% or darker", "magnesium for cramps",
+              "magnesium helps muscles relax, including the uterus. a few squares counts.")
         ],
         steep: [
-            s("fresh ginger & honey", "eases cramps, warms",
-              "ginger calms the prostaglandins behind cramping and warms you from the middle. slice a thumb of fresh ginger, steep ten minutes, add honey."),
-            s("red raspberry leaf", "a uterine tonic",
-              "raspberry leaf tones the muscles of the uterus. sip it warm through the first days of bleeding.")
+            s("fresh ginger & honey", "eases period pain",
+              "ginger has been shown to ease period pain, partly by lowering prostaglandins. slice a thumb of fresh ginger, steep ten minutes, add honey."),
+            s("red raspberry leaf", "a traditional uterine tonic",
+              "raspberry leaf has been used for generations to support the uterus through bleeding. drink it warm.")
         ],
         move: [
             m("rest, or a slow walk", "go by feel today",
-              "rest if you need it. if you feel good, go: low hormones mean less pain and faster recovery, and your body is primed to perform once bleeding starts."),
-            m("deep squats", "a few long breaths at a time",
-              "a supported squat, heels down and back against a wall if you like, opens the pelvis and helps the downward flow of your period. hold for five breaths a few times today.")
+              "rest if you need it. if you feel good, move: once bleeding starts, hormones are low and many people find training feels easier and recovery faster."),
+            m("deep squats", "five long breaths, a few times today",
+              "a supported squat, heels down and back against a wall if you like, opens the pelvis and eases the heavy, dragging feeling. hold for five slow breaths.")
         ],
         tend: [
             t("clear your evening", "say no to one thing",
-              "the more you can drop today, the better the rest of your cycle goes. cancel one thing, put your phone away early, and let yourself be unavailable."),
-            t("heat on your belly", "a hot water bottle, socks on",
-              "heat relaxes the uterine muscle and eases cramps. keep your feet warm too.")
+              "drop whatever you can today. phone away early, nothing on the calendar you don't need. it's the day your body most wants you to stop."),
+            t("heat on your belly", "hot water bottle, warm socks",
+              "heat relaxes the uterine muscle and eases cramps. traditional chinese medicine also keeps the feet warm while you bleed.")
         ],
         words: ["cancel something.", "do less, on purpose.", "the bare minimum is plenty today."],
         art: MomentArt(palette: palette(0x3E2B3F, 0x7E4450, 0xB85E4A, 0xD99A86),
@@ -85,39 +90,41 @@ enum MomentLibrary {
     )
 
     static let menstrual = MomentContent(
-        body: "hormones stay low and steady while bleeding tapers off. iron dips a little, and energy starts coming back toward the last days.",
-        focus: "nourish · rest · notice",
+        body: "hormones stay low and steady while bleeding tapers off. you're losing iron, and energy starts coming back toward the last days.",
+        focus: "rebuild · rest · notice",
         readings: MomentReadings(
             energy: 0.3, energyLabel: "low tide",
-            energyWhy: "energy is still low but climbing. the heaviest bleeding is usually behind you after the first two days.",
+            energyWhy: "energy is still low but climbing. the heaviest bleeding is usually over after the first two days.",
             attention: 0.85, attentionLabel: "inward",
-            attentionWhy: "attention stays turned inward. this is a reflective stretch, when ideas and clarity tend to surface if you give them space.",
+            attentionWhy: "attention stays turned inward. it's a reflective stretch, when ideas and clarity surface if you give them room.",
             hormoneLabel: "low and steady",
             hormoneWhy: "estrogen and progesterone stay low. behind the scenes, follicle-stimulating hormone is already waking the follicles for next cycle."
         ),
         nourish: [
-            n("lentils & dark greens with lemon", "rebuild iron",
-              "lentils and greens replace the iron you're losing, and the vitamin c in lemon helps your body absorb it."),
+            n("lentils & dark greens with lemon", "iron, plus vitamin c to absorb it",
+              "lentils and greens replace the iron you're losing, and vitamin c from lemon helps you absorb plant iron. heavy periods, or always exhausted? ask for a ferritin test."),
             n("congee with black sesame", "soft, warm, rebuilding",
-              "slow-cooked rice porridge is gentle on digestion, and black sesame is a traditional food for rebuilding after bleeding.")
+              "slow-cooked rice porridge is gentle on digestion. black sesame is a traditional chinese food for rebuilding after bleeding."),
+            n("sardines, eggs, black beans", "building foods",
+              "iron, protein, healthy fats and minerals. traditional chinese medicine calls these building foods for replenishing your reserves.")
         ],
         steep: [
             s("nettle leaf", "minerals to replenish",
-              "nettle is dense with iron, calcium and magnesium. brew it strong and drink it warm."),
+              "nettle is rich in iron, calcium and magnesium. brew it strong and drink it warm."),
             s("red date & goji tea", "warm and gently sweet",
-              "simmer a handful of red dates and goji berries for fifteen minutes. a traditional tea for nourishing the blood.")
+              "simmer a handful of red dates and goji berries for fifteen minutes. a traditional chinese tea for rebuilding after your period.")
         ],
         move: [
-            m("strength training, if you're up for it", "your strongest window starts now",
-              "low hormones are the best time to build strength: you recover faster and feel less pain. if you feel good, lift."),
-            m("slow yoga for hips & low back", "ease leftover cramps",
-              "gentle hip openers and low-back stretches release the tension that collects with cramping.")
+            m("strength training, if you feel up to it", "a good time to build strength",
+              "the low-hormone half of the cycle is a good time to lift: you tend to feel stronger and recover faster. lift more often in these two weeks, and go by feel."),
+            m("slow yoga for hips & low back", "ease leftover cramping",
+              "hip openers and low-back stretches release the tension that collects with cramping.")
         ],
         tend: [
             t("write down what comes up", "ideas surface now",
-              "your attention is turned inward and the noise is quieter. keep a notebook nearby; what you notice now is often what matters most."),
-            t("go to bed early", "sleep is lighter while you bleed",
-              "give yourself an extra hour. sleep is often lighter during your period.")
+              "your attention is turned inward and the noise is quieter. keep a notebook nearby; what you notice now often matters most."),
+            t("in bed by ten", "sleep is lighter while you bleed",
+              "traditional chinese medicine treats sleep between nine or ten and dawn as the most restorative. give yourself the extra hour this week.")
         ],
         words: ["rest counts.", "slow is fine.", "you don't have to earn a quiet day."],
         art: MomentArt(palette: palette(0x4A3346, 0x8A4C58, 0xC06E58, 0xE2AE98),
@@ -125,21 +132,21 @@ enum MomentLibrary {
     )
 
     static let endOfBleed = MomentContent(
-        body: "bleeding is ending. estrogen begins to rise as a new follicle develops.",
+        body: "bleeding is ending. estrogen begins to rise as a new follicle takes the lead.",
         focus: "rebuild · ease back",
         readings: MomentReadings(
             energy: 0.45, energyLabel: "turning",
-            energyWhy: "energy is turning the corner. rising estrogen starts to lift mood and motivation over the next few days.",
+            energyWhy: "energy is turning the corner. rising estrogen starts lifting mood and motivation over the next few days.",
             attention: 0.7, attentionLabel: "mostly inward",
             attentionWhy: "you're still half in your quiet period space. ease out of it rather than jumping straight back into a full schedule.",
             hormoneLabel: "estrogen starting to rise",
-            hormoneWhy: "a leading follicle has been chosen and is producing more estrogen each day, which will start rebuilding your lining."
+            hormoneWhy: "one follicle has taken the lead and is producing more estrogen each day, which starts rebuilding your lining."
         ),
         nourish: [
             n("beets & eggs", "rebuild what you lost",
-              "beets bring folate and iron, eggs bring protein and choline. together they help rebuild after bleeding."),
-            n("dark chocolate", "magnesium for the last cramps",
-              "a few squares of 70% or darker for magnesium, which relaxes muscle and steadies mood.")
+              "beets bring folate and iron; eggs bring protein and choline. together they help you rebuild after bleeding."),
+            n("pumpkin seeds & greens", "zinc and iron",
+              "zinc supports the follicle that's now developing, and greens keep iron coming in.")
         ],
         steep: [
             s("nettle & mint", "minerals, and something bright",
@@ -147,7 +154,7 @@ enum MomentLibrary {
         ],
         move: [
             m("a brisk walk outside", "help the energy along",
-              "daylight and steady movement help your energy come back up.")
+              "daylight and steady movement help your energy come back up. pick up the pace if you feel like it.")
         ],
         tend: [
             t("name one thing you want this cycle", "give your energy somewhere to go",
@@ -165,19 +172,19 @@ enum MomentLibrary {
         focus: "fresh start · go gently",
         readings: MomentReadings(
             energy: 0.55, energyLabel: "rising",
-            energyWhy: "energy is rising with estrogen. it can feel like a surge after the quiet of your period.",
+            energyWhy: "energy is rising with estrogen. after the quiet of your period it can arrive as a surge.",
             attention: 0.55, attentionLabel: "balanced",
             attentionWhy: "you're crossing from inward to outward. the task today is to come back out without overloading yourself.",
             hormoneLabel: "estrogen rising",
-            hormoneWhy: "estrogen is climbing steadily. it lifts serotonin and dopamine, which is why mood and motivation pick up now."
+            hormoneWhy: "estrogen is climbing steadily. it boosts serotonin and dopamine, which is why mood and motivation pick up now."
         ),
         nourish: [
             n("something fresh: a big salad or citrus", "lighter food feels good now",
-              "digestion lightens as estrogen rises. crisp, fresh food fits how your body feels.")
+              "appetite and digestion lighten as estrogen rises. fresh, crisp food fits how your body feels.")
         ],
         steep: [
             s("lemon balm", "bright and calm at once",
-              "lemon balm lifts mood and settles nerves, good for a re-entry day.")
+              "lemon balm lifts mood and settles nerves at the same time. good for a re-entry day.")
         ],
         move: [
             m("dance or a playful class", "have fun with it",
@@ -185,7 +192,7 @@ enum MomentLibrary {
         ],
         tend: [
             t("keep one quiet hour", "don't fill the whole day",
-              "transition days go best when you don't overbook them. protect an hour of the calm you just had.")
+              "transition days go better when you don't overbook them. protect an hour of the calm you just had.")
         ],
         words: ["start small.", "one thing, then the next."],
         art: MomentArt(palette: palette(0xE7B9A0, 0xF0CFA8, 0xC8D5AE, 0xF7E6CF),
@@ -201,25 +208,27 @@ enum MomentLibrary {
             attention: 0.4, attentionLabel: "mostly outward",
             attentionWhy: "attention turns outward: more social, more curious, more willing to try.",
             hormoneLabel: "estrogen rising",
-            hormoneWhy: "estrogen rises each day as the leading follicle grows. progesterone stays low."
+            hormoneWhy: "estrogen rises each day as the leading follicle grows, and it starts rebuilding your lining. progesterone stays low."
         ),
         nourish: [
             n("fermented foods: kimchi, kraut, yogurt", "support estrogen balance",
-              "your gut helps process and clear estrogen. fermented foods keep that system healthy as estrogen climbs."),
+              "gut bacteria help process and clear estrogen. fermented foods keep that system diverse as estrogen climbs."),
             n("eggs & whole grains", "fuel the rising energy",
-              "protein plus steady carbohydrates. your body uses carbs well in this phase, so eat them.")
+              "protein plus steady carbohydrates. your body uses carbs well in this half of the cycle, so don't skimp."),
+            n("ground flax on breakfast", "fiber and lignans",
+              "flax adds fiber, which helps carry used estrogen out, plus lignans and omega-3s.")
         ],
         steep: [
             s("green tea", "clear, steady focus",
-              "gentle caffeine with l-theanine for focus without the spike."),
+              "gentle caffeine with l-theanine gives focus without the spike."),
             s("lemon balm", "light and uplifting",
               "lifts mood and sharpens focus.")
         ],
         move: [
+            m("lift heavier than usual", "strength builds well now",
+              "in one study, women who lifted more often in this low-hormone half of the cycle, and rested more in the second half, more than doubled their strength gains. push the weight up."),
             m("try something new", "learning comes easily now",
-              "motivation and coordination are high, so new skills and new classes stick."),
-            m("lift heavier than usual", "strength builds faster now",
-              "strength gains come more easily in the first half of the cycle. push the weight up.")
+              "motivation and coordination are high, so new skills and classes stick.")
         ],
         tend: [
             t("brainstorm", "ten ideas, keep one",
@@ -237,7 +246,7 @@ enum MomentLibrary {
         focus: "momentum · power",
         readings: MomentReadings(
             energy: 0.85, energyLabel: "high tide",
-            energyWhy: "energy is near its peak. your body is built for big efforts right now.",
+            energyWhy: "energy is near its peak. your body is ready for big efforts right now.",
             attention: 0.25, attentionLabel: "outward",
             attentionWhy: "confidence and drive point you outward. good days for asking, pitching, starting.",
             hormoneLabel: "estrogen near peak",
@@ -245,25 +254,27 @@ enum MomentLibrary {
         ),
         nourish: [
             n("carbs & protein before hard workouts", "fuel the big efforts",
-              "your body burns carbohydrates efficiently now. eat before hard sessions and you'll feel the difference."),
+              "your body burns carbohydrates efficiently in this phase. eat a real meal or snack with carbs and protein before hard sessions."),
             n("broccoli, cauliflower, sprouts", "help process peak estrogen",
-              "cruciferous vegetables support the liver as it processes estrogen near its peak.")
+              "cruciferous vegetables contain compounds that support how the liver breaks down estrogen, useful as it nears its peak."),
+            n("bitter greens, beets & olive oil", "a traditional liver-supporting plate",
+              "arugula, dandelion greens, beets and olive oil: traditional chinese medicine pairs bitter and sour flavors with liver support around the estrogen peak.")
         ],
         steep: [
             s("green tea", "focus for a high-output stretch",
               "steady caffeine and l-theanine for long, productive days."),
             s("iced hibiscus", "tart and cooling",
-              "full of antioxidants and good cold, as your body warms up toward ovulation.")
+              "rich in antioxidants and good cold as you warm up toward ovulation.")
         ],
         move: [
-            m("intervals or a heavy lift", "your strongest window",
-              "more power, less perceived pain, faster recovery. this is the week for personal bests."),
-            m("a hard run or ride", "go for a best",
-              "endurance and power are both high. push the pace.")
+            m("intervals or a heavy lift", "your best window for intensity",
+              "high intensity feels easier now than in the second half of the cycle, and you recover faster. go for a personal best."),
+            m("a hard run or ride", "push the pace",
+              "endurance and power are both high.")
         ],
         tend: [
             t("start the project", "drive is high",
-              "begin the thing you've been putting off. motivation won't be this easy for another month."),
+              "begin the thing you've been putting off. motivation won't come this easily again for a few weeks."),
             t("ask for what you want", "you're persuasive this week",
               "a raise, a favor, a date. confidence and verbal skill are near their peak.")
         ],
@@ -281,13 +292,13 @@ enum MomentLibrary {
             energy: 0.9, energyLabel: "high tide",
             energyWhy: "energy is close to its peak for the cycle.",
             attention: 0.15, attentionLabel: "outward",
-            attentionWhy: "you're about as outward-facing as you get. the task today is to choose where that energy goes before it scatters.",
+            attentionWhy: "you're about as outward-facing as you get. the task today is choosing where that energy goes before it scatters.",
             hormoneLabel: "LH surge",
-            hormoneWhy: "peak estrogen triggers a surge of luteinizing hormone, which releases the egg within about a day and a half."
+            hormoneWhy: "peak estrogen triggers a surge of luteinizing hormone, and the egg is released roughly a day to a day and a half later."
         ),
         nourish: [
             n("berries", "antioxidants at the peak",
-              "antioxidants and fiber help your body through the high point of the cycle.")
+              "antioxidants and fiber for the hormonal high point of the cycle.")
         ],
         steep: [
             s("hibiscus", "cooling and tart",
@@ -311,17 +322,17 @@ enum MomentLibrary {
         focus: "visibility · pleasure",
         readings: MomentReadings(
             energy: 1.0, energyLabel: "high tide",
-            energyWhy: "this is the top of the tide: the highest energy of your cycle.",
+            energyWhy: "the top of the tide: the highest energy of your cycle.",
             attention: 0.05, attentionLabel: "outward",
             attentionWhy: "fully outward. you're most visible, expressive and connected now.",
             hormoneLabel: "estrogen peak · ovulation",
-            hormoneWhy: "estrogen peaks, the egg is released, and testosterone bumps up. once the egg is out, progesterone begins to rise and your temperature lifts."
+            hormoneWhy: "estrogen peaks, the egg is released, and testosterone bumps up. once the egg is out, progesterone begins to rise and your resting temperature lifts by a few tenths of a degree."
         ),
         nourish: [
             n("salmon or sardines", "omega-3s for ovulation",
-              "omega-3 fats calm the inflammation that comes with ovulation."),
+              "ovulation is a small inflammatory event. omega-3 fats help keep inflammation in check."),
             n("a quinoa bowl with raw veg", "fiber to clear estrogen",
-              "fiber binds excess estrogen and carries it out, so it doesn't recirculate.")
+              "fiber binds estrogen your body is done with and carries it out, so less of it recirculates.")
         ],
         steep: [
             s("rose", "for the pleasure of it",
@@ -331,13 +342,13 @@ enum MomentLibrary {
         ],
         move: [
             m("sprint, lift, play", "your power peak",
-              "peak energy and power. warm up well: joints are slightly looser around ovulation."),
+              "peak energy and power. warm up well: ligaments can be slightly looser around ovulation."),
             m("dance", "move for joy",
               "high energy and high mood. put on music and go.")
         ],
         tend: [
             t("have the conversation", "say the hard thing kindly",
-              "verbal skill and confidence peak. this is the easiest time of the month for difficult conversations."),
+              "verbal skill and confidence peak. it's the easiest time of the month for difficult conversations."),
             t("do something just for pleasure", "food, sun, music",
               "indulge your senses. you're wired for it right now.")
         ],
@@ -349,31 +360,31 @@ enum MomentLibrary {
     // MARK: - Inner autumn
 
     static let intoLuteal = MomentContent(
-        body: "a transition day. progesterone starts to rise, your temperature lifts, and attention turns inward.",
+        body: "a transition day. progesterone starts to rise, your temperature lifts, and attention begins turning inward.",
         focus: "take stock · slow down",
         readings: MomentReadings(
             energy: 0.7, energyLabel: "turning",
             energyWhy: "energy is still good but past its peak. the tide is turning.",
             attention: 0.45, attentionLabel: "balanced",
-            attentionWhy: "attention starts turning back inward. it's a natural moment to look back at what you did.",
+            attentionWhy: "attention starts turning back inward. a natural moment to look back at what you did.",
             hormoneLabel: "progesterone rising",
-            hormoneWhy: "the empty follicle becomes the corpus luteum and starts producing progesterone, which warms and calms you."
+            hormoneWhy: "the empty follicle becomes the corpus luteum and starts producing progesterone, which warms and calms you. estrogen dips after its peak."
         ),
         nourish: [
-            n("sweet potato & warm grains", "steady blood sugar from here",
-              "your metabolism ticks up from now until your period. complex carbs keep blood sugar and mood steady.")
+            n("sweet potato, squash & warm grains", "steady blood sugar from here",
+              "metabolism starts to climb from now until your period. complex carbs keep blood sugar and mood steady. traditional chinese medicine favors warm, sweet roots for this half of the cycle.")
         ],
         steep: [
             s("tulsi", "steadying as the pace changes",
               "a gentle adaptogen for the shift from high gear to steady.")
         ],
         move: [
-            m("steady strength, a little lighter", "keep training, ease off",
-              "keep lifting, but trim the intensity as progesterone rises.")
+            m("steady strength, a little lighter", "keep training, ease the intensity",
+              "keep lifting, but trim the intensity as progesterone rises. your recovery is about to slow down.")
         ],
         tend: [
             t("list what you got done", "take stock before the slowdown",
-              "write down this cycle's wins before the inward half begins. it makes the late-luteal critic easier to meet.")
+              "write down this cycle's wins before the inward half begins. it makes the late-luteal critic easier to face.")
         ],
         words: ["take stock.", "look at what you did."],
         art: MomentArt(palette: palette(0xD9A35A, 0xE7C08E, 0xC98A6B, 0xF2E0C6),
@@ -381,39 +392,43 @@ enum MomentLibrary {
     )
 
     static let earlyLuteal = MomentContent(
-        body: "progesterone is high and calming. metabolism rises, building muscle gets harder, and heat feels hotter.",
+        body: "progesterone is climbing and calming. your temperature is up, recovery slows, and heat feels hotter.",
         focus: "finish · steady",
         readings: MomentReadings(
             energy: 0.62, energyLabel: "steady",
             energyWhy: "energy is steady rather than surging. good for long, focused work.",
             attention: 0.55, attentionLabel: "balanced",
             attentionWhy: "attention settles toward detail and completion. finishing comes easier than starting.",
-            hormoneLabel: "progesterone high",
-            hormoneWhy: "estrogen dipped right after ovulation and is now rising again, more gently this time, while progesterone climbs. progesterone raises body temperature, speeds muscle breakdown and slows digestion."
+            hormoneLabel: "progesterone climbing",
+            hormoneWhy: "estrogen dipped right after ovulation and is now rising again, more gently, while progesterone climbs. progesterone raises body temperature, speeds muscle breakdown and slows digestion."
         ),
         nourish: [
+            n("protein after training", "20–25 g within half an hour",
+              "progesterone breaks muscle down faster and makes rebuilding harder. aim for 20–25 g of protein within 30 minutes of a workout: eggs, greek yogurt, fish or tempeh."),
             n("protein at every meal", "protect your muscle",
-              "high progesterone breaks down muscle faster. eggs, fish, tempeh and beans at every meal, and protein within half an hour after training."),
-            n("an extra snack", "you burn more now",
-              "metabolism runs higher in the second half of the cycle. you genuinely need a little more food.")
+              "spreading protein across the day helps you hold on to muscle while progesterone is high."),
+            n("squash & warm roots", "steady, warming carbs",
+              "slow carbs keep blood sugar even as cravings start, and warm cooked roots are easy on slower digestion.")
         ],
         steep: [
             s("peppermint", "for slower digestion",
               "progesterone slows the gut. mint relaxes it and eases that heavy feeling."),
             s("cinnamon tea", "steady blood sugar",
-              "cinnamon helps keep blood sugar even as cravings start.")
+              "cinnamon helps keep blood sugar even.")
         ],
         move: [
             m("moderate strength or pilates", "hold your strength, stay cool",
-              "keep strength work going at a moderate load. progesterone raises your core temperature, so drink extra water and stay cool."),
+              "keep strength work going at a moderate load and lift a little less often than in the first half. progesterone raises your core temperature, so train somewhere cool and drink extra."),
             m("a steady jog or ride", "conversational pace",
-              "endurance at an easy pace suits this phase better than all-out efforts.")
+              "easy endurance suits this phase better than all-out efforts.")
         ],
         tend: [
             t("finish one lingering task", "completion comes easier now",
               "detail-oriented focus is strong. close loops instead of opening new ones."),
             t("batch cook", "freeze half for your period",
-              "make a double batch of soup or stew. you'll be glad of it in a week.")
+              "make a double batch of soup or stew. you'll be glad of it in a week."),
+            t("keep the bedroom cool", "progesterone runs you warm",
+              "progesterone raises your core temperature and interferes with melatonin, which can make sleep lighter. a cooler room helps.")
         ],
         words: ["finish what you started.", "steady wins."],
         art: MomentArt(palette: palette(0xC98A6B, 0xE2AE52, 0xD9B49A, 0xF1DEC8),
@@ -432,16 +447,16 @@ enum MomentLibrary {
             hormoneWhy: "progesterone is at its highest point of the cycle. estrogen dipped after ovulation and has risen again, but only to a second, smaller hump, well below its pre-ovulation peak. with both elevated, bloating starts and plasma volume drops, which makes exercise feel harder. in a few days both will fall."
         ),
         nourish: [
-            n("magnesium: greens, pumpkin seeds, cacao", "head off cramps",
-              "magnesium in the week before your period calms the chemicals that cause cramping."),
-            n("salmon or walnuts", "omega-3s for cramps",
-              "omega-3 fats work alongside magnesium to reduce cramping before it starts."),
+            n("magnesium & omega-3s, nightly", "start a week before your period",
+              "for the 7 nights before your period, 250 mg of magnesium and 1 g of omega-3s can reduce cramping and pms. from food: greens, pumpkin seeds and cacao for magnesium; salmon, sardines or walnuts for omega-3s."),
             n("salty broth before a hot workout", "replace the sodium you lose",
-              "progesterone makes you lose more sodium in sweat. a salty broth the night before a hot session helps you hold on to fluid.")
+              "progesterone makes you lose more sodium and lowers plasma volume. a salty broth the night before a hot session helps you hold on to fluid."),
+            n("an extra snack", "you burn more now",
+              "your resting metabolism rises before your period, roughly 100–200 calories a day. eat a little more.")
         ],
         steep: [
             s("dandelion leaf", "for early bloating",
-              "a gentle diuretic for the water retention that starts now."),
+              "a traditional, gentle diuretic for the water retention that starts now."),
             s("chamomile", "calms and relaxes muscle",
               "relaxes smooth muscle and settles the nervous system.")
         ],
@@ -449,13 +464,17 @@ enum MomentLibrary {
             m("yoga or a long walk", "lower intensity, longer time",
               "trade intensity for duration. your body handles steady work better than sprints now."),
             m("pilates", "core work for bloating",
-              "controlled core work helps with bloating and keeps you strong.")
+              "controlled core work helps with bloating and keeps you strong."),
+            m("drink on a schedule", "thirst is muted now",
+              "high hormones dampen thirst even when you need more fluid. drink before and during workouts, not just when you're thirsty.")
         ],
         tend: [
             t("say no to one thing", "protect the week ahead",
               "your capacity is about to dip. clear space now."),
             t("edit something", "your eye is sharp",
-              "discernment is high. cut, tidy, revise.")
+              "discernment is high. cut, tidy, revise."),
+            t("keep the bedroom cool", "for lighter sleep",
+              "progesterone peaks now, raising your temperature and making sleep lighter. cool room, light covers.")
         ],
         words: ["say no to one thing.", "edit."],
         art: MomentArt(palette: palette(0x9A6B88, 0xC98A6B, 0xE2AE52, 0xE9CFC6),
@@ -471,15 +490,17 @@ enum MomentLibrary {
             attention: 0.85, attentionLabel: "inward",
             attentionWhy: "attention is turned inward and the inner critic gets loud. your perception is sharp, so write things down before acting on them.",
             hormoneLabel: "both falling",
-            hormoneWhy: "without a pregnancy, the corpus luteum winds down and estrogen and progesterone fall. the drop causes pms, and the change in blood vessels can bring headaches."
+            hormoneWhy: "without a pregnancy, the corpus luteum winds down and estrogen and progesterone fall. the drop brings on pms, and the shift in blood vessels can bring headaches."
         ),
         nourish: [
             n("beets, spinach & pomegranate", "for pre-period headaches",
-              "nitrate-rich foods keep blood vessels relaxed through the hormone drop, which helps prevent pre-period headaches."),
+              "nitrate-rich foods help blood vessels stay relaxed through the hormone drop, which can head off pre-period headaches."),
             n("yogurt or kefir", "calcium for mood & cravings",
-              "calcium eases mood swings, bloating and cravings."),
-            n("dark chocolate & almonds", "magnesium, and worth it",
-              "magnesium for cramps and sleep. the craving is worth answering.")
+              "calcium has been shown to ease pms mood swings, bloating and cravings."),
+            n("magnesium & omega-3s, nightly", "keep going until you bleed",
+              "keep up the 250 mg of magnesium and 1 g of omega-3s each night until your period starts. dark chocolate and almonds count toward magnesium."),
+            n("easy-to-digest meals", "your gut is touchier now",
+              "digestive upset is more common in the days before your period. soups, stews and cooked vegetables are gentler than big raw salads.")
         ],
         steep: [
             s("passionflower at night", "for lighter sleep",
@@ -489,13 +510,15 @@ enum MomentLibrary {
         ],
         move: [
             m("a long, slow stretch", "keep it gentle",
-              "keep moving, skip the intensity. hard workouts feel harder now and you won't get as much from them."),
+              "keep moving, skip the intensity. hard workouts feel harder now and you get less out of them. save the big efforts for next week."),
             m("an easy swim", "takes the weight off",
               "water takes the pressure off a bloated, tender body.")
         ],
         tend: [
             t("write it before you say it", "sort useful from harsh",
               "your inner critic is loud and your eye is sharp. put it on paper first, then keep what's true."),
+            t("ease off caffeine & alcohol", "both make pms worse",
+              "caffeine and alcohol both worsen anxiety, breast tenderness and sleep before your period. try a 20-minute nap instead of a second coffee."),
             t("pick three must-dos", "trim the list",
               "your capacity is lower. do three things and let the rest wait.")
         ],
@@ -513,15 +536,19 @@ enum MomentLibrary {
             attention: 0.95, attentionLabel: "inward",
             attentionWhy: "fully inward. tie up what you can and step back from the world.",
             hormoneLabel: "nearly bottomed out",
-            hormoneWhy: "progesterone has nearly finished falling. when it bottoms out, your lining starts to shed."
+            hormoneWhy: "progesterone has almost finished falling. when it bottoms out, your lining starts to shed."
         ),
         nourish: [
             n("make tomorrow's soup", "stock up for day one",
-              "put something warm in the fridge for the first day of bleeding, when you won't want to cook.")
+              "put something warm in the fridge for the first day of bleeding, when you won't want to cook."),
+            n("magnesium & omega-3s, tonight", "the last night of the week",
+              "the final night of your pre-period magnesium and omega-3s.")
         ],
         steep: [
             s("chamomile", "relaxes cramping muscle",
-              "calming, and it relaxes the muscles that are about to start cramping.")
+              "calming, and it relaxes the muscles that are about to start cramping."),
+            s("ginger", "start a day early",
+              "starting ginger tea the day before bleeding can make cramps milder.")
         ],
         move: [
             m("deep squats & long breaths", "gentle and grounding",
@@ -530,7 +557,7 @@ enum MomentLibrary {
         tend: [
             t("clear tomorrow", "move what you can",
               "reschedule what you can, tell people you'll be slow, and set out a heat pack."),
-            t("ask for help", "line up meals, rides, favors",
+            t("ask for help", "line up meals and favors",
               "tell the people around you what's coming, and let them help.")
         ],
         words: ["clear tomorrow.", "almost there."],
