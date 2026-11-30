@@ -35,7 +35,7 @@ struct TodayView: View {
         }
     }
 
-    private let artHeight: CGFloat = 540
+    private let artHeight: CGFloat = 430
 
     var body: some View {
         let page = store.page(for: today)
@@ -65,11 +65,14 @@ struct TodayView: View {
                 }
                 // the whole page is one painting, scrolling with you from sky to sea
                 .background(alignment: .top) {
-                    WatercolorPage(state: page.painting, skyHeight: artHeight)
-                        .equatable()
+                    GeometryReader { geo in
+                        WatercolorPage(state: page.painting, skyHeight: artHeight)
+                            .equatable()
+                            .frame(width: geo.size.width, height: geo.size.height + 400)
+                    }
                 }
             }
-            .ignoresSafeArea(edges: .top)
+            .ignoresSafeArea()
 
             // once the painting scrolls away, keep text from sitting under the clock
             VStack(spacing: 0) {
@@ -264,7 +267,7 @@ struct TodayView: View {
     private func footer(_ page: DayPage) -> some View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
-            HStack(spacing: 26) {
+            VStack(spacing: 14) {
                 InkLink(title: "see your whole cycle") { sheet = .cycle }
                 InkLink(title: "log a period") { sheet = .logToday }
             }

@@ -16,7 +16,7 @@ import CoreGraphics
 struct WatercolorPage: View, Equatable {
     let state: PaintingState
     /// Height of the sky. The horizon sits near the bottom of it, higher at high tide.
-    var skyHeight: CGFloat = 540
+    var skyHeight: CGFloat = 430
 
     static func == (a: WatercolorPage, b: WatercolorPage) -> Bool {
         a.state.seed == b.state.seed && a.state.hexes == b.state.hexes
@@ -146,7 +146,7 @@ private struct WatercolorPainter {
         guard p.count >= 4 else { return }
         let phase = state.moonPhase
         let tide = sin(.pi * phase)                  // low as you bleed, high near ovulation
-        let horizon = skyHeight * 0.98 - 110 * tide
+        let horizon = skyHeight * 0.97 - 45 * tide
         let paper = Self.paper
 
         // --- sky: deepest at the top, glowing toward the horizon
@@ -159,7 +159,7 @@ private struct WatercolorPainter {
         // --- the moon, in your cycle's phase
         let lit = 0.5 - 0.5 * cos(2 * .pi * phase)
         let mr = 40.0
-        let mx = w * (0.26 + 0.48 * phase), my = horizon - 100
+        let mx = w * (0.26 + 0.48 * phase), my = horizon - 72
         paintMoon(&context, x: mx, y: my, r: mr, phase: phase, lit: lit, palette: p)
 
         // --- the sea: long horizontal strokes, deepening, fuller at high tide

@@ -7,7 +7,7 @@ import SwiftUI
 /// Energy as a soft watercolor pool, gently moving.
 struct EnergyOrb: View {
     let level: Double
-    var color: Color = Color(hex: 0x7FA3A8)
+    var color: Color = Color(hex: 0x5E8C95)
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
@@ -16,7 +16,7 @@ struct EnergyOrb: View {
                 let d = Double(min(size.width, size.height))
                 let rect = CGRect(x: (Double(size.width) - d) / 2, y: (Double(size.height) - d) / 2, width: d, height: d)
                 let blob = WobblyCircle(seed: 12, wobble: 0.06, closed: true).path(in: rect)
-                context.fill(blob, with: .color(color.opacity(0.1)))
+                context.fill(blob, with: .color(color.opacity(0.16)))
 
                 var water = Path()
                 let x0 = Double(rect.minX), bottom = Double(rect.maxY)
@@ -31,11 +31,11 @@ struct EnergyOrb: View {
 
                 var pool = context
                 pool.clip(to: blob)
-                pool.addFilter(.blur(radius: 1.4))
-                pool.fill(water, with: .color(color.opacity(0.5)))
+                pool.addFilter(.blur(radius: 1))
+                pool.fill(water, with: .color(color.opacity(0.72)))
 
                 context.stroke(WobblyCircle(seed: 13, wobble: 0.06).path(in: rect),
-                               with: .color(color.opacity(0.35)), lineWidth: 1.4)
+                               with: .color(color.opacity(0.6)), lineWidth: 0.8)
             }
         }
     }
@@ -58,19 +58,19 @@ struct AttentionOrb: View {
             var soft = context
             soft.addFilter(.blur(radius: 2))
             soft.fill(WobblyCircle(seed: 4, wobble: 0.12, closed: true).path(in: rect(halo)),
-                      with: .color(color.opacity(0.1 + 0.16 * (1 - value))))
+                      with: .color(color.opacity(0.22 + 0.2 * (1 - value))))
 
             let core = d * 0.5 * (0.16 + 0.42 * value)
             var dense = context
             dense.addFilter(.blur(radius: 0.8))
             dense.fill(WobblyCircle(seed: 5, wobble: 0.14, closed: true).path(in: rect(core)),
-                       with: .color(color.opacity(0.6)))
+                       with: .color(color.opacity(0.85)))
         }
     }
 }
 
 /// Estrogen (gold) and progesterone (plum) as flowing painted strokes across
-/// the cycle, with a glowing dot for today.
+/// the cycle, with a fine line marking today.
 struct HormoneWisp: View {
     let calendar: CycleCalendar
     let day: Int
@@ -89,20 +89,19 @@ struct HormoneWisp: View {
                     if i == 0 { path.move(to: p) } else { path.addLine(to: p) }
                 }
                 var paint = base
-                paint.addFilter(.blur(radius: 1.1))
-                paint.stroke(path, with: .color(color.opacity(0.75)), style: StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
+                paint.addFilter(.blur(radius: 0.5))
+                paint.stroke(path, with: .color(color), style: StrokeStyle(lineWidth: 2.4, lineCap: .round, lineJoin: .round))
             }
             stroke(context, .estrogen, HormoneModel.Hormone.estrogen.color)
             stroke(context, .progesterone, HormoneModel.Hormone.progesterone.color)
 
             let x = (Double(min(day, calendar.cycleLength)) - 0.5) / Double(calendar.cycleLength)
-            let v = max(model.level(.estrogen, at: x), model.level(.progesterone, at: x))
-            let p = CGPoint(x: left + x * (right - left), y: bottom - v * (bottom - top))
-            context.fill(Path(ellipseIn: CGRect(x: Double(p.x) - 10, y: Double(p.y) - 10, width: 20, height: 20)),
-                         with: .radialGradient(Gradient(colors: [Color(hex: 0xF1C98E).opacity(0.8), Color(hex: 0xF1C98E).opacity(0)]),
-                                               center: p, startRadius: 0, endRadius: 10))
-            context.fill(Path(ellipseIn: CGRect(x: Double(p.x) - 3, y: Double(p.y) - 3, width: 6, height: 6)),
-                         with: .color(Palette.ink.opacity(0.8)))
+            // today: one dainty line through both curves
+            let tx = left + x * (right - left)
+            var today = Path()
+            today.move(to: CGPoint(x: tx, y: top - 4))
+            today.addLine(to: CGPoint(x: tx, y: bottom + 4))
+            context.stroke(today, with: .color(Palette.ink.opacity(0.45)), lineWidth: 0.6)
         }
     }
 }
@@ -118,6 +117,12 @@ struct PaintedReading<Art: View>: View {
         Button(action: action) {
             VStack(spacing: 8) {
                 art.frame(width: 84, height: 84)
+                    .background {
+                        Circle()
+                            .fill(Color(hex: 0xF8F3EA).opacity(0.55))
+                            .frame(width: 96, height: 96)
+                            .blur(radius: 10)
+                    }
                 // same height for every reading, so the labels line up
                 Text(value)
                     .font(TideFont.body(14))
