@@ -224,8 +224,7 @@ struct TodayView: View {
                 if !page.detail.easeOff.isEmpty {
                     SupportRow(art: .easeOff, title: "ease off", pick: nil,
                                plain: page.detail.easeOff.joined(separator: "\n"),
-                               onSelect: { sheet = .support($0) },
-                               onPlain: { sheet = .depth })
+                               onSelect: { sheet = .support($0) })
                 }
             }
         }

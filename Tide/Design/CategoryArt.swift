@@ -176,7 +176,6 @@ struct SupportRow: View {
     var extras: [Suggestion] = []
     var plain: String? = nil
     let onSelect: (Suggestion) -> Void
-    var onPlain: () -> Void = {}
 
     /// The corner note (e.g. today's intensity) and the detail, as one line.
     private var detailLine: String? {
@@ -212,17 +211,13 @@ struct SupportRow: View {
             }
 
             if let plain {
-                Button(action: onPlain) {
-                    Text(plain)
-                        .font(TideFont.display(20))
-                        .italic()
-                        .foregroundStyle(Palette.ink)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(PressStyle())
+                Text(plain)
+                    .font(TideFont.display(20))
+                    .italic()
+                    .foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
             }
 
             if let detailLine {
