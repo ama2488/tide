@@ -48,70 +48,94 @@ private struct Mermaid: View {
             func p(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: x * sx, y: y * sy) }
             let ink = Palette.ink.opacity(0.75)
             let line = StrokeStyle(lineWidth: 1.2, lineCap: .round, lineJoin: .round)
-
-            // tail, filled softly
-            var tailShape = Path()
-            tailShape.move(to: p(42, 58))
-            tailShape.addCurve(to: p(70, 97), control1: p(38, 78), control2: p(52, 93))
-            tailShape.addCurve(to: p(76, 88), control1: p(73, 95), control2: p(75, 91))
-            tailShape.addCurve(to: p(56, 58), control1: p(64, 82), control2: p(57, 72))
-            tailShape.closeSubpath()
             var wash = context
             wash.addFilter(.blur(radius: 1.2))
-            wash.fill(tailShape, with: .color(tail.opacity(0.55)))
 
-            // fluke
-            var fluke = Path()
-            fluke.move(to: p(70, 97))
-            fluke.addCurve(to: p(97, 93), control1: p(80, 108), control2: p(94, 106))
-            fluke.addCurve(to: p(76, 88), control1: p(96, 82), control2: p(84, 80))
-            fluke.closeSubpath()
-            wash.fill(fluke, with: .color(tail.opacity(0.45)))
-            context.stroke(tailShape, with: .color(ink), style: line)
-            context.stroke(fluke, with: .color(ink), style: line)
-
-            // little scales: a few tiny arcs
-            for (x, y) in [(47.0, 70.0), (53.0, 76.0), (50.0, 84.0), (58.0, 86.0), (62.0, 92.0)] {
-                var arc = Path()
-                arc.addArc(center: p(x, y), radius: 2.2 * sx, startAngle: .degrees(20), endAngle: .degrees(160), clockwise: false)
-                context.stroke(arc, with: .color(ink.opacity(0.5)), lineWidth: 0.8)
-            }
-
-            // hair, flowing back
+            // hair behind the head, falling over the shoulder
             var hairShape = Path()
-            hairShape.move(to: p(34, 14))
-            hairShape.addCurve(to: p(16, 48), control1: p(18, 14), control2: p(10, 34))
-            hairShape.addCurve(to: p(32, 30), control1: p(24, 44), control2: p(28, 36))
-            hairShape.addCurve(to: p(34, 14), control1: p(34, 24), control2: p(30, 18))
+            hairShape.move(to: p(44, 11))
+            hairShape.addCurve(to: p(27, 28), control1: p(32, 8), control2: p(26, 18))
+            hairShape.addCurve(to: p(24, 54), control1: p(27, 38), control2: p(22, 46))
+            hairShape.addCurve(to: p(34, 34), control1: p(30, 50), control2: p(33, 42))
+            hairShape.addCurve(to: p(50, 20), control1: p(36, 26), control2: p(42, 22))
+            hairShape.addCurve(to: p(44, 11), control1: p(50, 14), control2: p(48, 12))
             hairShape.closeSubpath()
             wash.fill(hairShape, with: .color(hair.opacity(0.6)))
             var strands = Path()
-            strands.move(to: p(36, 12)); strands.addCurve(to: p(14, 44), control1: p(20, 8), control2: p(10, 28))
-            strands.move(to: p(33, 17)); strands.addCurve(to: p(22, 50), control1: p(22, 22), control2: p(18, 40))
+            strands.move(to: p(45, 11))
+            strands.addCurve(to: p(27, 29), control1: p(33, 8), control2: p(26, 18))
+            strands.addCurve(to: p(24, 54), control1: p(27, 38), control2: p(22, 46))
+            strands.move(to: p(40, 13))
+            strands.addCurve(to: p(31, 36), control1: p(33, 18), control2: p(33, 28))
+            strands.addCurve(to: p(27, 50), control1: p(30, 42), control2: p(28, 47))
             context.stroke(strands, with: .color(ink), style: line)
 
-            // head
-            context.stroke(Path(ellipseIn: CGRect(x: 32 * sx, y: 12 * sy, width: 18 * sx, height: 18 * sx)),
-                           with: .color(ink), style: line)
-            // a closed, content eye and a little smile
+            // tail: soft fill, with the two sides drawn (no line across the waist)
+            var tailShape = Path()
+            tailShape.move(to: p(40, 56))
+            tailShape.addCurve(to: p(66, 94), control1: p(38, 72), control2: p(50, 86))
+            tailShape.addCurve(to: p(74, 91), control1: p(70, 95), control2: p(73, 93))
+            tailShape.addCurve(to: p(56, 56), control1: p(66, 84), control2: p(58, 72))
+            tailShape.closeSubpath()
+            wash.fill(tailShape, with: .color(tail.opacity(0.55)))
+            var tailSides = Path()
+            tailSides.move(to: p(40, 56)); tailSides.addCurve(to: p(66, 94), control1: p(38, 72), control2: p(50, 86))
+            tailSides.move(to: p(56, 56)); tailSides.addCurve(to: p(74, 91), control1: p(58, 72), control2: p(66, 84))
+            context.stroke(tailSides, with: .color(ink), style: line)
+
+            // fluke: two lobes
+            var lobeA = Path()
+            lobeA.move(to: p(70, 93))
+            lobeA.addCurve(to: p(72, 112), control1: p(66, 100), control2: p(66, 108))
+            lobeA.addCurve(to: p(70, 93), control1: p(74, 106), control2: p(76, 100))
+            lobeA.closeSubpath()
+            var lobeB = Path()
+            lobeB.move(to: p(70, 93))
+            lobeB.addCurve(to: p(92, 103), control1: p(78, 92), control2: p(88, 96))
+            lobeB.addCurve(to: p(70, 93), control1: p(84, 102), control2: p(77, 99))
+            lobeB.closeSubpath()
+            for lobe in [lobeA, lobeB] {
+                wash.fill(lobe, with: .color(tail.opacity(0.5)))
+                context.stroke(lobe, with: .color(ink), style: line)
+            }
+
+            // scales
+            for (x, y) in [(47.0, 66.0), (53.0, 72.0), (50.0, 79.0), (58.0, 82.0), (63.0, 88.0)] {
+                var arc = Path()
+                arc.addArc(center: p(x, y), radius: 2 * sx, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+                context.stroke(arc, with: .color(ink.opacity(0.45)), lineWidth: 0.8)
+            }
+
+            // head, over the hair
+            let head = Path(ellipseIn: CGRect(x: 35.5 * sx, y: 20 * sy - 8.5 * sx, width: 17 * sx, height: 17 * sx))
+            context.fill(head, with: .color(Palette.paper))
+            context.stroke(head, with: .color(ink), style: line)
             var face = Path()
-            face.move(to: p(43, 21)); face.addQuadCurve(to: p(47, 21), control: p(45, 23))
-            face.move(to: p(43, 26)); face.addQuadCurve(to: p(46, 26), control: p(44.5, 27.5))
+            face.move(to: p(45.5, 20)); face.addQuadCurve(to: p(49.5, 20), control: p(47.5, 22))   // closed, content eye
+            face.move(to: p(46, 25)); face.addQuadCurve(to: p(49, 25), control: p(47.5, 26.5))     // smile
             context.stroke(face, with: .color(ink), lineWidth: 0.9)
+            var blush = Path()
+            blush.move(to: p(50, 23)); blush.addQuadCurve(to: p(50, 24.4), control: p(51.2, 23.6))
+            context.stroke(blush, with: .color(Color(hex: 0xD97F7F).opacity(0.6)), lineWidth: 1)
 
-            // body
+            // body and a little shell top
             var torso = Path()
-            torso.move(to: p(38, 31)); torso.addCurve(to: p(42, 58), control1: p(34, 42), control2: p(36, 52))
-            torso.move(to: p(46, 30)); torso.addCurve(to: p(56, 58), control1: p(54, 40), control2: p(57, 50))
+            torso.move(to: p(40, 29)); torso.addCurve(to: p(40, 56), control1: p(37, 38), control2: p(37, 48))
+            torso.move(to: p(48, 28)); torso.addCurve(to: p(56, 56), control1: p(54, 36), control2: p(57, 46))
             context.stroke(torso, with: .color(ink), style: line)
+            var shells = Path()
+            shells.addArc(center: p(45, 38), radius: 3 * sx, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+            shells.move(to: p(48, 38))
+            shells.addArc(center: p(51, 38), radius: 3 * sx, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
+            context.stroke(shells, with: .color(ink), lineWidth: 0.9)
 
-            // arm reaching for a star
+            // arm reaching up for a star
             var arm = Path()
-            arm.move(to: p(48, 38)); arm.addCurve(to: p(70, 34), control1: p(56, 44), control2: p(64, 42))
+            arm.move(to: p(50, 32)); arm.addCurve(to: p(68, 22), control1: p(58, 32), control2: p(64, 28))
             context.stroke(arm, with: .color(ink), style: line)
             var star = Path()
-            star.move(to: p(76, 24)); star.addLine(to: p(76, 34))
-            star.move(to: p(71, 29)); star.addLine(to: p(81, 29))
+            star.move(to: p(73, 13)); star.addLine(to: p(73, 22))
+            star.move(to: p(68.5, 17.5)); star.addLine(to: p(77.5, 17.5))
             context.stroke(star, with: .color(Color(hex: 0xE2AE52)), style: StrokeStyle(lineWidth: 1.4, lineCap: .round))
         }
     }
