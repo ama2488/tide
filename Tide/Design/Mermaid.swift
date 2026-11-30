@@ -88,6 +88,36 @@ struct MermaidButton: View {
     }
 }
 
+/// A soft painted wave for the footer, gently moving.
+struct WaveFooter: View {
+    let color: Color
+
+    var body: some View {
+        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { context, size in
+                let w = Double(size.width), h = Double(size.height)
+                for layer in 0..<2 {
+                    var wave = Path()
+                    let base = h * (0.35 + Double(layer) * 0.25)
+                    wave.move(to: CGPoint(x: 0, y: h))
+                    for i in 0...60 {
+                        let x = w * Double(i) / 60
+                        let y = base + 4 * sin(Double(i) / 60 * 2 * .pi * 2 + t * (0.8 + Double(layer) * 0.3) + Double(layer))
+                        wave.addLine(to: CGPoint(x: x, y: y))
+                    }
+                    wave.addLine(to: CGPoint(x: w, y: h))
+                    wave.closeSubpath()
+                    var soft = context
+                    soft.addFilter(.blur(radius: 1.5))
+                    soft.fill(wave, with: .color(color.opacity(layer == 0 ? 0.16 : 0.24)))
+                }
+            }
+        }
+        .allowsHitTesting(false)
+    }
+}
+
 /// Rings spreading on the water where she went under.
 private struct Splash: View {
     let progress: Double

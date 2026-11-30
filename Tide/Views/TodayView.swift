@@ -56,7 +56,7 @@ struct TodayView: View {
                         prompt
                         overview(page, accent: accent)
                         support(page)
-                        footer
+                        footer(page)
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, -20)
@@ -128,17 +128,6 @@ struct TodayView: View {
             .padding(.top, 96)
             .padding(.horizontal, 24)
             .multilineTextAlignment(.center)
-
-            // the mermaid swims at the bottom of the painting; tap her to dive deeper
-            VStack {
-                Spacer()
-                HStack {
-                    Spacer()
-                    MermaidButton(tail: Color(hex: 0x7FA3A8), hair: painting.colors[1]) { sheet = .depth }
-                }
-            }
-            .padding(.trailing, 18)
-            .padding(.bottom, 26)
 
             HStack {
                 Spacer()
@@ -237,28 +226,36 @@ struct TodayView: View {
         .padding(.bottom, 40)
     }
 
-    /// Tide's first pick of each kind, then seeds and your rituals, then the
-    /// second picks, then what to ease off.
+    /// One pick per kind, chosen for this exact day. If you have your own
+    /// ritual of a kind today, it takes that kind's place. Then seeds, then
+    /// what to ease off.
     private func mosaic(_ page: DayPage) -> [MosaicItem] {
-        let picks = page.content.picks(forDay: page.cycleDay)
-        let kinds: [SuggestionKind] = [.nourish, .steep, .move, .tend]
-        var items: [MosaicItem] = kinds.compactMap { picks[$0]?.first }.map { MosaicItem.pick($0) }
+        var items: [MosaicItem] = []
+        for pick in page.support {
+            let mine = page.rituals.filter { $0.kind == pick.kind }
+            if mine.isEmpty {
+                items.append(.pick(pick))
+            } else {
+                items += mine.map { MosaicItem.pick($0.suggestion) }
+            }
+        }
         if let seeds = page.seeds { items.append(.pick(seeds)) }
-        items += page.rituals.map { MosaicItem.pick($0.suggestion) }
-        items += kinds.compactMap { kind -> Suggestion? in
-            guard let list = picks[kind], list.count > 1 else { return nil }
-            return list[1]
-        }.map { MosaicItem.pick($0) }
         if !page.detail.easeOff.isEmpty { items.append(.easeOff(page.detail.easeOff)) }
         return items
     }
 
-    private var footer: some View {
-        VStack(spacing: 18) {
+    /// A little mermaid swimming over a painted wave: tap her to dive deeper.
+    private func footer(_ page: DayPage) -> some View {
+        VStack(spacing: 6) {
+            MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
+            WaveFooter(color: Color(hex: 0x7FA3A8))
+                .frame(height: 26)
+                .padding(.horizontal, -20)
             InkLink(title: "your cycle") { sheet = .cycle }
+                .padding(.top, 18)
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, 8)
+        .padding(.top, 20)
     }
 
     // MARK: - Sheets

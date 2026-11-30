@@ -52,14 +52,13 @@ final class DetailTests: XCTestCase {
         XCTAssertEqual(Moment.earlyFollicular.detail.calories, .usual)
     }
 
-    func testPicksGiveUpToTwoOfEachKind() {
-        for moment in Moment.allCases {
-            let picks = moment.content.picks(forDay: 3)
-            XCTAssertEqual(Set(picks.keys), [.nourish, .steep, .move, .tend], "\(moment)")
-            for (_, list) in picks {
-                XCTAssertTrue((1...2).contains(list.count))
-                XCTAssertEqual(Set(list.map(\.id)).count, list.count) // no repeats
-            }
+    func testEachDayOfAMomentGetsItsOwnPickInOrder() {
+        let c = cycle() // late luteal = days 24–27
+        let late = Moment.lateLuteal.content
+        for (offset, day) in (24...27).enumerated() {
+            let page = DayPage.make(for: cal.date(byAdding: .day, value: day - 1, to: c.lastPeriodStart)!, calendar: c)
+            XCTAssertEqual(page.moment, .lateLuteal)
+            XCTAssertEqual(page.support[0], late.nourish[offset % late.nourish.count], "day \(day)")
         }
     }
 

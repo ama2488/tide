@@ -56,6 +56,9 @@ struct DayPage {
         let moment = calendar.moment(forDay: day)
         let content = moment.content
         let window = calendar.window(forDay: day)
+        // which day of this moment today is (0 = its first day)
+        let start = calendar.days(of: moment)?.lowerBound ?? day
+        let dayInMoment = max(day - start, 0)
 
         return DayPage(
             date: date,
@@ -64,9 +67,9 @@ struct DayPage {
             phase: moment.phase,
             moment: moment,
             daysUntilPeriod: calendar.daysUntilNextPeriod(from: date),
-            support: content.support(forDay: day),
+            support: content.support(dayInMoment: dayInMoment),
             seeds: includeSeeds ? Library.seeds(forDay: day, ovulationDay: calendar.ovulationDay) : nil,
-            words: content.words(forDay: day),
+            words: content.words(dayInMoment: dayInMoment),
             rituals: rituals.filter { $0.windows.contains(window) },
             painting: PaintingState.make(day: day, calendar: calendar),
             forecast: CycleBlend.values(day: day, calendar: calendar) { $0.detail.forecast }

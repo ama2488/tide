@@ -126,23 +126,12 @@ struct MomentContent {
     let words: [String]
     let art: MomentArt
 
-    /// One curated pick per kind, rotating by cycle day when a moment spans several days.
-    func support(forDay day: Int) -> [Suggestion] {
-        [nourish, steep, move, tend].map { $0[day % $0.count] }
+    /// One pick per kind for a given day of this moment. Each list is an
+    /// authored sequence: the first day of the moment gets the first entry,
+    /// the second day the second, and so on.
+    func support(dayInMoment i: Int) -> [Suggestion] {
+        [nourish, steep, move, tend].map { $0[max(i, 0) % $0.count] }
     }
 
-    func words(forDay day: Int) -> String { words[day % words.count] }
-
-    /// Up to two picks of each kind for today, starting from today's rotation,
-    /// so the page can show a fuller set of support.
-    func picks(forDay day: Int) -> [SuggestionKind: [Suggestion]] {
-        var out: [SuggestionKind: [Suggestion]] = [:]
-        let lists: [(SuggestionKind, [Suggestion])] = [(.nourish, nourish), (.steep, steep), (.move, move), (.tend, tend)]
-        for (kind, list) in lists {
-            guard !list.isEmpty else { continue }
-            let start = day % list.count
-            out[kind] = (0..<min(2, list.count)).map { list[(start + $0) % list.count] }
-        }
-        return out
-    }
+    func words(dayInMoment i: Int) -> String { words[max(i, 0) % words.count] }
 }

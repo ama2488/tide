@@ -115,10 +115,10 @@ enum MomentLibrary {
               "simmer a handful of red dates and goji berries for fifteen minutes. a traditional chinese tea for rebuilding after your period.")
         ],
         move: [
-            m("strength training, if you feel up to it", "a good time to build strength",
-              "the low-hormone half of the cycle is a good time to lift: you tend to feel stronger and recover faster. lift more often in these two weeks, and go by feel."),
             m("slow yoga for hips & low back", "ease leftover cramping",
-              "hip openers and low-back stretches release the tension that collects with cramping.")
+              "hip openers and low-back stretches release the tension that collects with cramping."),
+            m("strength training, if you feel up to it", "a good time to build strength",
+              "the low-hormone half of the cycle is a good time to lift: you tend to feel stronger and recover faster. lift more often in these two weeks, and go by feel.")
         ],
         tend: [
             t("write down what comes up", "ideas surface now",
