@@ -167,11 +167,11 @@ private struct WatercolorPainter {
         let rows = Int(ceil((h - horizon) / 100)) + 1
         for i in 0..<max(rows, 1) {
             let f = rows > 1 ? Double(i) / Double(rows - 1) : 0
-            let color = p[order[i % order.count]].mix(Self.sea, 0.2 + 0.45 * f)
+            let color = p[order[i % order.count]].mix(Self.sea, 0.2 + 0.45 * f).mix(paper, 0.3)
             wash(&context, x: w * (0.5 + (unit() - 0.5) * 0.4), y: horizon + 30 + Double(i) * 100,
-                 rx: 420, ry: 34 + 26 * tide + 14 * f, color: color, alpha: 0.04, sides: 14, squash: 0.35)
+                 rx: 420, ry: 34 + 26 * tide + 14 * f, color: color, alpha: 0.03, sides: 14, squash: 0.35)
             wash(&context, x: w * (0.5 + (unit() - 0.5) * 0.8), y: horizon + 80 + Double(i) * 100,
-                 rx: 260, ry: 16 + 10 * tide, color: color.mix(Self.sea, 0.3), alpha: 0.035,
+                 rx: 260, ry: 16 + 10 * tide, color: color.mix(Self.sea, 0.3), alpha: 0.026,
                  wet: false, sides: 12, squash: 0.3)
         }
 

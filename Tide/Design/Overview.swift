@@ -125,13 +125,13 @@ struct PaintedReading<Art: View>: View {
                     }
                 // same height for every reading, so the labels line up
                 Text(value)
-                    .font(TideFont.body(14))
+                    .font(TideFont.body(15))
                     .italic()
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
                     .minimumScaleFactor(0.8)
-                    .frame(height: 56, alignment: .top)
+                    .frame(height: 60, alignment: .top)
                 Eyebrow(title)
             }
             .frame(maxWidth: .infinity)

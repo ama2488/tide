@@ -186,21 +186,21 @@ struct SupportRow: View {
     var body: some View {
         VStack(spacing: 6) {
             Text(title)
-                .font(TideFont.label(10))
+                .font(TideFont.label(11))
                 .tracking(2.2)
-                .foregroundStyle(Palette.ink.opacity(0.55))
+                .foregroundStyle(Palette.ink.opacity(0.72))
 
             if let pick {
                 Button { onSelect(pick) } label: {
                     VStack(spacing: 4) {
                         Text(pick.name)
-                            .font(TideFont.display(23))
+                            .font(TideFont.display(26))
                             .italic()
                             .foregroundStyle(Palette.ink)
                         Text(pick.action)
-                            .font(TideFont.body(14))
+                            .font(TideFont.body(16))
                             .italic()
-                            .foregroundStyle(Palette.ink.opacity(0.62))
+                            .foregroundStyle(Palette.ink.opacity(0.8))
                     }
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
@@ -212,7 +212,7 @@ struct SupportRow: View {
 
             if let plain {
                 Text(plain)
-                    .font(TideFont.display(20))
+                    .font(TideFont.display(22))
                     .italic()
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)
@@ -222,9 +222,9 @@ struct SupportRow: View {
 
             if let detailLine {
                 Text(detailLine)
-                    .font(TideFont.body(13))
+                    .font(TideFont.body(15))
                     .italic()
-                    .foregroundStyle(Palette.ink.opacity(0.55))
+                    .foregroundStyle(Palette.ink.opacity(0.75))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 2)
@@ -237,17 +237,17 @@ struct SupportRow: View {
                     // cycling), then the name, then what's in it
                     VStack(spacing: 3) {
                         Text(extraLabel(extra))
-                            .font(TideFont.label(9))
+                            .font(TideFont.label(10))
                             .tracking(1.8)
-                            .foregroundStyle(Palette.ink.opacity(0.5))
+                            .foregroundStyle(Palette.ink.opacity(0.68))
                         Text(extra.name)
-                            .font(TideFont.body(16))
+                            .font(TideFont.body(18))
                             .foregroundStyle(Palette.ink)
                         if !extra.details.isEmpty {
                             Text(extra.details.map { $0.lowercased() }.joined(separator: " · "))
-                                .font(TideFont.body(13))
+                                .font(TideFont.body(15))
                                 .italic()
-                                .foregroundStyle(Palette.ink.opacity(0.6))
+                                .foregroundStyle(Palette.ink.opacity(0.78))
                         }
                     }
                     .multilineTextAlignment(.center)
@@ -262,5 +262,18 @@ struct SupportRow: View {
         }
         .padding(.horizontal, 12)
         .frame(maxWidth: .infinity)
+        .background { PaperGlow() }
+    }
+}
+
+/// The paper left a little lighter behind lettering, so words read on the paint.
+struct PaperGlow: View {
+    var body: some View {
+        Ellipse()
+            .fill(Color(hex: 0xF8F3EA).opacity(0.5))
+            .padding(.horizontal, -10)
+            .padding(.vertical, -14)
+            .blur(radius: 22)
+            .allowsHitTesting(false)
     }
 }

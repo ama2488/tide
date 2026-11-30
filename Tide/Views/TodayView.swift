@@ -111,19 +111,19 @@ struct TodayView: View {
                 Text(page.eyebrow.lowercased())
                     .font(TideFont.label(11))
                     .tracking(1.6)
-                    .foregroundStyle(titleColor.opacity(0.75))
+                    .foregroundStyle(titleColor.opacity(0.88))
                 Text(page.moment.name)
                     .font(TideFont.display(46))
                     .italic()
                     .foregroundStyle(titleColor)
                 Text(page.periodLine)
-                    .font(TideFont.label(10))
+                    .font(TideFont.label(11))
                     .tracking(1.2)
-                    .foregroundStyle(titleColor.opacity(0.6))
+                    .foregroundStyle(titleColor.opacity(0.8))
                 Text(page.words)
-                    .font(TideFont.body(16))
+                    .font(TideFont.body(17))
                     .italic()
-                    .foregroundStyle(titleColor.opacity(0.85))
+                    .foregroundStyle(titleColor)
                     .padding(.top, 8)
             }
             .padding(.top, 78)
@@ -185,11 +185,12 @@ struct TodayView: View {
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(page.content.focus)
-                    .font(TideFont.body(15))
+                    .font(TideFont.body(16))
                     .italic()
-                    .foregroundStyle(Palette.soft)
+                    .foregroundStyle(Palette.ink.opacity(0.75))
             }
             .padding(.horizontal, 8)
+            .background { PaperGlow() }
 
             HStack(alignment: .top, spacing: 8) {
                 PaintedReading(title: "energy", value: r.energyLabel, action: { sheet = .reading(.energy) }) {
@@ -212,9 +213,9 @@ struct TodayView: View {
     private func support(_ page: DayPage) -> some View {
         VStack(spacing: 22) {
             Text("how to support today")
-                .font(TideFont.display(19))
+                .font(TideFont.display(22))
                 .italic()
-                .foregroundStyle(Palette.ink.opacity(0.7))
+                .foregroundStyle(Palette.ink.opacity(0.85))
             VStack(spacing: 52) {
                 ForEach(swatches(page), id: \.title) { s in
                     SupportRow(art: s.art, title: s.title, pick: s.pick, corner: s.note,
