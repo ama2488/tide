@@ -36,8 +36,13 @@ final class BackupTests: XCTestCase {
         XCTAssertThrowsError(try Backup.decode(Data("not json".utf8)))
     }
 
+    func testBackupsFromWhenTheAppWasCalledPersiStillLoad() throws {
+        let old = #"{"app":"persi","version":1,"cycleLength":30}"#
+        XCTAssertEqual(try Backup.decode(Data(old.utf8)).cycleLength, 30)
+    }
+
     func testToleratesMissingFields() throws {
-        let minimal = #"{"app":"persi","version":1}"#
+        let minimal = #"{"app":"tidaily","version":1}"#
         let backup = try Backup.decode(Data(minimal.utf8))
         XCTAssertEqual(backup.cycleLength, 28)
         XCTAssertTrue(backup.rituals.isEmpty)

@@ -35,7 +35,7 @@ struct SettingsView: View {
                         if !store.hiddenSuggestions.isEmpty {
                             VStack(alignment: .leading, spacing: 12) {
                                 Eyebrow("hidden suggestions")
-                                Text("you've asked persi not to suggest \(store.hiddenSuggestions.count) \(store.hiddenSuggestions.count == 1 ? "thing" : "things").")
+                                Text("you've asked tidaily not to suggest \(store.hiddenSuggestions.count) \(store.hiddenSuggestions.count == 1 ? "thing" : "things").")
                                     .font(TideFont.body(15))
                                     .foregroundStyle(Palette.soft)
                                 InkLink(title: "bring them back") {
@@ -47,7 +47,7 @@ struct SettingsView: View {
                         BackupSection()
 
                         VStack(alignment: .leading, spacing: 20) {
-                            Text("everything stays on your phone. persi has no account and sends nothing anywhere.")
+                            Text("everything stays on your phone. tidaily has no account and sends nothing anywhere.")
                                 .font(TideFont.body(15))
                                 .foregroundStyle(Palette.soft)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -123,7 +123,7 @@ struct SettingsView: View {
     private var appleHealth: some View {
         VStack(alignment: .leading, spacing: 16) {
             Eyebrow("apple health")
-            Text("persi can read the period days you log in apple health — from apple's cycle tracking, oura, or any app that saves them there. it only reads, and nothing leaves your phone.")
+            Text("tidaily can read the period days you log in apple health — from apple's cycle tracking, oura, or any app that saves them there. it only reads, and nothing leaves your phone.")
                 .font(TideFont.body(15))
                 .lineSpacing(3)
                 .foregroundStyle(Palette.soft)
@@ -140,7 +140,7 @@ struct SettingsView: View {
                     InkLink(title: "sync now") { Task { await store.syncHealth() } }
                     InkLink(title: "disconnect") { store.disconnectHealth() }
                 }
-                Text("to remove persi's access completely: settings → health → data access & devices → persi.")
+                Text("to remove tidaily's access completely: settings → health → data access & devices → tidaily.")
                     .font(TideFont.label(10))
                     .lineSpacing(3)
                     .foregroundStyle(Palette.soft)
@@ -199,7 +199,7 @@ struct SettingsView: View {
             }
             .tint(Phase.menstrual.color)
         } else {
-            Text("once you've logged a few periods, persi will learn these for you.")
+            Text("once you've logged a few periods, tidaily will learn these for you.")
                 .font(TideFont.label(10))
                 .lineSpacing(3)
                 .foregroundStyle(Palette.soft)

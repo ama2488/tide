@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 struct Backup: Codable {
     static let currentVersion = 1
 
-    var app = "persi"
+    var app = "tidaily"
     var version = Backup.currentVersion
     var exportedAt = Date()
 
@@ -22,7 +22,7 @@ struct Backup: Codable {
 
     enum BackupError: LocalizedError {
         case notPersi
-        var errorDescription: String? { "that file isn't a persi backup." }
+        var errorDescription: String? { "that file isn't a tidaily backup." }
     }
 
     init(lastPeriodStart: Date, cycleLength: Int, periodLength: Int, useHistory: Bool,
@@ -45,8 +45,11 @@ struct Backup: Codable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        guard (try? c.decode(String.self, forKey: .app)) == "persi" else { throw BackupError.notPersi }
-        app = "persi"
+        // backups made while the app was called persi still restore
+        guard let tag = try? c.decode(String.self, forKey: .app), ["tidaily", "persi"].contains(tag) else {
+            throw BackupError.notPersi
+        }
+        app = "tidaily"
         version = try c.decodeIfPresent(Int.self, forKey: .version) ?? 1
         exportedAt = try c.decodeIfPresent(Date.self, forKey: .exportedAt) ?? Date()
         lastPeriodStart = try c.decodeIfPresent(Date.self, forKey: .lastPeriodStart) ?? Date()
@@ -79,7 +82,7 @@ struct Backup: Codable {
     }
 
     var fileName: String {
-        "persi backup \(CycleStore.dayKey(exportedAt)).json"
+        "tidaily backup \(CycleStore.dayKey(exportedAt)).json"
     }
 
     /// One-line summary for the restore confirmation.

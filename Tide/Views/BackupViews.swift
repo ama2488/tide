@@ -71,7 +71,7 @@ struct BackupSection: View {
                 .fixedSize(horizontal: false, vertical: true)
 
             HStack(spacing: 28) {
-                ShareLink(item: store.makeBackup(), preview: SharePreview("persi backup")) {
+                ShareLink(item: store.makeBackup(), preview: SharePreview("tidaily backup")) {
                     InkLinkLabel(title: "export a backup")
                 }
                 .buttonStyle(PressStyle())

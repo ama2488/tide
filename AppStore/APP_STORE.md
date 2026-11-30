@@ -1,4 +1,4 @@
-# Getting persi into the App Store
+# Getting tidaily into the App Store
 
 Everything Apple will ask for, in order. Items in **[BRACKETS]** are yours to fill in.
 
@@ -13,7 +13,7 @@ Everything Apple will ask for, in order. Items in **[BRACKETS]** are yours to fi
 - [ ] **Host the privacy policy** (`AppStore/privacy.html`) at a public link. Fill in the
   date and support email first. Easy options: GitHub Pages, Netlify Drop (drag the file
   in), or paste the text into a Notion/Carrd page.
-- [ ] **Choose the final bundle ID**, e.g. `com.[yourname].persi`. It can never change
+- [ ] **Choose the final bundle ID**, e.g. `com.[yourname].tidaily`. It can never change
   after the first upload. Users never see it.
   - Keep the one already on your phone if you want your current data to carry over.
   - Picking a new one is fine too; your phone will treat it as a new app.
@@ -35,10 +35,10 @@ compliance on each upload).
 
 - [ ] **My Apps → + → New App**
   - Platform: iOS
-  - Name: **persi: cycle rituals** (must be unique on the App Store)
+  - Name: **tidaily: cycle rituals** (must be unique on the App Store)
   - Primary language: English (U.S.)
   - Bundle ID: the one from step 1
-  - SKU: anything, e.g. `persi-ios`
+  - SKU: anything, e.g. `tidaily-ios`
 - [ ] **TestFlight first:** add yourself, then friends via a public link. Live with it for
   a week or two before submitting.
 - [ ] Fill in the listing (section 4), privacy (section 5) and age rating, add
@@ -49,7 +49,7 @@ compliance on each upload).
 ## 4. Listing copy
 
 **Name** (30 max)
-> persi: cycle rituals
+> tidaily: cycle rituals
 
 **Subtitle** (30 max)
 > your cycle, day by day
@@ -61,7 +61,7 @@ compliance on each upload).
 > a gentle daily guide to living with your cycle, not against it. foods, herbs, movement and rituals for exactly where you are today.
 
 **Description**
-> persi is a quiet, hand-drawn companion for living with your cycle, not against it.
+> tidaily is a quiet, hand-drawn companion for living with your cycle, not against it.
 >
 > open it and you'll see where you are, one line of encouragement, and a few small things to try today:
 >
@@ -75,7 +75,7 @@ compliance on each upload).
 >
 > made around your rhythm
 > · menstrual, follicular, ovulatory and luteal phases, with gentler suggestions in the last days before your period
-> · log your periods and persi learns your real cycle length
+> · log your periods and tidaily learns your real cycle length
 > · optionally read period days from Apple Health, including from Apple Cycle Tracking and other apps
 >
 > your rituals, too
@@ -87,7 +87,7 @@ compliance on each upload).
 > · no account, no login, no ads
 > · everything stays on your phone
 >
-> persi offers general wellness ideas, not medical advice, and is not a contraceptive or fertility tool. check with a clinician before starting any new herb or supplement.
+> tidaily offers general wellness ideas, not medical advice, and is not a contraceptive or fertility tool. check with a clinician before starting any new herb or supplement.
 
 **Keywords** (100 max, commas, no spaces; don't repeat words already in the name)
 > period,cycle syncing,luteal,follicular,ovulation,herbal tea,seed cycling,pms,hormones,wellness,moon
@@ -129,7 +129,7 @@ check off an item or two). Light mode reads best in the store.
 
 Paste into *App Review Information → Notes*:
 
-> persi works fully offline with no account or login. To review: complete the short
+> tidaily works fully offline with no account or login. To review: complete the short
 > onboarding (any dates work). The Today screen shows the current cycle phase and daily
 > suggestions; tap "why" on any row for details. Apple Health access is optional and
 > read-only (menstrual flow days only). It can be tested in Settings → connect apple
@@ -138,9 +138,9 @@ Paste into *App Review Information → Notes*:
 
 No demo account is needed.
 
-## 9. Common reasons apps like this get rejected, and how persi already handles them
+## 9. Common reasons apps like this get rejected, and how tidaily already handles them
 
-| Guideline | What Apple checks | persi |
+| Guideline | What Apple checks | tidaily |
 |---|---|---|
 | 5.1.1 Privacy | Privacy policy link, accurate privacy label | `privacy.html`, "Data Not Collected" |
 | 5.1.3 Health data | HealthKit data never used for ads or stored in iCloud | read-only, on-device only |

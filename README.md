@@ -1,6 +1,6 @@
-# persi
+# tidaily
 
-*Formerly "tide". The Xcode project, folders and code still use the internal name `Tide`; everything people see says persi.*
+*Formerly "tide". The Xcode project, folders and code still use the internal name `Tide`; everything people see says tidaily.*
 
 A gentle, native iOS guide to living with your menstrual cycle, not against it.
 
@@ -28,11 +28,11 @@ in `UserDefaults`.
 
 ### Trying Apple Health in the simulator
 The simulator has its own Health app. Open it → *Browse* → *Cycle Tracking* →
-log a few periods a month apart. Then in persi: *settings → connect apple health*.
+log a few periods a month apart. Then in tidaily: *settings → connect apple health*.
 
 ## Daily suggestions
 
-Each day persi rotates to a new food, herb, movement and practice for your
+Each day tidaily rotates to a new food, herb, movement and practice for your
 phase. In the **last five days of luteal** (and any days running late) it
 switches to gentler, PMS-focused lists and encouragement, and the subtitle
 reads "late luteal".
@@ -49,7 +49,7 @@ Add your own teas, foods or practices (settings → your rituals, or "add your
 own" on any phase page). Give each a name, an optional note, a type (steep,
 nourish, move, tend) and when it belongs: menstrual, follicular, ovulatory,
 early luteal, late luteal, or every day. On those days it takes the place of
-persi's suggestion of the same type, marked "yours".
+tidaily's suggestion of the same type, marked "yours".
 
 A ritual can also be a **protocol**: add several items (e.g. three teas) and
 they show together as one row, listed under the name, with one check-off.
@@ -72,7 +72,7 @@ section. The copy is honest that research on seed cycling itself is thin.
 ## Period log
 
 Every "my period started / ended" tap is saved. Once there are **two complete
-cycles** (three logged starts), persi uses the average of your last six cycles
+cycles** (three logged starts), tidaily uses the average of your last six cycles
 and periods instead of the numbers you entered at setup. Gaps over 45 days are
 treated as a missed log and skipped. You can turn learning off in settings.
 
@@ -83,9 +83,9 @@ days long") for up to 10 days, rather than jumping to day 1.
 
 ## Apple Health
 
-Read-only. persi reads menstrual flow days from HealthKit, whichever app wrote
+Read-only. tidaily reads menstrual flow days from HealthKit, whichever app wrote
 them (Apple Cycle Tracking, Oura, Natural Cycles…), groups them into periods,
-and merges them into the log. A period you logged in persi always wins; Health
+and merges them into the log. A period you logged in tidaily always wins; Health
 only fills in its end date. Sync runs when the app opens.
 
 ## Structure
