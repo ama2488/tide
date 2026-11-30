@@ -61,17 +61,16 @@ compliance on each upload).
 > a gentle daily guide to living with your cycle, not against it. foods, herbs, movement and rituals for exactly where you are today.
 
 **Description**
-> tidaily is a quiet, hand-drawn companion for living with your cycle, not against it.
+> tidaily is a quiet, hand-painted companion for living with your cycle, not against it.
 >
-> open it and you'll see where you are, one line of encouragement, and a few small things to try today:
+> every day is its own page: an abstract watercolor for exactly where you are in your cycle, a reading of your energy and hormones, and four things chosen for this moment:
 >
-> · nourish: a food that supports this phase
+> · nourish: a food for this point in your cycle
 > · steep: an herb or tea
 > · move: the kind of movement your body is ready for
 > · tend: a small practice for your mind and your days
-> · seeds: optional seed cycling, with a nudge when it's time to switch
 >
-> tap "why" on anything to learn what's happening in your body and why it helps right now. the rest stays out of the way.
+> tap anything to see why it's there.
 >
 > made around your rhythm
 > · menstrual, follicular, ovulatory and luteal phases, with gentler suggestions in the last days before your period
@@ -116,14 +115,15 @@ Required: **6.9" iPhone** screenshots (1320 × 2868 portrait). Take them in the 
 with the largest current *Pro Max* iPhone: press **⌘S** and they save to your Desktop.
 3–5 screenshots is plenty:
 
-1. **Today**: phase, encouragement, actions
+1. **A day's page**: the painting, readings and recommendations
 2. **A "why" sheet**: shows the depth behind each suggestion
 3. **Your rituals / a protocol row on Today**
 4. **The cycle wheel**
 5. **A phase page**: hormones sketch and lists
 
-Tip: set up a nice-looking day first (log a period so the phase is right, add one ritual,
-check off an item or two). Light mode reads best in the store.
+Tip: capture a few different moments (e.g. first day, late follicular, ovulation, late
+luteal) by changing your last period date in settings, so the store shows the range of
+paintings. Light mode reads best in the store.
 
 ## 8. Notes for App Review
 

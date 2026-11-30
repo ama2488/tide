@@ -50,7 +50,7 @@ struct CycleView: View {
                             }
                             .padding(.vertical, 10)
 
-                            Text("tidaily estimates your phases from averages. bodies aren't calendars — trust what you feel.")
+                            Text("phases are estimated from your period log and averages.")
                                 .font(TideFont.label(10))
                                 .lineSpacing(3)
                                 .multilineTextAlignment(.center)

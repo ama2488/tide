@@ -30,36 +30,26 @@ in `UserDefaults`.
 The simulator has its own Health app. Open it → *Browse* → *Cycle Tracking* →
 log a few periods a month apart. Then in tidaily: *settings → connect apple health*.
 
-## Daily suggestions
+## Each day
 
-Each day tidaily rotates to a new food, herb, movement and practice for your
-phase. In the **last five days of luteal** (and any days running late) it
-switches to gentler, PMS-focused lists and encouragement, and the subtitle
-reads "late luteal".
+Every cycle day maps to one of 13 **moments** (first day, menstrual, end of
+bleed, into follicular, early follicular, late follicular, into ovulation,
+ovulation, into luteal, early luteal, mid luteal, late luteal, before
+bleeding), scaled to your own cycle and period length. Each moment has its own
+page:
 
-Not into something? Tap **why** on it, or long-press the row:
-- **show me another** swaps that one category for today only.
-- **don't suggest this again** hides it for good (restore it in settings).
+- an abstract watercolor painting in the moment's palette, with a fine-line moon
+  in today's phase and a gentle animation
+- three readings (energy as a tide gauge, attention inward ↔ outward, where you
+  are on the hormone curve), each tappable for an explanation
+- four curated recommendations (nourish, steep, move, tend); tap any for the
+  reasoning
+- seeds for the day, a short line, and your own rituals for this window
 
-The main screen gets no extra buttons.
-
-## Your rituals
-
-Add your own teas, foods or practices (settings → your rituals, or "add your
-own" on any phase page). Give each a name, an optional note, a type (steep,
-nourish, move, tend) and when it belongs: menstrual, follicular, ovulatory,
-early luteal, late luteal, or every day. On those days it takes the place of
-tidaily's suggestion of the same type, marked "yours".
-
-A ritual can also be a **protocol**: add several items (e.g. three teas) and
-they show together as one row, listed under the name, with one check-off.
-
-## Backup
-
-Settings → **your data**: *export a backup* saves periods, rituals and settings as
-one `.json` file (via the share sheet: Files, iCloud Drive, AirDrop, email).
-*restore* replaces everything with a backup, and the welcome screen offers
-*restore from a backup* for a new phone. Apple Health access isn't included.
+Nothing to check off. Content lives in `Tide/Model/MomentLibrary.swift`; the
+guidance draws on ideas from *ROAR* (Stacy Sims), *Wild Power* (Alexandra Pope &
+Sjanie Hugo Wurlitzer), *The First Forty Days* and *Awakening Fertility* (Heng Ou),
+written in tidaily's own words. The one disclaimer lives in settings.
 
 ## Seed cycling
 
@@ -95,7 +85,9 @@ Tide/
   App/TideApp.swift          entry point + root (onboarding ↔ today)
   Model/
     CycleCalendar.swift      cycle day + phase estimation (pure, tested)
-    DailyPlan.swift          today's phase, encouragement, 4 actions
+    Moment.swift             the 13 moments and how days map to them
+    MomentLibrary.swift      every moment's page: readings, support, art
+    DayPage.swift            everything one day's page shows
     CycleStore.swift         persisted settings, period log, check-offs
     PeriodLog.swift          period entries, learned averages, prompts, grouping
     HealthSync.swift         read-only Apple Health import
@@ -105,9 +97,11 @@ Tide/
     Theme.swift              palette, type, buttons, steppers
     HandDrawn.swift          wobbly circle/line/capsule/arc, paper grain, check
     PhaseGlyph.swift         moon glyphs, cycle wheel, hormone sketch
+    DayArt.swift             the daily watercolor painting
+    Infographic.swift        tide gauge, attention dial, hormone marker
   Views/
-    TodayView.swift          the main screen
-    SuggestionSheet.swift    tap an action → why
+    TodayView.swift          the day's page
+    SupportViews.swift       recommendation tiles, reasoning sheet, ritual cards
     PhaseDetailView.swift    hormones, how you might feel, full lists
     CycleView.swift          the whole cycle + "my period started today"
     PeriodViews.swift        Today prompt card, log/edit sheet, history

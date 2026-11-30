@@ -1,95 +1,89 @@
 import SwiftUI
 
-/// The one screen that matters: where you are, one line for today,
-/// four small things to do. Everything else is a tap away.
+/// One page per day: a painting of this moment in the cycle, three readings,
+/// four curated kinds of support, and your own rituals. Nothing to check off;
+/// tap anything to see why.
 struct TodayView: View {
     @EnvironmentObject private var store: CycleStore
     @Environment(\.scenePhase) private var scenePhase
 
     @State private var today = Date()
-    @State private var selected: Suggestion?
     @State private var sheet: TodaySheet?
-    @State private var breathe = false
+    @State private var scrolledPastArt = false
 
-    enum TodaySheet: String, Identifiable {
+    enum Reading: String { case energy, attention, hormones }
+
+    enum TodaySheet: Identifiable {
         case phase, cycle, settings, logStart, logEnd
-        var id: String { rawValue }
+        case reading(Reading)
+        case support(Suggestion)
+
+        var id: String {
+            switch self {
+            case .phase: "phase"
+            case .cycle: "cycle"
+            case .settings: "settings"
+            case .logStart: "logStart"
+            case .logEnd: "logEnd"
+            case .reading(let r): "reading.\(r.rawValue)"
+            case .support(let s): "support.\(s.id)"
+            }
+        }
     }
 
-    var body: some View {
-        let plan = store.plan(for: today)
-        let prompt = store.prompt(on: today)
+    private let artHeight: CGFloat = 520
 
-        ZStack {
-            PaperBackground()
+    var body: some View {
+        let page = store.page(for: today)
+        let content = page.content
+        let accent = content.art.palette[1]
+
+        ZStack(alignment: .top) {
+            Palette.paper.ignoresSafeArea()
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
-                    header
-                    hero(plan).padding(.top, 32)
-                    words(plan).padding(.top, 36)
-
-                    WobblyLine(seed: 12)
-                        .stroke(Palette.faint, lineWidth: 1)
-                        .frame(height: 6)
-                        .padding(.vertical, 36)
-
-                    if let prompt {
-                        PeriodPromptCard(
-                            prompt: prompt,
-                            onToday: {
-                                withAnimation(.easeInOut(duration: 0.4)) {
-                                    switch prompt {
-                                    case .started: store.logPeriodStart(on: today)
-                                    case .ended: store.logPeriodEnd(on: today)
-                                    }
-                                }
-                            },
-                            onEarlier: { sheet = prompt == .started ? .logStart : .logEnd },
-                            onNotYet: { withAnimation(.easeInOut(duration: 0.3)) { store.dismiss(prompt, on: today) } }
+                    header(page)
+                        .background(
+                            GeometryReader { geo in
+                                Color.clear.preference(key: ArtOffsetKey.self, value: geo.frame(in: .named("today")).maxY)
+                            }
                         )
-                        .padding(.bottom, 36)
-                        .transition(.opacity.combined(with: .scale(scale: 0.97)))
-                    }
 
-                    actions(plan)
-                    footer(plan).padding(.top, 48)
+                    VStack(spacing: 0) {
+                        prompt
+                        intro(page)
+                        readings(page, accent: accent)
+                        support(page)
+                        words(page, accent: accent)
+                        rituals(page)
+                        footer
+                    }
+                    .padding(.horizontal, 26)
+                    .padding(.bottom, 64)
                 }
-                .padding(.horizontal, 28)
-                .padding(.top, 8)
-                .padding(.bottom, 56)
+            }
+            .coordinateSpace(name: "today")
+            .ignoresSafeArea(edges: .top)
+            .onPreferenceChange(ArtOffsetKey.self) { maxY in
+                let past = maxY < 90
+                if past != scrolledPastArt { withAnimation(.easeInOut(duration: 0.25)) { scrolledPastArt = past } }
             }
 
-            // paper behind the status bar, fading into the page
+            // once the painting scrolls away, keep text from sitting under the clock
             VStack(spacing: 0) {
-                Palette.paper
-                    .frame(height: 0)
-                    .ignoresSafeArea(edges: .top)
+                Palette.paper.frame(height: 0).ignoresSafeArea(edges: .top)
                 LinearGradient(colors: [Palette.paper, Palette.paper.opacity(0)], startPoint: .top, endPoint: .bottom)
                     .frame(height: 18)
-                Spacer()
             }
+            .opacity(scrolledPastArt ? 1 : 0)
             .allowsHitTesting(false)
         }
-        .sheet(item: $selected) { suggestion in
-            SuggestionSheet(suggestion: suggestion, phase: plan.phase, date: today, canSwap: plan.canSwap(suggestion))
-                .environmentObject(store)
-        }
         .sheet(item: $sheet) { which in
-            Group {
-                switch which {
-                case .phase: PhaseDetailView(phase: plan.phase, calendar: store.cycle, today: plan.cycleDay)
-                case .cycle: CycleView(today: today)
-                case .settings: SettingsView()
-                case .logStart:
-                    LogPeriodSheet(existing: nil,
-                                   suggestedStart: Calendar.current.date(byAdding: .day, value: -1, to: today) ?? today)
-                case .logEnd: LogPeriodSheet(existing: store.latestPeriod, endedByDefault: true)
-                }
-            }
-            .environmentObject(store)
-            .presentationBackground(Palette.paper)
-            .presentationCornerRadius(28)
+            sheetContent(which, page: page)
+                .environmentObject(store)
+                .presentationBackground(Palette.paper)
+                .presentationCornerRadius(28)
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
@@ -100,188 +94,230 @@ struct TodayView: View {
         .task { await store.syncHealth() }
     }
 
-    // MARK: sections
+    // MARK: - Painting and title
 
-    private var header: some View {
-        HStack {
-            Text(today.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()).lowercased())
-                .font(TideFont.label(12))
-                .tracking(1.4)
-                .foregroundStyle(Palette.soft)
-            Spacer()
-            Button { sheet = .settings } label: {
-                Text("settings")
-                    .font(TideFont.label(12))
-                    .tracking(1.4)
-                    .foregroundStyle(Palette.soft)
-                    .padding(.vertical, 8)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-        }
-    }
+    private func header(_ page: DayPage) -> some View {
+        let art = page.content.art
+        let titleColor: Color = art.lightText ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420)
 
-    private func hero(_ plan: DailyPlan) -> some View {
-        VStack(spacing: 20) {
-            Button { sheet = .cycle } label: {
-                PhaseGlyph(plan.phase)
-                    .frame(width: 210, height: 210)
-                    .scaleEffect(breathe ? 1.03 : 0.98)
-            }
-            .buttonStyle(PressStyle())
-            .onAppear {
-                withAnimation(.easeInOut(duration: 4.5).repeatForever(autoreverses: true)) { breathe = true }
+        return ZStack(alignment: .top) {
+            DayPainting(art: art, moonPhase: page.moonPhase, seed: page.cycleDay)
+                .id(page.moment)
+
+            // melt the painting into the page
+            VStack {
+                Spacer()
+                LinearGradient(colors: [Palette.paper.opacity(0), Palette.paper], startPoint: .top, endPoint: .bottom)
+                    .frame(height: 150)
             }
 
             VStack(spacing: 8) {
-                Eyebrow("day \(plan.cycleDay)")
-                Text(plan.phase.name)
-                    .font(TideFont.display(48))
-                    .italic()
-                    .foregroundStyle(Palette.ink)
-                Text(plan.subtitle)
+                Text(page.eyebrow.lowercased())
                     .font(TideFont.label(11))
-                    .tracking(1)
-                    .foregroundStyle(Palette.soft)
+                    .tracking(1.6)
+                    .foregroundStyle(titleColor.opacity(0.75))
+                Text(page.moment.name)
+                    .font(TideFont.display(46))
+                    .italic()
+                    .foregroundStyle(titleColor)
+                Text(page.periodLine)
+                    .font(TideFont.label(10))
+                    .tracking(1.2)
+                    .foregroundStyle(titleColor.opacity(0.6))
             }
-        }
-    }
+            .padding(.top, 74)
+            .padding(.horizontal, 24)
+            .multilineTextAlignment(.center)
 
-    private func words(_ plan: DailyPlan) -> some View {
-        VStack(spacing: 14) {
-            Eyebrow("for today")
-            Text(plan.encouragement)
-                .font(TideFont.display(25))
-                .foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.center)
-                .lineSpacing(4)
-                .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.horizontal, 8)
-    }
-
-    private func actions(_ plan: DailyPlan) -> some View {
-        let doneCount = plan.actions.filter { store.isDone($0, on: today) }.count
-        let allDone = doneCount == plan.actions.count
-
-        return VStack(alignment: .leading, spacing: 0) {
             HStack {
-                Eyebrow("today, try")
                 Spacer()
-                Eyebrow("\(doneCount) of \(plan.actions.count)")
-                    .contentTransition(.numericText())
+                Button { sheet = .settings } label: {
+                    Text("settings")
+                        .font(TideFont.label(11))
+                        .tracking(1.2)
+                        .foregroundStyle(titleColor.opacity(0.7))
+                        .padding(10)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
             }
-            .padding(.bottom, 4)
+            .padding(.top, 50)
+            .padding(.horizontal, 12)
+        }
+        .frame(height: artHeight)
+    }
 
-            ForEach(Array(plan.actions.enumerated()), id: \.element.id) { index, suggestion in
-                ActionRow(
-                    suggestion: suggestion,
-                    isDone: store.isDone(suggestion, on: today),
-                    color: plan.phase.color,
-                    seed: UInt64(index * 13 + 5),
-                    onToggle: {
-                        withAnimation(.easeInOut(duration: 0.25)) { store.toggle(suggestion, on: today) }
-                    },
-                    onOpen: { selected = suggestion },
-                    onSwap: plan.canSwap(suggestion) ? {
-                        withAnimation(.easeInOut(duration: 0.35)) { store.swap(suggestion, on: today) }
-                    } : nil,
-                    onHide: (suggestion.kind == .seeds || suggestion.isRitual) ? nil : {
-                        withAnimation(.easeInOut(duration: 0.35)) { store.hide(suggestion) }
+    // MARK: - Sections
+
+    @ViewBuilder
+    private var prompt: some View {
+        if let prompt = store.prompt(on: today) {
+            PeriodPromptCard(
+                prompt: prompt,
+                onToday: {
+                    withAnimation(.easeInOut(duration: 0.4)) {
+                        switch prompt {
+                        case .started: store.logPeriodStart(on: today)
+                        case .ended: store.logPeriodEnd(on: today)
+                        }
                     }
-                )
-                if index < plan.actions.count - 1 {
-                    WobblyLine(seed: UInt64(index + 30), amplitude: 1)
-                        .stroke(Palette.faint, lineWidth: 1)
-                        .frame(height: 3)
+                },
+                onEarlier: { sheet = prompt == .started ? .logStart : .logEnd },
+                onNotYet: { withAnimation(.easeInOut(duration: 0.3)) { store.dismiss(prompt, on: today) } }
+            )
+            .padding(.bottom, 32)
+            .transition(.opacity.combined(with: .scale(scale: 0.97)))
+        }
+    }
+
+    private func intro(_ page: DayPage) -> some View {
+        VStack(spacing: 18) {
+            Text(page.content.body)
+                .font(TideFont.body(19))
+                .lineSpacing(4)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Palette.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(page.content.focus)
+                .font(TideFont.body(16))
+                .italic()
+                .foregroundStyle(Palette.soft)
+        }
+        .padding(.horizontal, 4)
+        .padding(.bottom, 36)
+    }
+
+    private func readings(_ page: DayPage, accent: Color) -> some View {
+        let r = page.content.readings
+        return HStack(alignment: .top, spacing: 6) {
+            ReadingTile(title: "energy", value: r.energyLabel, action: { sheet = .reading(.energy) }) {
+                TideGauge(level: r.energy)
+            }
+            ReadingTile(title: "attention", value: r.attentionLabel, action: { sheet = .reading(.attention) }) {
+                AttentionDial(value: r.attention, color: accent)
+            }
+            ReadingTile(title: "hormones", value: r.hormoneLabel, action: { sheet = .reading(.hormones) }) {
+                HormoneMini(calendar: store.cycle, day: page.cycleDay, color: accent)
+            }
+        }
+        .padding(.bottom, 44)
+    }
+
+    private func support(_ page: DayPage) -> some View {
+        VStack(spacing: 22) {
+            Eyebrow("for this moment")
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 18, alignment: .top),
+                                GridItem(.flexible(), spacing: 18, alignment: .top)],
+                      alignment: .leading, spacing: 30) {
+                ForEach(page.support) { item in
+                    SupportTile(suggestion: item) { sheet = .support(item) }
                 }
             }
 
-            if allDone {
-                Text("that's the day. beautifully tended.")
-                    .font(TideFont.body(16))
-                    .italic()
-                    .foregroundStyle(Palette.soft)
-                    .frame(maxWidth: .infinity)
-                    .padding(.top, 24)
-                    .transition(.opacity.combined(with: .scale(scale: 0.96)))
+            if let seeds = page.seeds {
+                Button { sheet = .support(seeds) } label: {
+                    HStack(spacing: 12) {
+                        KindIcon(kind: .seeds, size: 34)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Eyebrow("seeds today")
+                            Text(seeds.action)
+                                .font(TideFont.body(15))
+                                .foregroundStyle(Palette.ink)
+                                .multilineTextAlignment(.leading)
+                        }
+                        Spacer(minLength: 8)
+                        Text("why →")
+                            .font(TideFont.label(10))
+                            .foregroundStyle(SuggestionKind.seeds.color)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(PressStyle())
+                .padding(.top, 6)
             }
         }
-        .sensoryFeedback(.success, trigger: allDone) { _, now in now }
+        .padding(.bottom, 44)
     }
 
-    private func footer(_ plan: DailyPlan) -> some View {
+    private func words(_ page: DayPage, accent: Color) -> some View {
+        Text(page.words)
+            .font(TideFont.display(26))
+            .italic()
+            .multilineTextAlignment(.center)
+            .foregroundStyle(Palette.ink)
+            .padding(.vertical, 34)
+            .padding(.horizontal, 20)
+            .frame(maxWidth: .infinity)
+            .background {
+                WobblyCircle(seed: UInt64(page.cycleDay), wobble: 0.12, closed: true)
+                    .fill(RadialGradient(colors: [accent.opacity(0.32), accent.opacity(0)],
+                                         center: .center, startRadius: 0, endRadius: 170))
+                    .blur(radius: 8)
+            }
+            .padding(.bottom, 36)
+    }
+
+    @ViewBuilder
+    private func rituals(_ page: DayPage) -> some View {
+        if !page.rituals.isEmpty {
+            VStack(alignment: .leading, spacing: 12) {
+                Eyebrow("yours today")
+                ForEach(page.rituals) { ritual in
+                    RitualCard(ritual: ritual) { sheet = .support(ritual.suggestion) }
+                }
+            }
+            .padding(.bottom, 40)
+        }
+    }
+
+    private var footer: some View {
         VStack(spacing: 20) {
-            InkLink(title: "why this, and why now") { sheet = .phase }
+            InkLink(title: "about this phase") { sheet = .phase }
             InkLink(title: "see your whole cycle") { sheet = .cycle }
+        }
+        .padding(.top, 8)
+    }
+
+    // MARK: - Sheets
+
+    @ViewBuilder
+    private func sheetContent(_ which: TodaySheet, page: DayPage) -> some View {
+        let r = page.content.readings
+        let accent = page.content.art.palette[1]
+        switch which {
+        case .phase:
+            PhaseDetailView(phase: page.phase, calendar: store.cycle, today: page.cycleDay)
+        case .cycle:
+            CycleView(today: today)
+        case .settings:
+            SettingsView()
+        case .logStart:
+            LogPeriodSheet(existing: nil,
+                           suggestedStart: Calendar.current.date(byAdding: .day, value: -1, to: today) ?? today)
+        case .logEnd:
+            LogPeriodSheet(existing: store.latestPeriod, endedByDefault: true)
+        case .support(let item):
+            SupportSheet(suggestion: item, moment: page.moment)
+        case .reading(.energy):
+            ReadingSheet(title: "energy", value: r.energyLabel, explanation: r.energyWhy,
+                         scale: "low tide → high tide over the cycle", accent: accent) {
+                TideGauge(level: r.energy)
+            }
+        case .reading(.attention):
+            ReadingSheet(title: "attention", value: r.attentionLabel, explanation: r.attentionWhy,
+                         scale: "outward ↔ inward", accent: accent) {
+                AttentionDial(value: r.attention, color: accent)
+            }
+        case .reading(.hormones):
+            ReadingSheet(title: "hormones", value: r.hormoneLabel, explanation: r.hormoneWhy,
+                         scale: "estrogen — solid · progesterone — dashed", accent: accent) {
+                HormoneMini(calendar: store.cycle, day: page.cycleDay, color: accent)
+            }
         }
     }
 }
 
-// MARK: - Action row
-
-struct ActionRow: View {
-    let suggestion: Suggestion
-    let isDone: Bool
-    let color: Color
-    let seed: UInt64
-    let onToggle: () -> Void
-    let onOpen: () -> Void
-    /// Long-press options. nil hides the option.
-    var onSwap: (() -> Void)? = nil
-    var onHide: (() -> Void)? = nil
-
-    var body: some View {
-        HStack(alignment: .center, spacing: 16) {
-            Button(action: onToggle) {
-                HandCheck(isOn: isDone, color: color, seed: seed)
-                    .padding(6)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .sensoryFeedback(.impact(weight: .light), trigger: isDone)
-            .accessibilityLabel(isDone ? "done" : "mark done")
-
-            Button(action: onOpen) {
-                HStack(alignment: .center) {
-                    VStack(alignment: .leading, spacing: 6) {
-                        Eyebrow(suggestion.label)
-                        Text(suggestion.action)
-                            .font(TideFont.body(18))
-                            .strikethrough(isDone, color: Palette.soft)
-                            .foregroundStyle(Palette.ink)
-                            .opacity(isDone ? 0.45 : 1)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                        if !suggestion.details.isEmpty {
-                            Text(suggestion.details.joined(separator: "  ·  "))
-                                .font(TideFont.body(15))
-                                .italic()
-                                .foregroundStyle(Palette.soft)
-                                .opacity(isDone ? 0.6 : 1)
-                                .multilineTextAlignment(.leading)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
-                    Spacer(minLength: 12)
-                    Text("why")
-                        .font(TideFont.label(11))
-                        .foregroundStyle(Palette.soft)
-                }
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-        }
-        .padding(.vertical, 16)
-        .contextMenu {
-            if let onSwap {
-                Button(action: onSwap) { Label("show me another", systemImage: "arrow.triangle.2.circlepath") }
-            }
-            if let onHide {
-                Button(role: .destructive, action: onHide) { Label("don't suggest this again", systemImage: "eye.slash") }
-            }
-        }
-        .transition(.opacity)
-        .id(suggestion.id)
-    }
+private struct ArtOffsetKey: PreferenceKey {
+    static var defaultValue: CGFloat = .infinity
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) { value = nextValue() }
 }

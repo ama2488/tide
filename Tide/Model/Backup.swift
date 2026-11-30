@@ -113,7 +113,7 @@ extension CycleStore {
             seedCycling: seedCycling,
             periods: periods,
             rituals: rituals,
-            hiddenSuggestions: Array(hiddenSuggestions).sorted()
+            hiddenSuggestions: []   // retired feature; field kept so older backups still load
         )
     }
 }

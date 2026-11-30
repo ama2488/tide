@@ -15,8 +15,6 @@ final class BackupTests: XCTestCase {
         a.logPeriodStart(on: Date(timeIntervalSince1970: 1_790_000_000))
         a.save(Ritual(name: "luteal protocol", kind: .steep, windows: [.earlyLuteal, .lateLuteal],
                       items: ["tea a", "tea b"]))
-        let chasteberry = Phase.luteal.content.herbs.first { $0.name == "chasteberry" }!
-        a.hide(chasteberry)
 
         let data = try a.makeBackup().encoded()
         let b = freshStore()
@@ -28,7 +26,6 @@ final class BackupTests: XCTestCase {
         XCTAssertFalse(b.seedCycling)
         XCTAssertEqual(b.periods, a.periods)
         XCTAssertEqual(b.rituals, a.rituals)
-        XCTAssertEqual(b.hiddenSuggestions, [chasteberry.id])
     }
 
     func testRejectsFilesThatArentPersiBackups() {

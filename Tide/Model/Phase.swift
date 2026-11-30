@@ -83,29 +83,10 @@ struct Suggestion: Identifiable, Hashable {
     var label: String { isRitual ? "\(kind.label) · yours" : kind.label }
 }
 
+/// The plain-language overview for a phase, shown on its detail page.
 struct PhaseContent {
-    /// Two or three words. The phase's whole mood.
+    /// A few words for the phase.
     let tagline: String
     let hormones: String
     let feel: String
-    let foods: [Suggestion]
-    let herbs: [Suggestion]
-    let movement: [Suggestion]
-    let practices: [Suggestion]
-    let encouragements: [String]
-    /// The last few days of the phase, when they call for something different
-    /// (only luteal, for now).
-    var late: LateContent? = nil
-}
-
-/// Late-phase suggestions that replace the main lists on those days.
-struct LateContent {
-    let intro: String
-    let foods: [Suggestion]
-    let herbs: [Suggestion]
-    let movement: [Suggestion]
-    let practices: [Suggestion]
-    let encouragements: [String]
-
-    var all: [Suggestion] { foods + herbs + movement + practices }
 }

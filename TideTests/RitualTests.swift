@@ -29,26 +29,22 @@ final class RitualTests: XCTestCase {
         XCTAssertEqual(cycle.window(forDay: 26), .lateLuteal)
     }
 
-    func testRitualTakesTheSlotOfItsKindOnlyInItsWindows() {
+    func testRitualsShowOnlyInTheirWindows() {
         let tea = Ritual(name: "follicular tea", kind: .steep, windows: [.follicular])
 
-        let follicularDay = DailyPlan.make(for: date(2026, 11, 8), calendar: cycle, rituals: [tea])
-        let steeps = follicularDay.actions.filter { $0.kind == .steep }
-        XCTAssertEqual(steeps.count, 1)
-        XCTAssertEqual(steeps.first?.ritualID, tea.id)
-        XCTAssertEqual(steeps.first?.label, "steep · yours")
-        XCTAssertEqual(follicularDay.actions.map(\.kind), [.nourish, .steep, .move, .tend, .seeds])
-        XCTAssertFalse(follicularDay.canSwap(steeps[0]))
+        let follicularDay = DayPage.make(for: date(2026, 11, 8), calendar: cycle, rituals: [tea])
+        XCTAssertEqual(follicularDay.rituals.map(\.id), [tea.id])
+        XCTAssertEqual(follicularDay.support.map(\.kind), [.nourish, .steep, .move, .tend]) // curated picks stay
 
-        let lutealDay = DailyPlan.make(for: date(2026, 11, 20), calendar: cycle, rituals: [tea])
-        XCTAssertFalse(lutealDay.actions.contains { $0.isRitual })
+        let lutealDay = DayPage.make(for: date(2026, 11, 20), calendar: cycle, rituals: [tea])
+        XCTAssertTrue(lutealDay.rituals.isEmpty)
     }
 
-    func testTwoRitualsOfTheSameKindBothShow() {
+    func testSeveralRitualsForTheSameWindowAllShow() {
         let a = Ritual(name: "tea a", kind: .steep, windows: [.lateLuteal])
         let b = Ritual(name: "tea b", kind: .steep, windows: [.lateLuteal])
-        let plan = DailyPlan.make(for: date(2026, 11, 26), calendar: cycle, rituals: [a, b])
-        XCTAssertEqual(plan.actions.filter { $0.kind == .steep }.map(\.name), ["tea a", "tea b"])
+        let page = DayPage.make(for: date(2026, 11, 26), calendar: cycle, rituals: [a, b])
+        XCTAssertEqual(page.rituals.map(\.name), ["tea a", "tea b"])
     }
 
     func testRitualIdsAreUniqueEvenWithSameName() {
@@ -72,13 +68,11 @@ final class RitualTests: XCTestCase {
         XCTAssertEqual(CycleWindow.describe([.follicular, .menstrual]), "menstrual, follicular")
     }
 
-    func testProtocolShowsAsOneRowWithItsItems() {
+    func testProtocolCarriesItsItems() {
         let luteal = Ritual(name: "rich sol · luteal", kind: .steep, windows: [.earlyLuteal, .lateLuteal],
                             items: ["tea a", "tea b", "tea c"])
-        let plan = DailyPlan.make(for: date(2026, 11, 20), calendar: cycle, rituals: [luteal])
-        let steeps = plan.actions.filter { $0.kind == .steep }
-        XCTAssertEqual(steeps.count, 1)
-        XCTAssertEqual(steeps[0].details, ["tea a", "tea b", "tea c"])
+        let page = DayPage.make(for: date(2026, 11, 20), calendar: cycle, rituals: [luteal])
+        XCTAssertEqual(page.rituals.first?.suggestion.details, ["tea a", "tea b", "tea c"])
         XCTAssertTrue(luteal.isProtocol)
         XCTAssertEqual(SuggestionKind.steep.itemNoun(3), "teas")
     }

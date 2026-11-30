@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The secondary layer: what's happening hormonally, how you might feel,
-/// and the full menu for this phase — each with a tappable "why".
+/// The deeper read on a phase: what's happening, a hormone sketch, and the
+/// moments inside it with what each one calls for.
 struct PhaseDetailView: View {
     @EnvironmentObject private var store: CycleStore
     @Environment(\.dismiss) private var dismiss
@@ -11,8 +11,12 @@ struct PhaseDetailView: View {
     let today: Int?
     var showsClose: Bool = true
 
+    @State private var selected: Suggestion?
+    @State private var selectedMoment: Moment = .firstDay
+
     var body: some View {
         let content = phase.content
+        let moments = Moment.allCases.filter { $0.phase == phase && calendar.days(of: $0) != nil }
 
         ZStack {
             PaperBackground()
@@ -35,86 +39,90 @@ struct PhaseDetailView: View {
 
                     Prose(title: "what's happening", text: content.hormones)
                     HormoneChart(calendar: calendar, today: today)
-                    Prose(title: "how you might feel", text: content.feel)
+                    Prose(title: "how it tends to feel", text: content.feel)
 
-                    SuggestionList(kind: .nourish, items: content.foods, color: phase.color)
-                    SuggestionList(kind: .steep, items: content.herbs, color: phase.color)
-                    SuggestionList(kind: .move, items: content.movement, color: phase.color)
-                    SuggestionList(kind: .tend, items: content.practices, color: phase.color)
+                    VStack(alignment: .leading, spacing: 30) {
+                        Eyebrow("the moments in this phase")
+                        ForEach(moments) { moment in
+                            momentBlock(moment)
+                        }
+                    }
+
                     if store.seedCycling {
-                        SuggestionList(kind: .seeds, items: Library.seeds(for: phase), color: phase.color)
+                        VStack(alignment: .leading, spacing: 12) {
+                            Eyebrow("seed cycling")
+                            ForEach(Library.seeds(for: phase)) { seeds in
+                                Button {
+                                    selectedMoment = moments.first ?? .firstDay
+                                    selected = seeds
+                                } label: {
+                                    HStack(spacing: 12) {
+                                        KindIcon(kind: .seeds, size: 30)
+                                        Text(seeds.name).font(TideFont.body(18)).foregroundStyle(Palette.ink)
+                                        Spacer()
+                                        Text("why →").font(TideFont.label(10)).foregroundStyle(SuggestionKind.seeds.color)
+                                    }
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(PressStyle())
+                            }
+                        }
                     }
-
-                    PhaseRitualsSection(phase: phase)
-
-                    if let late = content.late {
-                        Prose(title: "the last few days", text: late.intro)
-                        SuggestionList(kind: .tend, items: late.all, color: phase.color, title: "for late \(phase.name)")
-                    }
-
-                    Disclaimer()
                 }
                 .padding(28)
             }
         }
         .toolbarBackground(.hidden, for: .navigationBar)
+        .sheet(item: $selected) { item in
+            SupportSheet(suggestion: item, moment: selectedMoment).environmentObject(store)
+        }
     }
-}
 
-/// A quiet list. Names first; tap a name to unfold the why.
-struct SuggestionList: View {
-    let kind: SuggestionKind
-    let items: [Suggestion]
-    let color: Color
-    /// A custom heading for mixed lists; rows then show each item's kind.
-    var title: String? = nil
+    private func momentBlock(_ moment: Moment) -> some View {
+        let c = moment.content
+        let range = calendar.days(of: moment)
+        let days = range.map { $0.lowerBound == $0.upperBound ? "day \($0.lowerBound)" : "days \($0.lowerBound)–\($0.upperBound)" } ?? ""
+        let isToday = today.map { calendar.moment(forDay: $0) == moment } ?? false
+        let picks = [c.nourish.first, c.steep.first, c.move.first, c.tend.first].compactMap { $0 }
 
-    @State private var open: String?
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text(moment.name)
+                    .font(TideFont.body(21))
+                    .italic(isToday)
+                    .foregroundStyle(Palette.ink)
+                Spacer()
+                Eyebrow(isToday ? "\(days) · today" : days)
+            }
+            Text(c.body)
+                .font(TideFont.body(15))
+                .lineSpacing(2)
+                .foregroundStyle(Palette.soft)
+                .fixedSize(horizontal: false, vertical: true)
 
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            Eyebrow(title ?? kind.plural)
-                .padding(.bottom, 6)
-
-            ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
+            ForEach(picks) { item in
                 Button {
-                    withAnimation(.easeInOut(duration: 0.25)) { open = open == item.id ? nil : item.id }
+                    selectedMoment = moment
+                    selected = item
                 } label: {
-                    VStack(alignment: .leading, spacing: 10) {
-                        HStack(alignment: .firstTextBaseline) {
-                            Text(item.name)
-                                .font(TideFont.body(19))
-                                .foregroundStyle(Palette.ink)
-                            Spacer()
-                            if title != nil { Eyebrow(item.kind.label) }
-                            Text(open == item.id ? "–" : "+")
-                                .font(TideFont.label(15))
-                                .foregroundStyle(Palette.soft)
-                        }
-                        if open == item.id {
-                            VStack(alignment: .leading, spacing: 8) {
-                                Text(item.action)
-                                    .font(TideFont.body(16))
-                                    .italic()
-                                    .foregroundStyle(color)
-                                Text(item.why)
-                                    .font(TideFont.body(15))
-                                    .lineSpacing(3)
-                                    .foregroundStyle(Palette.soft)
-                            }
-                            .fixedSize(horizontal: false, vertical: true)
-                            .transition(.opacity)
-                        }
+                    HStack(spacing: 12) {
+                        KindIcon(kind: item.kind, size: 28)
+                        Text(item.name)
+                            .font(TideFont.body(16))
+                            .foregroundStyle(Palette.ink)
+                            .multilineTextAlignment(.leading)
+                        Spacer(minLength: 6)
+                        Text("why →").font(TideFont.label(10)).foregroundStyle(item.kind.color)
                     }
-                    .padding(.vertical, 14)
                     .contentShape(Rectangle())
                 }
-                .buttonStyle(.plain)
-
-                WobblyLine(seed: UInt64(index + 50), amplitude: 0.8)
-                    .stroke(Palette.faint, lineWidth: 1)
-                    .frame(height: 3)
+                .buttonStyle(PressStyle())
             }
+
+            WobblyLine(seed: UInt64(moment.rawValue.count), amplitude: 0.8)
+                .stroke(Palette.faint, lineWidth: 1)
+                .frame(height: 3)
+                .padding(.top, 6)
         }
     }
 }

@@ -20,6 +20,11 @@ extension Color {
     }
 }
 
+extension Color {
+    /// A fixed (non-adaptive) color from a hex value, for artwork.
+    init(hex: UInt32) { self.init(uiColor: UIColor(hex: hex)) }
+}
+
 extension UIColor {
     convenience init(hex: UInt32) {
         self.init(
@@ -71,9 +76,10 @@ struct Prose: View {
     }
 }
 
+/// The one disclaimer in the app. It lives in settings.
 struct Disclaimer: View {
     var body: some View {
-        Text("tidaily offers gentle, general wellness ideas — not medical advice. herbs can interact with medications, hormonal birth control and pregnancy, so check with a clinician before starting any new herb or supplement.")
+        Text("everything in tidaily is a suggestion to support your cycle. none of it is meant to diagnose, treat, heal or cure anything. if you're pregnant, nursing or taking medication, check with your clinician before adding herbs.")
             .font(TideFont.label(10))
             .lineSpacing(3)
             .foregroundStyle(Palette.soft)

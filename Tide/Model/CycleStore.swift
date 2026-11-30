@@ -8,15 +8,12 @@ final class CycleStore: ObservableObject {
         static let start = "tide.lastPeriodStart"
         static let cycle = "tide.cycleLength"
         static let period = "tide.periodLength"
-        static let done = "tide.completed"
         static let periods = "tide.periods"
         static let useHistory = "tide.useHistory"
         static let health = "tide.healthConnected"
         static let healthSync = "tide.lastHealthSync"
         static let dismissed = "tide.promptDismissed"
         static let seeds = "tide.seedCycling"
-        static let swaps = "tide.swaps"
-        static let hidden = "tide.hiddenSuggestions"
         static let rituals = "tide.rituals"
     }
 
@@ -44,20 +41,12 @@ final class CycleStore: ObservableObject {
     @Published private(set) var healthConnected: Bool { didSet { defaults.set(healthConnected, forKey: Keys.health) } }
     @Published private(set) var lastHealthSync: Date? { didSet { defaults.set(lastHealthSync, forKey: Keys.healthSync) } }
     @Published private var dismissedPrompt: String { didSet { defaults.set(dismissedPrompt, forKey: Keys.dismissed) } }
-    /// "yyyy-MM-dd|kind" → how many times that category was refreshed that day.
-    @Published private var swaps: [String: Int] { didSet { defaults.set(swaps, forKey: Keys.swaps) } }
-    /// Suggestion ids the person never wants to see.
-    @Published private(set) var hiddenSuggestions: Set<String> {
-        didSet { defaults.set(Array(hiddenSuggestions), forKey: Keys.hidden) }
-    }
     /// The person's own teas, foods and practices.
     @Published private(set) var rituals: [Ritual] {
         didSet {
             if let data = try? JSONEncoder().encode(rituals) { defaults.set(data, forKey: Keys.rituals) }
         }
     }
-    /// "yyyy-MM-dd|suggestion.id" for each action checked off.
-    @Published private(set) var completed: Set<String> { didSet { defaults.set(Array(completed), forKey: Keys.done) } }
 
     init(defaults: UserDefaults = .standard) {
         let cal = Calendar.current
@@ -79,11 +68,6 @@ final class CycleStore: ObservableObject {
             .flatMap { try? JSONDecoder().decode([PeriodEntry].self, from: $0) } ?? []
         periods = saved.sorted { $0.start < $1.start }
 
-        // keep only the last two weeks of check-offs
-        let cutoff = Self.dayKey(cal.date(byAdding: .day, value: -14, to: Date()) ?? Date())
-        completed = Set((defaults.stringArray(forKey: Keys.done) ?? []).filter { $0 >= cutoff })
-        swaps = ((defaults.dictionary(forKey: Keys.swaps) as? [String: Int]) ?? [:]).filter { $0.key >= cutoff }
-        hiddenSuggestions = Set(defaults.stringArray(forKey: Keys.hidden) ?? [])
         rituals = defaults.data(forKey: Keys.rituals)
             .flatMap { try? JSONDecoder().decode([Ritual].self, from: $0) } ?? []
 
@@ -123,30 +107,9 @@ final class CycleStore: ObservableObject {
         return stillFilling ? max(clamped, effectivePeriodLength) : clamped
     }
 
-    func plan(for date: Date) -> DailyPlan {
-        let day = Self.dayKey(date)
-        var todaysSwaps: [SuggestionKind: Int] = [:]
-        for kind in SuggestionKind.allCases {
-            if let n = swaps["\(day)|\(kind.rawValue)"] { todaysSwaps[kind] = n }
-        }
-        return DailyPlan.make(for: date, calendar: cycle, includeSeeds: seedCycling,
-                              swaps: todaysSwaps, hidden: hiddenSuggestions, rituals: rituals)
-    }
-
-    // MARK: - Refresh / hide
-
-    /// "show me another" — steps to the next option in that category, for today only.
-    func swap(_ suggestion: Suggestion, on date: Date) {
-        swaps["\(Self.dayKey(date))|\(suggestion.kind.rawValue)", default: 0] += 1
-    }
-
-    /// "don't suggest this again" — removed from every day, until restored in settings.
-    func hide(_ suggestion: Suggestion) {
-        hiddenSuggestions.insert(suggestion.id)
-    }
-
-    func restoreHiddenSuggestions() {
-        hiddenSuggestions = []
+    /// Everything the day's page shows, curated for this exact point in the cycle.
+    func page(for date: Date) -> DayPage {
+        DayPage.make(for: date, calendar: cycle, includeSeeds: seedCycling, rituals: rituals)
     }
 
     // MARK: - Rituals
@@ -286,17 +249,6 @@ final class CycleStore: ObservableObject {
         periods = list.sorted { $0.start < $1.start }
     }
 
-    // MARK: - Check-offs
-
-    func isDone(_ suggestion: Suggestion, on date: Date) -> Bool {
-        completed.contains(key(suggestion, date))
-    }
-
-    func toggle(_ suggestion: Suggestion, on date: Date) {
-        let k = key(suggestion, date)
-        if completed.contains(k) { completed.remove(k) } else { completed.insert(k) }
-    }
-
     // MARK: - Backup
 
     /// Replaces everything on this phone with the backup. Apple Health access
@@ -309,9 +261,6 @@ final class CycleStore: ObservableObject {
         seedCycling = backup.seedCycling
         periods = backup.periods.sorted { $0.start < $1.start }
         rituals = backup.rituals
-        hiddenSuggestions = Set(backup.hiddenSuggestions)
-        swaps = [:]
-        completed = []
         dismissedPrompt = ""
         hasOnboarded = true
     }
@@ -319,14 +268,11 @@ final class CycleStore: ObservableObject {
     // MARK: - Reset
 
     func reset() {
-        completed = []
         periods = []
         cycleLength = 28
         periodLength = 5
         useHistory = true
         seedCycling = true
-        swaps = [:]
-        hiddenSuggestions = []
         rituals = []
         healthConnected = false
         lastHealthSync = nil
@@ -335,8 +281,6 @@ final class CycleStore: ObservableObject {
     }
 
     // MARK: - Helpers
-
-    private func key(_ s: Suggestion, _ date: Date) -> String { "\(Self.dayKey(date))|\(s.id)" }
 
     private static let formatter: DateFormatter = {
         let f = DateFormatter()

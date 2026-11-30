@@ -64,89 +64,80 @@ final class CycleCalendarTests: XCTestCase {
         XCTAssertEqual(c.daysUntilNextPeriod(from: date(2026, 11, 1)), 28)
     }
 
-    func testEveryPhaseHasContentForEveryCategory() {
-        for phase in Phase.allCases {
-            let content = phase.content
-            XCTAssertFalse(content.foods.isEmpty)
-            XCTAssertFalse(content.herbs.isEmpty)
-            XCTAssertFalse(content.movement.isEmpty)
-            XCTAssertFalse(content.practices.isEmpty)
-            XCTAssertFalse(content.encouragements.isEmpty)
-            let ids = (content.foods + content.herbs + content.movement + content.practices).map(\.id)
-            XCTAssertEqual(Set(ids).count, ids.count, "duplicate suggestion ids in \(phase)")
-            if let late = content.late {
-                XCTAssertFalse(late.foods.isEmpty || late.herbs.isEmpty || late.movement.isEmpty
-                               || late.practices.isEmpty || late.encouragements.isEmpty)
-                let lateIds = late.all.map(\.id)
-                XCTAssertEqual(Set(lateIds).count, lateIds.count, "duplicate late ids in \(phase)")
+    // MARK: moments
+
+    func testMomentsForATypicalCycle() {
+        let c = make() // 28-day cycle, 5-day period, ovulation day 14
+        let expected: [(ClosedRange<Int>, Moment)] = [
+            (1...1, .firstDay), (2...4, .menstrual), (5...5, .endOfBleed),
+            (6...6, .intoFollicular), (7...9, .earlyFollicular), (10...12, .lateFollicular),
+            (13...13, .intoOvulation), (14...15, .ovulation),
+            (16...16, .intoLuteal), (17...19, .earlyLuteal), (20...23, .midLuteal),
+            (24...27, .lateLuteal), (28...28, .beforeBleeding),
+        ]
+        for (days, moment) in expected {
+            for day in days { XCTAssertEqual(c.moment(forDay: day), moment, "day \(day)") }
+        }
+    }
+
+    func testEveryDayOfEveryCycleShapeHasAMoment() {
+        for cycle in 21...45 {
+            for period in 1...10 {
+                let c = make(cycle: cycle, period: period)
+                for day in 1...cycle {
+                    XCTAssertEqual(c.moment(forDay: day).phase, c.phase(forDay: day),
+                                   "cycle \(cycle) period \(period) day \(day)")
+                }
+                XCTAssertEqual(c.moment(forDay: 1), .firstDay)
+                XCTAssertEqual(c.moment(forDay: cycle), .beforeBleeding)
             }
         }
-        XCTAssertNotNil(Phase.luteal.content.late)
     }
 
-    // MARK: late luteal
-
-    func testLateLutealIsTheLastFiveDays() {
-        let c = make() // 28 days
-        XCTAssertFalse(c.isLateLuteal(day: 16))
-        XCTAssertFalse(c.isLateLuteal(day: 23))
-        XCTAssertTrue((24...28).allSatisfy(c.isLateLuteal(day:)))
-        XCTAssertFalse(c.isLateLuteal(day: 3)) // menstrual
+    func testRunningLateStaysBeforeBleeding() {
+        let c = CycleCalendar(lastPeriodStart: date(2026, 11, 1), cycleLength: 28, periodLength: 5,
+                              calendar: cal, lateGrace: 10)
+        XCTAssertEqual(c.moment(on: date(2026, 12, 1)), .beforeBleeding) // day 31
     }
 
-    func testLateLutealUsesGentlerLists() {
+    func testEveryMomentHasCompleteContent() {
+        for moment in Moment.allCases {
+            let c = moment.content
+            XCTAssertFalse(c.body.isEmpty)
+            XCTAssertFalse(c.nourish.isEmpty || c.steep.isEmpty || c.move.isEmpty || c.tend.isEmpty, "\(moment)")
+            XCTAssertFalse(c.words.isEmpty)
+            XCTAssertEqual(c.art.palette.count, 4)
+            XCTAssertTrue((0...1).contains(c.readings.energy) && (0...1).contains(c.readings.attention))
+            for item in c.nourish + c.steep + c.move + c.tend {
+                XCTAssertFalse(item.action.isEmpty || item.why.isEmpty, "\(moment): \(item.name)")
+            }
+        }
+    }
+
+    func testTheSameCycleDayAlwaysGetsTheSamePage() {
         let c = make()
-        let late = Phase.luteal.content.late!
-        let day25 = DailyPlan.make(for: date(2026, 11, 25), calendar: c)
-        XCTAssertTrue(day25.isLateLuteal)
-        XCTAssertTrue(day25.subtitle.hasPrefix("late luteal"))
-        XCTAssertTrue(late.foods.contains(day25.actions[0]))
-        XCTAssertTrue(late.encouragements.contains(day25.encouragement))
-
-        let day18 = DailyPlan.make(for: date(2026, 11, 18), calendar: c)
-        XCTAssertFalse(day18.isLateLuteal)
-        XCTAssertTrue(day18.subtitle.hasPrefix("inner autumn"))
-        XCTAssertTrue(Phase.luteal.content.foods.contains(day18.actions[0]))
+        let a = DayPage.make(for: date(2026, 11, 10), calendar: c)
+        let b = DayPage.make(for: date(2026, 12, 8), calendar: c) // day 10 of the next cycle
+        XCTAssertEqual(a.cycleDay, b.cycleDay)
+        XCTAssertEqual(a.support, b.support)
+        XCTAssertEqual(a.words, b.words)
     }
 
-    // MARK: refresh / hide
-
-    func testSwapGivesADifferentSuggestionInTheSameCategory() {
+    func testPageHasOneOfEachKindAndOptionalSeeds() {
         let c = make()
-        let d = date(2026, 11, 18)
-        let base = DailyPlan.make(for: d, calendar: c)
-        let swapped = DailyPlan.make(for: d, calendar: c, swaps: [.steep: 1])
-        XCTAssertNotEqual(base.actions[1], swapped.actions[1])
-        XCTAssertEqual(swapped.actions[1].kind, .steep)
-        XCTAssertEqual(base.actions[0], swapped.actions[0]) // other categories untouched
-    }
-
-    func testHiddenSuggestionNeverAppears() {
-        let c = make()
-        let chasteberry = Phase.luteal.content.herbs.first { $0.name == "chasteberry" }!
         for offset in 0..<28 {
             let d = cal.date(byAdding: .day, value: offset, to: date(2026, 11, 1))!
-            for swaps in 0..<5 {
-                let plan = DailyPlan.make(for: d, calendar: c, swaps: [.steep: swaps], hidden: [chasteberry.id])
-                XCTAssertFalse(plan.actions.contains(chasteberry))
-            }
+            let page = DayPage.make(for: d, calendar: c)
+            XCTAssertEqual(page.support.map(\.kind), [.nourish, .steep, .move, .tend])
+            XCTAssertNotNil(page.seeds)
+            XCTAssertNil(DayPage.make(for: d, calendar: c, includeSeeds: false).seeds)
         }
     }
 
-    func testCannotSwapSeeds() {
-        let plan = DailyPlan.make(for: date(2026, 11, 18), calendar: make())
-        XCTAssertFalse(plan.canSwap(plan.actions[4]))
-        XCTAssertTrue(plan.canSwap(plan.actions[0]))
-    }
-
-    func testDailyPlanHasOneOfEachKind() {
+    func testMoonFollowsTheCycle() {
         let c = make()
-        for day in 0..<28 {
-            let plan = DailyPlan.make(for: cal.date(byAdding: .day, value: day, to: date(2026, 11, 1))!, calendar: c)
-            XCTAssertEqual(plan.actions.map(\.kind), [.nourish, .steep, .move, .tend, .seeds])
-            let withoutSeeds = DailyPlan.make(for: plan.date, calendar: c, includeSeeds: false)
-            XCTAssertEqual(withoutSeeds.actions.map(\.kind), [.nourish, .steep, .move, .tend])
-        }
+        XCTAssertEqual(DayPage.make(for: date(2026, 11, 1), calendar: c).moonPhase, 0, accuracy: 0.001)
+        XCTAssertEqual(DayPage.make(for: date(2026, 11, 14), calendar: c).moonPhase, 0.46, accuracy: 0.02)
     }
 
     func testSeedCyclingSwitchesAfterOvulation() {
