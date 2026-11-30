@@ -109,3 +109,22 @@ struct PaintingState {
         return channel(16) | channel(8) | channel(0)
     }
 }
+
+extension PaintingState {
+    /// The painting behind the welcome screens: a soft dawn, with the moon
+    /// in whatever phase that step shows.
+    static func onboarding(moonPhase: Double, seed: Int) -> PaintingState {
+        PaintingState(
+            hexes: [0xB9808E, 0xE3A487, 0xF0C4A4, 0xF7E4D3],
+            darkness: 0,
+            motif: .ripples,
+            echo: nil,
+            echoAmount: 0,
+            growth: 0.5,
+            weather: .motes,
+            weatherAmount: 0.4,
+            moonPhase: moonPhase,
+            seed: seed
+        )
+    }
+}

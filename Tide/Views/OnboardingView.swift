@@ -15,9 +15,21 @@ struct OnboardingView: View {
     /// 0 welcome · 1 last period · 2 cycle · 3 period · 4 apple health (if available)
     private var lastStep: Int { store.healthAvailable ? 4 : 3 }
 
+    /// The moon moves through its phases as you go: full to welcome you, then
+    /// around the cycle, one step at a time.
+    private var moonPhase: Double { [0.48, 0.06, 0.24, 0.66, 0.84][min(step, 4)] }
+
     var body: some View {
         ZStack {
-            PaperBackground()
+            GeometryReader { geo in
+                WatercolorPage(state: .onboarding(moonPhase: moonPhase, seed: 300 + step),
+                               skyHeight: geo.size.height * 0.46)
+                    .equatable()
+                    .id(step)
+                    .transition(.opacity)
+            }
+            .ignoresSafeArea()
+            .animation(.easeInOut(duration: 0.8), value: step)
 
             VStack(spacing: 0) {
                 HStack {
@@ -78,7 +90,7 @@ struct OnboardingView: View {
                                 .font(TideFont.label(11))
                                 .tracking(1)
                                 .underline()
-                                .foregroundStyle(Palette.soft)
+                                .foregroundStyle(Palette.ink.opacity(0.7))
                                 .padding(.top, 16)
                         }
                         .buttonStyle(.plain)
@@ -88,27 +100,27 @@ struct OnboardingView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 16)
         }
+        .environment(\.colorScheme, .light)
         .backupImporter(isPresented: $importing)
     }
 
     // MARK: steps
 
     private var welcome: some View {
-        VStack(spacing: 28) {
-            HStack(spacing: 10) {
-                ForEach(Phase.allCases) { PhaseGlyph($0).frame(width: 58, height: 58) }
-            }
-            VStack(spacing: 14) {
-                Text("tidaily")
-                    .font(TideFont.display(68))
-                    .italic()
-                Text("a gentle daily guide to living with your cycle, not against it.")
-                    .font(TideFont.body(19))
-                    .multilineTextAlignment(.center)
-                    .foregroundStyle(Palette.soft)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
+        VStack(spacing: 14) {
+            Text("tidaily")
+                .font(TideFont.display(68))
+                .italic()
+            Text("what to eat, sip, move and do today, for exactly where you are in your cycle.")
+                .font(TideFont.body(19))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Palette.ink.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
         }
+        .padding(.vertical, 8)
+        .background { PaperGlow() }
+        // sit in the water, below the painted moon
+        .padding(.top, 220)
     }
 
     private var lastPeriod: some View {
@@ -118,6 +130,13 @@ struct OnboardingView: View {
                 .datePickerStyle(.graphical)
                 .labelsHidden()
                 .tint(Phase.menstrual.color)
+                .padding(10)
+                .background {
+                    // a patch of bare paper for the calendar
+                    RoundedRectangle(cornerRadius: 28)
+                        .fill(Color(hex: 0xF8F3EA).opacity(0.82))
+                        .blur(radius: 4)
+                }
         }
     }
 
@@ -126,6 +145,8 @@ struct OnboardingView: View {
             question("how long is your cycle, usually?", hint: "first day of one period to the first day of the next. 28 is a fine guess.")
             InkStepper(value: $cycle, range: 21...45, unit: "days")
         }
+        .padding(.vertical, 12)
+        .background { PaperGlow() }
     }
 
     private var periodLength: some View {
@@ -133,24 +154,18 @@ struct OnboardingView: View {
             question("and how many days do you bleed?", hint: "you can change any of this later.")
             InkStepper(value: $period, range: 2...10, unit: "days")
         }
+        .padding(.vertical, 12)
+        .background { PaperGlow() }
     }
 
     private var appleHealth: some View {
         VStack(spacing: 32) {
-            ZStack {
-                WobblyCircle(seed: 90, wobble: 0.07, closed: true)
-                    .fill(Phase.menstrual.color.opacity(0.16))
-                WobblyCircle(seed: 91, wobble: 0.04)
-                    .stroke(Palette.ink, lineWidth: 1.2)
-                    .padding(26)
-                Text("♡")
-                    .font(TideFont.display(40))
-                    .foregroundStyle(Phase.menstrual.color)
-            }
-            .frame(width: 140, height: 140)
             question("already track your cycle somewhere?",
                      hint: "tidaily can read the period days in apple health — from apple's cycle tracking, oura and other apps. it only reads, and nothing leaves your phone.")
         }
+        .padding(.vertical, 12)
+        .background { PaperGlow() }
+        .padding(.top, 160)
     }
 
     private func question(_ text: String, hint: String) -> some View {
@@ -164,7 +179,7 @@ struct OnboardingView: View {
                 .tracking(0.6)
                 .lineSpacing(3)
                 .multilineTextAlignment(.center)
-                .foregroundStyle(Palette.soft)
+                .foregroundStyle(Palette.ink.opacity(0.7))
         }
     }
 
