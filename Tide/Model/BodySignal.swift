@@ -54,17 +54,43 @@ enum BodySignal: String, CaseIterable, Identifiable {
 struct MomentDetail {
     /// One value per `BodySignal`, in `BodySignal.allCases` order.
     let forecast: [Double]
-    /// How much to lean on each, 0–1.
-    let carbs: Double
-    let protein: Double
-    let fat: Double
-    let nutrients: [String]
-    let foods: [String]
+    /// How today's needs compare to your usual.
+    let protein: Shift
+    let carbs: Shift
+    let fats: Shift
+    let calories: Shift
+    /// One line on how to eat today.
+    let fuelNote: String
+    /// The nutrients that matter most today, each with foods that bring it.
+    let nutrients: [Nutrient]
     let easeOff: [String]
     /// 0 = rest … 1 = all out.
     let intensity: Double
     let bestFor: [String]
     let expect: [String]
+
+    enum Shift {
+        case more, usual, less
+        var arrow: String {
+            switch self {
+            case .more: "↑"
+            case .usual: "→"
+            case .less: "↓"
+            }
+        }
+        var word: String {
+            switch self {
+            case .more: "more"
+            case .usual: "usual"
+            case .less: "less"
+            }
+        }
+    }
+
+    struct Nutrient: Hashable {
+        let name: String
+        let foods: [String]
+    }
 
     func value(_ signal: BodySignal) -> Double {
         guard let i = BodySignal.allCases.firstIndex(of: signal), i < forecast.count else { return 0.5 }

@@ -2,16 +2,28 @@ import Foundation
 
 // At-a-glance detail for each moment. Forecast order:
 // strength, recovery, metabolism, body temp, sleep, digestion, mood, focus, libido
+//
+// Fuel shifts are relative to your usual eating, following how needs move
+// through the cycle: carbs fuel training well in the follicular phase; protein
+// matters more once progesterone rises; resting metabolism runs ~5–10% higher
+// (about 100–200 kcal) in the days before your period.
 
 enum MomentDetails {
+    private typealias N = MomentDetail.Nutrient
+
     static func detail(for moment: Moment) -> MomentDetail {
         switch moment {
         case .firstDay:
             MomentDetail(
                 forecast: [0.45, 0.6, 0.3, 0.2, 0.5, 0.4, 0.35, 0.35, 0.25],
-                carbs: 0.5, protein: 0.6, fat: 0.6,
-                nutrients: ["iron", "magnesium", "vitamin c", "omega-3"],
-                foods: ["bone broth", "chicken soup", "fresh ginger", "red dates", "dark chocolate", "lentils"],
+                protein: .usual, carbs: .usual, fats: .more, calories: .usual,
+                fuelNote: "warm, cooked and easy to digest. good fats and minerals over anything raw or iced.",
+                nutrients: [
+                    N(name: "iron", foods: ["red meat", "lentils", "spinach"]),
+                    N(name: "magnesium", foods: ["dark chocolate", "pumpkin seeds", "leafy greens"]),
+                    N(name: "omega-3", foods: ["salmon", "sardines", "walnuts"]),
+                    N(name: "warmth", foods: ["bone broth", "chicken & ginger soup", "red date tea"])
+                ],
                 easeOff: ["iced drinks", "a packed calendar", "alcohol"],
                 intensity: 0.15,
                 bestFor: ["rest", "walking", "gentle yoga", "deep squats"],
@@ -20,9 +32,13 @@ enum MomentDetails {
         case .menstrual:
             MomentDetail(
                 forecast: [0.6, 0.7, 0.3, 0.2, 0.6, 0.55, 0.45, 0.45, 0.3],
-                carbs: 0.55, protein: 0.65, fat: 0.55,
-                nutrients: ["iron", "vitamin c", "zinc", "b12"],
-                foods: ["lentils", "spinach with lemon", "sardines", "black beans", "eggs", "congee", "black sesame"],
+                protein: .more, carbs: .usual, fats: .usual, calories: .usual,
+                fuelNote: "iron at every meal, with vitamin c alongside to absorb it.",
+                nutrients: [
+                    N(name: "iron + vitamin c", foods: ["lentils with lemon", "sardines", "spinach", "citrus"]),
+                    N(name: "zinc", foods: ["pumpkin seeds", "beef", "chickpeas"]),
+                    N(name: "b12", foods: ["eggs", "fish", "yogurt"])
+                ],
                 easeOff: ["iced drinks", "skipping meals"],
                 intensity: 0.45,
                 bestFor: ["strength, if you feel good", "walking", "yoga"],
@@ -31,9 +47,13 @@ enum MomentDetails {
         case .endOfBleed:
             MomentDetail(
                 forecast: [0.7, 0.8, 0.35, 0.2, 0.75, 0.7, 0.6, 0.6, 0.4],
-                carbs: 0.6, protein: 0.6, fat: 0.5,
-                nutrients: ["iron", "folate", "zinc", "protein"],
-                foods: ["beets", "eggs", "pumpkin seeds", "dark greens", "nettle tea"],
+                protein: .usual, carbs: .usual, fats: .usual, calories: .usual,
+                fuelNote: "rebuild iron, folate and zinc as the new follicle develops.",
+                nutrients: [
+                    N(name: "iron", foods: ["beets", "dark greens", "beef"]),
+                    N(name: "folate", foods: ["lentils", "beets", "asparagus"]),
+                    N(name: "zinc", foods: ["pumpkin seeds", "oysters", "chickpeas"])
+                ],
                 easeOff: ["jumping straight back into a full schedule"],
                 intensity: 0.55,
                 bestFor: ["brisk walks", "strength", "cycling"],
@@ -42,9 +62,13 @@ enum MomentDetails {
         case .intoFollicular:
             MomentDetail(
                 forecast: [0.75, 0.8, 0.35, 0.25, 0.8, 0.75, 0.7, 0.7, 0.5],
-                carbs: 0.65, protein: 0.55, fat: 0.45,
-                nutrients: ["fiber", "vitamin c", "b vitamins"],
-                foods: ["big salads", "citrus", "sprouts", "eggs", "whole grains"],
+                protein: .usual, carbs: .usual, fats: .less, calories: .usual,
+                fuelNote: "lighter and fresher. appetite eases as estrogen rises.",
+                nutrients: [
+                    N(name: "fiber", foods: ["big salads", "sprouts", "whole grains"]),
+                    N(name: "vitamin c", foods: ["citrus", "berries", "peppers"]),
+                    N(name: "b vitamins", foods: ["eggs", "oats", "leafy greens"])
+                ],
                 easeOff: ["overbooking yourself"],
                 intensity: 0.6,
                 bestFor: ["dance", "a new class", "strength", "cardio"],
@@ -53,9 +77,13 @@ enum MomentDetails {
         case .earlyFollicular:
             MomentDetail(
                 forecast: [0.85, 0.85, 0.4, 0.25, 0.85, 0.8, 0.8, 0.8, 0.6],
-                carbs: 0.7, protein: 0.6, fat: 0.45,
-                nutrients: ["fiber", "probiotics", "zinc", "b vitamins"],
-                foods: ["kimchi", "yogurt", "ground flax", "eggs", "oats", "berries"],
+                protein: .usual, carbs: .more, fats: .usual, calories: .usual,
+                fuelNote: "carbs fuel training well right now. eat them around your workouts.",
+                nutrients: [
+                    N(name: "probiotics", foods: ["kimchi", "sauerkraut", "yogurt"]),
+                    N(name: "fiber", foods: ["ground flax", "oats", "berries"]),
+                    N(name: "protein", foods: ["eggs", "fish", "beans"])
+                ],
                 easeOff: ["cutting carbs before training"],
                 intensity: 0.8,
                 bestFor: ["heavy lifting", "intervals", "new skills", "running"],
@@ -64,9 +92,13 @@ enum MomentDetails {
         case .lateFollicular:
             MomentDetail(
                 forecast: [0.95, 0.9, 0.45, 0.3, 0.85, 0.8, 0.9, 0.9, 0.8],
-                carbs: 0.7, protein: 0.65, fat: 0.45,
-                nutrients: ["fiber", "antioxidants", "cruciferous compounds"],
-                foods: ["broccoli", "cauliflower", "arugula", "beets", "quinoa", "olive oil"],
+                protein: .usual, carbs: .more, fats: .usual, calories: .usual,
+                fuelNote: "fuel the hard sessions: carbs and protein before, protein after.",
+                nutrients: [
+                    N(name: "cruciferous veg", foods: ["broccoli", "cauliflower", "brussels sprouts"]),
+                    N(name: "complex carbs", foods: ["quinoa", "oats", "rice"]),
+                    N(name: "bitter greens", foods: ["arugula", "dandelion greens", "radicchio"])
+                ],
                 easeOff: ["training on an empty stomach"],
                 intensity: 0.95,
                 bestFor: ["personal bests", "intervals", "heavy lifts", "team sports"],
@@ -75,9 +107,12 @@ enum MomentDetails {
         case .intoOvulation:
             MomentDetail(
                 forecast: [0.95, 0.85, 0.5, 0.35, 0.8, 0.75, 0.9, 0.85, 0.95],
-                carbs: 0.65, protein: 0.6, fat: 0.5,
-                nutrients: ["antioxidants", "fiber", "water"],
-                foods: ["berries", "leafy greens", "citrus", "seeds"],
+                protein: .usual, carbs: .more, fats: .usual, calories: .usual,
+                fuelNote: "keep fueling training, and drink more than you think you need.",
+                nutrients: [
+                    N(name: "antioxidants", foods: ["berries", "citrus", "leafy greens"]),
+                    N(name: "fluids", foods: ["water", "coconut water", "hibiscus tea"])
+                ],
                 easeOff: ["getting dehydrated"],
                 intensity: 0.9,
                 bestFor: ["group classes", "high intensity", "sport"],
@@ -86,9 +121,13 @@ enum MomentDetails {
         case .ovulation:
             MomentDetail(
                 forecast: [1.0, 0.8, 0.55, 0.5, 0.75, 0.7, 0.95, 0.8, 1.0],
-                carbs: 0.6, protein: 0.65, fat: 0.55,
-                nutrients: ["omega-3", "fiber", "antioxidants"],
-                foods: ["salmon", "sardines", "quinoa", "raw vegetables", "berries", "turmeric"],
+                protein: .usual, carbs: .more, fats: .usual, calories: .usual,
+                fuelNote: "fuel your peak, and add omega-3s and fiber for the estrogen high.",
+                nutrients: [
+                    N(name: "omega-3", foods: ["salmon", "sardines", "chia"]),
+                    N(name: "fiber", foods: ["quinoa", "raw vegetables", "beans"]),
+                    N(name: "anti-inflammatory", foods: ["turmeric", "ginger", "berries"])
+                ],
                 easeOff: ["skipping your warm-up"],
                 intensity: 1.0,
                 bestFor: ["sprints", "power lifts", "dance", "sport"],
@@ -97,9 +136,12 @@ enum MomentDetails {
         case .intoLuteal:
             MomentDetail(
                 forecast: [0.8, 0.65, 0.65, 0.75, 0.7, 0.6, 0.75, 0.75, 0.7],
-                carbs: 0.6, protein: 0.7, fat: 0.55,
-                nutrients: ["complex carbs", "b6", "magnesium"],
-                foods: ["sweet potato", "squash", "brown rice", "chickpeas"],
+                protein: .more, carbs: .usual, fats: .usual, calories: .usual,
+                fuelNote: "start leaning on protein and slow carbs as progesterone rises.",
+                nutrients: [
+                    N(name: "complex carbs", foods: ["sweet potato", "squash", "brown rice"]),
+                    N(name: "b6", foods: ["chickpeas", "bananas", "turkey"])
+                ],
                 easeOff: ["max-intensity sessions"],
                 intensity: 0.65,
                 bestFor: ["moderate strength", "steady cardio"],
@@ -108,9 +150,13 @@ enum MomentDetails {
         case .earlyLuteal:
             MomentDetail(
                 forecast: [0.7, 0.55, 0.7, 0.85, 0.6, 0.5, 0.7, 0.75, 0.55],
-                carbs: 0.6, protein: 0.85, fat: 0.55,
-                nutrients: ["protein", "b6", "magnesium", "fiber"],
-                foods: ["eggs", "greek yogurt", "fish", "tempeh", "squash", "chickpeas"],
+                protein: .more, carbs: .usual, fats: .usual, calories: .usual,
+                fuelNote: "protein at every meal, and 20–25 g within half an hour of training.",
+                nutrients: [
+                    N(name: "protein", foods: ["eggs", "greek yogurt", "fish", "tempeh"]),
+                    N(name: "b6", foods: ["chickpeas", "turkey", "bananas"]),
+                    N(name: "fiber", foods: ["squash", "oats", "lentils"])
+                ],
                 easeOff: ["training in the heat", "skipping protein after workouts"],
                 intensity: 0.6,
                 bestFor: ["moderate strength", "pilates", "steady endurance"],
@@ -119,9 +165,13 @@ enum MomentDetails {
         case .midLuteal:
             MomentDetail(
                 forecast: [0.6, 0.45, 0.8, 0.9, 0.55, 0.45, 0.55, 0.65, 0.45],
-                carbs: 0.65, protein: 0.8, fat: 0.6,
-                nutrients: ["magnesium", "omega-3", "sodium", "b6"],
-                foods: ["pumpkin seeds", "cacao", "salmon", "walnuts", "leafy greens", "salty broth"],
+                protein: .more, carbs: .more, fats: .usual, calories: .more,
+                fuelNote: "you burn about 100–200 more calories a day now. eat more, mostly protein and slow carbs.",
+                nutrients: [
+                    N(name: "magnesium", foods: ["pumpkin seeds", "cacao", "leafy greens"]),
+                    N(name: "omega-3", foods: ["salmon", "walnuts", "sardines"]),
+                    N(name: "sodium", foods: ["salty broth before hot workouts"])
+                ],
                 easeOff: ["long hot workouts without salt", "late nights"],
                 intensity: 0.45,
                 bestFor: ["yoga", "pilates", "long walks", "easy cardio"],
@@ -130,9 +180,13 @@ enum MomentDetails {
         case .lateLuteal:
             MomentDetail(
                 forecast: [0.45, 0.35, 0.9, 0.85, 0.4, 0.35, 0.35, 0.45, 0.35],
-                carbs: 0.7, protein: 0.75, fat: 0.6,
-                nutrients: ["calcium", "magnesium", "omega-3", "nitrates"],
-                foods: ["yogurt", "kefir", "beets", "spinach", "pomegranate", "dark chocolate", "almonds"],
+                protein: .more, carbs: .more, fats: .usual, calories: .more,
+                fuelNote: "eat regularly to keep blood sugar steady. answer cravings with slow carbs and protein.",
+                nutrients: [
+                    N(name: "calcium", foods: ["yogurt", "kefir", "sesame"]),
+                    N(name: "magnesium", foods: ["dark chocolate", "almonds", "spinach"]),
+                    N(name: "nitrates", foods: ["beets", "spinach", "pomegranate"])
+                ],
                 easeOff: ["caffeine", "alcohol", "salty snacks", "hard training"],
                 intensity: 0.3,
                 bestFor: ["stretching", "swimming", "walking", "rest"],
@@ -141,9 +195,13 @@ enum MomentDetails {
         case .beforeBleeding:
             MomentDetail(
                 forecast: [0.4, 0.4, 0.85, 0.6, 0.45, 0.4, 0.3, 0.4, 0.3],
-                carbs: 0.65, protein: 0.7, fat: 0.6,
-                nutrients: ["magnesium", "omega-3", "warm foods"],
-                foods: ["soup", "fresh ginger", "chamomile", "dark chocolate"],
+                protein: .usual, carbs: .usual, fats: .usual, calories: .more,
+                fuelNote: "warm, simple food, and something ready for tomorrow.",
+                nutrients: [
+                    N(name: "magnesium", foods: ["dark chocolate", "pumpkin seeds"]),
+                    N(name: "omega-3", foods: ["sardines", "walnuts"]),
+                    N(name: "warmth", foods: ["soup", "fresh ginger", "chamomile"])
+                ],
                 easeOff: ["caffeine", "big plans for tomorrow"],
                 intensity: 0.2,
                 bestFor: ["deep squats", "gentle stretching", "rest"],

@@ -381,74 +381,48 @@ struct HormoneSheet: View {
 
 // MARK: - Plate
 
-/// A plate split by how much to lean on carbs, protein and fat today.
-struct PlateGraphic: View {
-    let carbs: Double
-    let protein: Double
-    let fat: Double
-
-    static let carbColor = Color(hex: 0xE2AE52)
-    static let proteinColor = Color(hex: 0xC2654C)
-    static let fatColor = Color(hex: 0x8FA37A)
-
-    var body: some View {
-        Canvas { context, size in
-            let d = Double(min(size.width, size.height)) - 4
-            let c = CGPoint(x: Double(size.width) / 2, y: Double(size.height) / 2)
-            let r = d / 2
-            let total = max(carbs + protein + fat, 0.01)
-            let parts: [(Double, Color)] = [(carbs, Self.carbColor), (protein, Self.proteinColor), (fat, Self.fatColor)]
-
-            var start = -90.0
-            for (value, color) in parts {
-                let sweep = value / total * 360
-                var wedge = Path()
-                wedge.move(to: c)
-                wedge.addArc(center: c, radius: r * 0.86, startAngle: .degrees(start + 2), endAngle: .degrees(start + sweep - 2), clockwise: false)
-                wedge.closeSubpath()
-                context.fill(wedge, with: .color(color.opacity(0.55)))
-                start += sweep
-            }
-            // the plate rim
-            let rect = CGRect(x: Double(c.x) - r, y: Double(c.y) - r, width: d, height: d)
-            context.stroke(WobblyCircle(seed: 21, wobble: 0.025).path(in: rect), with: .color(Palette.ink.opacity(0.55)), lineWidth: 1)
-            context.stroke(WobblyCircle(seed: 22, wobble: 0.03).path(in: rect.insetBy(dx: r * 0.1, dy: r * 0.1)),
-                           with: .color(Palette.ink.opacity(0.18)), lineWidth: 0.8)
-        }
-    }
-}
-
+/// How today's needs compare to your usual, and the nutrients that matter most,
+/// each with the foods that bring it.
 struct PlateCard: View {
     let detail: MomentDetail
 
-    private func emphasis(_ v: Double) -> String {
-        v >= 0.75 ? "lean in" : v >= 0.55 ? "steady" : "lighter"
-    }
+    private static let colors: [String: Color] = [
+        "protein": Color(hex: 0xC2654C),
+        "carbs": Color(hex: 0xE2AE52),
+        "fats": Color(hex: 0x8FA37A),
+        "calories": Color(hex: 0x9A6B88),
+    ]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
-            HStack(alignment: .center, spacing: 20) {
-                PlateGraphic(carbs: detail.carbs, protein: detail.protein, fat: detail.fat)
-                    .frame(width: 120, height: 120)
-                VStack(alignment: .leading, spacing: 10) {
-                    legend("protein", PlateGraphic.proteinColor, detail.protein)
-                    legend("carbs", PlateGraphic.carbColor, detail.carbs)
-                    legend("fats", PlateGraphic.fatColor, detail.fat)
+        VStack(alignment: .leading, spacing: 22) {
+            VStack(alignment: .leading, spacing: 12) {
+                Eyebrow("compared to your usual")
+                HStack(spacing: 10) {
+                    shift("protein", detail.protein)
+                    shift("carbs", detail.carbs)
+                    shift("fats", detail.fats)
+                    shift("calories", detail.calories)
+                }
+                Text(detail.fuelNote)
+                    .font(TideFont.body(15))
+                    .italic()
+                    .foregroundStyle(Palette.soft)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            VStack(alignment: .leading, spacing: 14) {
+                Eyebrow("key nutrients")
+                ForEach(detail.nutrients, id: \.self) { nutrient in
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Chip(text: nutrient.name, color: Color(hex: 0xC2654C))
+                        Text(nutrient.foods.joined(separator: " · "))
+                            .font(TideFont.body(15))
+                            .foregroundStyle(Palette.ink)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
             }
 
-            VStack(alignment: .leading, spacing: 8) {
-                Eyebrow("key nutrients")
-                ChipCloud(items: detail.nutrients, color: PlateGraphic.proteinColor)
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                Eyebrow("reach for")
-                Text(detail.foods.joined(separator: "  ·  "))
-                    .font(TideFont.body(16))
-                    .lineSpacing(4)
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
             if !detail.easeOff.isEmpty {
                 VStack(alignment: .leading, spacing: 8) {
                     Eyebrow("ease off")
@@ -458,14 +432,26 @@ struct PlateCard: View {
         }
     }
 
-    private func legend(_ name: String, _ color: Color, _ v: Double) -> some View {
-        HStack(spacing: 10) {
-            WobblyCircle(seed: UInt64(name.count), wobble: 0.1, closed: true)
-                .fill(color.opacity(0.7))
-                .frame(width: 12, height: 12)
-            Text(name).font(TideFont.body(16))
-            Text(emphasis(v)).font(TideFont.label(10)).foregroundStyle(Palette.soft)
+    /// A painted dot that swells for "more" and shrinks for "less".
+    private func shift(_ name: String, _ shift: MomentDetail.Shift) -> some View {
+        let color = Self.colors[name] ?? Palette.ink
+        let size: CGFloat = shift == .more ? 44 : shift == .usual ? 34 : 26
+        return VStack(spacing: 6) {
+            ZStack {
+                WobblyCircle(seed: UInt64(name.count * 5), wobble: 0.1, closed: true)
+                    .fill(color.opacity(shift == .usual ? 0.3 : shift == .more ? 0.6 : 0.18))
+                    .frame(width: size, height: size)
+                Text(shift.arrow)
+                    .font(TideFont.body(17))
+                    .foregroundStyle(Palette.ink)
+            }
+            .frame(height: 46)
+            Text(name)
+                .font(TideFont.body(14))
+                .foregroundStyle(Palette.ink)
+            Eyebrow(shift.word)
         }
+        .frame(maxWidth: .infinity)
     }
 }
 

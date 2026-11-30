@@ -18,7 +18,9 @@ final class DetailTests: XCTestCase {
             let d = moment.detail
             XCTAssertEqual(d.forecast.count, BodySignal.allCases.count, "\(moment)")
             XCTAssertTrue(d.forecast.allSatisfy { (0...1).contains($0) })
-            XCTAssertFalse(d.nutrients.isEmpty || d.foods.isEmpty || d.bestFor.isEmpty || d.expect.isEmpty, "\(moment)")
+            XCTAssertFalse(d.nutrients.isEmpty || d.bestFor.isEmpty || d.expect.isEmpty, "\(moment)")
+            XCTAssertTrue(d.nutrients.allSatisfy { !$0.foods.isEmpty }, "\(moment)")
+            XCTAssertFalse(d.fuelNote.isEmpty)
             XCTAssertTrue((0...1).contains(d.intensity))
         }
     }
@@ -41,6 +43,13 @@ final class DetailTests: XCTestCase {
         XCTAssertGreaterThan(value(.strength, 13), value(.strength, 26))
         XCTAssertGreaterThan(value(.metabolism, 25), value(.metabolism, 8))
         XCTAssertGreaterThan(value(.temperature, 22), value(.temperature, 8))
+    }
+
+    func testFuelShiftsFollowTheCycle() {
+        XCTAssertEqual(Moment.lateFollicular.detail.carbs, .more)
+        XCTAssertEqual(Moment.earlyLuteal.detail.protein, .more)
+        XCTAssertEqual(Moment.lateLuteal.detail.calories, .more)
+        XCTAssertEqual(Moment.earlyFollicular.detail.calories, .usual)
     }
 
     func testHormoneModelShapes() {
