@@ -35,7 +35,7 @@ struct TodayView: View {
         }
     }
 
-    private let artHeight: CGFloat = 520
+    private let artHeight: CGFloat = 470
 
     var body: some View {
         let page = store.page(for: today)
@@ -54,20 +54,25 @@ struct TodayView: View {
                         )
 
                     VStack(spacing: 0) {
+                        // what to do today: the heart of the page
+                        support(page)
                         prompt
-                        intro(page)
                         rituals(page)
+                        words(page, accent: accent)
+
+                        // why today looks like this: the supporting detail
+                        whyHeader(page)
+                        intro(page)
                         readings(page, accent: accent)
                         forecast(page)
                         hormones(page)
-                        support(page)
                         plate(page)
                         movement(page)
                         expect(page)
-                        words(page, accent: accent)
                         footer
                     }
-                    .padding(.horizontal, 26)
+                    .padding(.horizontal, 22)
+                    .padding(.top, -96)   // recommendations tuck up into the painting
                     .padding(.bottom, 64)
                 }
             }
@@ -260,11 +265,10 @@ struct TodayView: View {
     }
 
     private func support(_ page: DayPage) -> some View {
-        VStack(spacing: 22) {
-            Eyebrow("for this moment")
-            LazyVGrid(columns: [GridItem(.flexible(), spacing: 18, alignment: .top),
-                                GridItem(.flexible(), spacing: 18, alignment: .top)],
-                      alignment: .leading, spacing: 30) {
+        VStack(spacing: 16) {
+            LazyVGrid(columns: [GridItem(.flexible(), spacing: 12, alignment: .top),
+                                GridItem(.flexible(), spacing: 12, alignment: .top)],
+                      alignment: .leading, spacing: 12) {
                 ForEach(page.support) { item in
                     SupportTile(suggestion: item) { sheet = .support(item) }
                 }
@@ -289,10 +293,29 @@ struct TodayView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(PressStyle())
-                .padding(.top, 6)
+                .padding(.horizontal, 6)
+                .padding(.top, 4)
             }
         }
-        .padding(.bottom, 44)
+        .padding(.bottom, 36)
+    }
+
+    /// Divides the quick reference from the detail beneath it.
+    private func whyHeader(_ page: DayPage) -> some View {
+        VStack(spacing: 10) {
+            WobblyLine(seed: 61, amplitude: 1.2)
+                .stroke(Palette.faint, lineWidth: 1)
+                .frame(width: 120, height: 5)
+            Eyebrow("why today looks like this")
+            Text("the hormones, body signals and food behind today's picks")
+                .font(TideFont.body(14))
+                .italic()
+                .foregroundStyle(Palette.soft)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 8)
+        .padding(.bottom, 30)
     }
 
     private func words(_ page: DayPage, accent: Color) -> some View {

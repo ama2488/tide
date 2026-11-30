@@ -81,34 +81,56 @@ struct KindGlyph: Shape {
     }
 }
 
-/// One curated recommendation. Tap to read the reasoning.
+/// One curated recommendation, as a painted card. Tap to read the reasoning.
 struct SupportTile: View {
     let suggestion: Suggestion
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 6) {
-                KindIcon(kind: suggestion.kind)
-                    .padding(.bottom, 4)
+            VStack(alignment: .leading, spacing: 8) {
+                HStack(alignment: .top) {
+                    KindIcon(kind: suggestion.kind, size: 44)
+                    Spacer()
+                    Text("why")
+                        .font(TideFont.label(10))
+                        .tracking(1)
+                        .foregroundStyle(Palette.soft)
+                        .padding(.top, 4)
+                }
+                .padding(.bottom, 2)
                 Eyebrow(suggestion.kind.label)
                 Text(suggestion.name)
-                    .font(TideFont.body(17))
+                    .font(TideFont.body(18))
                     .foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 Text(suggestion.action)
                     .font(TideFont.body(13.5))
+                    .italic()
                     .foregroundStyle(Palette.soft)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
-                Text("why →")
-                    .font(TideFont.label(10))
-                    .tracking(1)
-                    .foregroundStyle(suggestion.kind.color)
-                    .padding(.top, 2)
+                Spacer(minLength: 0)
             }
-            .frame(maxWidth: .infinity, alignment: .topLeading)
+            .padding(16)
+            .frame(maxWidth: .infinity, minHeight: 190, alignment: .topLeading)
+            .background {
+                let card = WobblyCapsule(seed: UInt64(suggestion.kind.rawValue.count * 13), amount: 1.2, cornerRadius: 24)
+                ZStack(alignment: .bottomTrailing) {
+                    Palette.paper
+                    // a soft wash of the kind's color pooling in one corner
+                    WobblyCircle(seed: UInt64(suggestion.name.count), wobble: 0.14, closed: true)
+                        .fill(RadialGradient(colors: [suggestion.kind.color.opacity(0.3), suggestion.kind.color.opacity(0)],
+                                             center: .center, startRadius: 0, endRadius: 120))
+                        .frame(width: 220, height: 200)
+                        .offset(x: 60, y: 60)
+                        .blur(radius: 6)
+                }
+                .clipShape(card)
+                .overlay(card.stroke(Palette.ink.opacity(0.18), lineWidth: 1))
+                .shadow(color: Color.black.opacity(0.06), radius: 12, y: 6)
+            }
             .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
