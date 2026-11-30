@@ -219,29 +219,48 @@ struct TodayView: View {
                     .italic()
                     .foregroundStyle(Palette.ink)
             }
-            SupportMosaic(items: mosaic(page),
-                          onPick: { sheet = .support($0) },
-                          onEaseOff: { sheet = .depth })
+            VStack(spacing: 16) {
+                ForEach(swatches(page), id: \.title) { s in
+                    CategorySwatch(title: s.title, kind: s.pick.kind, pick: s.pick, note: s.note,
+                                   chips: s.chips, extras: s.extras) { sheet = .support($0) }
+                }
+                if !page.detail.easeOff.isEmpty {
+                    EaseOffSwatch(items: page.detail.easeOff) { sheet = .depth }
+                }
+            }
         }
         .padding(.bottom, 40)
     }
 
-    /// One pick per kind, chosen for this exact day. If you have your own
-    /// ritual of a kind today, it takes that kind's place. Then seeds, then
-    /// what to ease off.
-    private func mosaic(_ page: DayPage) -> [MosaicItem] {
-        var items: [MosaicItem] = []
-        for pick in page.support {
-            let mine = page.rituals.filter { $0.kind == pick.kind }
-            if mine.isEmpty {
-                items.append(.pick(pick))
-            } else {
-                items += mine.map { MosaicItem.pick($0.suggestion) }
-            }
+    private struct Swatch {
+        let title: String
+        let pick: Suggestion
+        var note: String? = nil
+        var chips: [String] = []
+        var extras: [Suggestion] = []
+    }
+
+    /// The day's one-stop answer: eat, sip, move, do. Each holds tide's pick
+    /// for this exact day, a little supporting detail, and your own rituals.
+    private func swatches(_ page: DayPage) -> [Swatch] {
+        guard page.support.count == 4 else { return [] }
+        let mine: (SuggestionKind) -> [Suggestion] = { kind in
+            page.rituals.filter { $0.kind == kind }.map(\.suggestion)
         }
-        if let seeds = page.seeds { items.append(.pick(seeds)) }
-        if !page.detail.easeOff.isEmpty { items.append(.easeOff(page.detail.easeOff)) }
-        return items
+        let detail = page.detail
+        return [
+            Swatch(title: "eat", pick: page.support[0],
+                   chips: detail.nutrients.map(\.name),
+                   extras: (page.seeds.map { [$0] } ?? []) + mine(.nourish)),
+            Swatch(title: "sip", pick: page.support[1], extras: mine(.steep)),
+            Swatch(title: "move", pick: page.support[2],
+                   note: MomentDetail.intensityWord(detail.intensity),
+                   chips: detail.bestFor,
+                   extras: mine(.move)),
+            Swatch(title: "do", pick: page.support[3],
+                   note: page.content.focus,
+                   extras: mine(.tend)),
+        ]
     }
 
     /// A little mermaid swimming over a painted wave: tap her to dive deeper.

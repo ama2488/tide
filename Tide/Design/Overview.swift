@@ -187,15 +187,118 @@ enum MosaicItem: Identifiable {
     }
 }
 
-/// A slim, full-width swatch listing what to ease off today.
+/// The small label for a line riding along in a swatch: seeds, or your own ritual.
+func extraLabel(_ extra: Suggestion) -> String {
+    if extra.kind == .seeds {
+        return extra.action.hasPrefix("time to switch") || extra.action.hasPrefix("new cycle") ? "seeds · switch today" : "seeds"
+    }
+    return extra.details.isEmpty ? "yours" : "yours · \(extra.details.count) \(extra.kind.itemNoun(extra.details.count))"
+}
+
+/// One answer to "what do I do today?": a full-width watercolor swatch with
+/// tide's pick for the day, a little supporting detail, and your own rituals.
+struct CategorySwatch: View {
+    let title: String
+    let kind: SuggestionKind
+    let pick: Suggestion
+    var note: String? = nil
+    var chips: [String] = []
+    var extras: [Suggestion] = []
+    let onSelect: (Suggestion) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .center, spacing: 10) {
+                KindGlyph(kind: kind)
+                    .stroke(Palette.ink.opacity(0.75), style: StrokeStyle(lineWidth: 1.2, lineCap: .round, lineJoin: .round))
+                    .frame(width: 24, height: 24)
+                Text(title)
+                    .font(TideFont.display(28))
+                    .italic()
+                    .foregroundStyle(Palette.ink)
+                Spacer()
+                if let note { Eyebrow(note) }
+            }
+
+            Button { onSelect(pick) } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(pick.name)
+                        .font(TideFont.body(20))
+                        .foregroundStyle(Palette.ink)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text(pick.action)
+                        .font(TideFont.body(14.5))
+                        .italic()
+                        .foregroundStyle(Palette.soft)
+                        .multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("why →")
+                        .font(TideFont.label(10))
+                        .tracking(1)
+                        .foregroundStyle(Palette.soft)
+                        .padding(.top, 2)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PressStyle())
+
+            if !chips.isEmpty {
+                ChipCloud(items: chips, color: kind.color)
+            }
+
+            if !extras.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    WobblyLine(seed: UInt64(title.count + 5), amplitude: 0.6)
+                        .stroke(kind.color.opacity(0.45), lineWidth: 1)
+                        .frame(width: 48, height: 3)
+                    ForEach(extras) { extra in
+                        Button { onSelect(extra) } label: {
+                            HStack(alignment: .firstTextBaseline, spacing: 10) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Eyebrow(extraLabel(extra))
+                                    Text(extra.kind == .seeds ? extra.name : extra.name)
+                                        .font(TideFont.body(16))
+                                        .foregroundStyle(Palette.ink)
+                                        .multilineTextAlignment(.leading)
+                                    if !extra.details.isEmpty {
+                                        Text(extra.details.joined(separator: " · "))
+                                            .font(TideFont.body(13.5))
+                                            .italic()
+                                            .foregroundStyle(Palette.soft)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                    }
+                                }
+                                Spacer()
+                                Text("→").font(TideFont.body(15)).foregroundStyle(Palette.soft)
+                            }
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressStyle())
+                    }
+                }
+            }
+        }
+        .padding(.vertical, 24)
+        .padding(.horizontal, 22)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(WatercolorBloom(color: kind.color, seed: UInt64(title.count * 13 + 7)))
+    }
+}
+
+/// What to go easy on today, as a soft grey swatch.
 struct EaseOffSwatch: View {
     let items: [String]
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            VStack(alignment: .leading, spacing: 8) {
-                Eyebrow("ease off")
+            VStack(alignment: .leading, spacing: 10) {
+                Text("ease off")
+                    .font(TideFont.display(24))
+                    .italic()
+                    .foregroundStyle(Palette.ink)
                 Text(items.joined(separator: "  ·  "))
                     .font(TideFont.body(15))
                     .lineSpacing(3)
@@ -203,44 +306,12 @@ struct EaseOffSwatch: View {
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.vertical, 18)
-            .padding(.horizontal, 20)
+            .padding(.vertical, 20)
+            .padding(.horizontal, 22)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(WatercolorBloom(color: Color(hex: 0x9C9088), seed: 77))
             .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
-    }
-}
-
-/// Recommendations as a calm swatch card: pairs side by side with equal
-/// heights, and "ease off" as one slim swatch at the end.
-struct SupportMosaic: View {
-    let items: [MosaicItem]
-    let onPick: (Suggestion) -> Void
-    let onEaseOff: () -> Void
-
-    var body: some View {
-        let picks: [Suggestion] = items.compactMap { if case .pick(let s) = $0 { return s } else { return nil } }
-        let easeOff: [String]? = items.compactMap { if case .easeOff(let e) = $0 { return e } else { return nil } }.first
-        let rows = stride(from: 0, to: picks.count, by: 2).map { Array(picks[$0..<min($0 + 2, picks.count)]) }
-
-        VStack(spacing: 14) {
-            ForEach(rows.indices, id: \.self) { r in
-                HStack(alignment: .top, spacing: 14) {
-                    ForEach(rows[r]) { pick in
-                        SupportTile(suggestion: pick, action: { onPick(pick) })
-                            .frame(maxHeight: .infinity, alignment: .top)
-                    }
-                    if rows[r].count == 1 {
-                        Color.clear.frame(maxWidth: .infinity)
-                    }
-                }
-                .fixedSize(horizontal: false, vertical: true)
-            }
-            if let easeOff, !easeOff.isEmpty {
-                EaseOffSwatch(items: easeOff, action: onEaseOff)
-            }
-        }
     }
 }
