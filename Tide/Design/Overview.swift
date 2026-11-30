@@ -192,7 +192,7 @@ func extraLabel(_ extra: Suggestion) -> String {
     if extra.kind == .seeds {
         return extra.action.hasPrefix("time to switch") || extra.action.hasPrefix("new cycle") ? "seeds · switch today" : "seeds"
     }
-    return extra.details.isEmpty ? "yours" : "yours · \(extra.details.count) \(extra.kind.itemNoun(extra.details.count))"
+    return "yours"
 }
 
 /// One answer to "what do I do today?": a full-width watercolor swatch with

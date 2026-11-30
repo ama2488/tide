@@ -142,7 +142,7 @@ private struct Grain: View {
 
 private enum Sky {
     static func center(_ size: CGSize) -> CGPoint {
-        CGPoint(x: size.width * 0.5, y: size.height * 0.52)
+        CGPoint(x: size.width * 0.5, y: size.height * 0.62)
     }
     static func moonRadius(_ size: CGSize) -> Double { Double(size.width) * 0.12 }
 

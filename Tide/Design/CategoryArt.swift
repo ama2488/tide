@@ -165,8 +165,9 @@ struct CategoryArt: View {
     }
 }
 
-/// One answer on the day's page, set like a page from an illustrated book:
-/// the drawing on one side, the words on the other, alternating down the page.
+/// One answer on the day's page, set like a vignette in an illustrated book:
+/// the drawing, then the words beneath it, all on one centered axis so every
+/// category reads the same way down the page.
 struct SupportRow: View {
     let art: CategoryArtKind
     let title: String
@@ -175,17 +176,8 @@ struct SupportRow: View {
     var detail: String? = nil
     var extras: [Suggestion] = []
     var plain: String? = nil
-    let flipped: Bool
     let onSelect: (Suggestion) -> Void
     var onPlain: () -> Void = {}
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 16) {
-            if !flipped { illustration }
-            words
-            if flipped { illustration }
-        }
-    }
 
     /// The corner note (e.g. today's intensity) and the detail, as one line.
     private var detailLine: String? {
@@ -193,35 +185,31 @@ struct SupportRow: View {
         return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
-    private var illustration: some View {
-        CategoryArt(kind: art)
-            .frame(width: 104, height: 104)
-            .padding(.top, 4)
-    }
+    var body: some View {
+        VStack(spacing: 6) {
+            CategoryArt(kind: art)
+                .frame(width: 92, height: 92)
 
-    private var words: some View {
-        VStack(alignment: .leading, spacing: 8) {
             Text(title)
-                .font(TideFont.display(28))
-                .italic()
-                .foregroundStyle(Palette.ink)
+                .font(TideFont.label(11))
+                .tracking(2)
+                .foregroundStyle(art.color)
+                .padding(.bottom, 2)
 
             if let pick {
                 Button { onSelect(pick) } label: {
-                    VStack(alignment: .leading, spacing: 3) {
+                    VStack(spacing: 4) {
                         Text(pick.name)
-                            .font(TideFont.body(18))
-                            .foregroundStyle(Palette.ink)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
-                        Text(pick.action)
-                            .font(TideFont.body(14))
+                            .font(TideFont.display(24))
                             .italic()
+                            .foregroundStyle(Palette.ink)
+                        Text(pick.action)
+                            .font(TideFont.body(15))
                             .foregroundStyle(Palette.soft)
-                            .multilineTextAlignment(.leading)
-                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(PressStyle())
@@ -230,47 +218,58 @@ struct SupportRow: View {
             if let plain {
                 Button(action: onPlain) {
                     Text(plain)
-                        .font(TideFont.body(15))
-                        .lineSpacing(3)
-                        .foregroundStyle(Palette.soft)
-                        .multilineTextAlignment(.leading)
+                        .font(TideFont.display(20))
+                        .italic()
+                        .foregroundStyle(Palette.ink)
+                        .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .frame(maxWidth: .infinity)
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(PressStyle())
             }
 
-            // every category puts its extra line in the same place: under the pick
             if let detailLine {
                 Text(detailLine)
                     .font(TideFont.body(14))
                     .italic()
                     .foregroundStyle(art.color)
+                    .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 2)
             }
 
+            // your rituals and seeds, each on its own quiet line
             ForEach(extras) { extra in
                 Button { onSelect(extra) } label: {
-                    (Text(extraLabel(extra) + " — ").italic().foregroundColor(Palette.soft)
-                     + Text(extra.name).foregroundColor(Palette.ink)
-                     + Text(extra.details.isEmpty ? "" : "  (\(extra.details.joined(separator: ", ")))").italic().foregroundColor(Palette.soft))
-                        .font(TideFont.body(14.5))
-                        .multilineTextAlignment(.leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .contentShape(Rectangle())
+                    VStack(spacing: 2) {
+                        (Text(extraLabel(extra) + "  ").font(TideFont.label(10)).foregroundColor(Palette.soft)
+                         + Text(extra.name).font(TideFont.body(15)).foregroundColor(Palette.ink))
+                        if !extra.details.isEmpty {
+                            Text(extra.details.map { $0.lowercased() }.joined(separator: " · "))
+                                .font(TideFont.body(13))
+                                .italic()
+                                .foregroundStyle(Palette.soft)
+                        }
+                    }
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(PressStyle())
+                .padding(.top, 4)
             }
 
             if pick != nil {
                 Text("why →")
                     .font(TideFont.body(13))
                     .italic()
-                    .foregroundStyle(Palette.soft)
+                    .foregroundStyle(Palette.faint)
+                    .padding(.top, 2)
             }
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 12)
+        .frame(maxWidth: .infinity)
     }
 }

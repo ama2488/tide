@@ -35,7 +35,7 @@ struct TodayView: View {
         }
     }
 
-    private let artHeight: CGFloat = 460
+    private let artHeight: CGFloat = 500
 
     var body: some View {
         let page = store.page(for: today)
@@ -126,7 +126,7 @@ struct TodayView: View {
                     .foregroundStyle(titleColor.opacity(0.85))
                     .padding(.top, 8)
             }
-            .padding(.top, 96)
+            .padding(.top, 84)
             .padding(.horizontal, 24)
             .multilineTextAlignment(.center)
 
@@ -220,22 +220,30 @@ struct TodayView: View {
                     .italic()
                     .foregroundStyle(Palette.ink)
             }
-            VStack(spacing: 34) {
-                ForEach(Array(swatches(page).enumerated()), id: \.element.title) { index, s in
+            VStack(spacing: 26) {
+                ForEach(swatches(page), id: \.title) { s in
                     SupportRow(art: s.art, title: s.title, pick: s.pick, corner: s.note,
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
-                               extras: s.extras, flipped: index % 2 == 1) { sheet = .support($0) }
+                               extras: s.extras) { sheet = .support($0) }
+                    divider
                 }
                 if !page.detail.easeOff.isEmpty {
                     SupportRow(art: .easeOff, title: "ease off", pick: nil,
                                plain: page.detail.easeOff.joined(separator: " · "),
-                               flipped: swatches(page).count % 2 == 1,
                                onSelect: { sheet = .support($0) },
                                onPlain: { sheet = .depth })
                 }
             }
         }
         .padding(.bottom, 40)
+    }
+
+    private var divider: some View {
+        HStack(spacing: 7) {
+            ForEach(0..<3, id: \.self) { _ in
+                Circle().fill(Palette.faint).frame(width: 3, height: 3)
+            }
+        }
     }
 
     private struct Swatch {

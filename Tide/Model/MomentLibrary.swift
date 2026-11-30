@@ -476,7 +476,7 @@ enum MomentLibrary {
             t("keep the bedroom cool", "for lighter sleep",
               "progesterone peaks now, raising your temperature and making sleep lighter. cool room, light covers.")
         ],
-        words: ["say no to one thing.", "edit."],
+        words: ["say no to one thing.", "keep only what matters."],
         art: MomentArt(palette: palette(0x9A6B88, 0xC98A6B, 0xE2AE52, 0xE9CFC6),
                        lightText: false, motif: .arcs, weather: .leaves, intensity: 0.55)
     )
