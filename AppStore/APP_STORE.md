@@ -57,41 +57,43 @@ compliance on each upload).
 **Category**
 > Primary: Health & Fitness · Secondary: Lifestyle
 
+**Subtitle** (30 max)
+> Cycle syncing, day by day
+
 **Promotional text** (170 max, can be changed anytime without review)
-> what to eat, sip, move and do today, for exactly where you are in your cycle.
+> Know what to eat, drink, and do every day of your cycle. Simple, specific support for your hormones, from your period through ovulation and PMS.
 
 **Description**
-> tidaily answers one question every day: what can I do today to support my hormones?
+> Cycle syncing made simple: open tidaily and know exactly how to support your hormones today.
 >
-> open it and you'll see exactly where you are in your cycle, and what helps right now:
+> Every day of your cycle gets its own plan:
+> • Eat – the food that helps most right now
+> • Sip – an herb or tea for this day
+> • Move – the workout your body is ready for
+> • Do – one small task that fits your energy
+> • Ease off – what to skip today
 >
-> · eat: a food for this day
-> · sip: an herb or tea
-> · move: the kind of movement your body is ready for
-> · do: one small task that fits the day
-> · ease off: what to go lighter on
+> Tap any suggestion to see why it helps.
 >
-> tap anything to see why. go deeper for your hormones, how you're likely to feel, how to adjust what you eat and how hard to train.
+> GO DEEPER
+> See where your estrogen and progesterone are, how you're likely to feel, how your nutrition needs shift, and how hard to train, from your period through the follicular, ovulatory, and luteal phases.
 >
-> built around your real cycle
-> · every day of your cycle has its own picks
-> · log your periods and tidaily learns your cycle length
-> · optionally read period days from Apple Health
-> · seed cycling, if you practice it
+> BUILT AROUND YOUR REAL CYCLE
+> • Log your periods and tidaily learns your cycle length
+> • Import period days from Apple Health
+> • Gentler suggestions in the days before your period, when PMS hits
+> • Seed cycling guidance, with reminders when it's time to switch
 >
-> your own rituals
-> · add the teas, foods and practices you already use, for the days they belong to
-> · group several into one protocol
-> · they show up alongside tidaily's pick on the right days
+> YOUR RITUALS, INCLUDED
+> Add the teas, supplements, and practices you already use, for the phases they belong to. They appear alongside tidaily's pick on the right days.
 >
-> private
-> · no account, no ads
-> · everything stays on your phone
+> PRIVATE BY DESIGN
+> No account. No ads. Your data never leaves your phone.
 >
-> tidaily offers suggestions to support your cycle. it is not medical advice and not a contraceptive or fertility tool.
+> tidaily offers suggestions to support your cycle. It is not medical advice and not a contraceptive or fertility tool.
 
-**Keywords** (100 max, commas, no spaces; don't repeat words already in the name)
-> period,cycle syncing,luteal,follicular,ovulation,herbal tea,seed cycling,pms,hormones,moon
+**Keywords** (100 max, commas, no spaces; don't repeat words already in the name or subtitle)
+> period,hormones,luteal,follicular,ovulation,pms,seed cycling,herbal tea,menstrual,phase,wellness
 
 **Support URL** → https://tidaily.netlify.app/
 **Privacy Policy URL** → https://tidaily.netlify.app/
