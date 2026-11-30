@@ -42,7 +42,8 @@ extension UIColor {
 enum TideFont {
     static func display(_ size: CGFloat) -> Font { .system(size: size, weight: .regular, design: .serif) }
     static func body(_ size: CGFloat = 17) -> Font { .system(size: size, weight: .regular, design: .serif) }
-    static func label(_ size: CGFloat = 11) -> Font { .system(size: size, weight: .medium, design: .monospaced) }
+    /// Small labels: the same serif, slightly larger to stay legible.
+    static func label(_ size: CGFloat = 11) -> Font { .system(size: size + 1.5, weight: .regular, design: .serif) }
 }
 
 /// Small lowercase, letter‑spaced label. Used everywhere as quiet structure.
@@ -53,7 +54,8 @@ struct Eyebrow: View {
     var body: some View {
         Text(text.lowercased())
             .font(TideFont.label())
-            .tracking(1.6)
+            .italic()
+            .tracking(0.4)
             .foregroundStyle(Palette.soft)
     }
 }

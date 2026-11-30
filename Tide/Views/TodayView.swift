@@ -219,13 +219,18 @@ struct TodayView: View {
                     .italic()
                     .foregroundStyle(Palette.ink)
             }
-            VStack(spacing: 16) {
-                ForEach(swatches(page), id: \.title) { s in
-                    CategorySwatch(title: s.title, kind: s.pick.kind, pick: s.pick, note: s.note,
-                                   chips: s.chips, extras: s.extras) { sheet = .support($0) }
+            VStack(spacing: 34) {
+                ForEach(Array(swatches(page).enumerated()), id: \.element.title) { index, s in
+                    SupportRow(art: s.art, title: s.title, pick: s.pick, corner: s.note,
+                               detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
+                               extras: s.extras, flipped: index % 2 == 1) { sheet = .support($0) }
                 }
                 if !page.detail.easeOff.isEmpty {
-                    EaseOffSwatch(items: page.detail.easeOff) { sheet = .depth }
+                    SupportRow(art: .easeOff, title: "ease off", pick: nil,
+                               plain: page.detail.easeOff.joined(separator: " · "),
+                               flipped: swatches(page).count % 2 == 1,
+                               onSelect: { sheet = .support($0) },
+                               onPlain: { sheet = .depth })
                 }
             }
         }
@@ -233,6 +238,7 @@ struct TodayView: View {
     }
 
     private struct Swatch {
+        let art: CategoryArtKind
         let title: String
         let pick: Suggestion
         var note: String? = nil
@@ -249,15 +255,15 @@ struct TodayView: View {
         }
         let detail = page.detail
         return [
-            Swatch(title: "eat", pick: page.support[0],
+            Swatch(art: .eat, title: "eat", pick: page.support[0],
                    chips: detail.nutrients.map(\.name),
                    extras: (page.seeds.map { [$0] } ?? []) + mine(.nourish)),
-            Swatch(title: "sip", pick: page.support[1], extras: mine(.steep)),
-            Swatch(title: "move", pick: page.support[2],
+            Swatch(art: .sip, title: "sip", pick: page.support[1], extras: mine(.steep)),
+            Swatch(art: .move, title: "move", pick: page.support[2],
                    note: MomentDetail.intensityWord(detail.intensity),
                    chips: detail.bestFor,
                    extras: mine(.move)),
-            Swatch(title: "do", pick: page.support[3],
+            Swatch(art: .task, title: "do", pick: page.support[3],
                    note: page.content.focus,
                    extras: mine(.tend)),
         ]
