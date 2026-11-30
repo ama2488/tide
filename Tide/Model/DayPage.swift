@@ -15,8 +15,10 @@ struct DayPage {
     let words: String
     /// The person's own rituals that belong to today.
     let rituals: [Ritual]
-    /// 0 = new moon (day 1) … 0.5 = full (around ovulation) … 1 = new again.
-    let moonPhase: Double
+    /// How today is painted: unique to this cycle day.
+    let painting: PaintingState
+
+    var moonPhase: Double { painting.moonPhase }
 
     var content: MomentContent { moment.content }
 
@@ -45,7 +47,6 @@ struct DayPage {
         let moment = calendar.moment(forDay: day)
         let content = moment.content
         let window = calendar.window(forDay: day)
-        let length = Double(max(calendar.cycleLength, 1))
 
         return DayPage(
             date: date,
@@ -58,7 +59,7 @@ struct DayPage {
             seeds: includeSeeds ? Library.seeds(forDay: day, ovulationDay: calendar.ovulationDay) : nil,
             words: content.words(forDay: day),
             rituals: rituals.filter { $0.windows.contains(window) },
-            moonPhase: min(Double(day - 1) / length, 0.999)
+            painting: PaintingState.make(day: day, calendar: calendar)
         )
     }
 }

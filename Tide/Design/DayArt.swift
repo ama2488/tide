@@ -1,33 +1,44 @@
 import SwiftUI
 
-// Each day is an abstract watercolor: soft washes in the moment's palette,
-// a fine-line moon in today's real phase, a gesture for the season, and a
-// little weather. Deterministic per cycle day, gently animated.
+// Each day is an abstract watercolor: soft washes in colors that drift from
+// day to day across the cycle, a fine-line moon in today's real phase, a
+// gesture that grows through the season, and a little weather. No two days
+// are alike, and each is gently animated.
 
 struct DayPainting: View {
-    let art: MomentArt
-    let moonPhase: Double
-    /// Varies the composition from day to day.
-    let seed: Int
+    let state: PaintingState
 
     @State private var shown = false
 
     var body: some View {
+        let colors = state.colors
+        let seed = state.seed
+        let light = state.lightText
+
         ZStack {
-            Washes(palette: art.palette, dark: art.lightText, seed: seed)
+            Washes(colors: colors, base: state.base, dark: light, seed: seed)
 
             TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
                 let t = timeline.date.timeIntervalSinceReferenceDate
                 Canvas { context, size in
-                    let ink: Color = art.lightText ? Color(hex: 0xFBF1E4) : Color(hex: 0x2A2420)
-                    Sky.stars(in: &context, size: size, seed: seed, t: t, ink: ink, count: art.lightText ? 26 : 14)
-                    Sky.motif(art.motif, in: &context, size: size, t: t, ink: ink, art: art, seed: seed)
-                    Sky.moon(in: &context, size: size, phase: moonPhase, t: t, ink: ink, glow: art.palette[art.lightText ? 3 : 1])
-                    Sky.weather(art.weather, in: &context, size: size, t: t, seed: seed, light: art.lightText)
+                    let ink: Color = light ? Color(hex: 0xFBF1E4) : Color(hex: 0x2A2420)
+                    Sky.stars(in: &context, size: size, seed: seed, t: t, ink: ink,
+                              count: 12 + Int(state.darkness * 16))
+                    if let echo = state.echo {
+                        var faded = context
+                        faded.opacity = state.echoAmount
+                        Sky.motif(echo, in: &faded, size: size, t: t, ink: ink, colors: colors, growth: 1, seed: seed)
+                    }
+                    Sky.motif(state.motif, in: &context, size: size, t: t, ink: ink, colors: colors,
+                              growth: state.growth, seed: seed)
+                    Sky.moon(in: &context, size: size, phase: state.moonPhase, t: t, ink: ink,
+                             glow: colors[light ? 3 : 1])
+                    Sky.weather(state.weather, amount: state.weatherAmount, in: &context, size: size,
+                                t: t, seed: seed, light: light)
                 }
             }
 
-            Grain(dark: art.lightText)
+            Grain(dark: light)
         }
         .opacity(shown ? 1 : 0)
         .scaleEffect(shown ? 1 : 1.04)
@@ -40,7 +51,8 @@ struct DayPainting: View {
 // MARK: - Watercolor washes
 
 private struct Washes: View {
-    let palette: [Color]
+    let colors: [Color]
+    let base: (top: Color, bottom: Color)
     let dark: Bool
     let seed: Int
 
@@ -63,7 +75,7 @@ private struct Washes: View {
                 dx: (rng.unit() - 0.5) * 36,
                 dy: (rng.unit() - 0.5) * 26,
                 opacity: 0.45 + rng.unit() * 0.4,
-                color: palette[(i + 1) % palette.count],
+                color: colors[(i + 1) % colors.count],
                 seed: UInt64(i * 31 + seed)
             )
         }
@@ -73,8 +85,7 @@ private struct Washes: View {
         GeometryReader { geo in
             let specs = blobs(in: geo.size)
             ZStack {
-                LinearGradient(colors: dark ? [palette[0], palette[1]] : [palette[3], palette[2]],
-                               startPoint: .top, endPoint: .bottom)
+                LinearGradient(colors: [base.top, base.bottom], startPoint: .top, endPoint: .bottom)
 
                 ForEach(specs.indices, id: \.self) { i in
                     let b = specs[i]
@@ -200,27 +211,30 @@ private enum Sky {
     }
 
     // the season's gesture, drawn around the moon
+    /// `growth` (0–1) is how far through the season today is; each gesture grows with it.
     static func motif(_ motif: MomentArt.Motif, in context: inout GraphicsContext, size: CGSize,
-                      t: Double, ink: Color, art: MomentArt, seed: Int) {
+                      t: Double, ink: Color, colors: [Color], growth: Double, seed: Int) {
         let c = center(size), r = moonRadius(size)
         let cx = Double(c.x), cy = Double(c.y)
         let line = ink.opacity(0.4)
 
         switch motif {
         case .ripples:
-            // rings widening out from the moon, like rain on still water
-            let count = 5
+            // rings widening out from the moon, like rain on still water;
+            // strong on day 1, spreading wider and quieter as bleeding ends
+            let count = 6 - Int(growth * 3)
             for k in 0..<count {
                 let p = (t * 0.06 + Double(k) / Double(count)).truncatingRemainder(dividingBy: 1)
-                let radius = r * (1.3 + p * (2.4 + art.intensity * 1.6))
-                context.stroke(wobblyRing(center: c, radius: radius, seed: UInt64(k + 3), wobble: 0.025),
-                               with: .color(ink.opacity(0.42 * (1 - p))), lineWidth: 0.9)
+                let radius = r * (1.3 + p * (2.2 + growth * 2.0))
+                context.stroke(wobblyRing(center: c, radius: radius, seed: UInt64(k + 3 + seed), wobble: 0.025),
+                               with: .color(ink.opacity((0.48 - growth * 0.2) * (1 - p))), lineWidth: 0.9)
             }
 
         case .spiral:
             // a line unfurling outward, turning slowly
             var path = Path()
-            let turns = 1.6 + art.intensity * 1.4
+            // unfurls a little more every day of spring
+            let turns = 0.7 + growth * 2.6
             let maxA = turns * 2 * .pi
             let spin = t * 0.05
             let steps = 220
@@ -232,21 +246,22 @@ private enum Sky {
                 if i == 0 { path.move(to: p) } else { path.addLine(to: p) }
             }
             context.stroke(path, with: .color(line), style: StrokeStyle(lineWidth: 1, lineCap: .round))
-            // buds along the line
-            for j in 1...5 {
-                let a = maxA * Double(j) / 5.6
+            // buds along the line, more of them as the season grows
+            let buds = 1 + Int(growth * 5)
+            for j in 1...buds {
+                let a = maxA * Double(j) / (Double(buds) + 0.6)
                 let rr = r * 1.25 + a * r * 0.17
                 let p = CGPoint(x: cx + cos(a + spin) * rr, y: cy + sin(a + spin) * rr * 0.92)
                 let s = 3.0 + Double(j) * 0.8
                 context.fill(Path(ellipseIn: CGRect(x: Double(p.x) - s, y: Double(p.y) - s, width: s * 2, height: s * 2)),
-                             with: .color(art.palette[1].opacity(0.85)))
+                             with: .color(colors[1].opacity(0.85)))
             }
 
         case .rosette:
-            // petals opening around the moon
-            let petals = 10
+            // petals opening around the moon, fuller each day toward ovulation
+            let petals = 6 + Int(growth * 6)
             let spin = t * 0.025
-            let length = r * (1.6 + art.intensity * 1.2)
+            let length = r * (0.9 + growth * 1.9)
             for k in 0..<petals {
                 let a = Double(k) / Double(petals) * 2 * .pi + spin
                 var petal = Path()
@@ -258,14 +273,15 @@ private enum Sky {
                 petal.move(to: base)
                 petal.addQuadCurve(to: tip, control: CGPoint(x: Double(mid.x) + Double(n.x) * side, y: Double(mid.y) + Double(n.y) * side))
                 petal.addQuadCurve(to: base, control: CGPoint(x: Double(mid.x) - Double(n.x) * side, y: Double(mid.y) - Double(n.y) * side))
-                context.fill(petal, with: .color(art.palette[k % 2 == 0 ? 2 : 1].opacity(0.28)))
+                context.fill(petal, with: .color(colors[k % 2 == 0 ? 2 : 1].opacity(0.28)))
                 context.stroke(petal, with: .color(line), lineWidth: 0.8)
             }
 
         case .arcs:
-            // arcs settling below the moon, like a slow sunset
-            for k in 0..<5 {
-                let drop = 6 * sin(t * 0.3 + Double(k))
+            // arcs settling below the moon like a slow sunset, a little lower every day of autumn
+            let arcs = 2 + Int(growth * 4)
+            for k in 0..<arcs {
+                let drop = 6 * sin(t * 0.3 + Double(k)) + growth * r * 1.2
                 let radius = r * (1.6 + Double(k) * 0.55)
                 var arc = Path()
                 arc.addArc(center: CGPoint(x: cx, y: cy + r * 1.4 + drop), radius: radius,
@@ -275,8 +291,9 @@ private enum Sky {
             }
 
         case .crescent:
-            // long orbits sweeping past, the night closing in
-            for k in 0..<3 {
+            // long orbits sweeping past, more of them as the night closes in
+            let orbits = 1 + Int(growth * 3)
+            for k in 0..<orbits {
                 var arc = Path()
                 let radius = r * (2.4 + Double(k) * 0.9)
                 let start = -150.0 + 8 * sin(t * 0.15 + Double(k))
@@ -288,12 +305,12 @@ private enum Sky {
     }
 
     // drops, motes, petals, sparkle or leaves
-    static func weather(_ weather: MomentArt.Weather, in context: inout GraphicsContext, size: CGSize,
-                        t: Double, seed: Int, light: Bool) {
+    static func weather(_ weather: MomentArt.Weather, amount: Double, in context: inout GraphicsContext,
+                        size: CGSize, t: Double, seed: Int, light: Bool) {
         guard weather != .none else { return }
         var rng = SeededRandom(seed: UInt64(seed) &+ 77)
         let w = Double(size.width), h = Double(size.height)
-        let count: Int = switch weather {
+        let full: Int = switch weather {
         case .drops: 30
         case .motes: 26
         case .petals: 16
@@ -302,6 +319,7 @@ private enum Sky {
         case .none: 0
         }
 
+        let count = max(1, Int((Double(full) * amount).rounded()))
         for _ in 0..<count {
             let x0 = rng.unit() * w, y0 = rng.unit() * h
             let speed = rng.unit(), sway = rng.unit() * 6.28, size0 = rng.unit()

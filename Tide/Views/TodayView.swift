@@ -35,8 +35,7 @@ struct TodayView: View {
 
     var body: some View {
         let page = store.page(for: today)
-        let content = page.content
-        let accent = content.art.palette[1]
+        let accent = page.painting.colors[1]
 
         ZStack(alignment: .top) {
             Palette.paper.ignoresSafeArea()
@@ -97,12 +96,12 @@ struct TodayView: View {
     // MARK: - Painting and title
 
     private func header(_ page: DayPage) -> some View {
-        let art = page.content.art
-        let titleColor: Color = art.lightText ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420)
+        let painting = page.painting
+        let titleColor: Color = painting.lightText ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420)
 
         return ZStack(alignment: .top) {
-            DayPainting(art: art, moonPhase: page.moonPhase, seed: page.cycleDay)
-                .id(page.moment)
+            DayPainting(state: painting)
+                .id(page.cycleDay)
 
             // melt the painting into the page
             VStack {
@@ -283,7 +282,7 @@ struct TodayView: View {
     @ViewBuilder
     private func sheetContent(_ which: TodaySheet, page: DayPage) -> some View {
         let r = page.content.readings
-        let accent = page.content.art.palette[1]
+        let accent = page.painting.colors[1]
         switch which {
         case .phase:
             PhaseDetailView(phase: page.phase, calendar: store.cycle, today: page.cycleDay)

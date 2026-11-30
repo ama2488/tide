@@ -40,7 +40,7 @@ enum MomentLibrary {
         Suggestion(kind: .tend, name: name, action: short, why: why)
     }
 
-    private static func palette(_ hexes: UInt32...) -> [Color] { hexes.map { Color(hex: $0) } }
+    private static func palette(_ hexes: UInt32...) -> [UInt32] { hexes }
 
     // MARK: - Inner winter
 

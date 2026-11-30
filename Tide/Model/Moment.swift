@@ -87,8 +87,8 @@ struct MomentArt {
     enum Motif { case ripples, spiral, rosette, arcs, crescent }
     enum Weather { case drops, motes, petals, sparkle, leaves, none }
 
-    /// Four watercolor washes, deepest first.
-    let palette: [Color]
+    /// Four watercolor washes, deepest first, as hex (so days can blend between moments).
+    let palette: [UInt32]
     /// Title text sits light on dark paintings.
     let lightText: Bool
     let motif: Motif

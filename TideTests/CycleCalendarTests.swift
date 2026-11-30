@@ -134,6 +134,33 @@ final class CycleCalendarTests: XCTestCase {
         }
     }
 
+    func testEveryDayIsPaintedDifferently() {
+        for cycle in [24, 28, 33] {
+            let c = make(cycle: cycle)
+            let paintings = (1...cycle).map { PaintingState.make(day: $0, calendar: c) }
+            let looks = Set(paintings.map { "\($0.hexes)|\($0.growth)|\($0.moonPhase)" })
+            XCTAssertEqual(looks.count, cycle, "cycle \(cycle)")
+        }
+    }
+
+    func testColorsShiftGraduallyFromDayToDay() {
+        let c = make()
+        func channels(_ h: UInt32) -> [Int] { [Int((h >> 16) & 0xFF), Int((h >> 8) & 0xFF), Int(h & 0xFF)] }
+        for day in 1..<28 {
+            let a = PaintingState.make(day: day, calendar: c).hexes[0]
+            let b = PaintingState.make(day: day + 1, calendar: c).hexes[0]
+            let jump = zip(channels(a), channels(b)).map { abs($0 - $1) }.max() ?? 0
+            XCTAssertLessThan(jump, 140, "day \(day) → \(day + 1)")
+        }
+    }
+
+    func testGestureGrowsThroughTheSeason() {
+        let c = make()
+        let early = PaintingState.make(day: 7, calendar: c).growth
+        let late = PaintingState.make(day: 12, calendar: c).growth
+        XCTAssertLessThan(early, late)
+    }
+
     func testMoonFollowsTheCycle() {
         let c = make()
         XCTAssertEqual(DayPage.make(for: date(2026, 11, 1), calendar: c).moonPhase, 0, accuracy: 0.001)
