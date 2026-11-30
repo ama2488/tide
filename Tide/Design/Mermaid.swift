@@ -12,8 +12,8 @@ struct MermaidButton: View {
     @State private var diveStart: Date?
     @State private var surfaceStart: Date?
 
-    private let diveDuration = 0.9
-    private let surfaceDuration = 1.1
+    private let diveDuration = 1.6
+    private let surfaceDuration = 1.3
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
@@ -29,14 +29,15 @@ struct MermaidButton: View {
                         .offset(x: -6, y: -46)
                     Splash(progress: d)
                         .frame(width: 90, height: 24)
-                        .offset(y: 46)
+                        .offset(x: 26, y: 46)
                     Mermaid(tail: tail, hair: hair)
                         .frame(width: 74, height: 88)
-                        // head-first: tip over and sink as she dives
-                        .rotationEffect(.degrees(sway * (1 - d) + 150 * d))
-                        .scaleEffect(1 - 0.35 * d)
-                        .offset(x: -8 * d, y: bob * (1 - d) + 64 * d)
-                        .opacity(1 - d)
+                        // a leap up and forward, curving over head-first into the water
+                        .rotationEffect(.degrees(sway * (1 - d) + 175 * d))
+                        .scaleEffect(1 - 0.3 * d)
+                        .offset(x: 30 * d,
+                                y: bob * (1 - d) - 22 * sin(.pi * min(d * 1.15, 1)) + 72 * d * d)
+                        .opacity(d < 0.62 ? 1 : 1 - (d - 0.62) / 0.38)
                 }
                 .frame(width: 84, height: 100)
 
@@ -67,7 +68,7 @@ struct MermaidButton: View {
         }
         if let s = diveStart {
             let p = progress(s, diveDuration)
-            return p * p                                  // ease in as she dives
+            return p * p * (3 - 2 * p)                    // smooth in and out: a graceful arc
         }
         return 0
     }
@@ -75,7 +76,7 @@ struct MermaidButton: View {
     private func dive() {
         guard diveStart == nil else { return }
         diveStart = Date()
-        DispatchQueue.main.asyncAfter(deadline: .now() + diveDuration - 0.05) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + diveDuration - 0.1) {
             action()
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + diveDuration + 0.6) {
@@ -124,15 +125,15 @@ private struct Splash: View {
 
     var body: some View {
         Canvas { context, size in
-            guard progress > 0.25 else { return }
-            let p = (progress - 0.25) / 0.75
+            guard progress > 0.6 else { return }
+            let p = (progress - 0.6) / 0.4
             let w = Double(size.width), h = Double(size.height)
             for k in 0..<3 {
                 let q = min(max(p - Double(k) * 0.15, 0), 1)
                 guard q > 0 else { continue }
                 let rw = w * (0.2 + 0.8 * q), rh = h * (0.25 + 0.6 * q)
                 let rect = CGRect(x: (w - rw) / 2, y: (h - rh) / 2, width: rw, height: rh)
-                context.stroke(Path(ellipseIn: rect), with: .color(Palette.ink.opacity(0.35 * (1 - q))), lineWidth: 0.9)
+                context.stroke(Path(ellipseIn: rect), with: .color(Palette.ink.opacity(0.35 * (1 - q))), lineWidth: 0.6)
             }
         }
     }
@@ -148,9 +149,16 @@ private struct Mermaid: View {
             let sx = Double(size.width) / 100, sy = Double(size.height) / 120
             func p(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: x * sx, y: y * sy) }
             let ink = Palette.ink.opacity(0.75)
-            let line = StrokeStyle(lineWidth: 1.2, lineCap: .round, lineJoin: .round)
+            let line = StrokeStyle(lineWidth: 0.75, lineCap: .round, lineJoin: .round)
             var wash = context
             wash.addFilter(.blur(radius: 1.2))
+
+            // her face stays see-through: hair is cut away around the head
+            let head = Path(ellipseIn: CGRect(x: 35.5 * sx, y: 20 * sy - 8.5 * sx, width: 17 * sx, height: 17 * sx))
+            var behindHead = context
+            behindHead.clip(to: head, options: .inverse)
+            var hairWash = behindHead
+            hairWash.addFilter(.blur(radius: 1.2))
 
             // hair behind the head, falling over the shoulder
             var hairShape = Path()
@@ -161,7 +169,7 @@ private struct Mermaid: View {
             hairShape.addCurve(to: p(50, 20), control1: p(36, 26), control2: p(42, 22))
             hairShape.addCurve(to: p(44, 11), control1: p(50, 14), control2: p(48, 12))
             hairShape.closeSubpath()
-            wash.fill(hairShape, with: .color(hair.opacity(0.6)))
+            hairWash.fill(hairShape, with: .color(hair.opacity(0.6)))
             var strands = Path()
             strands.move(to: p(45, 11))
             strands.addCurve(to: p(27, 29), control1: p(33, 8), control2: p(26, 18))
@@ -169,7 +177,7 @@ private struct Mermaid: View {
             strands.move(to: p(40, 13))
             strands.addCurve(to: p(31, 36), control1: p(33, 18), control2: p(33, 28))
             strands.addCurve(to: p(27, 50), control1: p(30, 42), control2: p(28, 47))
-            context.stroke(strands, with: .color(ink), style: line)
+            behindHead.stroke(strands, with: .color(ink), style: line)
 
             // tail: soft fill, with the two sides drawn (no line across the waist)
             var tailShape = Path()
@@ -204,20 +212,18 @@ private struct Mermaid: View {
             for (x, y) in [(47.0, 66.0), (53.0, 72.0), (50.0, 79.0), (58.0, 82.0), (63.0, 88.0)] {
                 var arc = Path()
                 arc.addArc(center: p(x, y), radius: 2 * sx, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
-                context.stroke(arc, with: .color(ink.opacity(0.45)), lineWidth: 0.8)
+                context.stroke(arc, with: .color(ink.opacity(0.45)), lineWidth: 0.55)
             }
 
-            // head, over the hair
-            let head = Path(ellipseIn: CGRect(x: 35.5 * sx, y: 20 * sy - 8.5 * sx, width: 17 * sx, height: 17 * sx))
-            context.fill(head, with: .color(Palette.paper))
+            // head: just a line, the painting shows through
             context.stroke(head, with: .color(ink), style: line)
             var face = Path()
             face.move(to: p(45.5, 20)); face.addQuadCurve(to: p(49.5, 20), control: p(47.5, 22))   // closed, content eye
             face.move(to: p(46, 25)); face.addQuadCurve(to: p(49, 25), control: p(47.5, 26.5))     // smile
-            context.stroke(face, with: .color(ink), lineWidth: 0.9)
+            context.stroke(face, with: .color(ink), lineWidth: 0.6)
             var blush = Path()
             blush.move(to: p(50, 23)); blush.addQuadCurve(to: p(50, 24.4), control: p(51.2, 23.6))
-            context.stroke(blush, with: .color(Color(hex: 0xD97F7F).opacity(0.6)), lineWidth: 1)
+            context.stroke(blush, with: .color(Color(hex: 0xD97F7F).opacity(0.6)), lineWidth: 0.8)
 
             // body and a little shell top
             var torso = Path()
@@ -228,7 +234,7 @@ private struct Mermaid: View {
             shells.addArc(center: p(45, 38), radius: 3 * sx, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
             shells.move(to: p(48, 38))
             shells.addArc(center: p(51, 38), radius: 3 * sx, startAngle: .degrees(180), endAngle: .degrees(360), clockwise: false)
-            context.stroke(shells, with: .color(ink), lineWidth: 0.9)
+            context.stroke(shells, with: .color(ink), lineWidth: 0.6)
 
             // arm reaching up for a star
             var arm = Path()
@@ -237,7 +243,7 @@ private struct Mermaid: View {
             var star = Path()
             star.move(to: p(73, 13)); star.addLine(to: p(73, 22))
             star.move(to: p(68.5, 17.5)); star.addLine(to: p(77.5, 17.5))
-            context.stroke(star, with: .color(Color(hex: 0xE2AE52)), style: StrokeStyle(lineWidth: 1.4, lineCap: .round))
+            context.stroke(star, with: .color(Color(hex: 0xE2AE52)), style: StrokeStyle(lineWidth: 0.9, lineCap: .round))
         }
     }
 }
@@ -259,7 +265,7 @@ private struct Bubbles: View {
                 let r = 1.6 + Double(i % 2) * 1.2
                 let fade = phase < 0.15 ? phase / 0.15 : (1 - phase)
                 context.stroke(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
-                               with: .color(Palette.ink.opacity(0.4 * fade)), lineWidth: 0.8)
+                               with: .color(Palette.ink.opacity(0.4 * fade)), lineWidth: 0.55)
             }
         }
     }

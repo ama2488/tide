@@ -27,7 +27,7 @@ struct CategoryArt: View {
                 let ox = (Double(size.width) - 100 * s) / 2, oy = (Double(size.height) - 100 * s) / 2
                 func p(_ x: Double, _ y: Double) -> CGPoint { CGPoint(x: ox + x * s, y: oy + y * s) }
                 let ink = Palette.ink.opacity(0.72)
-                let line = StrokeStyle(lineWidth: 1.2, lineCap: .round, lineJoin: .round)
+                let line = StrokeStyle(lineWidth: 0.75, lineCap: .round, lineJoin: .round)
                 var wash = context
                 wash.addFilter(.blur(radius: 1.6))
                 let color = kind.color
@@ -136,7 +136,7 @@ struct CategoryArt: View {
                         var spark = Path()
                         spark.move(to: p(x - 3, y)); spark.addLine(to: p(x + 3, y))
                         spark.move(to: p(x, y - 3)); spark.addLine(to: p(x, y + 3))
-                        context.stroke(spark, with: .color(Color(hex: 0xE2AE52).opacity(0.5 + 0.5 * tw)), lineWidth: 1.1)
+                        context.stroke(spark, with: .color(Color(hex: 0xE2AE52).opacity(0.5 + 0.5 * tw)), lineWidth: 0.7)
                     }
 
                 case .easeOff:
@@ -150,13 +150,13 @@ struct CategoryArt: View {
                     context.stroke(moon, with: .color(ink), style: line)
                     var eye = Path()
                     eye.move(to: p(36, 48)); eye.addQuadCurve(to: p(44, 48), control: p(40, 52))
-                    context.stroke(eye, with: .color(ink), lineWidth: 0.9)
+                    context.stroke(eye, with: .color(ink), lineWidth: 0.6)
                     for (x, y) in [(70.0, 26.0), (80.0, 50.0), (68.0, 72.0)] {
                         let tw = 0.5 + 0.5 * sin(t * 1.1 + y)
                         var star = Path()
                         star.move(to: p(x - 3, y)); star.addLine(to: p(x + 3, y))
                         star.move(to: p(x, y - 3)); star.addLine(to: p(x, y + 3))
-                        context.stroke(star, with: .color(ink.opacity(0.3 + 0.4 * tw)), lineWidth: 1)
+                        context.stroke(star, with: .color(ink.opacity(0.3 + 0.4 * tw)), lineWidth: 0.65)
                     }
                 }
             }
