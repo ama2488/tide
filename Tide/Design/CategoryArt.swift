@@ -270,7 +270,7 @@ struct SupportRow: View {
 struct PaperGlow: View {
     var body: some View {
         Ellipse()
-            .fill(Color(hex: 0xF8F3EA).opacity(0.5))
+            .fill(Palette.paper.opacity(0.5))
             .padding(.horizontal, -10)
             .padding(.vertical, -14)
             .blur(radius: 22)

@@ -11,6 +11,7 @@ struct OnboardingView: View {
 
     @State private var connecting = false
     @State private var importing = false
+    @Environment(\.colorScheme) private var colorScheme
 
     /// 0 welcome · 1 last period · 2 cycle · 3 period · 4 apple health (if available)
     private var lastStep: Int { store.healthAvailable ? 4 : 3 }
@@ -23,7 +24,7 @@ struct OnboardingView: View {
         ZStack {
             GeometryReader { geo in
                 WatercolorPage(state: .onboarding(moonPhase: moonPhase, seed: 300 + step),
-                               skyHeight: geo.size.height * 0.46)
+                               skyHeight: geo.size.height * 0.46, night: colorScheme == .dark)
                     .equatable()
                     .id(step)
                     .transition(.opacity)
@@ -100,7 +101,6 @@ struct OnboardingView: View {
             .padding(.horizontal, 28)
             .padding(.vertical, 16)
         }
-        .environment(\.colorScheme, .light)
         .backupImporter(isPresented: $importing)
     }
 
@@ -134,7 +134,7 @@ struct OnboardingView: View {
                 .background {
                     // a patch of bare paper for the calendar
                     RoundedRectangle(cornerRadius: 28)
-                        .fill(Color(hex: 0xF8F3EA).opacity(0.82))
+                        .fill(Palette.paper.opacity(0.82))
                         .blur(radius: 4)
                 }
         }

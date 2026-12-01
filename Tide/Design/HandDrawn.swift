@@ -263,7 +263,20 @@ struct Rays: Shape {
 
 /// Warm paper with a faint grain.
 struct PaperBackground: View {
+    @Environment(\.colorScheme) private var colorScheme
+
     var body: some View {
+        if let state = SheetPaint.state {
+            // pages that open over the day carry a wash of the same sky
+            WatercolorPage(state: state, style: .sheet, night: colorScheme == .dark)
+                .equatable()
+                .ignoresSafeArea()
+        } else {
+            plainPaper
+        }
+    }
+
+    private var plainPaper: some View {
         ZStack {
             Palette.paper
             Canvas { context, size in

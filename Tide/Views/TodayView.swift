@@ -9,6 +9,7 @@ struct TodayView: View {
     @State private var today = Date()
     @State private var sheet: TodaySheet?
     @State private var scrolledPastArt = false
+    @Environment(\.colorScheme) private var colorScheme
 
     enum Reading: String { case energy, attention, hormones }
 
@@ -66,7 +67,7 @@ struct TodayView: View {
                 // the whole page is one painting, scrolling with you from sky to sea
                 .background(alignment: .top) {
                     GeometryReader { geo in
-                        WatercolorPage(state: page.painting, skyHeight: artHeight)
+                        WatercolorPage(state: page.painting, skyHeight: artHeight, night: colorScheme == .dark)
                             .equatable()
                             .frame(width: geo.size.width, height: geo.size.height + 400)
                     }
@@ -84,7 +85,6 @@ struct TodayView: View {
             .opacity(scrolledPastArt ? 1 : 0)
             .allowsHitTesting(false)
         }
-        .environment(\.colorScheme, .light)
         .sheet(item: $sheet) { which in
             sheetContent(which, page: page)
                 .environmentObject(store)
@@ -98,13 +98,14 @@ struct TodayView: View {
             }
         }
         .task { await store.syncHealth() }
+        .task(id: page.cycleDay) { SheetPaint.state = page.painting }
     }
 
     // MARK: - Painting and title
 
     private func header(_ page: DayPage) -> some View {
         let painting = page.painting
-        let titleColor: Color = painting.lightText ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420)
+        let titleColor: Color = painting.lightText || colorScheme == .dark ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420)
 
         return ZStack(alignment: .top) {
             VStack(spacing: 8) {

@@ -119,7 +119,7 @@ struct PaintedReading<Art: View>: View {
                 art.frame(width: 84, height: 84)
                     .background {
                         Circle()
-                            .fill(Color(hex: 0xF8F3EA).opacity(0.55))
+                            .fill(Palette.paper.opacity(0.55))
                             .frame(width: 96, height: 96)
                             .blur(radius: 10)
                     }

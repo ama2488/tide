@@ -14,19 +14,30 @@ import CoreGraphics
 // - the water takes today's colors, deepening as you scroll down
 
 struct WatercolorPage: View, Equatable {
+    enum Style { case page, sheet }
+
     let state: PaintingState
     /// Height of the sky. The horizon sits near the bottom of it, higher at high tide.
     var skyHeight: CGFloat = 430
+    /// `.page` is the whole painting; `.sheet` is just a wash of today's sky
+    /// across the top, fading into paper, for the pages that open over it.
+    var style: Style = .page
+    /// Dark mode: the same day painted as night, on deep paper, with stars.
+    var night: Bool = false
 
     static func == (a: WatercolorPage, b: WatercolorPage) -> Bool {
         a.state.seed == b.state.seed && a.state.hexes == b.state.hexes
             && a.state.moonPhase == b.state.moonPhase && a.skyHeight == b.skyHeight
+            && a.style == b.style && a.night == b.night
     }
 
     var body: some View {
         Canvas(rendersAsynchronously: true) { context, size in
-            var painter = WatercolorPainter(state: state, skyHeight: Double(skyHeight))
-            painter.paint(in: &context, size: size)
+            var painter = WatercolorPainter(state: state, skyHeight: Double(skyHeight), night: night)
+            switch style {
+            case .page: painter.paint(in: &context, size: size)
+            case .sheet: painter.paintSheet(in: &context, size: size)
+            }
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -57,17 +68,25 @@ private struct RGB {
 private struct WatercolorPainter {
     let state: PaintingState
     let skyHeight: Double
+    let night: Bool
+    /// The paper itself: warm white by day, deep ink-dark at night.
+    let paper: RGB
     var rng: SeededRandom
 
-    init(state: PaintingState, skyHeight: Double) {
+    init(state: PaintingState, skyHeight: Double, night: Bool = false) {
         self.state = state
         self.skyHeight = skyHeight
+        self.night = night
+        paper = night ? Self.nightPaper : Self.dayPaper
         rng = SeededRandom(seed: UInt64(max(state.seed, 0)) &* 7919 &+ 13)
     }
 
     private struct Point { var x: Double, y: Double, v: Double }
 
-    static let paper = RGB(hex: 0xF6F1E7)
+    static let dayPaper = RGB(hex: 0xF6F1E7)
+    static let nightPaper = RGB(hex: 0x141210)
+    /// What pigment sinks toward at night: a deep blue-violet.
+    static let nightPigment = RGB(hex: 0x24203A)
     static let sea = RGB(hex: 0x86A2B4)
     static let moonWhite = RGB(252, 247, 238)
     static let moonGlow = RGB(hex: 0xF8EBD2)
@@ -118,6 +137,7 @@ private struct WatercolorPainter {
                                layers: Int = 22, wet: Bool? = nil, sides: Int = 10, squash: Double = 1) {
         let coin = unit() < 0.5
         let isWet = wet ?? coin
+        let color = night ? color.mix(Self.nightPigment, 0.28) : color
         var base: [Point] = []
         for i in 0..<sides {
             let t = Double(i) / Double(sides) * 2 * .pi + unit() * 0.3
@@ -140,14 +160,13 @@ private struct WatercolorPainter {
         let w = Double(size.width), h = Double(size.height)
         guard w > 0, h > 0 else { return }
 
-        context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Self.paper.color(1)))
+        context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(paper.color(1)))
 
         let p = state.hexes.map { RGB(hex: $0) }   // deepest first
         guard p.count >= 4 else { return }
         let phase = state.moonPhase
         let tide = sin(.pi * phase)                  // low as you bleed, high near ovulation
         let horizon = skyHeight * 0.97 - 45 * tide
-        let paper = Self.paper
 
         // --- sky: deepest at the top, glowing toward the horizon
         wash(&context, x: w * 0.3, y: 40, rx: 300, ry: 150, color: p[0].mix(paper, 0.15), alpha: 0.05)
@@ -155,6 +174,9 @@ private struct WatercolorPainter {
         wash(&context, x: w * 0.5, y: horizon * 0.55, rx: 320, ry: 120, color: p[2].mix(paper, 0.1), alpha: 0.05)
         wash(&context, x: w * 0.2, y: horizon - 60, rx: 260, ry: 90, color: p[3].mix(paper, 0.05), alpha: 0.06)
         wash(&context, x: w * 0.8, y: horizon - 40, rx: 240, ry: 70, color: p[3].mix(paper, 0.05), alpha: 0.05)
+
+        // --- at night, the sky is full of stars
+        if night { paintStars(&context, width: w, bottom: horizon) }
 
         // --- the moon, in your cycle's phase
         let lit = 0.5 - 0.5 * cos(2 * .pi * phase)
@@ -182,7 +204,7 @@ private struct WatercolorPainter {
         for i in 0..<Int(30 + 30 * state.weatherAmount) {
             let x = unit() * w, y = unit() * h
             let r = unit() < 0.85 ? unit() * 1.4 + 0.4 : unit() * 3 + 1.5
-            let c = i % 3 == 0 ? Self.moonGlow : p[i % 4]
+            let c = night || i % 3 == 0 ? Self.moonGlow : p[i % 4]
             context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
                          with: .color(c.color(0.35)))
         }
@@ -192,11 +214,71 @@ private struct WatercolorPainter {
                      with: .tiledImage(PaperGrain.image, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: 1))
     }
 
+    /// A wash of today's sky across the top of a page that opens over the
+    /// painting, fading into bare paper where the words begin.
+    mutating func paintSheet(in context: inout GraphicsContext, size: CGSize) {
+        let w = Double(size.width), h = Double(size.height)
+        guard w > 0, h > 0 else { return }
+        context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(paper.color(1)))
+
+        let p = state.hexes.map { RGB(hex: $0) }
+        guard p.count >= 4 else { return }
+        // the lighter colors of the day, so the words on top stay easy to read
+        wash(&context, x: w * 0.25, y: 30, rx: 260, ry: 110, color: p[2].mix(paper, 0.3), alpha: 0.045)
+        wash(&context, x: w * 0.8, y: 60, rx: 240, ry: 100, color: p[1].mix(paper, 0.4), alpha: 0.04)
+        wash(&context, x: w * 0.5, y: 150, rx: 320, ry: 70, color: p[3].mix(paper, 0.2), alpha: 0.05)
+        wash(&context, x: w * 0.6, y: 210, rx: 300, ry: 40, color: p[2].mix(paper, 0.45), alpha: 0.03,
+             sides: 12, squash: 0.4)
+
+        if night { paintStars(&context, width: w, bottom: 220, count: 30) }
+
+        // melt into paper
+        let fade = CGRect(x: 0, y: 150, width: w, height: 190)
+        context.fill(Path(fade), with: .linearGradient(
+            Gradient(colors: [paper.color(0), paper.color(1)]),
+            startPoint: CGPoint(x: 0, y: fade.minY), endPoint: CGPoint(x: 0, y: fade.maxY)))
+        context.fill(Path(CGRect(x: 0, y: fade.maxY, width: w, height: max(h - fade.maxY, 0))),
+                     with: .color(paper.color(1)))
+
+        for i in 0..<14 {
+            let x = unit() * w, y = unit() * 240
+            let r = unit() * 1.3 + 0.4
+            context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
+                         with: .color(p[i % 4].color(0.3)))
+        }
+
+        context.fill(Path(CGRect(origin: .zero, size: size)),
+                     with: .tiledImage(PaperGrain.image, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: 1))
+    }
+
+    /// Stars dotted in with the tip of a brush, a few with a soft halo.
+    private mutating func paintStars(_ context: inout GraphicsContext, width w: Double, bottom: Double, count: Int = 70) {
+        let star = Self.moonWhite
+        for i in 0..<count {
+            let x = unit() * w
+            let y = pow(unit(), 1.4) * bottom      // thicker toward the top
+            let r = 0.4 + unit() * 1.0
+            context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
+                         with: .color(star.color(0.35 + unit() * 0.55)))
+            if i % 12 == 0 {
+                let g = r * 6
+                context.fill(Path(ellipseIn: CGRect(x: x - g, y: y - g, width: g * 2, height: g * 2)),
+                             with: .radialGradient(Gradient(colors: [star.color(0.25), star.color(0)]),
+                                                   center: CGPoint(x: x, y: y), startRadius: 0, endRadius: g))
+            }
+        }
+    }
+
     private mutating func paintMoon(_ context: inout GraphicsContext, x mx: Double, y my: Double, r mr: Double,
                                     phase: Double, lit: Double, palette p: [RGB]) {
         // a soft darker sky around it, so the bare paper reads as light
-        wash(&context, x: mx, y: my, rx: mr * 2.2, ry: mr * 2.0, color: p[1].mix(p[0], 0.3),
-             alpha: 0.014, layers: 18, wet: true)
+        if night {
+            wash(&context, x: mx, y: my, rx: mr * 2.6, ry: mr * 2.4, color: Self.moonGlow,
+                 alpha: 0.012 + 0.02 * lit, layers: 18, wet: true)
+        } else {
+            wash(&context, x: mx, y: my, rx: mr * 2.2, ry: mr * 2.0, color: p[1].mix(p[0], 0.3),
+                 alpha: 0.014, layers: 18, wet: true)
+        }
         wash(&context, x: mx, y: my, rx: mr * 3, ry: mr * 2.6, color: Self.moonGlow.mix(p[3], 0.4),
              alpha: 0.025 * lit, layers: 16, wet: true)
 
@@ -227,9 +309,9 @@ private struct WatercolorPainter {
             let a = -Double.pi / 2 + Double.pi * Double(i) / Double(steps)
             shadow.append(Point(x: mx + side * mr * cos(a) * k, y: my + mr * sin(a), v: 0.08))
         }
-        let shade = p[1].mix(p[0], 0.4)
+        let shade = night ? Self.nightPaper.mix(p[0], 0.3) : p[1].mix(p[0], 0.4)
         for _ in 0..<14 {
-            context.fill(path(deform(shadow, depth: 3, variance: 0.1)), with: .color(shade.color(0.05)))
+            context.fill(path(deform(shadow, depth: 3, variance: 0.1)), with: .color(shade.color(night ? 0.09 : 0.05)))
         }
     }
 
@@ -283,4 +365,12 @@ private enum PaperGrain {
         else { return Image(systemName: "circle") }
         return Image(decorative: cg, scale: 1)
     }()
+}
+
+// MARK: - Today's painting, for the pages that open over it
+
+/// The painting of the day that's open, so every sheet can carry a wash of
+/// the same sky. Set by the day page whenever the day changes.
+enum SheetPaint {
+    static var state: PaintingState?
 }
