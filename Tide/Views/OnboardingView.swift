@@ -111,7 +111,7 @@ struct OnboardingView: View {
             Text("tidaily")
                 .font(TideFont.display(68))
                 .italic()
-            Text("what to eat, sip, move and do today, for exactly where you are in your cycle.")
+            Text("your cycle, day by day.")
                 .font(TideFont.body(19))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Palette.ink.opacity(0.8))
