@@ -140,7 +140,7 @@ private struct Splash: View {
 }
 
 /// The drawing: pencil line work with soft watercolor fills.
-private struct Mermaid: View {
+struct Mermaid: View {
     let tail: Color
     let hair: Color
 
@@ -249,7 +249,7 @@ private struct Mermaid: View {
 }
 
 /// Tiny bubbles drifting up from her.
-private struct Bubbles: View {
+struct Bubbles: View {
     let t: Double
     /// 0–1: extra bubbles as she dives.
     var burst: Double = 0
