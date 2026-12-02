@@ -517,7 +517,7 @@ enum MomentLibrary {
         tend: [
             t("write it before you say it", "sort useful from harsh",
               "your inner critic is loud and your eye is sharp. put it on paper first, then keep what's true."),
-            t("take a 20-minute nap", "early afternoon, no longer",
+            t("allow yourself a nap", "20 minutes, early afternoon",
               "sleep gets lighter before your period and energy dips. a short nap early in the afternoon restores focus better than a second coffee, without costing you tonight's sleep."),
             t("pick three must-dos", "trim the list",
               "your capacity is lower. do three things and let the rest wait.")
