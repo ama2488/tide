@@ -12,6 +12,9 @@ struct MermaidTour: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var page = 0
     @State private var shown = false
+    /// When she started her goodbye dive.
+    @State private var diveStart: Date?
+    private let diveDuration = 1.6
 
     private struct Page {
         let title: String
@@ -30,13 +33,16 @@ struct MermaidTour: View {
     var body: some View {
         ZStack(alignment: .bottom) {
             // the painting stays visible, just a little hushed
-            Palette.paper.opacity(0.45)
+            Palette.paper.opacity(diveStart == nil ? 0.45 : 0)
                 .ignoresSafeArea()
                 .onTapGesture {}
 
             VStack(spacing: -6) {
                 swimmer
                 card
+                    .opacity(diveStart == nil ? 1 : 0)
+                    .scaleEffect(diveStart == nil ? 1 : 0.96)
+                    .allowsHitTesting(diveStart == nil)
             }
             .padding(.horizontal, 22)
             .padding(.bottom, 34)
@@ -46,18 +52,28 @@ struct MermaidTour: View {
         .onAppear { withAnimation(.spring(response: 0.7, dampingFraction: 0.8)) { shown = true } }
     }
 
-    /// She bobs, trails bubbles, and swims a little further across on each page.
+    /// She bobs, trails bubbles, and swims a little further across on each
+    /// page. At the end she leaps and dives, head first, out of sight.
     private var swimmer: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
+            let d = diveAmount(at: timeline.date)
+            let bob = sin(t * 1.1) * 4
+            let sway = sin(t * 0.8) * 6
             ZStack {
-                Bubbles(t: t)
+                Bubbles(t: t, burst: d)
                     .frame(width: 30, height: 60)
                     .offset(x: -6, y: -46)
+                Splash(progress: d)
+                    .frame(width: 90, height: 24)
+                    .offset(x: 26, y: 46)
                 Mermaid(tail: tail, hair: hair)
                     .frame(width: 74, height: 88)
-                    .rotationEffect(.degrees(sin(t * 0.8) * 6))
-                    .offset(y: sin(t * 1.1) * 4)
+                    .rotationEffect(.degrees(sway * (1 - d) + 175 * d))
+                    .scaleEffect(1 - 0.3 * d)
+                    .offset(x: 30 * d,
+                            y: bob * (1 - d) - 22 * sin(.pi * min(d * 1.15, 1)) + 72 * d * d)
+                    .opacity(d < 0.62 ? 1 : 1 - (d - 0.62) / 0.38)
             }
             .frame(width: 84, height: 100)
         }
@@ -89,9 +105,9 @@ struct MermaidTour: View {
 
             HStack(spacing: 22) {
                 if last {
-                    InkLink(title: "add one now") { onAddRitual() }
+                    InkLink(title: "add one now") { dive(then: onAddRitual) }
                 } else {
-                    Button("skip") { onDone() }
+                    Button("skip") { dive(then: onDone) }
                         .font(TideFont.label(11))
                         .tracking(1.2)
                         .foregroundStyle(Palette.ink.opacity(0.6))
@@ -99,7 +115,7 @@ struct MermaidTour: View {
                 }
                 InkButton(title: last ? "let's go" : "next", filled: true, seed: UInt64(page + 40)) {
                     if last {
-                        onDone()
+                        dive(then: onDone)
                     } else {
                         withAnimation(.easeInOut(duration: 0.35)) { page += 1 }
                     }
@@ -123,6 +139,20 @@ struct MermaidTour: View {
             .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
             .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
         }
+    }
+
+    /// 0 = swimming, 1 = fully under.
+    private func diveAmount(at now: Date) -> Double {
+        guard let start = diveStart else { return 0 }
+        let p = min(max(now.timeIntervalSince(start) / diveDuration, 0), 1)
+        return p * p * (3 - 2 * p)
+    }
+
+    /// The card fades, she dives, and only then does the guide close.
+    private func dive(then finish: @escaping () -> Void) {
+        guard diveStart == nil else { return }
+        withAnimation(.easeOut(duration: 0.45)) { diveStart = Date() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + diveDuration - 0.1) { finish() }
     }
 
     private var dots: some View {

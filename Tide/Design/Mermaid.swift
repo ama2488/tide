@@ -120,7 +120,7 @@ struct WaveFooter: View {
 }
 
 /// Rings spreading on the water where she went under.
-private struct Splash: View {
+struct Splash: View {
     let progress: Double
 
     var body: some View {
