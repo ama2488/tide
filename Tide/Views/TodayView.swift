@@ -52,7 +52,8 @@ struct TodayView: View {
                 VStack(spacing: 0) {
                     header(page)
                         .onGeometryChange(for: Bool.self) { proxy in
-                            proxy.frame(in: .global).maxY < 110
+                            // as soon as the page moves, soften the strip under the clock
+                            proxy.frame(in: .global).minY < -4
                         } action: { past in
                             withAnimation(.easeInOut(duration: 0.25)) { scrolledPastArt = past }
                         }
@@ -78,11 +79,11 @@ struct TodayView: View {
             }
             .ignoresSafeArea()
 
-            // once the painting scrolls away, keep text from sitting under the clock
+            // once you scroll, keep text from sitting sharply under the clock
             VStack(spacing: 0) {
-                Rectangle().fill(.ultraThinMaterial).frame(height: 0).ignoresSafeArea(edges: .top)
-                Rectangle().fill(.ultraThinMaterial)
-                    .frame(height: 14)
+                Rectangle().fill(.thinMaterial).frame(height: 0).ignoresSafeArea(edges: .top)
+                Rectangle().fill(.thinMaterial)
+                    .frame(height: 16)
                     .mask(LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom))
             }
             .opacity(scrolledPastArt ? 1 : 0)
