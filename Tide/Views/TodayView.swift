@@ -223,14 +223,23 @@ struct TodayView: View {
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
                                extras: s.extras) { sheet = .support($0) }
                 }
-                if !page.detail.easeOff.isEmpty {
+                let easeOff = easeOffItems(page)
+                if !easeOff.isEmpty {
                     SupportRow(art: .easeOff, title: "ease off", pick: nil,
-                               plain: page.detail.easeOff.joined(separator: "\n"),
+                               plain: easeOff.joined(separator: "\n"),
                                onSelect: { sheet = .support($0) })
                 }
             }
         }
         .padding(.bottom, 40)
+    }
+
+    /// What to ease off on, minus anything today's picks already say.
+    private func easeOffItems(_ page: DayPage) -> [String] {
+        let picks = page.support.map { ($0.name + " " + $0.action).lowercased() }
+        return page.detail.easeOff.filter { item in
+            !picks.contains { $0.contains(item.lowercased()) }
+        }
     }
 
     private struct Swatch {
