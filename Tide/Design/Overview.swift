@@ -115,7 +115,9 @@ struct PaintedReading<Art: View>: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 8) {
+            // the name sits right under the art, so names line up across
+            // the row; the reading below can wrap as long as it needs
+            VStack(spacing: 6) {
                 art.frame(width: 84, height: 84)
                     .background {
                         Circle()
@@ -123,7 +125,7 @@ struct PaintedReading<Art: View>: View {
                             .frame(width: 96, height: 96)
                             .blur(radius: 10)
                     }
-                // same height for every reading, so the labels line up
+                Eyebrow(title)
                 Text(value)
                     .font(TideFont.body(15))
                     .italic()
@@ -131,8 +133,7 @@ struct PaintedReading<Art: View>: View {
                     .multilineTextAlignment(.center)
                     .lineLimit(3)
                     .minimumScaleFactor(0.8)
-                    .frame(height: 60, alignment: .top)
-                Eyebrow(title)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
