@@ -70,7 +70,11 @@ enum MomentLibrary {
             s("fresh ginger & honey", "eases period pain",
               "ginger has been shown to ease period pain, partly by lowering prostaglandins. slice a thumb of fresh ginger, steep ten minutes, add honey.", need: "cramps"),
             s("red raspberry leaf", "a traditional uterine tonic",
-              "raspberry leaf has been used for generations to support the uterus through bleeding. drink it warm.", need: "a gentle tonic")
+              "raspberry leaf has been used for generations to support the uterus through bleeding. drink it warm.", need: "a gentle tonic"),
+            s("turmeric golden milk", "for cramps and aches",
+              "curcumin, turmeric's active compound, calms inflammation and has been shown to ease period pain. black pepper and a little fat help you absorb it.", need: "aches & inflammation"),
+            s("chamomile before bed", "helps you sleep through cramps",
+              "calming, and it relaxes the muscles that cramp. studies suggest it can ease period pain.", need: "sleep")
         ],
         move: [
             m("rest, or a slow walk", "go by feel today",
@@ -156,7 +160,11 @@ enum MomentLibrary {
         ],
         steep: [
             s("nettle & mint", "minerals, and something bright",
-              "nettle keeps replenishing minerals; mint lifts it as your energy returns.")
+              "nettle keeps replenishing minerals; mint lifts it as your energy returns.", need: "replenishing minerals"),
+            s("lemon balm", "lifts and settles",
+              "lifts mood and settles nerves, without making you sleepy.", need: "mood"),
+            s("rooibos", "caffeine-free, easy on iron",
+              "low in tannins, so unlike black tea or coffee it won't get in the way of the iron you're rebuilding.", need: "skipping caffeine")
         ],
         move: [
             m("a brisk walk outside", "help the energy along",
@@ -190,7 +198,11 @@ enum MomentLibrary {
         ],
         steep: [
             s("lemon balm", "bright and calm at once",
-              "lemon balm lifts mood and settles nerves at the same time. good for a re-entry day.")
+              "lemon balm lifts mood and settles nerves at the same time. good for a re-entry day.", need: "mood"),
+            s("green tea", "clear, steady focus",
+              "a little caffeine with l-theanine for calm focus as your energy comes back.", need: "focus"),
+            s("nettle leaf", "minerals to rebuild",
+              "a mineral-rich herbal tea, traditionally used to replenish after your period.", need: "replenishing minerals")
         ],
         move: [
             m("dance or a playful class", "have fun with it",
@@ -278,7 +290,9 @@ enum MomentLibrary {
             n("broccoli, cauliflower, sprouts", "help process peak estrogen",
               "cruciferous vegetables contain compounds that support how the liver breaks down estrogen, useful as it nears its peak."),
             n("bitter greens, beets & olive oil", "a traditional liver-supporting plate",
-              "arugula, dandelion greens, beets and olive oil: traditional chinese medicine pairs bitter and sour flavors with liver support around the estrogen peak.")
+              "arugula, dandelion greens, beets and olive oil: traditional chinese medicine pairs bitter and sour flavors with liver support around the estrogen peak."),
+            n("ground flax & berries", "fiber to clear rising estrogen",
+              "fiber binds used estrogen in your gut so it leaves your body. two tablespoons of ground flax adds fiber and lignans; berries add more.")
         ],
         steep: [
             s("green tea", "focus for a high-output stretch",
@@ -334,7 +348,11 @@ enum MomentLibrary {
         ],
         steep: [
             s("hibiscus", "cooling and tart",
-              "a good match for the warmest, highest-energy part of the cycle.")
+              "a good match for the warmest, highest-energy part of the cycle.", need: "cooling off"),
+            s("green tea", "focus for a busy day",
+              "caffeine with l-theanine gives clear focus without the jitters.", need: "focus"),
+            s("coconut water", "electrolytes for big efforts",
+              "replaces the potassium you sweat out when you're training hard.", need: "hydration")
         ],
         move: [
             m("a group class", "social, high-energy movement",
@@ -408,7 +426,11 @@ enum MomentLibrary {
         ],
         steep: [
             s("tulsi", "steadying as the pace changes",
-              "a gentle adaptogen for the shift from high gear to steady.")
+              "a gentle adaptogen for the shift from high gear to steady.", need: "stress"),
+            s("peppermint", "for slower digestion",
+              "rising progesterone slows your gut. peppermint helps settle bloating and gas.", need: "digestion"),
+            s("chamomile after dinner", "to wind down",
+              "calming as progesterone rises and your pace starts to slow.", need: "winding down")
         ],
         move: [
             m("steady strength, a little lighter", "keep training, ease the intensity",
@@ -496,7 +518,9 @@ enum MomentLibrary {
             n("salty broth before a hot workout", "replace the sodium you lose",
               "progesterone makes you lose more sodium and lowers plasma volume. a salty broth the night before a hot session helps you hold on to fluid."),
             n("an extra snack", "you burn more now",
-              "your resting metabolism rises before your period, roughly 100–200 calories a day. eat a little more.")
+              "your resting metabolism rises before your period, roughly 100–200 calories a day. eat a little more."),
+            n("a slow carb at dinner", "for mood and sleep",
+              "carbs help tryptophan reach your brain, supporting serotonin and sleep as progesterone peaks. sweet potato, oats or brown rice.")
         ],
         steep: [
             s("turmeric golden milk", "start a week before your period",
@@ -555,7 +579,9 @@ enum MomentLibrary {
             n("yogurt or kefir", "calcium for mood & cravings",
               "calcium has been shown to ease pms mood swings, bloating and cravings."),
             n("easy-to-digest meals", "your gut is touchier now",
-              "digestive upset is more common in the days before your period. soups, stews and cooked vegetables are gentler than big raw salads.")
+              "digestive upset is more common in the days before your period. soups, stews and cooked vegetables are gentler than big raw salads."),
+            n("salmon or sardines", "omega-3s for cramps and mood",
+              "oily fish is the best food source of omega-3s, which calm the inflammation behind cramps and pms.")
         ],
         steep: [
             s("ginger tea", "for headaches and bloating",
@@ -616,7 +642,11 @@ enum MomentLibrary {
             s("chamomile", "relaxes cramping muscle",
               "calming, and it relaxes the muscles that are about to start cramping.", need: "cramping"),
             s("ginger", "start a day early",
-              "starting ginger tea the day before bleeding can make cramps milder.", need: "getting ahead of cramps")
+              "starting ginger tea the day before bleeding can make cramps milder.", need: "getting ahead of cramps"),
+            s("passionflower at night", "when sleep turns light",
+              "sleep is lighter and more broken right before your period. passionflower is calming and may help you fall and stay asleep.", need: "sleep"),
+            s("turmeric golden milk", "for aches and cramps ahead",
+              "curcumin, turmeric's active compound, calms inflammation and has been shown to ease period pain. black pepper and a little fat help you absorb it.", need: "aches & inflammation")
         ],
         move: [
             m("deep squats & long breaths", "gentle and grounding",
