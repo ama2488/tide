@@ -85,11 +85,24 @@ struct TodayView: View {
             .ignoresSafeArea()
 
             // once you scroll, keep text from sitting sharply under the clock
-            VStack(spacing: 0) {
-                Rectangle().fill(.thinMaterial).frame(height: 0).ignoresSafeArea(edges: .top)
-                Rectangle().fill(.thinMaterial)
-                    .frame(height: 16)
-                    .mask(LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom))
+            // one soft piece: solid behind the clock, then a long, even fade
+            // into the painting, so there's no edge
+            GeometryReader { geo in
+                let top = geo.safeAreaInsets.top
+                let fade: CGFloat = 40
+                Rectangle()
+                    .fill(.ultraThinMaterial)
+                    .overlay(Palette.paper.opacity(0.35))
+                    .frame(height: top + fade)
+                    .mask(
+                        LinearGradient(stops: [
+                            .init(color: .black, location: 0),
+                            .init(color: .black, location: top / (top + fade) * 0.85),
+                            .init(color: .black.opacity(0.5), location: (top / (top + fade) + 1) / 2),
+                            .init(color: .clear, location: 1)
+                        ], startPoint: .top, endPoint: .bottom)
+                    )
+                    .offset(y: -top)
             }
             .opacity(scrolledPastArt ? 1 : 0)
             .allowsHitTesting(false)
@@ -250,6 +263,7 @@ struct TodayView: View {
                 ForEach(swatches(page), id: \.title) { s in
                     SupportRow(art: s.art, title: s.title, pick: s.pick, corner: s.note,
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
+                               options: s.options,
                                extras: s.extras,
                                linkTitle: s.mealsLink ? "meal ideas for today" : nil,
                                onLink: { sheet = .meals }) { sheet = .support($0) }
@@ -281,11 +295,7 @@ struct TodayView: View {
     /// The other good options for today, each labeled by what it helps with,
     /// so you can choose by how you feel.
     private func byNeed(_ options: [Suggestion], besides pick: Suggestion) -> [Suggestion] {
-        options.filter { $0.id != pick.id && $0.need != nil }.map { option in
-            var o = option
-            o.tag = "or, for \(option.need ?? "")"
-            return o
-        }
+        options.filter { $0.id != pick.id && $0.need != nil }
     }
 
     private struct Swatch {
@@ -294,6 +304,7 @@ struct TodayView: View {
         let pick: Suggestion
         var note: String? = nil
         var chips: [String] = []
+        var options: [Suggestion] = []
         var extras: [Suggestion] = []
         var mealsLink = false
     }
@@ -312,7 +323,8 @@ struct TodayView: View {
                    extras: (page.content.daily.map { [$0] } ?? []) + (page.seeds.map { [$0] } ?? []) + mine(.nourish),
                    mealsLink: true),
             Swatch(art: .sip, title: "sip", pick: page.support[1],
-                   extras: byNeed(page.content.steep, besides: page.support[1]) + mine(.steep)),
+                   options: byNeed(page.content.steep, besides: page.support[1]),
+                   extras: mine(.steep)),
             Swatch(art: .move, title: "move", pick: page.support[2],
                    note: MomentDetail.intensityWord(detail.intensity),
                    chips: detail.bestFor,

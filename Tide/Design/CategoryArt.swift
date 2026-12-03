@@ -173,6 +173,8 @@ struct SupportRow: View {
     let pick: Suggestion?
     var corner: String? = nil
     var detail: String? = nil
+    /// Other good picks for today, each with what it's best for.
+    var options: [Suggestion] = []
     var extras: [Suggestion] = []
     var plain: String? = nil
     /// An optional quiet link under the row, e.g. today's meal ideas.
@@ -231,6 +233,33 @@ struct SupportRow: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 2)
+            }
+
+            // the other options, one quiet line each: name, then what it's for
+            if !options.isEmpty {
+                VStack(spacing: 5) {
+                    Text("or, by need")
+                        .font(TideFont.label(10))
+                        .tracking(1.8)
+                        .foregroundStyle(Palette.ink.opacity(0.6))
+                        .padding(.bottom, 2)
+                    ForEach(options) { option in
+                        Button { onSelect(option) } label: {
+                            (Text(option.name)
+                                .font(TideFont.body(16))
+                                .foregroundStyle(Palette.ink)
+                             + Text("  for \(option.need ?? "")")
+                                .font(TideFont.body(14))
+                                .italic()
+                                .foregroundStyle(Palette.ink.opacity(0.62)))
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressStyle())
+                    }
+                }
+                .padding(.top, 14)
             }
 
             // your rituals and seeds, each on its own quiet line
