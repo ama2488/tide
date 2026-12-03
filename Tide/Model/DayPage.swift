@@ -20,6 +20,11 @@ struct DayPage {
 
     /// Today's body forecast, one value per `BodySignal`, blended day by day.
     let forecast: [Double]
+    /// Which day of this moment today is (0 = its first day).
+    let dayInMoment: Int
+
+    /// Today's meal ideas: two per meal, rotating through the moment.
+    var meals: [MealSlot] { moment.meals.forDay(dayInMoment) }
 
     var moonPhase: Double { painting.moonPhase }
     var detail: MomentDetail { moment.detail }
@@ -72,7 +77,8 @@ struct DayPage {
             words: content.words(dayInMoment: dayInMoment),
             rituals: rituals.filter { $0.windows.contains(window) },
             painting: PaintingState.make(day: day, calendar: calendar),
-            forecast: CycleBlend.values(day: day, calendar: calendar) { $0.detail.forecast }
+            forecast: CycleBlend.values(day: day, calendar: calendar) { $0.detail.forecast },
+            dayInMoment: dayInMoment
         )
     }
 }

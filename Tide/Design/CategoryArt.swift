@@ -175,6 +175,9 @@ struct SupportRow: View {
     var detail: String? = nil
     var extras: [Suggestion] = []
     var plain: String? = nil
+    /// An optional quiet link under the row, e.g. today's meal ideas.
+    var linkTitle: String? = nil
+    var onLink: (() -> Void)? = nil
     let onSelect: (Suggestion) -> Void
 
     /// The corner note (e.g. today's intensity) and the detail, as one line.
@@ -228,6 +231,11 @@ struct SupportRow: View {
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 2)
+            }
+
+            if let linkTitle, let onLink {
+                InkLink(title: linkTitle, action: onLink)
+                    .padding(.top, 8)
             }
 
             // your rituals and seeds, each on its own quiet line

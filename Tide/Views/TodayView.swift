@@ -22,6 +22,7 @@ struct TodayView: View {
         case support(Suggestion)
         case signal(BodySignal)
         case hormones
+        case meals
 
         var id: String {
             switch self {
@@ -35,6 +36,7 @@ struct TodayView: View {
             case .support(let s): "support.\(s.id)"
             case .signal(let b): "signal.\(b.rawValue)"
             case .hormones: "hormones"
+            case .meals: "meals"
             }
         }
     }
@@ -245,7 +247,9 @@ struct TodayView: View {
                 ForEach(swatches(page), id: \.title) { s in
                     SupportRow(art: s.art, title: s.title, pick: s.pick, corner: s.note,
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
-                               extras: s.extras) { sheet = .support($0) }
+                               extras: s.extras,
+                               linkTitle: s.mealsLink ? "meal ideas for today" : nil,
+                               onLink: { sheet = .meals }) { sheet = .support($0) }
                 }
                 let easeOff = easeOffItems(page)
                 if !easeOff.isEmpty {
@@ -278,6 +282,7 @@ struct TodayView: View {
         var note: String? = nil
         var chips: [String] = []
         var extras: [Suggestion] = []
+        var mealsLink = false
     }
 
     /// The day's one-stop answer: eat, sip, move, do. Each holds tide's pick
@@ -291,7 +296,8 @@ struct TodayView: View {
         return [
             Swatch(art: .eat, title: "eat", pick: page.support[0],
                    chips: detail.nutrients.map(\.name),
-                   extras: (page.seeds.map { [$0] } ?? []) + mine(.nourish)),
+                   extras: (page.seeds.map { [$0] } ?? []) + mine(.nourish),
+                   mealsLink: true),
             Swatch(art: .sip, title: "sip", pick: page.support[1], extras: mine(.steep)),
             Swatch(art: .move, title: "move", pick: page.support[2],
                    note: MomentDetail.intensityWord(detail.intensity),
@@ -340,6 +346,8 @@ struct TodayView: View {
             SupportSheet(suggestion: item, moment: page.moment)
         case .signal(let signal):
             SignalSheet(signal: signal, page: page, calendar: store.cycle)
+        case .meals:
+            MealsSheet(page: page)
         case .hormones:
             HormoneSheet(model: HormoneModel(calendar: store.cycle), day: page.cycleDay)
         case .reading(.energy):
