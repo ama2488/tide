@@ -612,8 +612,8 @@ enum MomentLibrary {
               "warming up then cooling down helps you fall asleep, and the heat eases aches and bloating."),
             t("allow yourself a nap", "20 minutes, early afternoon",
               "sleep gets lighter before your period and energy dips. a short nap early in the afternoon restores focus better than a second coffee, without costing you tonight's sleep."),
-            t("pick three must-dos", "trim the list",
-              "your capacity is lower. do three things and let the rest wait.")
+            t("water with a pinch of salt", "keep a bottle close today",
+              "headaches before your period come from blood vessels adjusting to the hormone drop, and being even a little dehydrated makes them worse. a pinch of salt helps the water stay with you. sip through the day.")
         ],
         words: ["hold off on big decisions.", "keep it simple.", "three things, max."],
         art: MomentArt(palette: palette(0x5E4A6E, 0x9A6B88, 0xC98A6B, 0xE2B08C),
