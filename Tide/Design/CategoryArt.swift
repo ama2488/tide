@@ -233,11 +233,6 @@ struct SupportRow: View {
                     .padding(.top, 2)
             }
 
-            if let linkTitle, let onLink {
-                InkLink(title: linkTitle, action: onLink)
-                    .padding(.top, 8)
-            }
-
             // your rituals and seeds, each on its own quiet line
             ForEach(extras) { extra in
                 Button { onSelect(extra) } label: {
@@ -265,6 +260,12 @@ struct SupportRow: View {
                 }
                 .buttonStyle(PressStyle())
                 .padding(.top, 12)
+            }
+
+            // a quiet way out to more, closing off the row
+            if let linkTitle, let onLink {
+                InkLink(title: linkTitle, action: onLink)
+                    .padding(.top, 18)
             }
 
         }
