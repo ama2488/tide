@@ -33,8 +33,8 @@ enum MomentLibrary {
     private static func n(_ name: String, _ short: String, _ why: String) -> Suggestion {
         Suggestion(kind: .nourish, name: name, action: short, why: why)
     }
-    private static func s(_ name: String, _ short: String, _ why: String) -> Suggestion {
-        Suggestion(kind: .steep, name: name, action: short, why: why)
+    private static func s(_ name: String, _ short: String, _ why: String, need: String? = nil) -> Suggestion {
+        Suggestion(kind: .steep, name: name, action: short, why: why, need: need)
     }
     private static func m(_ name: String, _ short: String, _ why: String) -> Suggestion {
         Suggestion(kind: .move, name: name, action: short, why: why)
@@ -68,9 +68,9 @@ enum MomentLibrary {
         ],
         steep: [
             s("fresh ginger & honey", "eases period pain",
-              "ginger has been shown to ease period pain, partly by lowering prostaglandins. slice a thumb of fresh ginger, steep ten minutes, add honey."),
+              "ginger has been shown to ease period pain, partly by lowering prostaglandins. slice a thumb of fresh ginger, steep ten minutes, add honey.", need: "cramps"),
             s("red raspberry leaf", "a traditional uterine tonic",
-              "raspberry leaf has been used for generations to support the uterus through bleeding. drink it warm.")
+              "raspberry leaf has been used for generations to support the uterus through bleeding. drink it warm.", need: "a gentle tonic")
         ],
         move: [
             m("rest, or a slow walk", "go by feel today",
@@ -110,11 +110,11 @@ enum MomentLibrary {
         ],
         steep: [
             s("nettle leaf", "minerals to replenish",
-              "nettle is rich in iron, calcium and magnesium. brew it strong and drink it warm."),
+              "nettle is rich in iron, calcium and magnesium. brew it strong and drink it warm.", need: "replenishing minerals"),
             s("rooibos", "caffeine-free, easy on iron",
-              "low in tannins, so unlike black tea or coffee it won't get in the way of the iron you're eating."),
+              "low in tannins, so unlike black tea or coffee it won't get in the way of the iron you're eating.", need: "skipping caffeine"),
             s("red date & goji tea", "warm and gently sweet",
-              "simmer a handful of red dates and goji berries for fifteen minutes. a traditional chinese tea for rebuilding after your period.")
+              "simmer a handful of red dates and goji berries for fifteen minutes. a traditional chinese tea for rebuilding after your period.", need: "warmth")
         ],
         move: [
             m("slow yoga for hips & low back", "ease leftover cramping",
@@ -228,13 +228,13 @@ enum MomentLibrary {
         ],
         steep: [
             s("green tea", "clear, steady focus",
-              "gentle caffeine with l-theanine gives focus without the spike."),
+              "gentle caffeine with l-theanine gives focus without the spike.", need: "focus"),
             s("rooibos with orange", "bright and caffeine-free",
-              "a lift without caffeine, for the afternoons."),
+              "a lift without caffeine, for the afternoons.", need: "skipping caffeine"),
             s("matcha, before noon", "calm, steady focus",
-              "caffeine with l-theanine gives clear focus without the jitters. keep it to the morning."),
+              "caffeine with l-theanine gives clear focus without the jitters. keep it to the morning.", need: "calm focus"),
             s("lemon balm", "light and uplifting",
-              "lifts mood and sharpens focus.")
+              "lifts mood and sharpens focus.", need: "mood")
         ],
         move: [
             m("lift heavier than usual", "strength builds well now",
@@ -282,13 +282,13 @@ enum MomentLibrary {
         ],
         steep: [
             s("green tea", "focus for a high-output stretch",
-              "steady caffeine and l-theanine for long, productive days."),
+              "steady caffeine and l-theanine for long, productive days.", need: "focus"),
             s("matcha before a hard session", "caffeine that fuels training",
-              "caffeine about 45 minutes before training helps you push harder."),
+              "caffeine about 45 minutes before training helps you push harder.", need: "training hard"),
             s("coconut water after training", "electrolytes for big efforts",
-              "replaces the potassium you sweat out on hard days."),
+              "replaces the potassium you sweat out on hard days.", need: "hydration"),
             s("iced hibiscus", "tart and cooling",
-              "rich in antioxidants and good cold as you warm up toward ovulation.")
+              "rich in antioxidants and good cold as you warm up toward ovulation.", need: "cooling off")
         ],
         move: [
             m("intervals or a heavy lift", "your best window for intensity",
@@ -368,9 +368,9 @@ enum MomentLibrary {
         ],
         steep: [
             s("rose", "for the pleasure of it",
-              "sip something beautiful. this is the season for pleasure."),
+              "sip something beautiful. this is the season for pleasure.", need: "pleasure"),
             s("turmeric with black pepper", "for ovulation twinges",
-              "turmeric is anti-inflammatory; black pepper helps you absorb it.")
+              "turmeric is anti-inflammatory; black pepper helps you absorb it.", need: "ovulation twinges")
         ],
         move: [
             m("sprint, lift, play", "your power peak",
@@ -446,13 +446,13 @@ enum MomentLibrary {
         ],
         steep: [
             s("peppermint", "for slower digestion",
-              "progesterone slows the gut. mint relaxes it and eases that heavy feeling."),
+              "progesterone slows the gut. mint relaxes it and eases that heavy feeling.", need: "digestion"),
             s("ginger tea", "for bloating and a slower gut",
-              "progesterone slows digestion. ginger helps food move along and settles bloating."),
+              "progesterone slows digestion. ginger helps food move along and settles bloating.", need: "bloating"),
             s("tulsi", "steadying as progesterone rises",
-              "a caffeine-free herbal tea traditionally used for stress, as your pace starts to shift."),
+              "a caffeine-free herbal tea traditionally used for stress, as your pace starts to shift.", need: "stress"),
             s("cinnamon tea", "steady blood sugar",
-              "cinnamon helps keep blood sugar even.")
+              "cinnamon helps keep blood sugar even.", need: "cravings")
         ],
         move: [
             m("moderate strength or pilates", "hold your strength, stay cool",
@@ -500,13 +500,15 @@ enum MomentLibrary {
         ],
         steep: [
             s("turmeric golden milk", "start a week before your period",
-              "curcumin, turmeric's active compound, has been shown to ease pms when taken through the week before a period. black pepper and a little fat help you absorb it."),
+              "curcumin, turmeric's active compound, has been shown to ease pms when taken through the week before a period. black pepper and a little fat help you absorb it.", need: "aches & pms"),
             s("dandelion leaf", "for early bloating",
-              "a traditional, gentle diuretic for the water retention that starts now."),
+              "a traditional, gentle diuretic for the water retention that starts now.", need: "water retention"),
             s("fennel tea", "for bloating and gas",
-              "traditionally used to ease bloating and gas, which build in the second half of your cycle."),
+              "traditionally used to ease bloating and gas, which build in the second half of your cycle.", need: "gas & bloating"),
+            s("rooibos in the afternoon", "caffeine-free, so sleep stays deep",
+              "sleep is getting lighter. switching to caffeine-free after noon protects it.", need: "skipping caffeine"),
             s("chamomile", "calms and relaxes muscle",
-              "relaxes smooth muscle and settles the nervous system.")
+              "relaxes smooth muscle and settles the nervous system.", need: "tension")
         ],
         move: [
             m("yoga or a long walk", "lower intensity, longer time",
@@ -557,13 +559,15 @@ enum MomentLibrary {
         ],
         steep: [
             s("ginger tea", "for headaches and bloating",
-              "ginger has been shown to help with migraine pain and settles a touchy gut."),
+              "ginger has been shown to help with migraine pain and settles a touchy gut.", need: "headaches"),
             s("turmeric golden milk", "for aches and pms",
-              "curcumin calms inflammation, and taking it through the week before a period has been shown to ease pms. black pepper and a little fat help you absorb it."),
+              "curcumin calms inflammation, and taking it through the week before a period has been shown to ease pms. black pepper and a little fat help you absorb it.", need: "aches & inflammation"),
             s("chamomile before bed", "settles you for sleep",
-              "calming, and studies suggest it can ease pms mood and cramping."),
+              "calming, and studies suggest it can ease pms mood and cramping.", need: "low mood & cramps"),
             s("passionflower at night", "when sleep turns light",
-              "sleep gets lighter and more broken before your period. passionflower is calming and may help you fall and stay asleep.")
+              "sleep gets lighter and more broken before your period. passionflower is calming and may help you fall and stay asleep.", need: "sleep"),
+            s("lemon balm", "takes the edge off",
+              "settles anxiety and irritability without making you sleepy.", need: "anxiety & irritability")
         ],
         move: [
             m("a long, slow stretch", "keep it gentle",
@@ -610,9 +614,9 @@ enum MomentLibrary {
         ],
         steep: [
             s("chamomile", "relaxes cramping muscle",
-              "calming, and it relaxes the muscles that are about to start cramping."),
+              "calming, and it relaxes the muscles that are about to start cramping.", need: "cramping"),
             s("ginger", "start a day early",
-              "starting ginger tea the day before bleeding can make cramps milder.")
+              "starting ginger tea the day before bleeding can make cramps milder.", need: "getting ahead of cramps")
         ],
         move: [
             m("deep squats & long breaths", "gentle and grounding",
