@@ -111,18 +111,24 @@ enum MomentLibrary {
         steep: [
             s("nettle leaf", "minerals to replenish",
               "nettle is rich in iron, calcium and magnesium. brew it strong and drink it warm."),
+            s("rooibos", "caffeine-free, easy on iron",
+              "low in tannins, so unlike black tea or coffee it won't get in the way of the iron you're eating."),
             s("red date & goji tea", "warm and gently sweet",
               "simmer a handful of red dates and goji berries for fifteen minutes. a traditional chinese tea for rebuilding after your period.")
         ],
         move: [
             m("slow yoga for hips & low back", "ease leftover cramping",
               "hip openers and low-back stretches release the tension that collects with cramping."),
+            m("an easy walk in daylight", "gentle movement eases cramps",
+              "light movement improves blood flow and can take the edge off cramps, and daylight lifts a low mood."),
             m("strength training, if you feel up to it", "a good time to build strength",
               "the low-hormone half of the cycle is a good time to lift: you tend to feel stronger and recover faster. lift more often in these two weeks, and go by feel.")
         ],
         tend: [
             t("write down what comes up", "ideas surface now",
               "your attention is turned inward and the noise is quieter. keep a notebook nearby; what you notice now often matters most."),
+            t("a warm bath", "for cramps and a sore back",
+              "warmth relaxes the muscles of the uterus and lower back. ten minutes is enough."),
             t("in bed by ten", "sleep is lighter while you bleed",
               "traditional chinese medicine treats sleep between nine or ten and dawn as the most restorative. give yourself the extra hour this week.")
         ],
@@ -213,6 +219,8 @@ enum MomentLibrary {
         nourish: [
             n("fermented foods: kimchi, kraut, yogurt", "support estrogen balance",
               "gut bacteria help process and clear estrogen. fermented foods keep that system diverse as estrogen climbs."),
+            n("citrus & leafy greens", "vitamin c and folate",
+              "as estrogen rises and a new egg matures, folate and vitamin c support the work, and they help you absorb the iron you're rebuilding."),
             n("eggs & whole grains", "fuel the rising energy",
               "protein plus steady carbohydrates. your body uses carbs well in this half of the cycle, so don't skimp."),
             n("ground flax on breakfast", "fiber and lignans",
@@ -221,18 +229,30 @@ enum MomentLibrary {
         steep: [
             s("green tea", "clear, steady focus",
               "gentle caffeine with l-theanine gives focus without the spike."),
+            s("rooibos with orange", "bright and caffeine-free",
+              "a lift without caffeine, for the afternoons."),
+            s("matcha, before noon", "calm, steady focus",
+              "caffeine with l-theanine gives clear focus without the jitters. keep it to the morning."),
             s("lemon balm", "light and uplifting",
               "lifts mood and sharpens focus.")
         ],
         move: [
             m("lift heavier than usual", "strength builds well now",
               "in one study, women who lifted more often in this low-hormone half of the cycle, and rested more in the second half, more than doubled their strength gains. push the weight up."),
+            m("a long walk or hike", "build your base",
+              "energy is climbing and you recover well now. a long, easy effort builds endurance for the harder weeks ahead."),
+            m("strength, then a short run", "you bounce back fast now",
+              "recovery is quick in the follicular phase, so stacking sessions works better now than later in your cycle."),
             m("try something new", "learning comes easily now",
               "motivation and coordination are high, so new skills and classes stick.")
         ],
         tend: [
             t("brainstorm", "ten ideas, keep one",
               "verbal and creative thinking are strong. get the ideas out on paper."),
+            t("plan the month", "big-picture thinking comes easily",
+              "rising estrogen favors planning and new ideas. map out the weeks ahead, and put the demanding things before your luteal phase."),
+            t("go somewhere new", "novelty feels good now",
+              "a new café, a new route. curiosity and motivation run high as estrogen climbs."),
             t("make plans with friends", "social energy is up",
               "you're more social in this phase. say yes to people.")
         ],
@@ -263,18 +283,30 @@ enum MomentLibrary {
         steep: [
             s("green tea", "focus for a high-output stretch",
               "steady caffeine and l-theanine for long, productive days."),
+            s("matcha before a hard session", "caffeine that fuels training",
+              "caffeine about 45 minutes before training helps you push harder."),
+            s("coconut water after training", "electrolytes for big efforts",
+              "replaces the potassium you sweat out on hard days."),
             s("iced hibiscus", "tart and cooling",
               "rich in antioxidants and good cold as you warm up toward ovulation.")
         ],
         move: [
             m("intervals or a heavy lift", "your best window for intensity",
               "high intensity feels easier now than in the second half of the cycle, and you recover faster. go for a personal best."),
+            m("a tempo run or spin class", "hold a hard pace",
+              "your body handles intensity and recovers well now. a sustained hard effort makes the most of it."),
+            m("a team sport or a match", "competitive energy is up",
+              "high estrogen brings drive and confidence. warm up well, since ligaments can be a little looser near ovulation."),
             m("a hard run or ride", "push the pace",
               "endurance and power are both high.")
         ],
         tend: [
             t("start the project", "drive is high",
               "begin the thing you've been putting off. motivation won't come this easily again for a few weeks."),
+            t("book the big things", "put demanding tasks here",
+              "schedule presentations, tough workouts and hard conversations for this stretch, while energy and confidence peak."),
+            t("pitch it", "say yes to the meeting",
+              "verbal fluency and confidence are high near ovulation. a good week to ask, sell or network."),
             t("ask for what you want", "you're persuasive this week",
               "a raise, a favor, a date. confidence and verbal skill are near their peak.")
         ],
@@ -405,6 +437,8 @@ enum MomentLibrary {
         nourish: [
             n("protein after training", "20–25 g within half an hour",
               "progesterone breaks muscle down faster and makes rebuilding harder. aim for 20–25 g of protein within 30 minutes of a workout: eggs, greek yogurt, fish or tempeh."),
+            n("chickpeas, bananas & sunflower seeds", "vitamin b6 ahead of pms",
+              "b6 helps your body make serotonin and may ease pms mood symptoms. food sources are the gentle way to get more."),
             n("protein at every meal", "protect your muscle",
               "spreading protein across the day helps you hold on to muscle while progesterone is high."),
             n("squash & warm roots", "steady, warming carbs",
@@ -413,18 +447,28 @@ enum MomentLibrary {
         steep: [
             s("peppermint", "for slower digestion",
               "progesterone slows the gut. mint relaxes it and eases that heavy feeling."),
+            s("ginger tea", "for bloating and a slower gut",
+              "progesterone slows digestion. ginger helps food move along and settles bloating."),
+            s("tulsi", "steadying as progesterone rises",
+              "a caffeine-free herbal tea traditionally used for stress, as your pace starts to shift."),
             s("cinnamon tea", "steady blood sugar",
               "cinnamon helps keep blood sugar even.")
         ],
         move: [
             m("moderate strength or pilates", "hold your strength, stay cool",
               "keep strength work going at a moderate load and lift a little less often than in the first half. progesterone raises your core temperature, so train somewhere cool and drink extra."),
+            m("swim laps", "train without overheating",
+              "progesterone raises your temperature, so you tire sooner in the heat. water keeps you cool."),
+            m("a moderate hike", "steady effort, outdoors",
+              "steady, moderate work suits this phase better than all-out intervals."),
             m("a steady jog or ride", "conversational pace",
               "easy endurance suits this phase better than all-out efforts.")
         ],
         tend: [
             t("finish one lingering task", "completion comes easier now",
               "detail-oriented focus is strong. close loops instead of opening new ones."),
+            t("morning light, ten minutes", "anchors sleep as it gets warmer",
+              "bright light early in the day steadies your body clock, which helps as rising temperature makes sleep lighter."),
             t("batch cook", "freeze half for your period",
               "make a double batch of soup or stew. you'll be glad of it in a week."),
             t("keep the bedroom cool", "progesterone runs you warm",
@@ -449,6 +493,8 @@ enum MomentLibrary {
         nourish: [
             n("magnesium & omega-3s, nightly", "start a week before your period",
               "for the 7 nights before your period, 250 mg of magnesium and 1 g of omega-3s can reduce cramping and pms. from food: greens, pumpkin seeds and cacao for magnesium; salmon, sardines or walnuts for omega-3s."),
+            n("dark leafy greens & pumpkin seeds", "magnesium from food",
+              "magnesium eases pms cramps, bloating and low mood. greens, seeds, beans and dark chocolate are the best food sources."),
             n("salty broth before a hot workout", "replace the sodium you lose",
               "progesterone makes you lose more sodium and lowers plasma volume. a salty broth the night before a hot session helps you hold on to fluid."),
             n("an extra snack", "you burn more now",
@@ -457,12 +503,18 @@ enum MomentLibrary {
         steep: [
             s("dandelion leaf", "for early bloating",
               "a traditional, gentle diuretic for the water retention that starts now."),
+            s("fennel tea", "for bloating and gas",
+              "traditionally used to ease bloating and gas, which build in the second half of your cycle."),
+            s("rooibos in the afternoon", "caffeine-free, so sleep stays deep",
+              "sleep is getting lighter. switching to caffeine-free after noon protects it."),
             s("chamomile", "calms and relaxes muscle",
               "relaxes smooth muscle and settles the nervous system.")
         ],
         move: [
             m("yoga or a long walk", "lower intensity, longer time",
               "trade intensity for duration. your body handles steady work better than sprints now."),
+            m("an easy bike ride", "steady and low-impact",
+              "keeps you moving without the strain. go by feel; it's normal for effort to feel harder now."),
             m("pilates", "core work for bloating",
               "controlled core work helps with bloating and keeps you strong."),
             m("drink on a schedule", "thirst is muted now",
@@ -471,9 +523,11 @@ enum MomentLibrary {
         tend: [
             t("say no to one thing", "protect the week ahead",
               "your capacity is about to dip. clear space now."),
+            t("no caffeine after noon", "sleep is getting lighter",
+              "progesterone peaks and runs you warm, so sleep is more easily broken. caffeine late in the day makes it worse."),
             t("edit something", "your eye is sharp",
               "discernment is high. cut, tidy, revise."),
-            t("keep the bedroom cool", "for lighter sleep",
+            t("keep the bedroom cool", "as sleep turns lighter",
               "progesterone peaks now, raising your temperature and making sleep lighter. cool room, light covers.")
         ],
         words: ["say no to one thing.", "keep only what matters."],
@@ -503,20 +557,30 @@ enum MomentLibrary {
               "digestive upset is more common in the days before your period. soups, stews and cooked vegetables are gentler than big raw salads.")
         ],
         steep: [
-            s("passionflower at night", "for lighter sleep",
-              "calming, and it helps as sleep gets lighter before your period."),
+            s("passionflower at night", "when sleep turns light",
+              "sleep gets lighter and more broken before your period. passionflower is calming and may help you fall and stay asleep."),
+            s("chamomile before bed", "settles you for sleep",
+              "calming, and studies suggest it can ease pms mood and cramping."),
+            s("ginger tea", "for headaches and bloating",
+              "ginger has been shown to help with migraine pain and settles a touchy gut."),
             s("lemon balm", "takes the edge off",
               "settles irritability without making you sleepy.")
         ],
         move: [
             m("a long, slow stretch", "keep it gentle",
               "keep moving, skip the intensity. hard workouts feel harder now and you get less out of them. save the big efforts for next week."),
+            m("a short walk after meals", "steadies blood sugar",
+              "ten minutes of walking after eating smooths out blood sugar, which helps with cravings and mood swings."),
+            m("restorative yoga", "legs up the wall",
+              "gentle poses and slow breathing ease bloating, back ache and tension."),
             m("an easy swim", "takes the weight off",
               "water takes the pressure off a bloated, tender body.")
         ],
         tend: [
             t("write it before you say it", "sort useful from harsh",
               "your inner critic is loud and your eye is sharp. put it on paper first, then keep what's true."),
+            t("a warm bath before bed", "loosens tension, helps sleep",
+              "warming up then cooling down helps you fall asleep, and the heat eases aches and bloating."),
             t("allow yourself a nap", "20 minutes, early afternoon",
               "sleep gets lighter before your period and energy dips. a short nap early in the afternoon restores focus better than a second coffee, without costing you tonight's sleep."),
             t("pick three must-dos", "trim the list",
