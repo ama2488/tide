@@ -491,8 +491,6 @@ enum MomentLibrary {
             hormoneWhy: "progesterone is at its highest point of the cycle. estrogen dipped after ovulation and has risen again, but only to a second, smaller hump, well below its pre-ovulation peak. with both elevated, bloating starts and plasma volume drops, which makes exercise feel harder. in a few days both will fall."
         ),
         nourish: [
-            n("magnesium & omega-3s, nightly", "start a week before your period",
-              "for the 7 nights before your period, 250 mg of magnesium and 1 g of omega-3s can reduce cramping and pms. from food: greens, pumpkin seeds and cacao for magnesium; salmon, sardines or walnuts for omega-3s."),
             n("dark leafy greens & pumpkin seeds", "magnesium from food",
               "magnesium eases pms cramps, bloating and low mood. greens, seeds, beans and dark chocolate are the best food sources."),
             n("salty broth before a hot workout", "replace the sodium you lose",
@@ -501,12 +499,12 @@ enum MomentLibrary {
               "your resting metabolism rises before your period, roughly 100–200 calories a day. eat a little more.")
         ],
         steep: [
+            s("turmeric golden milk", "start a week before your period",
+              "curcumin, turmeric's active compound, has been shown to ease pms when taken through the week before a period. black pepper and a little fat help you absorb it."),
             s("dandelion leaf", "for early bloating",
               "a traditional, gentle diuretic for the water retention that starts now."),
             s("fennel tea", "for bloating and gas",
               "traditionally used to ease bloating and gas, which build in the second half of your cycle."),
-            s("rooibos in the afternoon", "caffeine-free, so sleep stays deep",
-              "sleep is getting lighter. switching to caffeine-free after noon protects it."),
             s("chamomile", "calms and relaxes muscle",
               "relaxes smooth muscle and settles the nervous system.")
         ],
@@ -532,7 +530,10 @@ enum MomentLibrary {
         ],
         words: ["say no to one thing.", "keep only what matters."],
         art: MomentArt(palette: palette(0x9A6B88, 0xC98A6B, 0xE2AE52, 0xE9CFC6),
-                       lightText: false, motif: .arcs, weather: .leaves, intensity: 0.55)
+                       lightText: false, motif: .arcs, weather: .leaves, intensity: 0.55),
+        daily: Suggestion(kind: .nourish, name: "magnesium & omega-3s", action: "nightly, from a week before your period",
+                          why: "for the 7 nights before your period, 250 mg of magnesium and 1 g of omega-3s can reduce cramping and pms. from food: greens, pumpkin seeds and cacao for magnesium; salmon, sardines or walnuts for omega-3s.",
+                          details: ["250 mg magnesium", "1 g omega-3s"], tag: "every night · until you bleed")
     )
 
     static let lateLuteal = MomentContent(
@@ -551,20 +552,18 @@ enum MomentLibrary {
               "nitrate-rich foods help blood vessels stay relaxed through the hormone drop, which can head off pre-period headaches."),
             n("yogurt or kefir", "calcium for mood & cravings",
               "calcium has been shown to ease pms mood swings, bloating and cravings."),
-            n("magnesium & omega-3s, nightly", "keep going until you bleed",
-              "keep up the 250 mg of magnesium and 1 g of omega-3s each night until your period starts. dark chocolate and almonds count toward magnesium."),
             n("easy-to-digest meals", "your gut is touchier now",
               "digestive upset is more common in the days before your period. soups, stews and cooked vegetables are gentler than big raw salads.")
         ],
         steep: [
-            s("passionflower at night", "when sleep turns light",
-              "sleep gets lighter and more broken before your period. passionflower is calming and may help you fall and stay asleep."),
-            s("chamomile before bed", "settles you for sleep",
-              "calming, and studies suggest it can ease pms mood and cramping."),
             s("ginger tea", "for headaches and bloating",
               "ginger has been shown to help with migraine pain and settles a touchy gut."),
-            s("lemon balm", "takes the edge off",
-              "settles irritability without making you sleepy.")
+            s("turmeric golden milk", "for aches and pms",
+              "curcumin calms inflammation, and taking it through the week before a period has been shown to ease pms. black pepper and a little fat help you absorb it."),
+            s("chamomile before bed", "settles you for sleep",
+              "calming, and studies suggest it can ease pms mood and cramping."),
+            s("passionflower at night", "when sleep turns light",
+              "sleep gets lighter and more broken before your period. passionflower is calming and may help you fall and stay asleep.")
         ],
         move: [
             m("a long, slow stretch", "keep it gentle",
@@ -588,7 +587,10 @@ enum MomentLibrary {
         ],
         words: ["hold off on big decisions.", "keep it simple.", "three things, max."],
         art: MomentArt(palette: palette(0x5E4A6E, 0x9A6B88, 0xC98A6B, 0xE2B08C),
-                       lightText: true, motif: .crescent, weather: .leaves, intensity: 0.5)
+                       lightText: true, motif: .crescent, weather: .leaves, intensity: 0.5),
+        daily: Suggestion(kind: .nourish, name: "magnesium & omega-3s", action: "nightly, until your period starts",
+                          why: "keep up the 250 mg of magnesium and 1 g of omega-3s each night until your period starts. it can make cramps and pms milder. dark chocolate and almonds count toward magnesium.",
+                          details: ["250 mg magnesium", "1 g omega-3s"], tag: "every night · until you bleed")
     )
 
     static let beforeBleeding = MomentContent(
@@ -604,9 +606,7 @@ enum MomentLibrary {
         ),
         nourish: [
             n("make tomorrow's soup", "stock up for day one",
-              "put something warm in the fridge for the first day of bleeding, when you won't want to cook."),
-            n("magnesium & omega-3s, tonight", "the last night of the week",
-              "the final night of your pre-period magnesium and omega-3s.")
+              "put something warm in the fridge for the first day of bleeding, when you won't want to cook.")
         ],
         steep: [
             s("chamomile", "relaxes cramping muscle",
@@ -626,6 +626,9 @@ enum MomentLibrary {
         ],
         words: ["clear tomorrow.", "almost there."],
         art: MomentArt(palette: palette(0x3F3450, 0x6E4A62, 0x9A5A5E, 0xC9877A),
-                       lightText: true, motif: .crescent, weather: .drops, intensity: 0.3)
+                       lightText: true, motif: .crescent, weather: .drops, intensity: 0.3),
+        daily: Suggestion(kind: .nourish, name: "magnesium & omega-3s", action: "the last night before your period",
+                          why: "the final night of your pre-period magnesium and omega-3s, which can make the cramps ahead milder.",
+                          details: ["250 mg magnesium", "1 g omega-3s"], tag: "tonight · the last night")
     )
 }

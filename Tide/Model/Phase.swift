@@ -76,6 +76,9 @@ struct Suggestion: Identifiable, Hashable {
     var ritualID: UUID? = nil
     /// The items in a ritual protocol, e.g. three teas.
     var details: [String] = []
+    /// A small label shown above it when it rides along under a pick,
+    /// e.g. "every night · until you bleed".
+    var tag: String? = nil
 
     var isRitual: Bool { ritualID != nil }
     var id: String { ritualID.map { "ritual.\($0.uuidString)" } ?? "\(kind.rawValue).\(name)" }

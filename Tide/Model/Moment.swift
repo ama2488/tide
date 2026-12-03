@@ -125,6 +125,9 @@ struct MomentContent {
     /// Short, practical lines. One shows per day.
     let words: [String]
     let art: MomentArt
+    /// Something so important for this moment it shows every day, under
+    /// eat, rather than taking turns with the other picks.
+    var daily: Suggestion? = nil
 
     /// One pick per kind for a given day of this moment. Each list is an
     /// authored sequence: the first day of the moment gets the first entry,

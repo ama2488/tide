@@ -196,6 +196,7 @@ enum MosaicItem: Identifiable {
 
 /// The small label for a line riding along in a swatch: seeds, or your own ritual.
 func extraLabel(_ extra: Suggestion) -> String {
+    if let tag = extra.tag { return tag }
     if extra.kind == .seeds {
         return extra.action.hasPrefix("time to switch") || extra.action.hasPrefix("new cycle") ? "seed cycling · switch today" : "seed cycling"
     }
