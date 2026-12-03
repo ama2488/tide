@@ -586,8 +586,8 @@ enum MomentLibrary {
         steep: [
             s("ginger tea", "for bloating and a touchy gut",
               "digestion gets touchier as hormones fall. ginger settles nausea and bloating, and can ease cramps once your period starts.", need: "bloating & nausea"),
-            s("turmeric golden milk", "for aches, headaches and pms",
-              "curcumin calms inflammation, and taking it through the week before a period has been shown to ease pms. small studies suggest it may also help with headaches. black pepper and a little fat help you absorb it.", need: "aches, headaches & inflammation"),
+            s("turmeric golden milk", "for aches and inflammation",
+              "curcumin calms inflammation, and taking it through the week before a period has been shown to ease pms. small studies suggest it may also help with headaches. black pepper and a little fat help you absorb it.", need: "aches & inflammation"),
             s("chamomile before bed", "settles you for sleep",
               "calming, and studies suggest it can ease pms mood and cramping.", need: "low mood & cramps"),
             s("passionflower at night", "when sleep turns light",
