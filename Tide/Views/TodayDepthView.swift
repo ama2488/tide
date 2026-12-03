@@ -12,6 +12,7 @@ struct TodayDepthView: View {
     @State private var showHormones = false
     @State private var showPhase = false
     @State private var selectedSignal: BodySignal?
+    @State private var selectedSip: Suggestion?
 
     var body: some View {
         let calendar = store.cycle
@@ -69,6 +70,8 @@ struct TodayDepthView: View {
                         PlateCard(detail: page.detail)
                     }
 
+                    sipsByNeed
+
                     VStack(alignment: .leading, spacing: 18) {
                         SectionTitle(title: "movement")
                         MovementCard(detail: page.detail)
@@ -100,11 +103,47 @@ struct TodayDepthView: View {
                 .environmentObject(store)
                 .presentationBackground(Palette.paper)
         }
+        .sheet(item: $selectedSip) { sip in
+            SupportSheet(suggestion: sip, moment: page.moment)
+                .environmentObject(store)
+        }
         .sheet(item: $selectedSignal) { signal in
             SignalSheet(signal: signal, page: page, calendar: calendar)
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.paper)
         .presentationCornerRadius(28)
+    }
+
+    /// Every sip that suits today, each labeled by what it helps with.
+    private var sipsByNeed: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            SectionTitle(title: "sips by need", subtitle: "every good option for today. tap one for why")
+            VStack(alignment: .leading, spacing: 14) {
+                ForEach(page.content.steep) { sip in
+                    Button { selectedSip = sip } label: {
+                        VStack(alignment: .leading, spacing: 2) {
+                            if let need = sip.need {
+                                Text(sip.id == page.support[1].id ? "for \(need) · today's pick" : "for \(need)")
+                                    .font(TideFont.label(10))
+                                    .tracking(1.6)
+                                    .foregroundStyle(Palette.ink.opacity(0.62))
+                            }
+                            Text(sip.name)
+                                .font(TideFont.body(18))
+                                .foregroundStyle(Palette.ink)
+                            Text(sip.action)
+                                .font(TideFont.body(14))
+                                .italic()
+                                .foregroundStyle(Palette.soft)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(PressStyle())
+                }
+            }
+        }
     }
 }

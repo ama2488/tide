@@ -292,12 +292,6 @@ struct TodayView: View {
         }
     }
 
-    /// The other good options for today, each labeled by what it helps with,
-    /// so you can choose by how you feel.
-    private func byNeed(_ options: [Suggestion], besides pick: Suggestion) -> [Suggestion] {
-        options.filter { $0.id != pick.id && $0.need != nil }
-    }
-
     private struct Swatch {
         let art: CategoryArtKind
         let title: String
@@ -323,7 +317,6 @@ struct TodayView: View {
                    extras: (page.content.daily.map { [$0] } ?? []) + (page.seeds.map { [$0] } ?? []) + mine(.nourish),
                    mealsLink: true),
             Swatch(art: .sip, title: "sip", pick: page.support[1],
-                   options: byNeed(page.content.steep, besides: page.support[1]),
                    extras: mine(.steep)),
             Swatch(art: .move, title: "move", pick: page.support[2],
                    note: MomentDetail.intensityWord(detail.intensity),
