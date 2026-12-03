@@ -54,8 +54,10 @@ struct TodayView: View {
                 VStack(spacing: 0) {
                     header(page)
                         .onGeometryChange(for: Bool.self) { proxy in
-                            // as soon as the page moves, soften the strip under the clock
-                            proxy.frame(in: .global).minY < -4
+                            // as soon as the page moves, soften the strip under the clock.
+                            // measured within the scroll view, so a sheet sliding over
+                            // the page doesn't count as scrolling
+                            proxy.frame(in: .named("todayScroll")).minY < -4
                         } action: { past in
                             withAnimation(.easeInOut(duration: 0.25)) { scrolledPastArt = past }
                         }
@@ -79,6 +81,7 @@ struct TodayView: View {
                     }
                 }
             }
+            .coordinateSpace(name: "todayScroll")
             .ignoresSafeArea()
 
             // once you scroll, keep text from sitting sharply under the clock
