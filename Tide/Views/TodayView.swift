@@ -23,6 +23,7 @@ struct TodayView: View {
         case signal(BodySignal)
         case hormones
         case meals
+        case rituals
 
         var id: String {
             switch self {
@@ -37,6 +38,7 @@ struct TodayView: View {
             case .signal(let b): "signal.\(b.rawValue)"
             case .hormones: "hormones"
             case .meals: "meals"
+            case .rituals: "rituals"
             }
         }
     }
@@ -331,9 +333,12 @@ struct TodayView: View {
     private func footer(_ page: DayPage) -> some View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
+                .id("homeMermaid")
             VStack(spacing: 14) {
                 InkLink(title: "see your whole cycle") { sheet = .cycle }
                 InkLink(title: "log a period") { sheet = .logToday }
+                InkLink(title: "add your own ritual") { sheet = .rituals }
+                    .id("ritualsLink")
             }
             .padding(.top, 18)
         }
@@ -367,6 +372,8 @@ struct TodayView: View {
             SignalSheet(signal: signal, page: page, calendar: store.cycle)
         case .meals:
             MealsSheet(page: page)
+        case .rituals:
+            NavigationStack { RitualsView(showsClose: true) }
         case .hormones:
             HormoneSheet(model: HormoneModel(calendar: store.cycle), day: page.cycleDay)
         case .reading(.energy):
