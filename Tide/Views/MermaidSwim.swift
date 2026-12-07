@@ -19,11 +19,21 @@ extension View {
     /// Keeps `targets` up to date with this view's frame in the home page's
     /// scroll space (which matches the screen).
     func swimTarget(_ stop: SwimStop, in targets: SwimTargets) -> some View {
-        onGeometryChange(for: CGRect.self) { proxy in
-            proxy.frame(in: .named("todayScroll"))
-        } action: { frame in
-            targets.frames[stop] = frame
-        }
+        self
+            // where it is as soon as it appears…
+            .background {
+                GeometryReader { proxy in
+                    Color.clear.onAppear {
+                        targets.frames[stop] = proxy.frame(in: .named("todayScroll"))
+                    }
+                }
+            }
+            // …and wherever it moves after that
+            .onGeometryChange(for: CGRect.self) { proxy in
+                proxy.frame(in: .named("todayScroll"))
+            } action: { frame in
+                targets.frames[stop] = frame
+            }
     }
 }
 
@@ -146,15 +156,24 @@ struct MermaidSwim: View {
 
     /// A few quiet words at each stop, fading in as she arrives and out as
     /// she leaves. At home the words sit where the footer's own label is.
+    private struct Words {
+        let text: String
+        let from: Double
+        let to: Double
+    }
+
+    private func words(at t: Double) -> Words {
+        if t < leaveEat { return Words(text: "tap anything for why", from: arriveEat, to: leaveEat) }
+        if t < leaveRituals { return Words(text: "add your own", from: arriveRituals, to: leaveRituals) }
+        return Words(text: "dive deeper", from: arriveHome - 0.4, to: finish + 1)
+    }
+
     @ViewBuilder
     private func whisper(at t: Double, near spot: CGPoint) -> some View {
-        let (text, from, to): (String, Double, Double) = {
-            if t < leaveEat { return ("tap anything for why", arriveEat, leaveEat) }
-            if t < leaveRituals { return ("add your own", arriveRituals, leaveRituals) }
-            return ("dive deeper", arriveHome - 0.4, finish + 1)
-        }()
+        let w = words(at: t)
+        let text = w.text
         let fade = 0.35
-        let opacity = max(0, min(1, (t - from) / fade, (to - t) / fade))
+        let opacity = max(0, min(1, (t - w.from) / fade, (w.to - t) / fade))
         if opacity > 0 {
             if text == "dive deeper" {
                 Text(text)

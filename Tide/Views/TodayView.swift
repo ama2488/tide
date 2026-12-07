@@ -123,7 +123,7 @@ struct TodayView: View {
                     scrollTo: { stop in
                         let id = stop == .rituals ? "ritualsLink" : (stop == .home ? "homeMermaid" : "top")
                         withAnimation(.easeInOut(duration: 1.4)) {
-                            proxy.scrollTo(id, anchor: stop == .home ? .bottom : .center)
+                            proxy.scrollTo(id, anchor: .center)
                         }
                     },
                     onDone: {
