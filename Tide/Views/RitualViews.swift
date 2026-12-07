@@ -21,11 +21,12 @@ struct RitualEditor: View {
         var text: String
     }
 
-    init(existing: Ritual? = nil, suggestedWindows: Set<CycleWindow> = []) {
+    init(existing: Ritual? = nil, suggestedWindows: Set<CycleWindow> = [],
+         suggestedName: String = "", suggestedKind: SuggestionKind = .steep) {
         self.existing = existing
-        _name = State(initialValue: existing?.name ?? "")
+        _name = State(initialValue: existing?.name ?? suggestedName)
         _note = State(initialValue: existing?.note ?? "")
-        _kind = State(initialValue: existing?.kind ?? .steep)
+        _kind = State(initialValue: existing?.kind ?? suggestedKind)
         _windows = State(initialValue: existing?.windows ?? suggestedWindows)
         _items = State(initialValue: (existing?.items ?? []).map { DraftItem(text: $0) })
     }
@@ -271,8 +272,12 @@ struct RitualRow: View {
 
 struct RitualsView: View {
     @EnvironmentObject private var store: CycleStore
+    @Environment(\.dismiss) private var dismiss
+    /// Opened straight from the home page, as its own sheet.
+    var showsClose = false
     @State private var editing: Ritual?
     @State private var adding = false
+    @State private var addingIdea: RitualIdea?
 
     var body: some View {
         ZStack {
@@ -280,14 +285,18 @@ struct RitualsView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 32) {
                     VStack(alignment: .leading, spacing: 12) {
-                        Eyebrow("your rituals")
+                        if showsClose {
+                            SheetHeader(title: "your rituals") { dismiss() }
+                        } else {
+                            Eyebrow("your rituals")
+                        }
                         Text("the teas, foods and practices you already love, on the days they belong.")
                             .font(TideFont.display(26))
                             .fixedSize(horizontal: false, vertical: true)
                     }
 
                     if store.rituals.isEmpty {
-                        Text("add one and tidaily will show it on the right days, in place of its own suggestion of the same kind.")
+                        Text("add one and tidaily will show it on the right days, alongside its own suggestion.")
                             .font(TideFont.body(16))
                             .lineSpacing(3)
                             .foregroundStyle(Palette.soft)
@@ -304,6 +313,8 @@ struct RitualsView: View {
                         }
                     }
 
+                    ideas
+
                     InkButton(title: "add a ritual", seed: 43) { adding = true }
                 }
                 .padding(28)
@@ -312,6 +323,50 @@ struct RitualsView: View {
         .toolbarBackground(.hidden, for: .navigationBar)
         .sheet(item: $editing) { RitualEditor(existing: $0).environmentObject(store) }
         .sheet(isPresented: $adding) { RitualEditor().environmentObject(store) }
+        .sheet(item: $addingIdea) { idea in
+            RitualEditor(suggestedWindows: [idea.window], suggestedName: idea.name, suggestedKind: idea.kind)
+                .environmentObject(store)
+        }
+    }
+
+    /// A few ideas tidaily doesn't already suggest, one quiet line each.
+    /// Tap one to open the editor already filled in.
+    @ViewBuilder
+    private var ideas: some View {
+        let available = RitualIdeas.available(excluding: store.rituals)
+        if !available.isEmpty {
+            VStack(alignment: .leading, spacing: 10) {
+                Eyebrow("ideas to start with")
+                ForEach(available) { idea in
+                    Button { addingIdea = idea } label: {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(idea.name)
+                                .font(TideFont.body(17))
+                                .foregroundStyle(Palette.ink)
+                            Text("\(idea.window.hint) · \(homeWord(idea.kind))")
+                                .font(TideFont.body(13))
+                                .italic()
+                                .foregroundStyle(Palette.soft)
+                            Spacer(minLength: 4)
+                            Text("+").font(TideFont.body(17)).foregroundStyle(Palette.soft)
+                        }
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    /// The words the home page uses for each kind.
+    private func homeWord(_ kind: SuggestionKind) -> String {
+        switch kind {
+        case .nourish: "eat"
+        case .steep: "sip"
+        case .move: "move"
+        case .tend: "do"
+        case .seeds: "seeds"
+        }
     }
 
     /// In cycle order, by the first window each belongs to.
