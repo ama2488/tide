@@ -23,9 +23,9 @@ struct MermaidTour: View {
 
     private let pages = [
         Page(title: "tap anything",
-             line: "each pick has a reason. tap it to see why it's here today."),
-        Page(title: "come find me",
-             line: "i live at the bottom of your page. tap me to go deeper into your hormones, food and training."),
+             line: "tap on anything to see why it's here today."),
+        Page(title: "dive deeper with me",
+             line: "come find me. i live at the bottom of your page. tap me to go deeper into your hormones, food and training."),
         Page(title: "make it yours",
              line: "add the rituals you already love, and i'll bring them back on the right days.")
     ]
