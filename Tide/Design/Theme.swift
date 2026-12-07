@@ -103,6 +103,8 @@ struct InkButton: View {
     let title: String
     var filled: Bool = false
     var seed: UInt64 = 7
+    /// nil = a pill; a number gives a hand-drawn rounded rectangle.
+    var cornerRadius: Double? = nil
     let action: () -> Void
 
     var body: some View {
@@ -114,9 +116,12 @@ struct InkButton: View {
                 .frame(maxWidth: .infinity)
                 .background {
                     ZStack {
-                        WobblyCapsule(seed: seed).fill(filled ? Palette.ink : Color.clear)
-                        WobblyCapsule(seed: seed).stroke(Palette.ink, lineWidth: 1.2)
-                        WobblyCapsule(seed: seed &+ 11, amount: 2.2).stroke(Palette.ink.opacity(0.25), lineWidth: 0.8)
+                        WobblyCapsule(seed: seed, cornerRadius: cornerRadius)
+                            .fill(filled ? Palette.ink : Color.clear)
+                        WobblyCapsule(seed: seed, cornerRadius: cornerRadius)
+                            .stroke(Palette.ink, lineWidth: 1.2)
+                        WobblyCapsule(seed: seed &+ 11, amount: 2.2, cornerRadius: cornerRadius)
+                            .stroke(Palette.ink.opacity(0.25), lineWidth: 0.8)
                     }
                 }
                 .contentShape(Rectangle())

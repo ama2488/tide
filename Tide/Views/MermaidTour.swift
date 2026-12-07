@@ -115,7 +115,8 @@ struct MermaidTour: View {
                         .foregroundStyle(Palette.ink.opacity(0.6))
                         .buttonStyle(.plain)
                 }
-                InkButton(title: last ? "let's go" : "next", filled: true, seed: UInt64(page + 40)) {
+                InkButton(title: last ? "let's go" : "next", filled: true, seed: UInt64(page + 40),
+                          cornerRadius: 14) {
                     if last {
                         dive(then: onDone)
                     } else {
@@ -130,7 +131,8 @@ struct MermaidTour: View {
         .padding(.bottom, 22)
         .frame(maxWidth: .infinity)
         .background {
-            // a little painted bubble: today's sky washed across paper
+            // a scrap of painted paper: today's sky washed across it,
+            // its edge traced by hand
             ZStack {
                 Palette.paper
                 if let state = SheetPaint.state {
@@ -138,8 +140,14 @@ struct MermaidTour: View {
                         .equatable()
                 }
             }
-            .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+            .clipShape(WobblyCapsule(seed: 31, amount: 2, cornerRadius: 18))
             .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
+            .overlay {
+                WobblyCapsule(seed: 31, amount: 2, cornerRadius: 18)
+                    .stroke(Palette.ink.opacity(0.45), lineWidth: 1)
+                WobblyCapsule(seed: 44, amount: 2.6, cornerRadius: 18)
+                    .stroke(Palette.ink.opacity(0.15), lineWidth: 0.8)
+            }
         }
     }
 
