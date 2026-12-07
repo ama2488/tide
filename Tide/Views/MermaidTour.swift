@@ -23,11 +23,11 @@ struct MermaidTour: View {
 
     private let pages = [
         Page(title: "tap anything",
-             line: "every suggestion has a reason behind it. tap one to read why it's there today."),
-        Page(title: "dive with me",
-             line: "find me at the bottom of your page. tap me for your hormones, how you'll likely feel, and how to eat and train today."),
+             line: "each pick has a reason. tap it to see why it's here today."),
+        Page(title: "come find me",
+             line: "i live at the bottom of your page. tap me to go deeper into your hormones, food and training."),
         Page(title: "make it yours",
-             line: "add the teas, foods and rituals you already love. they'll show up on the right days.")
+             line: "add the rituals you already love, and i'll bring them back on the right days.")
     ]
 
     var body: some View {
@@ -37,7 +37,8 @@ struct MermaidTour: View {
                 .ignoresSafeArea()
                 .onTapGesture {}
 
-            VStack(spacing: 10) {
+            VStack(spacing: -14) {
+                // she rests on the card's edge, drawn over it, like a rock
                 swimmer
                     .zIndex(1)
                 card
@@ -59,9 +60,8 @@ struct MermaidTour: View {
         TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             let d = diveAmount(at: timeline.date)
-            // a gentle bob and sway, kept small so she stays clear of the card
-            let bob = sin(t * 1.1) * 3
-            let sway = sin(t * 0.8) * 4
+            let bob = sin(t * 1.1) * 4
+            let sway = sin(t * 0.8) * 6
             ZStack {
                 Bubbles(t: t, burst: d)
                     .frame(width: 30, height: 60)
