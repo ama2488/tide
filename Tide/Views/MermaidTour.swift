@@ -132,7 +132,7 @@ struct MermaidTour: View {
         .frame(maxWidth: .infinity)
         .background {
             // a scrap of painted paper: today's sky washed across it,
-            // its edge traced by hand
+            // its edge cut by hand, no outline
             ZStack {
                 Palette.paper
                 if let state = SheetPaint.state {
@@ -142,12 +142,6 @@ struct MermaidTour: View {
             }
             .clipShape(WobblyCapsule(seed: 31, amount: 2, cornerRadius: 18))
             .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
-            .overlay {
-                WobblyCapsule(seed: 31, amount: 2, cornerRadius: 18)
-                    .stroke(Palette.ink.opacity(0.45), lineWidth: 1)
-                WobblyCapsule(seed: 44, amount: 2.6, cornerRadius: 18)
-                    .stroke(Palette.ink.opacity(0.15), lineWidth: 0.8)
-            }
         }
     }
 
