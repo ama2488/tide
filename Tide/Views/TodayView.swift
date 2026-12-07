@@ -9,8 +9,13 @@ struct TodayView: View {
     @State private var today = Date()
     @State private var sheet: TodaySheet?
     @State private var scrolledPastArt = false
-    /// The mermaid's little first-visit guide.
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
+    /// The mermaid's one-time swim down the page.
+    @AppStorage("tide.seenSwim") private var seenSwim = false
+    @State private var swimming = false
+    @State private var swimTargets = SwimTargets()
 
     enum Reading: String { case energy, attention, hormones }
 
@@ -47,12 +52,14 @@ struct TodayView: View {
         let page = store.page(for: today)
         let accent = page.painting.colors[1]
 
+        ScrollViewReader { proxy in
         ZStack(alignment: .top) {
             Palette.paper.ignoresSafeArea()
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     header(page)
+                        .id("top")
                         .onGeometryChange(for: Bool.self) { proxy in
                             // as soon as the page moves, soften the strip under the clock.
                             // measured within the scroll view, so a sheet sliding over
@@ -82,6 +89,7 @@ struct TodayView: View {
                 }
             }
             .coordinateSpace(name: "todayScroll")
+            .scrollDisabled(swimming)
             .ignoresSafeArea()
 
             // once you scroll, keep text from sitting sharply under the clock
@@ -106,6 +114,37 @@ struct TodayView: View {
             }
             .opacity(scrolledPastArt ? 1 : 0)
             .allowsHitTesting(false)
+
+            if swimming {
+                MermaidSwim(
+                    tail: Color(hex: 0x7FA3A8),
+                    hair: page.painting.colors[1],
+                    targets: swimTargets,
+                    scrollTo: { stop in
+                        let id = stop == .rituals ? "ritualsLink" : (stop == .home ? "homeMermaid" : "top")
+                        withAnimation(.easeInOut(duration: 1.4)) {
+                            proxy.scrollTo(id, anchor: stop == .home ? .bottom : .center)
+                        }
+                    },
+                    onDone: {
+                        seenSwim = true
+                        swimming = false
+                    }
+                )
+                .zIndex(2)
+            }
+        }
+        .task {
+            // let the painting land first, then she swims down the page once
+            try? await Task.sleep(for: .seconds(1.2))
+            guard !seenSwim, sheet == nil else { return }
+            if reduceMotion || voiceOver {
+                seenSwim = true
+                return
+            }
+            proxy.scrollTo("top", anchor: .top)
+            swimming = true
+        }
         }
         .sheet(item: $sheet) { which in
             sheetContent(which, page: page)
@@ -117,6 +156,9 @@ struct TodayView: View {
             if newPhase == .active {
                 today = Date()
                 Task { await store.syncHealth() }
+            } else if swimming {
+                // leaving mid-swim: stop cleanly; she swims again next time
+                swimming = false
             }
         }
         .task { await store.syncHealth() }
@@ -247,6 +289,9 @@ struct TodayView: View {
                                extras: s.extras,
                                linkTitle: s.mealsLink ? "meal ideas for today" : nil,
                                onLink: { sheet = .meals }) { sheet = .support($0) }
+                        .background {
+                            if s.title == "eat" { Color.clear.swimTarget(.eat, in: swimTargets) }
+                        }
                 }
                 let easeOff = easeOffItems(page)
                 if !easeOff.isEmpty {
@@ -307,11 +352,15 @@ struct TodayView: View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
                 .id("homeMermaid")
+                .swimTarget(.home, in: swimTargets)
+                // one mermaid at a time: this one waits while she swims down
+                .opacity(swimming ? 0 : 1)
             VStack(spacing: 14) {
                 InkLink(title: "see your whole cycle") { sheet = .cycle }
                 InkLink(title: "log a period") { sheet = .logToday }
                 InkLink(title: "add your own ritual") { sheet = .rituals }
                     .id("ritualsLink")
+                    .swimTarget(.rituals, in: swimTargets)
             }
             .padding(.top, 18)
         }
