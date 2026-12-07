@@ -48,19 +48,30 @@ extension View {
 
 struct GlowHint: ViewModifier {
     let on: Bool
+    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
+        // warm moonlight, so it reads against the paper-coloured patches
+        // that already sit behind the text
+        let light = colorScheme == .dark ? Color(hex: 0xF8EBD2).opacity(0.35) : Color(hex: 0xFFF3D6)
         content
             .background {
-                Ellipse()
-                    .fill(Palette.paper.opacity(on ? 0.85 : 0))
-                    .padding(.horizontal, -26)
-                    .padding(.vertical, -14)
-                    .blur(radius: 14)
-                    .allowsHitTesting(false)
+                ZStack {
+                    Ellipse()
+                        .fill(light.opacity(on ? 0.9 : 0))
+                        .padding(.horizontal, -34)
+                        .padding(.vertical, -20)
+                        .blur(radius: 18)
+                    Ellipse()
+                        .fill(Color(hex: 0xF2C98A).opacity(on ? 0.35 : 0))
+                        .padding(.horizontal, -12)
+                        .padding(.vertical, -6)
+                        .blur(radius: 12)
+                }
+                .allowsHitTesting(false)
             }
-            .scaleEffect(on ? 1.035 : 1)
-            .offset(y: on ? -2.5 : 0)
-            .shadow(color: .black.opacity(on ? 0.12 : 0), radius: on ? 8 : 0, y: on ? 4 : 0)
+            .scaleEffect(on ? 1.06 : 1)
+            .offset(y: on ? -4 : 0)
+            .shadow(color: .black.opacity(on ? 0.16 : 0), radius: on ? 10 : 0, y: on ? 6 : 0)
     }
 }
