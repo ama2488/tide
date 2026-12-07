@@ -137,13 +137,15 @@ struct TodayView: View {
         .task {
             // let the painting land first, then she swims down the page once
             try? await Task.sleep(for: .seconds(1.2))
-            guard !seenSwim, sheet == nil else { return }
-            if reduceMotion || voiceOver {
-                seenSwim = true
-                return
+            startSwim(proxy)
+        }
+        .onChange(of: seenSwim) { _, seen in
+            // reset (e.g. the debug replay in settings): swim once the sheet is gone
+            guard !seen else { return }
+            Task {
+                try? await Task.sleep(for: .seconds(0.8))
+                startSwim(proxy)
             }
-            proxy.scrollTo("top", anchor: .top)
-            swimming = true
         }
         }
         .sheet(item: $sheet) { which in
@@ -302,6 +304,16 @@ struct TodayView: View {
             }
         }
         .padding(.bottom, 40)
+    }
+
+    private func startSwim(_ proxy: ScrollViewProxy) {
+        guard !seenSwim, !swimming, sheet == nil else { return }
+        if reduceMotion || voiceOver {
+            seenSwim = true
+            return
+        }
+        withAnimation(.easeInOut(duration: 0.6)) { proxy.scrollTo("top", anchor: .top) }
+        swimming = true
     }
 
     /// What to ease off on, minus anything today's picks already say.

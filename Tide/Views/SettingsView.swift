@@ -40,6 +40,21 @@ struct SettingsView: View {
                             Disclaimer()
                         }
 
+                        #if DEBUG
+                        // for testing only: never in TestFlight or the App Store
+                        Button {
+                            UserDefaults.standard.set(false, forKey: "tide.seenSwim")
+                            dismiss()
+                        } label: {
+                            Text("replay the mermaid's swim (debug)")
+                                .font(TideFont.label(12))
+                                .tracking(1.2)
+                                .foregroundStyle(Palette.soft)
+                                .underline()
+                        }
+                        .buttonStyle(.plain)
+                        #endif
+
                         Button { confirmReset = true } label: {
                             Text("start over")
                                 .font(TideFont.label(12))
