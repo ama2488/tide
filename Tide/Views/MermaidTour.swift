@@ -116,7 +116,7 @@ struct MermaidTour: View {
                         .buttonStyle(.plain)
                 }
                 InkButton(title: last ? "let's go" : "next", filled: true, seed: UInt64(page + 40),
-                          cornerRadius: 14) {
+                          cornerRadius: 8) {
                     if last {
                         dive(then: onDone)
                     } else {
@@ -140,7 +140,7 @@ struct MermaidTour: View {
                         .equatable()
                 }
             }
-            .clipShape(WobblyCapsule(seed: 31, amount: 2, cornerRadius: 18))
+            .clipShape(WobblyCapsule(seed: 31, amount: 2, cornerRadius: 8))
             .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
         }
     }
