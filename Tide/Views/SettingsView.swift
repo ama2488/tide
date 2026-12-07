@@ -43,10 +43,10 @@ struct SettingsView: View {
                         #if DEBUG
                         // for testing only: never in TestFlight or the App Store
                         Button {
-                            UserDefaults.standard.set(false, forKey: "tide.seenGlow")
+                            UserDefaults.standard.set(false, forKey: "tide.seenGuide")
                             dismiss()
                         } label: {
-                            Text("replay the glow (debug)")
+                            Text("replay the mermaid's guide (debug)")
                                 .font(TideFont.label(12))
                                 .tracking(1.2)
                                 .foregroundStyle(Palette.soft)

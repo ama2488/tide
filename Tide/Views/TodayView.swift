@@ -10,11 +10,9 @@ struct TodayView: View {
     @State private var sheet: TodaySheet?
     @State private var scrolledPastArt = false
     @Environment(\.colorScheme) private var colorScheme
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Until the first tap, a few tappable things glow now and then.
-    @AppStorage("tide.seenGlow") private var seenGlow = false
-    @State private var glowing: GlowTarget?
-    @State private var glowSpots = GlowSpots()
+    /// The mermaid's little first-visit guide.
+    @AppStorage("tide.seenGuide") private var seenGuide = false
+    @State private var showGuide = false
 
     enum Reading: String { case energy, attention, hormones }
 
@@ -86,13 +84,6 @@ struct TodayView: View {
                 }
             }
             .coordinateSpace(name: "todayScroll")
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { glowSpots.viewport = $0 }
-            // the first tap anywhere ends the glow for good
-            .simultaneousGesture(TapGesture().onEnded {
-                guard !seenGlow else { return }
-                seenGlow = true
-                glowing = nil
-            })
             .ignoresSafeArea()
 
             // once you scroll, keep text from sitting sharply under the clock
@@ -117,8 +108,26 @@ struct TodayView: View {
             }
             .opacity(scrolledPastArt ? 1 : 0)
             .allowsHitTesting(false)
+
+            if showGuide {
+                MermaidTour(
+                    tail: Color(hex: 0x7FA3A8),
+                    hair: page.painting.colors[1],
+                    onAddRitual: { finishGuide(); sheet = .rituals },
+                    onDone: { finishGuide() }
+                )
+                .transition(.opacity)
+                .zIndex(2)
+            }
         }
-        .task(id: seenGlow) { await glowNowAndThen() }
+        .task(id: seenGuide) {
+            // let the painting land first, then she swims up (also after a
+            // reset, e.g. the debug replay in settings)
+            guard !seenGuide, !showGuide else { return }
+            try? await Task.sleep(for: .seconds(1.2))
+            guard !Task.isCancelled, !seenGuide, sheet == nil else { return }
+            withAnimation(.easeInOut(duration: 0.4)) { showGuide = true }
+        }
         .sheet(item: $sheet) { which in
             sheetContent(which, page: page)
                 .environmentObject(store)
@@ -255,14 +264,10 @@ struct TodayView: View {
                 ForEach(swatches(page), id: \.title) { s in
                     SupportRow(art: s.art, title: s.title, pick: s.pick, corner: s.note,
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
-                               glow: s.title == "eat" && glowing == .eat,
                                options: s.options,
                                extras: s.extras,
                                linkTitle: s.mealsLink ? "meal ideas for today" : nil,
                                onLink: { sheet = .meals }) { sheet = .support($0) }
-                        .background {
-                            if s.title == "eat" { Color.clear.glowSpot(.eat, in: glowSpots) }
-                        }
                 }
                 let easeOff = easeOffItems(page)
                 if !easeOff.isEmpty {
@@ -275,22 +280,9 @@ struct TodayView: View {
         .padding(.bottom, 40)
     }
 
-    /// Until the first tap: every few seconds, one of the three things on
-    /// screen (eat pick, mermaid, rituals link) glows and lifts, at random.
-    private func glowNowAndThen() async {
-        guard !seenGlow, !reduceMotion else { return }
-        var last: GlowTarget?
-        while !Task.isCancelled && !seenGlow {
-            try? await Task.sleep(for: .seconds(Double.random(in: 2.2...4.5)))
-            guard !Task.isCancelled, !seenGlow, sheet == nil else { continue }
-            let onScreen = glowSpots.visible
-            let fresh = onScreen.filter { $0 != last }
-            guard let pick = (fresh.isEmpty ? onScreen : fresh).randomElement() else { continue }
-            last = pick
-            withAnimation(.easeOut(duration: 0.7)) { glowing = pick }
-            try? await Task.sleep(for: .seconds(0.9))
-            withAnimation(.easeInOut(duration: 0.9)) { glowing = nil }
-        }
+    private func finishGuide() {
+        withAnimation(.easeInOut(duration: 0.4)) { showGuide = false }
+        seenGuide = true
     }
 
     /// What to ease off on, minus anything today's picks already say.
@@ -340,13 +332,9 @@ struct TodayView: View {
     private func footer(_ page: DayPage) -> some View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
-                .glowHint(glowing == .mermaid)
-                .glowSpot(.mermaid, in: glowSpots)
             VStack(spacing: 14) {
                 InkLink(title: "log a period") { sheet = .logToday }
                 InkLink(title: "add your own rituals") { sheet = .rituals }
-                    .glowHint(glowing == .rituals)
-                    .glowSpot(.rituals, in: glowSpots)
             }
             .padding(.top, 18)
         }

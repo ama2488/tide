@@ -173,8 +173,6 @@ struct SupportRow: View {
     let pick: Suggestion?
     var corner: String? = nil
     var detail: String? = nil
-    /// A soft glow and lift on the pick, hinting it can be tapped.
-    var glow = false
     /// Other good picks for today, each with what it's best for.
     var options: [Suggestion] = []
     var extras: [Suggestion] = []
@@ -211,7 +209,6 @@ struct SupportRow: View {
                     }
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)
-                    .glowHint(glow)
                     .frame(maxWidth: .infinity)
                     .contentShape(Rectangle())
                 }

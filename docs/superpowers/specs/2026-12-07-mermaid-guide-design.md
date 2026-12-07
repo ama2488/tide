@@ -138,3 +138,20 @@ like being told. Replaced with:
 - **"see your whole cycle"** moves from the home footer into dive deeper,
   beside "the whole <phase> phase". The footer keeps "log a period" and
   "add your own rituals".
+
+## Second revision: the mermaid's guide returns
+
+After living with the glow, the person missed the mermaid's charm: the glow
+shows what's tappable but says nothing. The original guide (card, three
+pages, her dive) is restored, with:
+
+- her bob and sway made smaller and clear water (10 pt) between her and the
+  card, drawn above it, so she no longer overlaps it oddly;
+- "add one now" opening the rituals page (with ideas) directly;
+- page 3 no longer says "in settings";
+- a fresh flag, `tide.seenGuide`, so everyone sees it once;
+- the glow removed. Debug builds: settings → "replay the mermaid's guide
+  (debug)".
+
+The quiet meal link, "add your own rituals" in the footer, ritual ideas and
+"see your whole cycle" in dive deeper all stay.
