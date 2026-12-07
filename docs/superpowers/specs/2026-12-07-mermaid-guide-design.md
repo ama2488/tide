@@ -77,26 +77,15 @@ The ripple appears in only those two places.
 - Fix the out-of-date empty-page line ("in place of its own suggestion"):
   rituals now show alongside tidaily's pick.
 
-### Ritual ideas (draft, for the person to edit)
+### Ritual ideas (approved: one per window, kept short)
 
 | when | idea | kind |
 |---|---|---|
-| your period | sleep in | do |
 | your period | cozy socks & a favorite movie | do |
-| your period | a massage | do |
 | after your period | try a new recipe | eat |
-| after your period | fresh flowers for your space | do |
-| after your period | a new playlist for workouts | move |
 | mid-cycle | a date night | do |
-| mid-cycle | a climbing or dance class with a friend | move |
-| mid-cycle | dress up for something | do |
 | after ovulation | a walk at golden hour | move |
-| after ovulation | declutter one drawer | do |
-| after ovulation | a sauna session | do |
-| the 5 days before | your favorite comfort meal | eat |
 | the 5 days before | a face mask & an early night | do |
-| the 5 days before | a comfort show | do |
-| the 5 days before | acupuncture | do |
 
 None of these carry health claims; they're personal rituals.
 
@@ -117,9 +106,9 @@ None of these carry health claims; they're personal rituals.
   night painting too.
 - **Accessibility:** with Reduce Motion on, skip the swim and mark the tour
   done. VoiceOver users get no swim; the controls are already labeled.
-- **Storage:** reuse the `tide.seenTour` flag, so people who already saw the
-  old guide don't get the swim. (Alternative: a new flag so everyone sees the
-  new swim once. Default: reuse.)
+- **Storage (decided):** a new flag, `tide.seenSwim`, so everyone sees the
+  swim once, including people who saw the old guide (the testers' feedback
+  matters). The old `tide.seenTour` flag is no longer read.
 
 ## Constraints
 
