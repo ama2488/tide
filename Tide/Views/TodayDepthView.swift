@@ -90,8 +90,8 @@ struct TodayDepthView: View {
                             .lineSpacing(4)
                             .foregroundStyle(Palette.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                        InkLink(title: "the whole \(page.phase.name) phase") { showPhase = true }
-                        InkLink(title: "see your whole cycle") { showCycle = true }
+                        InkLink(title: "more on the \(page.phase.name) phase") { showPhase = true }
+                        InkLink(title: "your cycle at a glance") { showCycle = true }
                     }
                 }
                 .padding(28)
