@@ -11,6 +11,7 @@ struct TodayDepthView: View {
 
     @State private var showHormones = false
     @State private var showPhase = false
+    @State private var showCycle = false
     @State private var selectedSignal: BodySignal?
     @State private var selectedSip: Suggestion?
 
@@ -90,6 +91,7 @@ struct TodayDepthView: View {
                             .foregroundStyle(Palette.ink)
                             .fixedSize(horizontal: false, vertical: true)
                         InkLink(title: "the whole \(page.phase.name) phase") { showPhase = true }
+                        InkLink(title: "see your whole cycle") { showCycle = true }
                     }
                 }
                 .padding(28)
@@ -100,6 +102,11 @@ struct TodayDepthView: View {
         }
         .sheet(isPresented: $showPhase) {
             PhaseDetailView(phase: page.phase, calendar: calendar, today: page.cycleDay)
+                .environmentObject(store)
+                .presentationBackground(Palette.paper)
+        }
+        .sheet(isPresented: $showCycle) {
+            CycleView(today: page.date)
                 .environmentObject(store)
                 .presentationBackground(Palette.paper)
         }

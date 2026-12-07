@@ -11,11 +11,10 @@ struct TodayView: View {
     @State private var scrolledPastArt = false
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.accessibilityVoiceOverEnabled) private var voiceOver
-    /// The mermaid's one-time swim down the page.
-    @AppStorage("tide.seenSwim") private var seenSwim = false
-    @State private var swimming = false
-    @State private var swimTargets = SwimTargets()
+    /// Until the first tap, a few tappable things glow now and then.
+    @AppStorage("tide.seenGlow") private var seenGlow = false
+    @State private var glowing: GlowTarget?
+    @State private var glowSpots = GlowSpots()
 
     enum Reading: String { case energy, attention, hormones }
 
@@ -52,14 +51,12 @@ struct TodayView: View {
         let page = store.page(for: today)
         let accent = page.painting.colors[1]
 
-        ScrollViewReader { proxy in
         ZStack(alignment: .top) {
             Palette.paper.ignoresSafeArea()
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     header(page)
-                        .id("top")
                         .onGeometryChange(for: Bool.self) { proxy in
                             // as soon as the page moves, soften the strip under the clock.
                             // measured within the scroll view, so a sheet sliding over
@@ -89,7 +86,13 @@ struct TodayView: View {
                 }
             }
             .coordinateSpace(name: "todayScroll")
-            .scrollDisabled(swimming)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { glowSpots.viewport = $0 }
+            // the first tap anywhere ends the glow for good
+            .simultaneousGesture(TapGesture().onEnded {
+                guard !seenGlow else { return }
+                seenGlow = true
+                glowing = nil
+            })
             .ignoresSafeArea()
 
             // once you scroll, keep text from sitting sharply under the clock
@@ -114,40 +117,8 @@ struct TodayView: View {
             }
             .opacity(scrolledPastArt ? 1 : 0)
             .allowsHitTesting(false)
-
-            if swimming {
-                MermaidSwim(
-                    tail: Color(hex: 0x7FA3A8),
-                    hair: page.painting.colors[1],
-                    targets: swimTargets,
-                    scrollTo: { stop in
-                        let id = stop == .rituals ? "ritualsLink" : (stop == .home ? "homeMermaid" : "top")
-                        withAnimation(.easeInOut(duration: 1.4)) {
-                            proxy.scrollTo(id, anchor: .center)
-                        }
-                    },
-                    onDone: {
-                        seenSwim = true
-                        swimming = false
-                    }
-                )
-                .zIndex(2)
-            }
         }
-        .task {
-            // let the painting land first, then she swims down the page once
-            try? await Task.sleep(for: .seconds(1.2))
-            startSwim(proxy)
-        }
-        .onChange(of: seenSwim) { _, seen in
-            // reset (e.g. the debug replay in settings): swim once the sheet is gone
-            guard !seen else { return }
-            Task {
-                try? await Task.sleep(for: .seconds(0.8))
-                startSwim(proxy)
-            }
-        }
-        }
+        .task(id: seenGlow) { await glowNowAndThen() }
         .sheet(item: $sheet) { which in
             sheetContent(which, page: page)
                 .environmentObject(store)
@@ -158,9 +129,6 @@ struct TodayView: View {
             if newPhase == .active {
                 today = Date()
                 Task { await store.syncHealth() }
-            } else if swimming {
-                // leaving mid-swim: stop cleanly; she swims again next time
-                swimming = false
             }
         }
         .task { await store.syncHealth() }
@@ -287,12 +255,13 @@ struct TodayView: View {
                 ForEach(swatches(page), id: \.title) { s in
                     SupportRow(art: s.art, title: s.title, pick: s.pick, corner: s.note,
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
+                               glow: s.title == "eat" && glowing == .eat,
                                options: s.options,
                                extras: s.extras,
                                linkTitle: s.mealsLink ? "meal ideas for today" : nil,
                                onLink: { sheet = .meals }) { sheet = .support($0) }
                         .background {
-                            if s.title == "eat" { Color.clear.swimTarget(.eat, in: swimTargets) }
+                            if s.title == "eat" { Color.clear.glowSpot(.eat, in: glowSpots) }
                         }
                 }
                 let easeOff = easeOffItems(page)
@@ -306,14 +275,22 @@ struct TodayView: View {
         .padding(.bottom, 40)
     }
 
-    private func startSwim(_ proxy: ScrollViewProxy) {
-        guard !seenSwim, !swimming, sheet == nil else { return }
-        if reduceMotion || voiceOver {
-            seenSwim = true
-            return
+    /// Until the first tap: every few seconds, one of the three things on
+    /// screen (eat pick, mermaid, rituals link) glows and lifts, at random.
+    private func glowNowAndThen() async {
+        guard !seenGlow, !reduceMotion else { return }
+        var last: GlowTarget?
+        while !Task.isCancelled && !seenGlow {
+            try? await Task.sleep(for: .seconds(Double.random(in: 2.2...4.5)))
+            guard !Task.isCancelled, !seenGlow, sheet == nil else { continue }
+            let onScreen = glowSpots.visible
+            let fresh = onScreen.filter { $0 != last }
+            guard let pick = (fresh.isEmpty ? onScreen : fresh).randomElement() else { continue }
+            last = pick
+            withAnimation(.easeOut(duration: 0.7)) { glowing = pick }
+            try? await Task.sleep(for: .seconds(0.9))
+            withAnimation(.easeInOut(duration: 0.9)) { glowing = nil }
         }
-        withAnimation(.easeInOut(duration: 0.6)) { proxy.scrollTo("top", anchor: .top) }
-        swimming = true
     }
 
     /// What to ease off on, minus anything today's picks already say.
@@ -363,16 +340,13 @@ struct TodayView: View {
     private func footer(_ page: DayPage) -> some View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
-                .id("homeMermaid")
-                .swimTarget(.home, in: swimTargets)
-                // one mermaid at a time: this one waits while she swims down
-                .opacity(swimming ? 0 : 1)
+                .glowHint(glowing == .mermaid)
+                .glowSpot(.mermaid, in: glowSpots)
             VStack(spacing: 14) {
-                InkLink(title: "see your whole cycle") { sheet = .cycle }
                 InkLink(title: "log a period") { sheet = .logToday }
-                InkLink(title: "add your own ritual") { sheet = .rituals }
-                    .id("ritualsLink")
-                    .swimTarget(.rituals, in: swimTargets)
+                InkLink(title: "add your own rituals") { sheet = .rituals }
+                    .glowHint(glowing == .rituals)
+                    .glowSpot(.rituals, in: glowSpots)
             }
             .padding(.top, 18)
         }

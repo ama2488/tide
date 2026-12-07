@@ -120,3 +120,21 @@ None of these carry health claims; they're personal rituals.
   link and the footer.
 - The ripple position comes from the targets' frames in the scroll view's
   named coordinate space (`todayScroll`).
+
+## Revision after testing (replaces the swim)
+
+The swim tested choppy (she was cut off while moving) and the words felt
+like being told. Replaced with:
+
+- **Glow + lift** (sketched and picked over glow + lift + ripple): a soft
+  paper-coloured glow swells behind the item and it lifts slightly.
+- **Only three items:** today's eat pick, the mermaid, and "add your own
+  rituals" (renamed from "ritual"). One glows at a time, chosen at random,
+  every 2–4.5 s, only when on screen; never the same one twice in a row.
+- **Stops for good on the first tap anywhere** (`tide.seenGlow`). Reduce
+  Motion: no glow. Debug builds: settings → "replay the glow (debug)".
+- **Meal ideas link:** no underline; a quiet italic line, "meal ideas for
+  today →".
+- **"see your whole cycle"** moves from the home footer into dive deeper,
+  beside "the whole <phase> phase". The footer keeps "log a period" and
+  "add your own rituals".
