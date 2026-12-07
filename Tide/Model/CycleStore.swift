@@ -277,7 +277,7 @@ final class CycleStore: ObservableObject {
         healthConnected = false
         lastHealthSync = nil
         dismissedPrompt = ""
-        UserDefaults.standard.set(false, forKey: "tide.seenTour")
+        UserDefaults.standard.set(false, forKey: "tide.seenSwim")
         hasOnboarded = false
     }
 

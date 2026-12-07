@@ -5,7 +5,6 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var confirmReset = false
     @State private var connecting = false
-    @AppStorage("tide.seenTour") private var seenTour = false
 
     var body: some View {
         NavigationStack {
@@ -40,19 +39,6 @@ struct SettingsView: View {
                                 .fixedSize(horizontal: false, vertical: true)
                             Disclaimer()
                         }
-
-                        Button {
-                            seenTour = false
-                            dismiss()
-                        } label: {
-                            Text("show the mermaid's guide again")
-                                .font(TideFont.body(16))
-                                .italic()
-                                .foregroundStyle(Palette.ink)
-                                .underline()
-                        }
-                        .buttonStyle(.plain)
-                        .frame(maxWidth: .infinity)
 
                         Button { confirmReset = true } label: {
                             Text("start over")

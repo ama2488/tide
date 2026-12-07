@@ -10,8 +10,6 @@ struct TodayView: View {
     @State private var sheet: TodaySheet?
     @State private var scrolledPastArt = false
     /// The mermaid's little first-visit guide.
-    @AppStorage("tide.seenTour") private var seenTour = false
-    @State private var showTour = false
     @Environment(\.colorScheme) private var colorScheme
 
     enum Reading: String { case energy, attention, hormones }
@@ -108,17 +106,6 @@ struct TodayView: View {
             }
             .opacity(scrolledPastArt ? 1 : 0)
             .allowsHitTesting(false)
-
-            if showTour {
-                MermaidTour(
-                    tail: Color(hex: 0x7FA3A8),
-                    hair: page.painting.colors[1],
-                    onAddRitual: { finishTour(); sheet = .settings },
-                    onDone: { finishTour() }
-                )
-                .transition(.opacity)
-                .zIndex(2)
-            }
         }
         .sheet(item: $sheet) { which in
             sheetContent(which, page: page)
@@ -134,15 +121,6 @@ struct TodayView: View {
         }
         .task { await store.syncHealth() }
         .task(id: page.cycleDay) { SheetPaint.state = page.painting }
-        .task {
-            // let the painting arrive first, then she swims up
-            guard !seenTour else { return }
-            try? await Task.sleep(for: .seconds(1.2))
-            withAnimation(.easeInOut(duration: 0.4)) { showTour = true }
-        }
-        .onChange(of: seenTour) { _, seen in
-            if !seen { withAnimation(.easeInOut(duration: 0.4)) { showTour = true } }
-        }
     }
 
     // MARK: - Painting and title
@@ -279,11 +257,6 @@ struct TodayView: View {
             }
         }
         .padding(.bottom, 40)
-    }
-
-    private func finishTour() {
-        withAnimation(.easeInOut(duration: 0.4)) { showTour = false }
-        seenTour = true
     }
 
     /// What to ease off on, minus anything today's picks already say.
