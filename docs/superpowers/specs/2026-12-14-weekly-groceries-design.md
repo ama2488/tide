@@ -91,3 +91,25 @@ pantry
   environment; the person builds in Xcode.
 - Content lives in the model with unit tests (one list per part of the
   cycle, no duplicates within a list, the week merge and "from" days).
+
+## Amendment (2026-12-17): teas, supplements, month view
+
+Decided with the person; this overrides anything above that conflicts.
+
+- **Two new aisles after pantry: "teas" and "supplements".**
+  - Teas: 3–4 single-ingredient, shoppable teas per part of the cycle,
+    taken from the sips tidaily already suggests for that part (ginger,
+    chamomile, lemon balm, rooibos, nettle and so on).
+  - Supplements: only the two tidaily already suggests, "magnesium" (250 mg a
+    night) and "omega-3s" (1 g a night). They appear on any day whose moment
+    has the nightly pair (`MomentContent.daily != nil`), i.e. the week before
+    your period. No other supplements, so no new health claims.
+- **A "this week / this month" switch** at the top of the sheet. Week is
+  today plus 6 days (default). Month is `cycleLength` days from today, so it
+  covers every part of one full cycle. In month view "from" labels are dates
+  ("from nov 24"), not weekdays, and the header lists each part with its date
+  range, one per line. Seeds show both halves when the month crosses
+  ovulation.
+- **Not in this build: the Amazon list.** It needs the person's Associates
+  account and product picks, and a disclosure line. The list is built so
+  each item can later carry an optional product link; nothing links out yet.

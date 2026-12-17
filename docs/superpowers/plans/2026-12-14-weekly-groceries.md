@@ -192,3 +192,40 @@ func testTicksSurviveReopening() {
 - [ ] **Step 3: `TodayView`:** `@ObservedObject private var quick = QuickActions.shared`; `.onChange(of: quick.pending, initial: true)`: when it's `QuickActions.groceries`, finish the guide if showing, set `sheet = .groceries`, clear `pending`. (Before setup, `TodayView` isn't on screen, so it waits until setup finishes.)
 - [ ] **Step 4: Manual check for the person** (in the simulator or on a phone): long-press the icon → "groceries" opens the list, both from a closed app and from the background.
 - [ ] **Step 5: Commit** — "Groceries: long-press the app icon to open the list".
+
+---
+
+## Amendment (2026-12-17): teas, supplements, month view
+
+Read with the spec's amendment. Where this conflicts with the tasks above,
+this wins.
+
+- **Aisles** become `produce, protein, fridge, pantry, teas, supplements`
+  (`Aisle` gains `.teas`, `.supplements`).
+- **Rename** `WeekGroceries` → `GroceryPlan`, and give `make` a `days` param:
+  `static func make(from today: Date, calendar: CycleCalendar, seedCycling: Bool, days: Int = 7) -> GroceryPlan`.
+  `headerLine: String` stays for the week; add `headerLines: [String]` (one per
+  span) used by month view. A new `enum GroceryRange { case week, month }`
+  with `var days: Int` is not needed: the sheet passes 7 or `cycle.cycleLength`.
+- **Teas:** 3–4 per `CycleWindow` in `GroceryLibrary.items(for:)`, aisle
+  `.teas`, taken from the sips in `MomentLibrary.swift` for that part's
+  moments. List sizes in `testEveryWindowHasAShortRealList` become 11–15.
+- **Supplements:** `GroceryLibrary.supplements: [GroceryItem]` =
+  "magnesium" (why "250 mg a night") and "omega-3s" (why "1 g a night"),
+  aisle `.supplements`. `make` adds them (needed from the first such day)
+  when any day in range has `calendar.moment(forDay:).content.daily != nil`.
+  They do not depend on the seed-cycling setting.
+- **"from" labels:** week view shows a weekday ("from thu"); month view
+  shows `"<mon> <d>"` ("from nov 24"), month names from a fixed lowercase
+  array, never the locale. `GroceriesSheet` takes `calendar`,
+  `seedCycling` and builds the plan itself so the switch can rebuild it.
+- **Switch:** `GroceriesSheet` has `@State range: week|month`, shown as two
+  quiet italic words under the header (the active one underlined, like
+  `InkLink`). Switching rebuilds the plan; ticks are by item name, so they
+  carry across.
+- **New tests (Task 1):**
+  - `testSupplementsOnlyNearThePeriod`: week Nov 10–16 has none; week
+    Nov 20–26 (28/5 cycle) has both, `from` = first day with a daily pair.
+  - `testMonthCoversEveryPart`: `make(from: Nov 1, days: 28)` has all five
+    windows in order and both seed halves when seeds are on.
+  - `testMonthFromLabelsAreDates`-style check is a view concern; skip.
