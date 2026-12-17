@@ -23,6 +23,7 @@ struct TodayView: View {
         case signal(BodySignal)
         case hormones
         case meals
+        case groceries
         case rituals
 
         var id: String {
@@ -38,6 +39,7 @@ struct TodayView: View {
             case .signal(let b): "signal.\(b.rawValue)"
             case .hormones: "hormones"
             case .meals: "meals"
+            case .groceries: "groceries"
             case .rituals: "rituals"
             }
         }
@@ -266,8 +268,10 @@ struct TodayView: View {
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
                                options: s.options,
                                extras: s.extras,
-                               linkTitle: s.mealsLink ? "meal ideas for today" : nil,
-                               onLink: { sheet = .meals }) { sheet = .support($0) }
+                               links: s.mealsLink ? [
+                                   RowLink(title: "meal ideas for today") { sheet = .meals },
+                                   RowLink(title: "groceries for the week") { sheet = .groceries }
+                               ] : []) { sheet = .support($0) }
                 }
                 let easeOff = easeOffItems(page)
                 if !easeOff.isEmpty {
@@ -368,6 +372,8 @@ struct TodayView: View {
             SignalSheet(signal: signal, page: page, calendar: store.cycle)
         case .meals:
             MealsSheet(page: page)
+        case .groceries:
+            GroceriesSheet(calendar: store.cycle, seedCycling: store.seedCycling, today: page.date)
         case .rituals:
             NavigationStack { RitualsView(showsClose: true) }
         case .hormones:

@@ -167,6 +167,13 @@ struct CategoryArt: View {
 
 /// One answer on the day's page, lettered quietly onto the painting:
 /// the category, today's pick and how, then any of your own. Tap for the why.
+/// A quiet link under a support row.
+struct RowLink: Identifiable {
+    let title: String
+    let action: () -> Void
+    var id: String { title }
+}
+
 struct SupportRow: View {
     let art: CategoryArtKind
     let title: String
@@ -177,9 +184,8 @@ struct SupportRow: View {
     var options: [Suggestion] = []
     var extras: [Suggestion] = []
     var plain: String? = nil
-    /// An optional quiet link under the row, e.g. today's meal ideas.
-    var linkTitle: String? = nil
-    var onLink: (() -> Void)? = nil
+    /// Optional quiet links under the row, e.g. today's meal ideas.
+    var links: [RowLink] = []
     let onSelect: (Suggestion) -> Void
 
     /// The corner note (e.g. today's intensity) and the detail, as one line.
@@ -292,18 +298,21 @@ struct SupportRow: View {
             }
 
             // a quiet way out to more, closing off the row
-            if let linkTitle, let onLink {
-                Button(action: onLink) {
-                    Text("\(linkTitle) →")
-                        .font(TideFont.body(15))
-                        .italic()
-                        .foregroundStyle(Palette.ink.opacity(0.75))
-                        .contentShape(Rectangle())
+            if !links.isEmpty {
+                VStack(spacing: 8) {
+                    ForEach(links) { link in
+                        Button(action: link.action) {
+                            Text("\(link.title) →")
+                                .font(TideFont.body(15))
+                                .italic()
+                                .foregroundStyle(Palette.ink.opacity(0.75))
+                                .contentShape(Rectangle())
+                        }
+                        .buttonStyle(PressStyle())
+                    }
                 }
-                .buttonStyle(PressStyle())
                 .padding(.top, 14)
             }
-
         }
         .padding(.horizontal, 12)
         .frame(maxWidth: .infinity)
