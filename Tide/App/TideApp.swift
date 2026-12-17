@@ -2,6 +2,7 @@ import SwiftUI
 
 @main
 struct TideApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var store = CycleStore()
 
     var body: some Scene {

@@ -13,6 +13,7 @@ struct TodayView: View {
     /// The mermaid's little first-visit guide.
     @AppStorage("tide.seenGuide") private var seenGuide = false
     @State private var showGuide = false
+    @ObservedObject private var quick = QuickActions.shared
 
     enum Reading: String { case energy, attention, hormones }
 
@@ -121,6 +122,12 @@ struct TodayView: View {
                 .transition(.opacity)
                 .zIndex(2)
             }
+        }
+        .onChange(of: quick.pending, initial: true) { _, type in
+            guard type == QuickActions.groceries else { return }
+            quick.pending = nil
+            if showGuide { finishGuide() }
+            sheet = .groceries
         }
         .task(id: seenGuide) {
             // let the painting land first, then she swims up (also after a
