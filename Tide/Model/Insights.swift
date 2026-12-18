@@ -137,3 +137,19 @@ struct CycleInsights: Equatable {
                              cyclesWithEntries: checked.count)
     }
 }
+
+extension CycleInsights {
+    /// When a suggestion's need answers something that keeps coming back at
+    /// this point in your cycle: "cramps came up on your period days in 4 of 4
+    /// cycles. this one is for that." Nil otherwise.
+    func note(for suggestion: Suggestion, moment: Moment, calendar: CycleCalendar) -> String? {
+        guard !patterns.isEmpty, let need = suggestion.need?.lowercased(),
+              let day = (1...max(1, calendar.cycleLength)).first(where: { calendar.moment(forDay: $0) == moment })
+        else { return nil }
+        let window = calendar.window(forDay: day)
+        let match = patterns.first { p in
+            p.window == window && p.feeling.needs.contains { need.contains($0) }
+        }
+        return match.map { "\($0.line). this one is for that." }
+    }
+}

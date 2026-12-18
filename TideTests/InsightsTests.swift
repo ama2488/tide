@@ -81,3 +81,14 @@ final class InsightsTests: XCTestCase {
         }
     }
 }
+
+final class InsightNoteTests: XCTestCase {
+    func testNoteOnlyWhenAPatternMatchesTheSipAndTheMoment() {
+        let cal = CycleCalendar(lastPeriodStart: Date(), cycleLength: 28, periodLength: 5)
+        let pattern = InsightPattern(feeling: .cramps, window: .menstrual, cycles: 4, outOf: 4)
+        let insights = CycleInsights(patterns: [pattern], shape: nil, flags: [], cyclesWithEntries: 4)
+        let sip = Suggestion(kind: .steep, name: "ginger tea", action: "sip it", why: "warming", need: "cramps")
+        XCTAssertNotNil(insights.note(for: sip, moment: .firstDay, calendar: cal))
+        XCTAssertNil(insights.note(for: sip, moment: .midLuteal, calendar: cal))
+    }
+}

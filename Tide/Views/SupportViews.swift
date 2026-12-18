@@ -204,6 +204,14 @@ struct SupportSheet: View {
     let moment: Moment
     @State private var editingRitual: Ritual?
 
+    /// Your own history, when it has something to say about this one.
+    private var patternNote: String? {
+        guard !suggestion.isRitual else { return nil }
+        let calendar = store.cycle
+        return CycleInsights.make(periods: store.periods, checkIns: store.checkIns, calendar: calendar)
+            .note(for: suggestion, moment: moment, calendar: calendar)
+    }
+
     var body: some View {
         ZStack {
             PaperBackground()
@@ -246,6 +254,15 @@ struct SupportSheet: View {
                         .frame(width: 64, height: 4)
 
                     Prose(title: suggestion.isRitual ? "your note" : "why now", text: suggestion.why)
+
+                    if let note = patternNote {
+                        Text(note)
+                            .font(TideFont.body(16))
+                            .italic()
+                            .lineSpacing(3)
+                            .foregroundStyle(Palette.ink.opacity(0.75))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
 
                     if let ritual = store.ritual(for: suggestion) {
                         InkLink(title: "edit this ritual") { editingRitual = ritual }
