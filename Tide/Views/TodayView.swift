@@ -192,13 +192,13 @@ struct TodayView: View {
                         // a small painted dot, so it doesn't read as another menu item
                         Circle()
                             .fill(painting.colors[1].opacity(0.85))
-                            .frame(width: 8, height: 8)
-                            .blur(radius: 0.8)
+                            .frame(width: 7, height: 7)
+                            .blur(radius: 0.6)
                         Text(checkInWords)
-                            .font(TideFont.body(16))
-                            .italic()
+                            .font(TideFont.label(11))
+                            .tracking(1.2)
                             .lineLimit(1)
-                            .foregroundStyle(titleColor.opacity(0.92))
+                            .foregroundStyle(titleColor.opacity(0.7))
                     }
                     .padding(10)
                     .contentShape(Rectangle())
