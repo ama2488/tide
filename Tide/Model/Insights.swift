@@ -1,0 +1,139 @@
+import Foundation
+
+/// Something that keeps coming back at the same point in your cycle.
+struct InsightPattern: Identifiable, Equatable {
+    let feeling: Feeling
+    let window: CycleWindow
+    /// Cycles where you said it in that window.
+    let cycles: Int
+    /// Cycles where you checked in during that window at all.
+    let outOf: Int
+
+    var id: String { "\(feeling.rawValue)-\(window.rawValue)" }
+
+    /// "cramps came up in your menstrual days in 4 of your last 5 cycles"
+    var line: String {
+        "\(feeling.word) came up \(window.insightPlace) in \(cycles) of \(outOf) cycles"
+    }
+
+    var advice: String { feeling.insightAdvice }
+}
+
+extension CycleWindow {
+    /// Reads after "came up": "in your period days", "just before your period".
+    var insightPlace: String {
+        switch self {
+        case .menstrual: "on your period days"
+        case .follicular: "in the week after your period"
+        case .ovulatory: "around ovulation"
+        case .earlyLuteal: "in the week after ovulation"
+        case .lateLuteal: "in the days before your period"
+        }
+    }
+}
+
+extension Feeling {
+    /// What the books suggest, in tidaily's voice. Nothing here treats anything.
+    var insightAdvice: String {
+        switch self {
+        case .cramps: "magnesium and omega-3s help many people with cramps, and warmth on your belly eases them. starting magnesium a few days before your period is worth a try."
+        case .sleptBadly: "keep caffeine to the morning, skip evening alcohol, and try magnesium and a wind-down tea at night."
+        case .anxious: "go easy on caffeine and alcohol in those days, keep meals steady, and choose slow movement over hard training."
+        case .bloated: "warm, cooked food, less salt and less alcohol. ginger or fennel tea can help."
+        case .tired: "enough protein and carbs, iron-rich foods, and real rest. if you're tired all month, ask your doctor to check iron."
+        case .headache: "drink enough water, keep meals steady, keep caffeine and alcohol modest, and try magnesium."
+        case .achy: "omega-3s, turmeric and warmth can calm aches. gentle movement helps more than none."
+        case .low: "steady meals, daylight, omega-3s and gentle movement. if it lingers or deepens, talk to someone you trust or your doctor."
+        case .irritable: "protein with each meal keeps blood sugar steady. less caffeine and alcohol helps, and so does magnesium."
+        case .foggy: "protein at breakfast, enough water, sleep, and a short walk. it usually lifts as your cycle moves on."
+        case .good: ""
+        }
+    }
+}
+
+/// What your own history says, read from your logged periods and check-ins.
+struct CycleInsights: Equatable {
+    /// A pattern needs this many cycles.
+    static let minCycles = 3
+    /// ...and to show up in at least this share of the cycles you checked in.
+    static let minShare = 0.6
+
+    var patterns: [InsightPattern]
+    /// "your cycles run 27–30 days. your periods last about 5 days."
+    var shape: String?
+    /// Gentle "worth mentioning to your doctor" lines.
+    var flags: [String]
+    /// How many cycles have any check-in, to say how much it has to go on.
+    var cyclesWithEntries: Int
+
+    var isEmpty: Bool { patterns.isEmpty && shape == nil && flags.isEmpty }
+
+    static func make(periods: [PeriodEntry], checkIns: [CheckIn], calendar: CycleCalendar,
+                     cal: Calendar = .current) -> CycleInsights {
+        let sorted = periods.sorted { $0.start < $1.start }
+        let starts = sorted.map { cal.startOfDay(for: $0.start) }
+
+        // which cycle a day belongs to: the last period start on or before it
+        func cycleIndex(_ day: Date) -> Int? {
+            starts.lastIndex { $0 <= cal.startOfDay(for: day) }
+        }
+
+        // cycle -> window -> feelings said, and which windows had any check-in
+        var said: [Int: [CycleWindow: Set<Feeling>]] = [:]
+        var checked: [Int: Set<CycleWindow>] = [:]
+        var heavyDays: [Int: Int] = [:]
+        for entry in checkIns {
+            guard let i = cycleIndex(entry.day) else { continue }
+            let w = calendar.window(forDay: entry.cycleDay)
+            checked[i, default: []].insert(w)
+            for f in entry.feelings where f != .good {
+                said[i, default: [:]][w, default: []].insert(f)
+            }
+            if entry.flow == .heavy { heavyDays[i, default: 0] += 1 }
+        }
+
+        var patterns: [InsightPattern] = []
+        for window in CycleWindow.allCases {
+            for feeling in Feeling.allCases where feeling != .good {
+                let outOf = checked.values.filter { $0.contains(window) }.count
+                let hits = said.values.filter { $0[window]?.contains(feeling) == true }.count
+                guard hits >= minCycles, outOf > 0, Double(hits) / Double(outOf) >= minShare else { continue }
+                patterns.append(InsightPattern(feeling: feeling, window: window, cycles: hits, outOf: outOf))
+            }
+        }
+        // most repeated first, then in the order of the cycle
+        patterns.sort {
+            if $0.cycles != $1.cycles { return $0.cycles > $1.cycles }
+            return CycleWindow.allCases.firstIndex(of: $0.window)! < CycleWindow.allCases.firstIndex(of: $1.window)!
+        }
+
+        // the shape of your cycles
+        let lengths = CycleStats.cycleLengths(periods, calendar: cal)
+        let periodLens = CycleStats.periodLengths(periods, calendar: cal)
+        var shape: [String] = []
+        if lengths.count >= 2, let lo = lengths.min(), let hi = lengths.max() {
+            shape.append(lo == hi ? "your cycles run \(lo) days." : "your cycles run \(lo)–\(hi) days.")
+        }
+        if periodLens.count >= 2 {
+            let avg = Int((Double(periodLens.reduce(0, +)) / Double(periodLens.count)).rounded())
+            shape.append("your periods last about \(avg) days.")
+        }
+
+        // gentle flags, only when it repeats
+        var flags: [String] = []
+        if lengths.filter({ $0 < 21 || $0 > 35 }).count >= 2 {
+            flags.append("cycles shorter than 21 or longer than 35 days, more than once. worth mentioning to your doctor.")
+        }
+        if periodLens.filter({ $0 > 7 }).count >= 2 {
+            flags.append("periods longer than a week, more than once. worth mentioning to your doctor.")
+        }
+        if heavyDays.values.filter({ $0 >= 3 }).count >= 2 {
+            flags.append("heavy flow on three or more days, in more than one cycle. worth mentioning to your doctor.")
+        }
+
+        return CycleInsights(patterns: patterns,
+                             shape: shape.isEmpty ? nil : shape.joined(separator: " "),
+                             flags: flags,
+                             cyclesWithEntries: checked.count)
+    }
+}

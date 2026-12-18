@@ -83,6 +83,8 @@ struct TodayDepthView: View {
                         ChipCloud(items: page.detail.expect, color: page.phase.color)
                     }
 
+                    InsightsSection()
+
                     VStack(alignment: .leading, spacing: 18) {
                         SectionTitle(title: "this phase · \(page.phase.name)", subtitle: phase.tagline)
                         Text(phase.feel)
