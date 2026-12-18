@@ -5,7 +5,8 @@ struct OnboardingView: View {
     @EnvironmentObject private var store: CycleStore
 
     @State private var step = 0
-    @State private var start = Calendar.current.date(byAdding: .day, value: -7, to: Date()) ?? Date()
+    /// Nothing picked until they tap a day, so no one lands on a made-up date.
+    @State private var start: Date?
     @State private var cycle = 28
     @State private var period = 5
 
@@ -82,9 +83,13 @@ struct OnboardingView: View {
                         InkLink(title: "skip for now") { finish() }
                     }
                 } else {
+                    let waiting = step == 1 && start == nil
                     InkButton(title: step == 0 ? "begin" : (step == lastStep ? "meet your day" : "next"), filled: true, seed: UInt64(step + 3)) {
                         advance()
                     }
+                    .disabled(waiting)
+                    .opacity(waiting ? 0.35 : 1)
+                    .animation(.easeInOut(duration: 0.2), value: waiting)
                     if step == 0 {
                         Button { importing = true } label: {
                             Text("restore from a backup")
@@ -132,12 +137,9 @@ struct OnboardingView: View {
 
     private var lastPeriod: some View {
         VStack(spacing: 24) {
-            question("when did your last period begin?", hint: "your best guess is fine.")
-            DatePicker("last period began", selection: $start, in: ...Date(), displayedComponents: .date)
-                .datePickerStyle(.graphical)
-                .labelsHidden()
-                .tint(Phase.menstrual.color)
-                .padding(10)
+            question("when did your last period begin?", hint: "tap the day. your best guess is fine.")
+            PeriodDatePicker(selection: $start)
+                .padding(14)
                 .background {
                     // a patch of bare paper for the calendar
                     RoundedRectangle(cornerRadius: 28)
@@ -209,6 +211,7 @@ struct OnboardingView: View {
     }
 
     private func saveAnswers() {
+        let start = self.start ?? Date()
         store.lastPeriodStart = Calendar.current.startOfDay(for: start)
         store.cycleLength = cycle
         store.periodLength = period
