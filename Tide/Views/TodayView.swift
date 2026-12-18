@@ -188,13 +188,20 @@ struct TodayView: View {
             HStack {
                 // how you feel, asked quietly in the corner opposite settings
                 Button { sheet = .checkIn } label: {
-                    Text(checkInWords)
-                        .font(TideFont.label(11))
-                        .tracking(1.2)
-                        .lineLimit(1)
-                        .foregroundStyle(titleColor.opacity(0.7))
-                        .padding(10)
-                        .contentShape(Rectangle())
+                    HStack(spacing: 7) {
+                        // a small painted dot, so it doesn't read as another menu item
+                        Circle()
+                            .fill(painting.colors[1].opacity(0.85))
+                            .frame(width: 8, height: 8)
+                            .blur(radius: 0.8)
+                        Text(checkInWords)
+                            .font(TideFont.body(16))
+                            .italic()
+                            .lineLimit(1)
+                            .foregroundStyle(titleColor.opacity(0.92))
+                    }
+                    .padding(10)
+                    .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
                 Spacer(minLength: 12)
