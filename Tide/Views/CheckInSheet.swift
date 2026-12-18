@@ -10,11 +10,6 @@ struct CheckInSheet: View {
     @State private var chosen: [Feeling] = []
     @State private var flow: Flow?
 
-    /// The sip that answers how you feel, if one does.
-    private var answer: Suggestion? {
-        CheckIn.bestSip(for: chosen, in: page.content.steep, usual: page.support[1])
-    }
-
     var body: some View {
         ZStack {
             PaperBackground()
@@ -46,18 +41,6 @@ struct CheckInSheet: View {
                         }
                     }
                 }
-
-                Group {
-                    if let answer {
-                        Text("today's sip: \(answer.name)")
-                    } else if !chosen.isEmpty {
-                        Text("noted.")
-                    }
-                }
-                .font(TideFont.body(18))
-                .italic()
-                .foregroundStyle(Palette.ink.opacity(0.75))
-                .transition(.opacity)
 
                 HStack {
                     Spacer()
