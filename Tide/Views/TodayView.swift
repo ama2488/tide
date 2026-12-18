@@ -229,15 +229,25 @@ struct TodayView: View {
 
     // MARK: - How you feel
 
-    /// One quiet line: ask how you feel, or say what you told it today.
-    private var checkInLine: some View {
+    /// One soft line on a painted wash: ask how you feel, or say what you told it today.
+    private func checkInLine(accent: Color) -> some View {
         let entry = store.checkIn(on: today)
+        let text = entry.flatMap { $0.feelings.isEmpty ? nil : "\(CheckIn.line(for: $0.feelings)) · change" }
+            ?? "how ya feelin today?"
         return Button { sheet = .checkIn } label: {
-            Text(entry.flatMap { $0.feelings.isEmpty ? nil : "\(CheckIn.line(for: $0.feelings)) · change" } ?? "how are you feeling today? →")
-                .font(TideFont.body(15))
+            Text(text)
+                .font(TideFont.body(19))
                 .italic()
-                .foregroundStyle(Palette.ink.opacity(0.75))
+                .foregroundStyle(Palette.ink)
                 .multilineTextAlignment(.center)
+                .padding(.horizontal, 26)
+                .padding(.vertical, 10)
+                .background {
+                    Ellipse()
+                        .fill(accent.opacity(0.38))
+                        .blur(radius: 9)
+                        .padding(.horizontal, -4)
+                }
                 .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
@@ -275,7 +285,7 @@ struct TodayView: View {
                 }
             }
 
-            checkInLine
+            checkInLine(accent: accent)
 
         }
         .padding(.bottom, 44)

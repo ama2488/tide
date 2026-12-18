@@ -32,7 +32,7 @@ own pattern. The home page must stay as short and calm as it is.
 ## What you see
 
 - Home: one quiet italic line under the three readings, styled like
-  "meal ideas for today →": **"how are you feeling today? →"**. Nothing else
+  "meal ideas for today →": **"how ya feelin today?"** (on a soft painted wash). Nothing else
   on home changes before you tap it.
 - Tapping it opens a short sheet of tappable words, as many as you like:
   *tired · slept badly · bloated · cramps · headache · achy · anxious · low ·
