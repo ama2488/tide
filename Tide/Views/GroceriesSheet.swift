@@ -40,7 +40,7 @@ struct GroceriesSheet: View {
                     }
 
                     ForEach(current.aisles) { group in
-                        VStack(alignment: .leading, spacing: 16) {
+                        VStack(alignment: .leading, spacing: 20) {
                             Eyebrow(group.aisle.rawValue)
                             ForEach(group.lines) { line in
                                 row(line, plan: current)
@@ -86,42 +86,45 @@ struct GroceriesSheet: View {
         var why = line.item.why
         if let from = line.from { why += " · from \(plan.label(from))" }
 
-        return Button {
-            ticks.toggle(line.item.name, now: Date())
-            ticks.save()
-        } label: {
-            HStack(alignment: .top, spacing: 14) {
-                ZStack {
-                    WobblyCircle(seed: UInt64(line.item.name.count + 5))
-                        .stroke(Palette.ink.opacity(0.6), lineWidth: 1.2)
-                    if done {
-                        CheckMark()
-                            .stroke(Palette.ink, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
-                            .padding(5)
-                    }
+        // only the box and the name tick the item, so a brush while
+        // scrolling, or a tap on the line of words below, does nothing
+        return VStack(alignment: .leading, spacing: 0) {
+            Button {
+                withAnimation(.easeOut(duration: 0.2)) {
+                    ticks.toggle(line.item.name, now: Date())
                 }
-                .frame(width: 22, height: 22)
-                .padding(.top, 2)
+                ticks.save()
+            } label: {
+                HStack(spacing: 14) {
+                    ZStack {
+                        WobblyCircle(seed: UInt64(line.item.name.count + 5))
+                            .stroke(Palette.ink.opacity(0.6), lineWidth: 1.2)
+                        if done {
+                            CheckMark()
+                                .stroke(Palette.ink, style: StrokeStyle(lineWidth: 1.6, lineCap: .round, lineJoin: .round))
+                                .padding(5)
+                        }
+                    }
+                    .frame(width: 22, height: 22)
 
-                VStack(alignment: .leading, spacing: 2) {
                     Text(line.item.name)
                         .font(TideFont.body(19))
                         .strikethrough(done, color: Palette.ink.opacity(0.5))
                         .foregroundStyle(Palette.ink)
-                    Text(why)
-                        .font(TideFont.body(15))
-                        .italic()
-                        .foregroundStyle(Palette.ink.opacity(0.72))
                 }
-                .fixedSize(horizontal: false, vertical: true)
-
-                Spacer(minLength: 0)
+                .padding(.vertical, 4)
+                .contentShape(Rectangle())
             }
-            .opacity(done ? 0.4 : 1)
-            .contentShape(Rectangle())
+            .buttonStyle(.plain)
+            .accessibilityLabel("\(line.item.name), \(why)")
+            .accessibilityValue(done ? "ticked" : "not ticked")
+
+            Text(why)
+                .font(TideFont.body(15))
+                .italic()
+                .foregroundStyle(Palette.ink.opacity(0.72))
+                .padding(.leading, 36)
         }
-        .buttonStyle(PressStyle())
-        .accessibilityLabel("\(line.item.name), \(why)")
-        .accessibilityValue(done ? "ticked" : "not ticked")
+        .opacity(done ? 0.4 : 1)
     }
 }
