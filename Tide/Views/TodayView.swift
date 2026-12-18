@@ -186,7 +186,18 @@ struct TodayView: View {
             .multilineTextAlignment(.center)
 
             HStack {
-                Spacer()
+                // how you feel, asked quietly in the corner opposite settings
+                Button { sheet = .checkIn } label: {
+                    Text(checkInWords)
+                        .font(TideFont.label(11))
+                        .tracking(1.2)
+                        .lineLimit(1)
+                        .foregroundStyle(titleColor.opacity(0.7))
+                        .padding(10)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                Spacer(minLength: 12)
                 Button { sheet = .settings } label: {
                     Text("settings")
                         .font(TideFont.label(11))
@@ -229,28 +240,10 @@ struct TodayView: View {
 
     // MARK: - How you feel
 
-    /// One soft line on a painted wash: ask how you feel, or say what you told it today.
-    private func checkInLine(accent: Color) -> some View {
-        let entry = store.checkIn(on: today)
-        let text = entry.flatMap { $0.feelings.isEmpty ? nil : "\(CheckIn.line(for: $0.feelings)) · change" }
-            ?? "how ya feelin today?"
-        return Button { sheet = .checkIn } label: {
-            Text(text)
-                .font(TideFont.body(19))
-                .italic()
-                .foregroundStyle(Palette.ink)
-                .multilineTextAlignment(.center)
-                .padding(.horizontal, 26)
-                .padding(.vertical, 10)
-                .background {
-                    Ellipse()
-                        .fill(accent.opacity(0.38))
-                        .blur(radius: 9)
-                        .padding(.horizontal, -4)
-                }
-                .contentShape(Rectangle())
-        }
-        .buttonStyle(PressStyle())
+    /// "how ya feelin?", or what you said today: "tired, bloated" / "tired +2".
+    private var checkInWords: String {
+        let felt = store.checkIn(on: today)?.feelings ?? []
+        return CheckIn.short(for: felt) ?? "how ya feelin?"
     }
 
     // MARK: - Overview, painted
@@ -285,7 +278,6 @@ struct TodayView: View {
                 }
             }
 
-            checkInLine(accent: accent)
 
         }
         .padding(.bottom, 44)
