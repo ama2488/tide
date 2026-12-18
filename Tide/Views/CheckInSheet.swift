@@ -18,26 +18,30 @@ struct CheckInSheet: View {
     var body: some View {
         ZStack {
             PaperBackground()
+            ScrollView(showsIndicators: false) {
             VStack(alignment: .leading, spacing: 26) {
-                SheetHeader(title: "how are you today") { dismiss() }
+                SheetHeader(title: "check in") { dismiss() }
 
-                Text("tap whatever's true. it's just for you.")
-                    .font(TideFont.display(24))
-                    .italic()
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                FlowLayout(spacing: 10, lineSpacing: 12) {
-                    ForEach(Feeling.allCases) { chip($0) }
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("how ya feelin today?")
+                        .font(TideFont.display(38))
+                        .italic()
+                        .foregroundStyle(Palette.ink)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Text("tap whatever's true. it's just for you.")
+                        .font(TideFont.body(18))
+                        .italic()
+                        .foregroundStyle(Palette.ink.opacity(0.62))
                 }
+                .padding(.bottom, 6)
+
+                group("the harder stuff", good: false)
+                group("the good stuff", good: true)
 
                 if page.phase == .menstrual {
-                    VStack(alignment: .leading, spacing: 10) {
-                        Text("flow today")
-                            .font(TideFont.body(16))
-                            .italic()
-                            .foregroundStyle(Palette.ink.opacity(0.75))
-                        FlowLayout(spacing: 10, lineSpacing: 12) {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Eyebrow("flow today")
+                        FlowLayout(spacing: 12, lineSpacing: 14) {
                             ForEach(Flow.allCases) { flowChip($0) }
                         }
                     }
@@ -50,20 +54,20 @@ struct CheckInSheet: View {
                         Text("noted.")
                     }
                 }
-                .font(TideFont.body(16))
+                .font(TideFont.body(18))
                 .italic()
                 .foregroundStyle(Palette.ink.opacity(0.75))
                 .transition(.opacity)
-
-                Spacer(minLength: 0)
 
                 HStack {
                     Spacer()
                     InkLink(title: "done") { dismiss() }
                     Spacer()
                 }
+                .padding(.top, 6)
             }
             .padding(28)
+            }
         }
         .onAppear {
             let entry = store.checkIn(on: page.date)
@@ -72,35 +76,49 @@ struct CheckInSheet: View {
         }
         .sensoryFeedback(.selection, trigger: chosen)
         .sensoryFeedback(.selection, trigger: flow)
-        .presentationDetents([.medium])
+        .presentationDetents([.large])
         .presentationBackground(Palette.paper)
     }
 
-    private func chip(_ f: Feeling) -> some View {
-        pill(f.word, on: chosen.contains(f)) { toggle(f) }
+    private func group(_ title: String, good: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Eyebrow(title)
+            FlowLayout(spacing: 12, lineSpacing: 14) {
+                ForEach(Feeling.allCases.filter { $0.isGood == good }) { f in
+                    pill(f.word, on: chosen.contains(f), good: good) { toggle(f) }
+                }
+            }
+        }
     }
 
     private func flowChip(_ f: Flow) -> some View {
-        pill(f.word, on: flow == f) {
+        pill(f.word, on: flow == f, good: false) {
             withAnimation(.easeInOut(duration: 0.2)) { flow = (flow == f) ? nil : f }
             save()
         }
     }
 
-    private func pill(_ word: String, on: Bool, action: @escaping () -> Void) -> some View {
+    /// A hand-placed label: slightly crooked, with a soft painted wash when picked.
+    private func pill(_ word: String, on: Bool, good: Bool, action: @escaping () -> Void) -> some View {
         let seed = UInt64(word.count * 7 + 3)
+        let tilt = Double(Int(seed % 5) - 2) * 0.45
+        let wash = good ? Color(hex: 0x96BEAA).opacity(0.55) : Color(hex: 0xE89682).opacity(0.42)
+        let line = good ? Color(hex: 0x466E64) : Palette.ink
         return Button(action: action) {
             Text(word)
-                .font(TideFont.body(17))
-                .foregroundStyle(on ? Palette.paper : Palette.ink)
+                .font(TideFont.body(18))
+                .foregroundStyle(Palette.ink)
                 .padding(.vertical, 9)
-                .padding(.horizontal, 15)
+                .padding(.horizontal, 17)
                 .background {
                     ZStack {
-                        WobblyCapsule(seed: seed, amount: 1, cornerRadius: 10).fill(on ? Palette.ink : Color.clear)
-                        WobblyCapsule(seed: seed, amount: 1, cornerRadius: 10).stroke(Palette.ink.opacity(on ? 1 : 0.55), lineWidth: 1)
+                        WobblyCapsule(seed: seed, amount: 1, cornerRadius: 12)
+                            .fill(on ? wash : Palette.paper.opacity(0.35))
+                        WobblyCapsule(seed: seed, amount: 1, cornerRadius: 12)
+                            .stroke(line.opacity(on ? 0.8 : 0.5), lineWidth: 1.1)
                     }
                 }
+                .rotationEffect(.degrees(tilt))
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(on ? .isSelected : [])
