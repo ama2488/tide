@@ -116,6 +116,13 @@ struct OnboardingView: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Palette.ink.opacity(0.8))
                 .fixedSize(horizontal: false, vertical: true)
+            Text("and it listens: tell it how you feel, and today's suggestions shift to fit.")
+                .font(TideFont.body(16))
+                .italic()
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Palette.ink.opacity(0.7))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 12)
         }
         .padding(.vertical, 8)
         .background { PaperGlow() }

@@ -25,6 +25,7 @@ struct TodayView: View {
         case hormones
         case meals
         case groceries
+        case checkIn
         case rituals
 
         var id: String {
@@ -41,6 +42,7 @@ struct TodayView: View {
             case .hormones: "hormones"
             case .meals: "meals"
             case .groceries: "groceries"
+            case .checkIn: "checkIn"
             case .rituals: "rituals"
             }
         }
@@ -225,6 +227,22 @@ struct TodayView: View {
         }
     }
 
+    // MARK: - How you feel
+
+    /// One quiet line: ask how you feel, or say what you told it today.
+    private var checkInLine: some View {
+        let entry = store.checkIn(on: today)
+        return Button { sheet = .checkIn } label: {
+            Text(entry.map { "\(CheckIn.line(for: $0.feelings)) · change" } ?? "how are you feeling today? →")
+                .font(TideFont.body(15))
+                .italic()
+                .foregroundStyle(Palette.ink.opacity(0.75))
+                .multilineTextAlignment(.center)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+    }
+
     // MARK: - Overview, painted
 
     private func overview(_ page: DayPage, accent: Color) -> some View {
@@ -256,6 +274,8 @@ struct TodayView: View {
                     HormoneWisp(calendar: store.cycle, day: page.cycleDay)
                 }
             }
+
+            checkInLine
 
         }
         .padding(.bottom, 44)
@@ -320,12 +340,16 @@ struct TodayView: View {
             page.rituals.filter { $0.kind == kind }.map(\.suggestion)
         }
         let detail = page.detail
+        // the sip that answers how you told us you feel today, if one does
+        let felt = store.checkIn(on: page.date)?.feelings ?? []
+        let sip = CheckIn.bestSip(for: felt, in: page.content.steep, usual: page.support[1])
         return [
             Swatch(art: .eat, title: "eat", pick: page.support[0],
                    chips: detail.nutrients.map(\.name),
                    extras: (page.daily.map { [$0] } ?? []) + (page.seeds.map { [$0] } ?? []) + mine(.nourish),
                    mealsLink: true),
-            Swatch(art: .sip, title: "sip", pick: page.support[1],
+            Swatch(art: .sip, title: "sip", pick: sip ?? page.support[1],
+                   note: sip == nil ? nil : "for how you feel today",
                    extras: mine(.steep)),
             Swatch(art: .move, title: "move", pick: page.support[2],
                    note: MomentDetail.intensityWord(detail.intensity),
@@ -386,6 +410,8 @@ struct TodayView: View {
             SignalSheet(signal: signal, page: page, calendar: store.cycle)
         case .meals:
             MealsSheet(page: page)
+        case .checkIn:
+            CheckInSheet(page: page)
         case .groceries:
             GroceriesSheet(calendar: store.cycle, seedCycling: store.seedCycling, today: page.date)
         case .rituals:
