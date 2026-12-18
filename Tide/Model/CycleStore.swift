@@ -130,13 +130,13 @@ final class CycleStore: ObservableObject {
     }
 
     /// Saves how you feel for that day, replacing anything earlier. No
-    /// feelings removes the day's entry.
-    func saveCheckIn(_ feelings: [Feeling], on date: Date, cycleDay: Int) {
+    /// feelings and no flow removes the day's entry.
+    func saveCheckIn(_ feelings: [Feeling], flow: Flow? = nil, on date: Date, cycleDay: Int) {
         let cal = Calendar.current
         var list = checkIns.filter { !cal.isDate($0.day, inSameDayAs: date) }
         let ordered = Feeling.allCases.filter { feelings.contains($0) }
-        if !ordered.isEmpty {
-            list.append(CheckIn(day: cal.startOfDay(for: date), feelings: ordered, cycleDay: cycleDay))
+        if !ordered.isEmpty || flow != nil {
+            list.append(CheckIn(day: cal.startOfDay(for: date), feelings: ordered, cycleDay: cycleDay, flow: flow))
         }
         checkIns = list.sorted { $0.day < $1.day }
     }

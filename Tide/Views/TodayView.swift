@@ -233,7 +233,7 @@ struct TodayView: View {
     private var checkInLine: some View {
         let entry = store.checkIn(on: today)
         return Button { sheet = .checkIn } label: {
-            Text(entry.map { "\(CheckIn.line(for: $0.feelings)) · change" } ?? "how are you feeling today? →")
+            Text(entry.flatMap { $0.feelings.isEmpty ? nil : "\(CheckIn.line(for: $0.feelings)) · change" } ?? "how are you feeling today? →")
                 .font(TideFont.body(15))
                 .italic()
                 .foregroundStyle(Palette.ink.opacity(0.75))

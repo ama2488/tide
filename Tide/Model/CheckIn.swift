@@ -42,12 +42,22 @@ enum Feeling: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// How heavy a period day is. Only asked on period days.
+enum Flow: String, Codable, CaseIterable, Identifiable {
+    case spotting, light, medium, heavy
+
+    var id: String { rawValue }
+    var word: String { rawValue }
+}
+
 /// One day's check-in. Kept on the phone, one per day.
 struct CheckIn: Codable, Equatable, Identifiable {
     /// Start of the day it was made for.
     var day: Date
     var feelings: [Feeling]
     var cycleDay: Int
+    /// Only set on period days; older entries have none.
+    var flow: Flow? = nil
 
     var id: Date { day }
 

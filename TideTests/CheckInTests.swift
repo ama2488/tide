@@ -105,6 +105,36 @@ final class CheckInTests: XCTestCase {
         XCTAssertTrue(store.checkIns.isEmpty)
     }
 
+    // MARK: flow
+
+    func testFlowIsSavedWithTheDay() {
+        let (store, d) = freshStore()
+        store.saveCheckIn([.cramps], flow: .heavy, on: noon, cycleDay: 2)
+        XCTAssertEqual(store.checkIn(on: noon)?.flow, .heavy)
+        XCTAssertEqual(CycleStore(defaults: d).checkIn(on: noon)?.flow, .heavy)
+    }
+
+    func testFlowAloneKeepsTheEntryAndNothingRemovesIt() {
+        let (store, _) = freshStore()
+        store.saveCheckIn([], flow: .light, on: noon, cycleDay: 3)
+        XCTAssertEqual(store.checkIn(on: noon)?.flow, .light)
+        store.saveCheckIn([], flow: nil, on: noon, cycleDay: 3)
+        XCTAssertNil(store.checkIn(on: noon))
+    }
+
+    func testFlowSurvivesABackup() throws {
+        let (store, _) = freshStore()
+        store.saveCheckIn([.tired], flow: .medium, on: noon, cycleDay: 1)
+        let back = try Backup.decode(try store.makeBackup().encoded())
+        XCTAssertEqual(back.checkIns.first?.flow, .medium)
+    }
+
+    func testEntriesFromBeforeFlowStillLoad() throws {
+        let json = #"{"day":0,"feelings":["tired"],"cycleDay":4}"#.data(using: .utf8)!
+        let entry = try JSONDecoder().decode(CheckIn.self, from: json)
+        XCTAssertNil(entry.flow)
+    }
+
     // MARK: backups
 
     func testBackupCarriesEntries() throws {

@@ -8,6 +8,7 @@ struct CheckInSheet: View {
     let page: DayPage
 
     @State private var chosen: [Feeling] = []
+    @State private var flow: Flow?
 
     /// The sip that answers how you feel, if one does.
     private var answer: Suggestion? {
@@ -28,6 +29,18 @@ struct CheckInSheet: View {
 
                 FlowLayout(spacing: 10, lineSpacing: 12) {
                     ForEach(Feeling.allCases) { chip($0) }
+                }
+
+                if page.phase == .menstrual {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("flow today")
+                            .font(TideFont.body(16))
+                            .italic()
+                            .foregroundStyle(Palette.ink.opacity(0.75))
+                        FlowLayout(spacing: 10, lineSpacing: 12) {
+                            ForEach(Flow.allCases) { flowChip($0) }
+                        }
+                    }
                 }
 
                 Group {
@@ -52,17 +65,32 @@ struct CheckInSheet: View {
             }
             .padding(28)
         }
-        .onAppear { chosen = store.checkIn(on: page.date)?.feelings ?? [] }
+        .onAppear {
+            let entry = store.checkIn(on: page.date)
+            chosen = entry?.feelings ?? []
+            flow = entry?.flow
+        }
         .sensoryFeedback(.selection, trigger: chosen)
+        .sensoryFeedback(.selection, trigger: flow)
         .presentationDetents([.medium])
         .presentationBackground(Palette.paper)
     }
 
     private func chip(_ f: Feeling) -> some View {
-        let on = chosen.contains(f)
-        let seed = UInt64(f.word.count * 7 + 3)
-        return Button { toggle(f) } label: {
-            Text(f.word)
+        pill(f.word, on: chosen.contains(f)) { toggle(f) }
+    }
+
+    private func flowChip(_ f: Flow) -> some View {
+        pill(f.word, on: flow == f) {
+            withAnimation(.easeInOut(duration: 0.2)) { flow = (flow == f) ? nil : f }
+            save()
+        }
+    }
+
+    private func pill(_ word: String, on: Bool, action: @escaping () -> Void) -> some View {
+        let seed = UInt64(word.count * 7 + 3)
+        return Button(action: action) {
+            Text(word)
                 .font(TideFont.body(17))
                 .foregroundStyle(on ? Palette.paper : Palette.ink)
                 .padding(.vertical, 9)
@@ -89,6 +117,10 @@ struct CheckInSheet: View {
                 chosen.append(f)
             }
         }
-        store.saveCheckIn(chosen, on: page.date, cycleDay: page.cycleDay)
+        save()
+    }
+
+    private func save() {
+        store.saveCheckIn(chosen, flow: flow, on: page.date, cycleDay: page.cycleDay)
     }
 }
