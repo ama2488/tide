@@ -364,19 +364,32 @@ struct TodayView: View {
     private func footer(_ page: DayPage) -> some View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
-            // three quiet words, so the mermaid stays the one thing to look at
-            ViewThatFits(in: .horizontal) {
-                HStack(spacing: 10) {
-                    footerLink("groceries") { sheet = .groceries }
-                    footerDot
-                    footerLink("log a period") { sheet = .logToday }
-                    footerDot
-                    footerLink("add your own rituals") { sheet = .rituals }
+            VStack(spacing: 10) {
+                Button { sheet = .groceries } label: {
+                    HStack(spacing: 12) {
+                        BasketIcon()
+                            .stroke(Palette.ink.opacity(0.85), style: StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round))
+                            .frame(width: 30, height: 26)
+                        Text("groceries")
+                            .font(TideFont.body(18))
+                            .italic()
+                            .foregroundStyle(Palette.ink)
+                    }
+                    .padding(.vertical, 8)
+                    .contentShape(Rectangle())
                 }
-                VStack(spacing: 12) {
-                    footerLink("groceries") { sheet = .groceries }
-                    footerLink("log a period") { sheet = .logToday }
-                    footerLink("add your own rituals") { sheet = .rituals }
+                .buttonStyle(PressStyle())
+
+                // the two smaller ones share a line where they fit
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 34) {
+                        footerLink("log a period") { sheet = .logToday }
+                        footerLink("add your own rituals") { sheet = .rituals }
+                    }
+                    VStack(spacing: 4) {
+                        footerLink("log a period") { sheet = .logToday }
+                        footerLink("add your own rituals") { sheet = .rituals }
+                    }
                 }
             }
             .padding(.top, 18)
@@ -395,10 +408,6 @@ struct TodayView: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(PressStyle())
-    }
-
-    private var footerDot: some View {
-        Text("·").font(TideFont.body(15)).foregroundStyle(Palette.ink.opacity(0.4))
     }
 
     // MARK: - Sheets

@@ -331,3 +331,32 @@ struct PaperGlow: View {
             .allowsHitTesting(false)
     }
 }
+
+/// A small, fine basket: a slim handle, a flat rim and a few lines of weave.
+struct BasketIcon: Shape {
+    func path(in rect: CGRect) -> Path {
+        // drawn on a 34 x 30 grid
+        let sx = rect.width / 34, sy = rect.height / 30
+        func p(_ x: Double, _ y: Double) -> CGPoint {
+            CGPoint(x: rect.minX + x * sx, y: rect.minY + y * sy)
+        }
+        var path = Path()
+        // handle
+        path.move(to: p(8.5, 12.5))
+        path.addQuadCurve(to: p(17, 3.5), control: p(9, 4))
+        path.addQuadCurve(to: p(25.5, 12.5), control: p(25, 4))
+        // rim
+        path.move(to: p(4, 12.8))
+        path.addQuadCurve(to: p(30, 12.6), control: p(17, 11.6))
+        // body
+        path.move(to: p(5.2, 13.2))
+        path.addQuadCurve(to: p(8.6, 26.2), control: p(7, 21))
+        path.addQuadCurve(to: p(25.4, 26.2), control: p(17, 27.4))
+        path.addQuadCurve(to: p(28.8, 13.2), control: p(27, 21))
+        // weave
+        path.move(to: p(12, 14.5)); path.addLine(to: p(12.6, 24.8))
+        path.move(to: p(17, 14.2)); path.addLine(to: p(17, 25.2))
+        path.move(to: p(22, 14.5)); path.addLine(to: p(21.4, 24.8))
+        return path
+    }
+}
