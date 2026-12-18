@@ -275,10 +275,7 @@ struct TodayView: View {
                                detail: s.chips.isEmpty ? nil : s.chips.joined(separator: " · "),
                                options: s.options,
                                extras: s.extras,
-                               links: s.mealsLink ? [
-                                   RowLink(title: "meal ideas for today") { sheet = .meals },
-                                   RowLink(title: "groceries for the week") { sheet = .groceries }
-                               ] : []) { sheet = .support($0) }
+                               links: s.mealsLink ? [RowLink(title: "meal ideas for today") { sheet = .meals }] : []) { sheet = .support($0) }
                 }
                 let easeOff = easeOffItems(page)
                 if !easeOff.isEmpty {
@@ -343,9 +340,19 @@ struct TodayView: View {
     private func footer(_ page: DayPage) -> some View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
-            VStack(spacing: 14) {
-                InkLink(title: "log a period") { sheet = .logToday }
-                InkLink(title: "add your own rituals") { sheet = .rituals }
+            VStack(spacing: 16) {
+                InkLink(title: "groceries") { sheet = .groceries }
+                // the two smaller ones share a line where they fit
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 26) {
+                        InkLink(title: "log a period") { sheet = .logToday }
+                        InkLink(title: "add your own rituals") { sheet = .rituals }
+                    }
+                    VStack(spacing: 14) {
+                        InkLink(title: "log a period") { sheet = .logToday }
+                        InkLink(title: "add your own rituals") { sheet = .rituals }
+                    }
+                }
             }
             .padding(.top, 18)
         }

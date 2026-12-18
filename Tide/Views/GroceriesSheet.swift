@@ -1,20 +1,19 @@
 import SwiftUI
 
-/// What to buy for the days ahead: the next week, or a whole cycle. Grouped
-/// by aisle, with a few words on why. Tap an item to tick it off.
+/// What to buy: fresh things for a trip this week, or shelf-stable things to
+/// stock up on for your whole cycle. Grouped by aisle, with a few words on
+/// why. Tap an item to tick it off.
 struct GroceriesSheet: View {
     @Environment(\.dismiss) private var dismiss
     let calendar: CycleCalendar
     let seedCycling: Bool
     let today: Date
 
-    private enum Range { case week, month }
-    @State private var range: Range = .week
+    @State private var kind: GroceryPlan.Kind = .week
     @State private var ticks = GroceryTicks.load()
 
     private var plan: GroceryPlan {
-        .make(from: today, calendar: calendar, seedCycling: seedCycling,
-              days: range == .week ? 7 : calendar.cycleLength)
+        .make(from: today, calendar: calendar, seedCycling: seedCycling, kind: kind)
     }
 
     var body: some View {
@@ -27,23 +26,22 @@ struct GroceriesSheet: View {
 
                     HStack(spacing: 26) {
                         switchButton("this week", .week)
-                        switchButton("this month", .month)
+                        switchButton("stock up", .stockUp)
                     }
 
-                    VStack(alignment: .leading, spacing: 4) {
-                        ForEach(current.headerLines, id: \.self) { line in
-                            Text(line)
-                                .font(TideFont.body(16))
-                                .italic()
-                                .foregroundStyle(Palette.ink.opacity(0.75))
-                        }
-                    }
+                    Text(kind == .week
+                         ? "fresh things for the next 7 days."
+                         : "shelf-stable things to have on hand for your whole cycle.")
+                        .font(TideFont.body(16))
+                        .italic()
+                        .foregroundStyle(Palette.ink.opacity(0.75))
+                        .fixedSize(horizontal: false, vertical: true)
 
                     ForEach(current.aisles) { group in
                         VStack(alignment: .leading, spacing: 20) {
                             Eyebrow(group.aisle.rawValue)
-                            ForEach(group.lines) { line in
-                                row(line, plan: current)
+                            ForEach(group.items, id: \.name) { item in
+                                row(item)
                             }
                         }
                     }
@@ -61,19 +59,19 @@ struct GroceriesSheet: View {
         .presentationBackground(Palette.paper)
     }
 
-    private func switchButton(_ title: String, _ value: Range) -> some View {
+    private func switchButton(_ title: String, _ value: GroceryPlan.Kind) -> some View {
         Button {
-            withAnimation(.easeInOut(duration: 0.25)) { range = value }
+            withAnimation(.easeInOut(duration: 0.25)) { kind = value }
         } label: {
             VStack(spacing: 3) {
                 Text(title)
                     .font(TideFont.display(22))
                     .italic()
-                    .foregroundStyle(Palette.ink.opacity(range == value ? 1 : 0.5))
+                    .foregroundStyle(Palette.ink.opacity(kind == value ? 1 : 0.5))
                 WobblyLine(seed: value == .week ? 4 : 5, amplitude: 1)
                     .stroke(SuggestionKind.nourish.color, lineWidth: 1.5)
                     .frame(height: 4)
-                    .opacity(range == value ? 1 : 0)
+                    .opacity(kind == value ? 1 : 0)
             }
             .fixedSize()
             .contentShape(Rectangle())
@@ -81,23 +79,22 @@ struct GroceriesSheet: View {
         .buttonStyle(PressStyle())
     }
 
-    private func row(_ line: GroceryPlan.Line, plan: GroceryPlan) -> some View {
-        let done = ticks.isTicked(line.item.name, now: Date())
-        var why = line.item.why
-        if let from = line.from { why += " · from \(plan.label(from))" }
+    private func row(_ item: GroceryItem) -> some View {
+        let done = ticks.isTicked(item.name, now: Date())
+        let why = item.why
 
         // only the box and the name tick the item, so a brush while
         // scrolling, or a tap on the line of words below, does nothing
         return VStack(alignment: .leading, spacing: 0) {
             Button {
                 withAnimation(.easeOut(duration: 0.2)) {
-                    ticks.toggle(line.item.name, now: Date())
+                    ticks.toggle(item.name, now: Date())
                 }
                 ticks.save()
             } label: {
                 HStack(spacing: 14) {
                     ZStack {
-                        WobblyCircle(seed: UInt64(line.item.name.count + 5))
+                        WobblyCircle(seed: UInt64(item.name.count + 5))
                             .stroke(Palette.ink.opacity(0.6), lineWidth: 1.2)
                         if done {
                             CheckMark()
@@ -107,7 +104,7 @@ struct GroceriesSheet: View {
                     }
                     .frame(width: 22, height: 22)
 
-                    Text(line.item.name)
+                    Text(item.name)
                         .font(TideFont.body(19))
                         .strikethrough(done, color: Palette.ink.opacity(0.5))
                         .foregroundStyle(Palette.ink)
@@ -116,7 +113,7 @@ struct GroceriesSheet: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("\(line.item.name), \(why)")
+            .accessibilityLabel("\(item.name), \(why)")
             .accessibilityValue(done ? "ticked" : "not ticked")
 
             Text(why)

@@ -113,3 +113,20 @@ Decided with the person; this overrides anything above that conflicts.
 - **Not in this build: the Amazon list.** It needs the person's Associates
   account and product picks, and a disclosure line. The list is built so
   each item can later carry an optional product link; nothing links out yet.
+
+## Amendment 2 (2026-12-18): two lists, and the footer
+
+After using it, the person found the placement (under meal ideas) and the
+rolling week/month timing hard to use. This replaces the earlier week/month
+design, the "from <day>" labels and the per-part header lines.
+
+- **Lives in the home footer** as "groceries", above "log a period · add your
+  own rituals" (the two smaller links share a line where they fit). The eat
+  row keeps only "meal ideas for today →". The icon shortcut stays.
+- **Two lists with different jobs**, switched at the top of the sheet:
+  - **this week**: produce, protein and fridge for the next 7 days, merged
+    across the parts of your cycle they cover, with no dates or labels.
+  - **stock up**: pantry, teas and supplements (and seeds, when seed
+    cycling is on) for one whole cycle. It is also what an Amazon list
+    would later carry.
+- Ticks, teas, supplements and the lists themselves are unchanged.

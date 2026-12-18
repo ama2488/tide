@@ -19,10 +19,8 @@ final class GroceryTests: XCTestCase {
         CycleCalendar(lastPeriodStart: date(2026, 11, 1), cycleLength: cycle, periodLength: period, calendar: cal)
     }
 
-    private func day(_ y: Int, _ m: Int, _ d: Int) -> Date { cal.startOfDay(for: date(y, m, d)) }
-
-    private func lines(_ plan: GroceryPlan) -> [String: GroceryPlan.Line] {
-        Dictionary(uniqueKeysWithValues: plan.aisles.flatMap(\.lines).map { ($0.item.name, $0) })
+    private func names(_ plan: GroceryPlan) -> [String] {
+        plan.aisles.flatMap(\.items).map(\.name)
     }
 
     // MARK: lists
@@ -42,97 +40,83 @@ final class GroceryTests: XCTestCase {
         XCTAssertTrue(GroceryLibrary.supplements.allSatisfy { $0.aisle == .supplements })
     }
 
-    // MARK: the week
+    // MARK: this week (fresh)
 
-    func testWeekInsideOnePart() {            // Nov 17–23, all after ovulation
-        let w = GroceryPlan.make(from: date(2026, 11, 17), calendar: make(), seedCycling: false)
-        XCTAssertEqual(w.spans.map(\.window), [.earlyLuteal])
-        let foodAndTea = w.aisles.filter { $0.aisle != .supplements }.flatMap(\.lines)
-        XCTAssertTrue(foodAndTea.allSatisfy { $0.from == nil })
+    func testWeekIsOnlyFreshAisles() {
+        let w = GroceryPlan.make(from: date(2026, 11, 17), calendar: make(), seedCycling: true, kind: .week)
+        XCTAssertEqual(w.aisles.map(\.aisle), [.produce, .protein, .fridge])
+        XCTAssertFalse(names(w).contains("ginger tea"))
+        XCTAssertFalse(names(w).contains("dark chocolate"))
+        XCTAssertFalse(names(w).contains("magnesium"))
     }
 
-    func testWeekCrossingIntoTheFiveDaysBefore() {   // Fri Nov 20 – Thu Nov 26
-        let w = GroceryPlan.make(from: date(2026, 11, 20), calendar: make(), seedCycling: false)
-        XCTAssertEqual(w.spans.map(\.window), [.earlyLuteal, .lateLuteal])
-        XCTAssertEqual(w.headerLine, "fri–mon after ovulation · tue–thu the 5 days before")
-        let l = lines(w)
-        XCTAssertEqual(l["dark chocolate"]?.from, day(2026, 11, 24))
-        XCTAssertEqual(l["passionflower tea"]?.from, day(2026, 11, 24))
-        XCTAssertNil(l["sweet potatoes & squash"]?.from)   // in both lists, so from today
-        XCTAssertNil(l["chamomile tea"]?.from)
+    func testWeekCrossingIntoTheFiveDaysBuysForBoth() {   // Fri Nov 20 – Thu Nov 26
+        let n = names(GroceryPlan.make(from: date(2026, 11, 20), calendar: make(), seedCycling: false, kind: .week))
+        XCTAssertTrue(n.contains("turkey"))         // after ovulation only
+        XCTAssertTrue(n.contains("pomegranate"))    // the 5 days before only
+        XCTAssertEqual(n.filter { $0 == "sweet potatoes & squash" }.count, 1)   // in both, listed once
     }
 
     func testTodaysItemsComeFirstInEachAisle() {
-        let w = GroceryPlan.make(from: date(2026, 11, 20), calendar: make(), seedCycling: false)
-        for group in w.aisles {
-            let firstLater = group.lines.firstIndex { $0.from != nil } ?? group.lines.count
-            XCTAssertTrue(group.lines[firstLater...].allSatisfy { $0.from != nil })
-        }
-        let present = Aisle.allCases.filter { a in w.aisles.contains { $0.aisle == a } }
-        XCTAssertEqual(w.aisles.map(\.aisle), present)
+        let w = GroceryPlan.make(from: date(2026, 11, 20), calendar: make(), seedCycling: false, kind: .week)
+        let produce = w.aisles.first { $0.aisle == .produce }!.items.map(\.name)
+        XCTAssertLessThan(produce.firstIndex(of: "bananas")!, produce.firstIndex(of: "pomegranate")!)
     }
 
     func testWeekIntoYourPeriod() {           // Thu Nov 26 – Wed Dec 2
-        let w = GroceryPlan.make(from: date(2026, 11, 26), calendar: make(), seedCycling: false)
-        XCTAssertEqual(w.spans.map(\.window), [.lateLuteal, .menstrual])
-        XCTAssertEqual(w.headerLine, "thu–sat the 5 days before · sun–wed your period")
-        XCTAssertEqual(lines(w)["red raspberry leaf tea"]?.from, day(2026, 11, 29))
+        let n = names(GroceryPlan.make(from: date(2026, 11, 26), calendar: make(), seedCycling: false, kind: .week))
+        XCTAssertTrue(n.contains("pomegranate"))
+        XCTAssertTrue(n.contains("beef or lamb"))   // your period
     }
 
     func testLatePeriodStaysTheFiveDaysBefore() {
         var c = make()
         c.lateGrace = 7
-        let w = GroceryPlan.make(from: date(2026, 11, 27), calendar: c, seedCycling: false)
-        XCTAssertEqual(w.spans.map(\.window), [.lateLuteal])
+        let n = names(GroceryPlan.make(from: date(2026, 11, 27), calendar: c, seedCycling: false, kind: .week))
+        XCTAssertTrue(n.contains("pomegranate"))
+        XCTAssertFalse(n.contains("beef or lamb"))
     }
 
     func testShortCycleSkipsAPartWithNoDays() {   // 21/7: no "after your period" days
         let c = CycleCalendar(lastPeriodStart: date(2026, 11, 1), cycleLength: 21, periodLength: 7, calendar: cal)
-        let w = GroceryPlan.make(from: date(2026, 11, 6), calendar: c, seedCycling: false)
-        XCTAssertFalse(w.spans.contains { $0.window == .follicular })
+        let n = names(GroceryPlan.make(from: date(2026, 11, 6), calendar: c, seedCycling: false, kind: .week))
+        XCTAssertFalse(n.contains("sprouts"))       // only on the follicular list
     }
 
-    // MARK: seeds and supplements
+    // MARK: stock up (shelf-stable, a whole cycle)
 
-    func testSeedsFollowTheSwitchAndTheSetting() {   // Nov 12–18 crosses ovulation (day 14)
-        let on = lines(GroceryPlan.make(from: date(2026, 11, 12), calendar: make(), seedCycling: true))
-        XCTAssertNotNil(on["flax & pumpkin seeds"])
-        XCTAssertNil(on["flax & pumpkin seeds"]?.from)
-        XCTAssertEqual(on["sunflower & sesame seeds"]?.from, day(2026, 11, 15))
-
-        let off = GroceryPlan.make(from: date(2026, 11, 12), calendar: make(), seedCycling: false)
-        XCTAssertFalse(off.aisles.flatMap(\.lines).contains { $0.item.why == "seed cycling" })
+    func testStockUpIsOnlyShelfStableAisles() {
+        let s = GroceryPlan.make(from: date(2026, 11, 10), calendar: make(), seedCycling: true, kind: .stockUp)
+        XCTAssertEqual(s.aisles.map(\.aisle), [.pantry, .teas, .supplements])
+        XCTAssertFalse(names(s).contains("spinach"))
     }
 
-    func testSupplementsOnlyNearThePeriod() {
-        let early = GroceryPlan.make(from: date(2026, 11, 10), calendar: make(), seedCycling: false)
-        XCTAssertFalse(early.aisles.contains { $0.aisle == .supplements })
-
-        let near = lines(GroceryPlan.make(from: date(2026, 11, 17), calendar: make(), seedCycling: false))
-        XCTAssertEqual(near["magnesium"]?.from, day(2026, 11, 20))   // the nightly pair starts day 20
-        XCTAssertEqual(near["omega-3s"]?.from, day(2026, 11, 20))
-
-        // supplements don't depend on the seed-cycling setting
-        let seedsOn = lines(GroceryPlan.make(from: date(2026, 11, 17), calendar: make(), seedCycling: true))
-        XCTAssertNotNil(seedsOn["magnesium"])
+    func testStockUpCoversEveryPartOfTheCycle() {
+        for start in [date(2026, 11, 1), date(2026, 11, 14), date(2026, 11, 27)] {
+            let n = names(GroceryPlan.make(from: start, calendar: make(), seedCycling: false, kind: .stockUp))
+            XCTAssertTrue(n.contains("red raspberry leaf tea"), "your period")
+            XCTAssertTrue(n.contains("matcha"), "after your period")
+            XCTAssertTrue(n.contains("rose tea"), "mid-cycle")
+            XCTAssertTrue(n.contains("cinnamon tea"), "after ovulation")
+            XCTAssertTrue(n.contains("passionflower tea"), "the 5 days before")
+        }
     }
 
-    // MARK: the month
+    func testStockUpHasBothSupplementsAndSeedsOnlyWhenOn() {
+        let on = names(GroceryPlan.make(from: date(2026, 11, 10), calendar: make(), seedCycling: true, kind: .stockUp))
+        XCTAssertTrue(on.contains("magnesium") && on.contains("omega-3s"))
+        XCTAssertTrue(on.contains("flax & pumpkin seeds") && on.contains("sunflower & sesame seeds"))
 
-    func testMonthCoversEveryPart() {
-        let m = GroceryPlan.make(from: date(2026, 11, 1), calendar: make(), seedCycling: true, days: 28)
-        XCTAssertEqual(m.spans.map(\.window), [.menstrual, .follicular, .ovulatory, .earlyLuteal, .lateLuteal])
-        let l = lines(m)
-        XCTAssertNotNil(l["flax & pumpkin seeds"])
-        XCTAssertNotNil(l["sunflower & sesame seeds"])
-        XCTAssertEqual(l["sunflower & sesame seeds"]?.from, day(2026, 11, 15))
-        XCTAssertEqual(m.headerLines.count, 5)
-        XCTAssertEqual(m.label(day(2026, 11, 24)), "nov 24")
+        let off = names(GroceryPlan.make(from: date(2026, 11, 10), calendar: make(), seedCycling: false, kind: .stockUp))
+        XCTAssertTrue(off.contains("magnesium"))     // supplements don't depend on the seed setting
+        XCTAssertFalse(off.contains("flax & pumpkin seeds") || off.contains("sunflower & sesame seeds"))
     }
 
-    func testWeekLabelsAreWeekdays() {
-        let w = GroceryPlan.make(from: date(2026, 11, 20), calendar: make(), seedCycling: false)
-        XCTAssertEqual(w.label(day(2026, 11, 24)), "tue")
+    func testNothingAppearsTwice() {
+        for kind in [GroceryPlan.Kind.week, .stockUp] {
+            let n = names(GroceryPlan.make(from: date(2026, 11, 1), calendar: make(), seedCycling: true, kind: kind))
+            XCTAssertEqual(Set(n).count, n.count)
+        }
     }
 
     // MARK: ticks

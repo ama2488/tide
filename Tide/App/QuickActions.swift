@@ -15,7 +15,7 @@ final class QuickActions: ObservableObject {
             UIApplicationShortcutItem(
                 type: groceries,
                 localizedTitle: "groceries",
-                localizedSubtitle: "for the week",
+                localizedSubtitle: "your shopping list",
                 icon: UIApplicationShortcutIcon(systemImageName: "basket"),
                 userInfo: nil)
         ]
