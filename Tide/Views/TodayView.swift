@@ -191,14 +191,14 @@ struct TodayView: View {
                     HStack(spacing: 7) {
                         // a small painted dot, so it doesn't read as another menu item
                         // an open ring until you've checked in today, then filled in
+                        // in the same ink as the words, so it shows on every painting
                         ZStack {
                             Circle()
-                                .fill(painting.colors[1].opacity(checkedIn ? 0.85 : 0))
+                                .fill(titleColor.opacity(checkedIn ? 0.7 : 0))
                             Circle()
-                                .stroke(painting.colors[1].opacity(0.9), lineWidth: 1)
+                                .stroke(titleColor.opacity(0.7), lineWidth: 1)
                         }
-                        .frame(width: 7, height: 7)
-                        .blur(radius: 0.4)
+                        .frame(width: 8, height: 8)
                         Text("how ya feelin?")
                             .font(TideFont.label(11))
                             .tracking(1.2)
