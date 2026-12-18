@@ -368,12 +368,12 @@ struct TodayView: View {
                 Button { sheet = .groceries } label: {
                     HStack(spacing: 12) {
                         BasketIcon()
-                            .stroke(Palette.ink.opacity(0.85), style: StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round))
-                            .frame(width: 30, height: 26)
+                            .stroke(Palette.ink.opacity(0.7), style: StrokeStyle(lineWidth: 1, lineCap: .round, lineJoin: .round))
+                            .frame(width: 26, height: 22)
                         Text("groceries")
-                            .font(TideFont.body(18))
+                            .font(TideFont.body(15))
                             .italic()
-                            .foregroundStyle(Palette.ink)
+                            .foregroundStyle(Palette.ink.opacity(0.7))
                     }
                     .padding(.vertical, 8)
                     .contentShape(Rectangle())
