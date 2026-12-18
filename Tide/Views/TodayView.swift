@@ -364,24 +364,41 @@ struct TodayView: View {
     private func footer(_ page: DayPage) -> some View {
         VStack(spacing: 6) {
             MermaidButton(tail: Color(hex: 0x7FA3A8), hair: page.painting.colors[1]) { sheet = .depth }
-            VStack(spacing: 16) {
-                InkLink(title: "groceries") { sheet = .groceries }
-                // the two smaller ones share a line where they fit
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 26) {
-                        InkLink(title: "log a period") { sheet = .logToday }
-                        InkLink(title: "add your own rituals") { sheet = .rituals }
-                    }
-                    VStack(spacing: 14) {
-                        InkLink(title: "log a period") { sheet = .logToday }
-                        InkLink(title: "add your own rituals") { sheet = .rituals }
-                    }
+            // three quiet words, so the mermaid stays the one thing to look at
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 10) {
+                    footerLink("groceries") { sheet = .groceries }
+                    footerDot
+                    footerLink("log a period") { sheet = .logToday }
+                    footerDot
+                    footerLink("add your own rituals") { sheet = .rituals }
+                }
+                VStack(spacing: 12) {
+                    footerLink("groceries") { sheet = .groceries }
+                    footerLink("log a period") { sheet = .logToday }
+                    footerLink("add your own rituals") { sheet = .rituals }
                 }
             }
             .padding(.top, 18)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 20)
+    }
+
+    private func footerLink(_ title: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title)
+                .font(TideFont.body(15))
+                .italic()
+                .foregroundStyle(Palette.ink.opacity(0.7))
+                .padding(.vertical, 8)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+    }
+
+    private var footerDot: some View {
+        Text("·").font(TideFont.body(15)).foregroundStyle(Palette.ink.opacity(0.4))
     }
 
     // MARK: - Sheets
