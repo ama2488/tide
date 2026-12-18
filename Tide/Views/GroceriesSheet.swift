@@ -16,6 +16,11 @@ struct GroceriesSheet: View {
         .make(from: today, calendar: calendar, seedCycling: seedCycling, kind: kind)
     }
 
+    /// Ticks belong to one list, so ticking salmon for the week doesn't tick it
+    /// anywhere else.
+    private var keyPrefix: String { "\(kind)|" }
+    private func key(_ item: GroceryItem) -> String { keyPrefix + item.name }
+
     var body: some View {
         let current = self.plan
         ZStack {
@@ -46,10 +51,26 @@ struct GroceriesSheet: View {
                         }
                     }
 
-                    Text("ticks clear on their own after a few days.")
-                        .font(TideFont.body(14))
-                        .italic()
-                        .foregroundStyle(Palette.soft)
+                    VStack(alignment: .leading, spacing: 10) {
+                        if ticks.ticked.keys.contains(where: { $0.hasPrefix(keyPrefix) }) {
+                            Button {
+                                withAnimation(.easeOut(duration: 0.2)) { ticks.clear(prefix: keyPrefix) }
+                                ticks.save()
+                            } label: {
+                                Text("clear my ticks")
+                                    .font(TideFont.body(15))
+                                    .italic()
+                                    .foregroundStyle(Palette.ink.opacity(0.7))
+                                    .padding(.vertical, 6)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        Text("ticks clear on their own after a few days.")
+                            .font(TideFont.body(14))
+                            .italic()
+                            .foregroundStyle(Palette.soft)
+                    }
                 }
                 .padding(28)
             }
@@ -80,7 +101,7 @@ struct GroceriesSheet: View {
     }
 
     private func row(_ item: GroceryItem) -> some View {
-        let done = ticks.isTicked(item.name, now: Date())
+        let done = ticks.isTicked(key(item), now: Date())
         let why = item.why
 
         // only the box and the name tick the item, so a brush while
@@ -88,12 +109,16 @@ struct GroceriesSheet: View {
         return VStack(alignment: .leading, spacing: 0) {
             Button {
                 withAnimation(.easeOut(duration: 0.2)) {
-                    ticks.toggle(item.name, now: Date())
+                    ticks.toggle(key(item), now: Date())
                 }
                 ticks.save()
             } label: {
                 HStack(spacing: 14) {
                     ZStack {
+                        if done {
+                            WobblyCircle(seed: UInt64(item.name.count + 5))
+                                .fill(Palette.ink.opacity(0.12))
+                        }
                         WobblyCircle(seed: UInt64(item.name.count + 5))
                             .stroke(Palette.ink.opacity(0.6), lineWidth: 1.2)
                         if done {
