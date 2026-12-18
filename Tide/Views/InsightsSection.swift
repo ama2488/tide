@@ -29,7 +29,27 @@ struct InsightsSection: View {
                     }
                     .fixedSize(horizontal: false, vertical: true)
                 }
-                if insights.patterns.isEmpty {
+                if !insights.best.isEmpty {
+                    VStack(alignment: .leading, spacing: 14) {
+                        Eyebrow("when you feel your best")
+                        ForEach(Array(insights.best.enumerated()), id: \.element.id) { i, p in
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(p.line)
+                                    .font(TideFont.body(16))
+                                    .foregroundStyle(Palette.ink)
+                                // one note per part of the cycle
+                                if !insights.best[..<i].contains(where: { $0.window == p.window }) {
+                                    Text(p.window.bestNote)
+                                        .font(TideFont.body(14))
+                                        .lineSpacing(2)
+                                        .foregroundStyle(Palette.soft)
+                                }
+                            }
+                            .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                }
+                if insights.patterns.isEmpty && insights.best.isEmpty {
                     Text(waiting(insights.cyclesWithEntries))
                         .font(TideFont.body(16))
                         .italic()

@@ -49,10 +49,25 @@ final class InsightsTests: XCTestCase {
         XCTAssertFalse(sparse.patterns.contains { $0.feeling == .tired })
     }
 
-    func testGoodFeelingsNeverBecomeAPattern() {
+    func testGoodFeelingsAreNotHardPatternsButTheyAreYourBest() {
         let checks = (0..<4).map { entry(cycle: $0, cycleDay: 10, [.good, .energized]) }
         let r = CycleInsights.make(periods: periods(4), checkIns: checks, calendar: calendar28)
         XCTAssertTrue(r.patterns.isEmpty)
+        XCTAssertEqual(Set(r.best.map(\.feeling)), [.good, .energized])
+        XCTAssertTrue(r.best.allSatisfy { $0.window == .follicular })
+    }
+
+    func testBestIsCappedAtThree() {
+        let all: [Feeling] = [.good, .energized, .calm, .rested, .clear]
+        let checks = (0..<4).map { entry(cycle: $0, cycleDay: 10, all) }
+        let r = CycleInsights.make(periods: periods(4), checkIns: checks, calendar: calendar28)
+        XCTAssertEqual(r.best.count, 3)
+    }
+
+    func testTwoCyclesOfFeelingGoodIsNotYetYourBest() {
+        let checks = (0..<2).map { entry(cycle: $0, cycleDay: 10, [.happy]) }
+        let r = CycleInsights.make(periods: periods(4), checkIns: checks, calendar: calendar28)
+        XCTAssertTrue(r.best.isEmpty)
     }
 
     func testCycleShapeReadsFromYourPeriods() {

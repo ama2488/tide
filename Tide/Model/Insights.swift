@@ -32,6 +32,19 @@ extension CycleWindow {
     }
 }
 
+extension CycleWindow {
+    /// A line for when you tend to feel good here. Plain, and tied to the cycle.
+    var bestNote: String {
+        switch self {
+        case .menstrual: "your period isn't holding you back. rest when you need to, move if you feel like it."
+        case .follicular: "rising estrogen tends to lift energy and mood. a good week for harder training and starting things."
+        case .ovulatory: "estrogen peaks around now. energy, mood and focus are often at their best."
+        case .earlyLuteal: "progesterone is rising but you feel steady. keep fueling well, and a little more carbs when you train hard."
+        case .lateLuteal: "feeling good this close to your period is worth noting. steady meals and sleep help protect it."
+        }
+    }
+}
+
 extension Feeling {
     /// What the books suggest, in tidaily's voice. Nothing here treats anything.
     var insightAdvice: String {
@@ -65,8 +78,10 @@ struct CycleInsights: Equatable {
     var flags: [String]
     /// How many cycles have any check-in, to say how much it has to go on.
     var cyclesWithEntries: Int
+    /// The good words that keep coming back: when you tend to feel your best.
+    var best: [InsightPattern] = []
 
-    var isEmpty: Bool { patterns.isEmpty && shape == nil && flags.isEmpty }
+    var isEmpty: Bool { patterns.isEmpty && best.isEmpty && shape == nil && flags.isEmpty }
 
     static func make(periods: [PeriodEntry], checkIns: [CheckIn], calendar: CycleCalendar,
                      cal: Calendar = .current) -> CycleInsights {
@@ -86,26 +101,31 @@ struct CycleInsights: Equatable {
             guard let i = cycleIndex(entry.day) else { continue }
             let w = calendar.window(forDay: entry.cycleDay)
             checked[i, default: []].insert(w)
-            for f in entry.feelings where !f.isGood {
+            for f in entry.feelings {
                 said[i, default: [:]][w, default: []].insert(f)
             }
             if entry.flow == .heavy { heavyDays[i, default: 0] += 1 }
         }
 
-        var patterns: [InsightPattern] = []
-        for window in CycleWindow.allCases {
-            for feeling in Feeling.allCases where !feeling.isGood {
-                let outOf = checked.values.filter { $0.contains(window) }.count
-                let hits = said.values.filter { $0[window]?.contains(feeling) == true }.count
-                guard hits >= minCycles, outOf > 0, Double(hits) / Double(outOf) >= minShare else { continue }
-                patterns.append(InsightPattern(feeling: feeling, window: window, cycles: hits, outOf: outOf))
+        func repeating(good: Bool) -> [InsightPattern] {
+            var found: [InsightPattern] = []
+            for window in CycleWindow.allCases {
+                for feeling in Feeling.allCases where feeling.isGood == good {
+                    let outOf = checked.values.filter { $0.contains(window) }.count
+                    let hits = said.values.filter { $0[window]?.contains(feeling) == true }.count
+                    guard hits >= minCycles, outOf > 0, Double(hits) / Double(outOf) >= minShare else { continue }
+                    found.append(InsightPattern(feeling: feeling, window: window, cycles: hits, outOf: outOf))
+                }
+            }
+            // most repeated first, then in the order of the cycle
+            return found.sorted {
+                if $0.cycles != $1.cycles { return $0.cycles > $1.cycles }
+                return CycleWindow.allCases.firstIndex(of: $0.window)! < CycleWindow.allCases.firstIndex(of: $1.window)!
             }
         }
-        // most repeated first, then in the order of the cycle
-        patterns.sort {
-            if $0.cycles != $1.cycles { return $0.cycles > $1.cycles }
-            return CycleWindow.allCases.firstIndex(of: $0.window)! < CycleWindow.allCases.firstIndex(of: $1.window)!
-        }
+        let patterns = repeating(good: false)
+        // a few is plenty: this is a nice thing to notice, not a report
+        let best = Array(repeating(good: true).prefix(3))
 
         // the shape of your cycles
         let lengths = CycleStats.cycleLengths(periods, calendar: cal)
@@ -134,7 +154,8 @@ struct CycleInsights: Equatable {
         return CycleInsights(patterns: patterns,
                              shape: shape.isEmpty ? nil : shape.joined(separator: " "),
                              flags: flags,
-                             cyclesWithEntries: checked.count)
+                             cyclesWithEntries: checked.count,
+                             best: best)
     }
 }
 
