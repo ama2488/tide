@@ -211,11 +211,6 @@ struct GroceryTicks: Codable, Equatable {
         }
     }
 
-    /// Forgets every tick whose key starts with `prefix`.
-    mutating func clear(prefix: String) {
-        ticked = ticked.filter { !$0.key.hasPrefix(prefix) }
-    }
-
     /// Reads saved ticks, dropping any that have run out.
     static func load(_ defaults: UserDefaults = .standard, now: Date = Date()) -> GroceryTicks {
         guard let data = defaults.data(forKey: key),

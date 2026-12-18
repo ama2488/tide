@@ -148,14 +148,4 @@ final class GroceryTests: XCTestCase {
         XCTAssertTrue(GroceryTicks.load(d, now: now.addingTimeInterval(86_400)).isTicked("bananas", now: now.addingTimeInterval(86_400)))
         XCTAssertTrue(GroceryTicks.load(d, now: now.addingTimeInterval(4 * 86_400)).ticked.isEmpty)
     }
-
-    func testClearingOneListLeavesTheOther() {
-        let now = Date()
-        var t = GroceryTicks(ticked: [:])
-        t.toggle("week|salmon", now: now)
-        t.toggle("stockUp|salmon", now: now)
-        t.clear(prefix: "week|")
-        XCTAssertFalse(t.isTicked("week|salmon", now: now))
-        XCTAssertTrue(t.isTicked("stockUp|salmon", now: now))
-    }
 }

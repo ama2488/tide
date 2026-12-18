@@ -51,26 +51,10 @@ struct GroceriesSheet: View {
                         }
                     }
 
-                    VStack(alignment: .leading, spacing: 10) {
-                        if ticks.ticked.keys.contains(where: { $0.hasPrefix(keyPrefix) }) {
-                            Button {
-                                withAnimation(.easeOut(duration: 0.2)) { ticks.clear(prefix: keyPrefix) }
-                                ticks.save()
-                            } label: {
-                                Text("clear my ticks")
-                                    .font(TideFont.body(15))
-                                    .italic()
-                                    .foregroundStyle(Palette.ink.opacity(0.7))
-                                    .padding(.vertical, 6)
-                                    .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                        }
-                        Text("ticks clear on their own after a few days.")
-                            .font(TideFont.body(14))
-                            .italic()
-                            .foregroundStyle(Palette.soft)
-                    }
+                    Text("ticks clear on their own after a few days.")
+                        .font(TideFont.body(14))
+                        .italic()
+                        .foregroundStyle(Palette.soft)
                 }
                 .padding(28)
             }
