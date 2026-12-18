@@ -42,12 +42,6 @@ struct CheckInSheet: View {
                     }
                 }
 
-                HStack {
-                    Spacer()
-                    InkLink(title: "done") { dismiss() }
-                    Spacer()
-                }
-                .padding(.top, 6)
             }
             .padding(28)
             }
