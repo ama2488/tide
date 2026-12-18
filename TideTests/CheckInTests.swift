@@ -64,12 +64,6 @@ final class CheckInTests: XCTestCase {
         XCTAssertEqual(CheckIn.bestSip(for: [.energized, .achy], in: options, usual: options[0])?.name, "b")
     }
 
-    func testShortWordsFitACorner() {
-        XCTAssertNil(CheckIn.short(for: []))
-        XCTAssertEqual(CheckIn.short(for: [.bloated, .tired]), "tired, bloated")
-        XCTAssertEqual(CheckIn.short(for: [.tired, .bloated, .cramps]), "tired +2")
-    }
-
     // MARK: the line
 
     func testLine() {

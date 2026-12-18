@@ -76,16 +76,6 @@ struct CheckIn: Codable, Equatable, Identifiable {
 
     var id: Date { day }
 
-    /// Fits a corner: "tired", "tired, bloated", "tired +2". Nil when empty.
-    static func short(for feelings: [Feeling]) -> String? {
-        let words = Feeling.allCases.filter { feelings.contains($0) }.map(\.word)
-        switch words.count {
-        case 0: return nil
-        case 1, 2: return words.joined(separator: ", ")
-        default: return "\(words[0]) +\(words.count - 1)"
-        }
-    }
-
     /// "tired and bloated today"
     static func line(for feelings: [Feeling]) -> String {
         let words = Feeling.allCases.filter { feelings.contains($0) }.map(\.word)

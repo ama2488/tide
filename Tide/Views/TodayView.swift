@@ -190,11 +190,16 @@ struct TodayView: View {
                 Button { sheet = .checkIn } label: {
                     HStack(spacing: 7) {
                         // a small painted dot, so it doesn't read as another menu item
-                        Circle()
-                            .fill(painting.colors[1].opacity(0.85))
-                            .frame(width: 7, height: 7)
-                            .blur(radius: 0.6)
-                        Text(checkInWords)
+                        // an open ring until you've checked in today, then filled in
+                        ZStack {
+                            Circle()
+                                .fill(painting.colors[1].opacity(checkedIn ? 0.85 : 0))
+                            Circle()
+                                .stroke(painting.colors[1].opacity(0.9), lineWidth: 1)
+                        }
+                        .frame(width: 7, height: 7)
+                        .blur(radius: 0.4)
+                        Text("how ya feelin?")
                             .font(TideFont.label(11))
                             .tracking(1.2)
                             .lineLimit(1)
@@ -247,10 +252,9 @@ struct TodayView: View {
 
     // MARK: - How you feel
 
-    /// "how ya feelin?", or what you said today: "tired, bloated" / "tired +2".
-    private var checkInWords: String {
-        let felt = store.checkIn(on: today)?.feelings ?? []
-        return CheckIn.short(for: felt) ?? "how ya feelin?"
+    /// Whether there's a check-in for today.
+    private var checkedIn: Bool {
+        !(store.checkIn(on: today)?.feelings.isEmpty ?? true)
     }
 
     // MARK: - Overview, painted
