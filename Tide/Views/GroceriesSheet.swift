@@ -32,22 +32,6 @@ struct GroceriesSheet: View {
                     HStack(spacing: 26) {
                         switchButton("this week", .week)
                         switchButton("stock up", .stockUp)
-                        Spacer(minLength: 0)
-                        if ticks.ticked.keys.contains(where: { $0.hasPrefix(keyPrefix) }) {
-                            Button {
-                                withAnimation(.easeOut(duration: 0.2)) { ticks.clear(prefix: keyPrefix) }
-                                ticks.save()
-                            } label: {
-                                Text("clear all")
-                                    .font(TideFont.body(15))
-                                    .italic()
-                                    .foregroundStyle(Palette.ink.opacity(0.65))
-                                    .padding(.vertical, 6)
-                                    .contentShape(Rectangle())
-                            }
-                            .buttonStyle(.plain)
-                            .transition(.opacity)
-                        }
                     }
 
                     Text(kind == .week
@@ -57,6 +41,27 @@ struct GroceriesSheet: View {
                         .italic()
                         .foregroundStyle(Palette.ink.opacity(0.75))
                         .fixedSize(horizontal: false, vertical: true)
+
+                    if ticks.ticked.keys.contains(where: { $0.hasPrefix(keyPrefix) }) {
+                        HStack {
+                            Spacer(minLength: 0)
+                            Button {
+                                withAnimation(.easeOut(duration: 0.2)) { ticks.clear(prefix: keyPrefix) }
+                                ticks.save()
+                            } label: {
+                                Text("clear all ticks")
+                                    .font(TideFont.body(16))
+                                    .italic()
+                                    .foregroundStyle(Palette.ink.opacity(0.75))
+                                    .padding(.vertical, 8)
+                                    .padding(.leading, 12)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        .padding(.top, -14)
+                        .transition(.opacity)
+                    }
 
                     ForEach(current.aisles) { group in
                         VStack(alignment: .leading, spacing: 20) {
