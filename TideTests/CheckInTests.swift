@@ -53,9 +53,15 @@ final class CheckInTests: XCTestCase {
             let c = m.content
             for s in [c.nourish, c.steep, c.move, c.tend].joined() { if let n = s.need { needs.insert(n.lowercased()) } }
         }
-        for f in Feeling.allCases where f != .good {
+        for f in Feeling.allCases where !f.isGood {
             XCTAssertTrue(needs.contains { n in f.needs.contains { n.contains($0) } }, "\(f.word) matches no sip")
         }
+    }
+
+    func testGoodWordsDontMoveTheSip() {
+        let options = [sip("a", "sleep"), sip("b", "aches")]
+        XCTAssertNil(CheckIn.bestSip(for: [.energized, .calm, .happy], in: options, usual: options[0]))
+        XCTAssertEqual(CheckIn.bestSip(for: [.energized, .achy], in: options, usual: options[0])?.name, "b")
     }
 
     // MARK: the line

@@ -111,9 +111,11 @@ struct CheckInSheet: View {
             if let i = chosen.firstIndex(of: f) {
                 chosen.remove(at: i)
             } else if f == .good {
-                chosen = [.good]                 // feeling good stands alone
+                // "feeling good" doesn't sit with the hard words; the other good ones can
+                chosen.removeAll { !$0.isGood }
+                chosen.append(.good)
             } else {
-                chosen.removeAll { $0 == .good }
+                if !f.isGood { chosen.removeAll { $0 == .good } }
                 chosen.append(f)
             }
         }

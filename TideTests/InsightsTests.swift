@@ -49,8 +49,8 @@ final class InsightsTests: XCTestCase {
         XCTAssertFalse(sparse.patterns.contains { $0.feeling == .tired })
     }
 
-    func testFeelingGoodNeverBecomesAPattern() {
-        let checks = (0..<4).map { entry(cycle: $0, cycleDay: 10, [.good]) }
+    func testGoodFeelingsNeverBecomeAPattern() {
+        let checks = (0..<4).map { entry(cycle: $0, cycleDay: 10, [.good, .energized]) }
         let r = CycleInsights.make(periods: periods(4), checkIns: checks, calendar: calendar28)
         XCTAssertTrue(r.patterns.isEmpty)
     }
@@ -76,7 +76,7 @@ final class InsightsTests: XCTestCase {
     }
 
     func testEveryFeelingHasAdvice() {
-        for f in Feeling.allCases where f != .good {
+        for f in Feeling.allCases where !f.isGood {
             XCTAssertFalse(f.insightAdvice.isEmpty, f.word)
         }
     }

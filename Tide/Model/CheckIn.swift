@@ -4,9 +4,18 @@ import Foundation
 /// tidaily's sips already carry, so today's sip can answer it.
 enum Feeling: String, Codable, CaseIterable, Identifiable {
     case tired, sleptBadly, bloated, cramps, headache, achy
-    case anxious, low, irritable, foggy, good
+    case anxious, low, irritable, foggy
+    case energized, calm, rested, clear, strong, happy, good
 
     var id: String { rawValue }
+
+    /// The good ones. They have no sip to answer and no pattern to chase.
+    var isGood: Bool {
+        switch self {
+        case .energized, .calm, .rested, .clear, .strong, .happy, .good: true
+        default: false
+        }
+    }
 
     var word: String {
         switch self {
@@ -20,6 +29,12 @@ enum Feeling: String, Codable, CaseIterable, Identifiable {
         case .low: "low"
         case .irritable: "irritable"
         case .foggy: "foggy"
+        case .energized: "energized"
+        case .calm: "calm"
+        case .rested: "rested"
+        case .clear: "clear-headed"
+        case .strong: "strong"
+        case .happy: "happy"
         case .good: "feeling good"
         }
     }
@@ -37,7 +52,7 @@ enum Feeling: String, Codable, CaseIterable, Identifiable {
         case .low: ["mood"]
         case .irritable: ["irritab", "anxiety"]
         case .foggy: ["focus"]
-        case .good: []
+        case .energized, .calm, .rested, .clear, .strong, .happy, .good: []
         }
     }
 }

@@ -46,7 +46,7 @@ extension Feeling {
         case .low: "steady meals, daylight, omega-3s and gentle movement. if it lingers or deepens, talk to someone you trust or your doctor."
         case .irritable: "protein with each meal keeps blood sugar steady. less caffeine and alcohol helps, and so does magnesium."
         case .foggy: "protein at breakfast, enough water, sleep, and a short walk. it usually lifts as your cycle moves on."
-        case .good: ""
+        case .energized, .calm, .rested, .clear, .strong, .happy, .good: ""
         }
     }
 }
@@ -86,7 +86,7 @@ struct CycleInsights: Equatable {
             guard let i = cycleIndex(entry.day) else { continue }
             let w = calendar.window(forDay: entry.cycleDay)
             checked[i, default: []].insert(w)
-            for f in entry.feelings where f != .good {
+            for f in entry.feelings where !f.isGood {
                 said[i, default: [:]][w, default: []].insert(f)
             }
             if entry.flow == .heavy { heavyDays[i, default: 0] += 1 }
@@ -94,7 +94,7 @@ struct CycleInsights: Equatable {
 
         var patterns: [InsightPattern] = []
         for window in CycleWindow.allCases {
-            for feeling in Feeling.allCases where feeling != .good {
+            for feeling in Feeling.allCases where !feeling.isGood {
                 let outOf = checked.values.filter { $0.contains(window) }.count
                 let hits = said.values.filter { $0[window]?.contains(feeling) == true }.count
                 guard hits >= minCycles, outOf > 0, Double(hits) / Double(outOf) >= minShare else { continue }
