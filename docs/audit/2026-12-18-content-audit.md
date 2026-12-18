@@ -273,3 +273,28 @@ bigger feature for later.
    **seed cycling (2.2).**
 5. **Features:** the daily check-in (3.2), then fertility awareness (3.1),
    training fuel (3.3), a red tent day (3.6), and later a postpartum mode (3.7).
+
+---
+
+## Status (December 18)
+
+**Done in the first pass:**
+- 2.5: over-claiming "why" lines reworded (fermented foods, flax, B6 line,
+  yogurt/kefir, salmon, turmeric, rooibos).
+- 2.3 / 3.4: valerian and cold tart cherry juice added as book-backed sleep
+  options; passionflower and lemon balm kept.
+- 2.7: "keep it to the morning" added to every caffeinated tea; alcohol added
+  to "ease off" in mid and before-bleeding days.
+- 2.1: the nightly magnesium & omega-3s now show for exactly the 7 nights
+  before your period (and while it's late); zinc noted as a food source.
+  Aspirin is deliberately not mentioned.
+- 2.4: raw and cold meals swapped for warm versions; iced hibiscus now
+  framed as for after hard efforts.
+- 2.6: luteal protein leads with eggs, dairy, fish and chicken; tempeh and
+  one tofu meal replaced.
+- 2.8: watermelon added to the headache foods; a "few more carbs when you
+  train hard" suggestion added for the luteal phase.
+- 2.9: grocery tea wording aligned; valerian tea and tart cherry juice added.
+
+**Still open:** seed cycling (2.2), BCAAs/whey before luteal training, the
+"b6" nutrient chips, and all of section 3.

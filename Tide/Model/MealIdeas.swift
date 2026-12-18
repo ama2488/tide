@@ -70,7 +70,7 @@ extension Moment {
                             m("fortified cereal with strawberries", "quick iron, with vitamin c alongside")],
                 lunch: [m("lentil salad with peppers & lemon", "plant iron plus vitamin c"),
                         m("sardines on toast with tomato", "iron, b12 and omega-3"),
-                        m("steak salad with citrus dressing", "the most absorbable iron"),
+                        m("steak & sautéed greens with citrus", "the most absorbable iron, served warm"),
                         m("chickpea & spinach curry", "iron, zinc and protein")],
                 dinner: [m("beef & broccoli stir-fry", "iron plus vitamin c from the broccoli"),
                          m("turkey chili with beans", "iron, zinc and protein"),
@@ -106,7 +106,7 @@ extension Moment {
                             m("green smoothie with kiwi & spinach", "vitamin c and folate, light and fresh"),
                             m("eggs on whole-grain toast with sprouts", "b vitamins for rising energy"),
                             m("yogurt with citrus & granola", "probiotics and vitamin c")],
-                lunch: [m("crunchy salad with chickpeas", "fiber helps clear used estrogen"),
+                lunch: [m("chickpea & roasted vegetable salad", "fiber and plant protein"),
                         m("quinoa tabbouleh with lemon & herbs", "fiber, folate and vitamin c"),
                         m("soba noodle salad with edamame", "light protein and b vitamins"),
                         m("veggie & hummus wrap", "fiber and plant protein")],
@@ -159,12 +159,12 @@ extension Moment {
             )
         case .intoOvulation:
             MealPlan(
-                breakfast: [m("smoothie bowl with mixed berries", "antioxidants and fluid"),
+                breakfast: [m("warm quinoa porridge with berries", "antioxidants and steady carbs"),
                             m("oats with pomegranate & pistachios", "antioxidants and carbs"),
                             m("eggs with tomato & avocado on toast", "lycopene and good fats"),
                             m("yogurt with mango & kiwi", "vitamin c and probiotics")],
                 lunch: [m("watermelon, feta & mint salad with chicken", "hydrating and fresh"),
-                        m("gazpacho with a grain salad", "antioxidants you can drink"),
+                        m("roasted tomato soup with a grain salad", "antioxidants, easy to digest"),
                         m("rainbow grain bowl", "a spread of antioxidants"),
                         m("salmon salad with citrus", "omega-3s and vitamin c")],
                 dinner: [m("grilled fish, quinoa & charred peppers", "light and colorful, fuels training"),
@@ -173,7 +173,7 @@ extension Moment {
                          m("shrimp & mango rice bowl", "carbs, protein and vitamin c")],
                 snack: [m("coconut water & berries", "electrolytes and antioxidants"),
                         m("cucumber & hummus", "hydrating"),
-                        m("frozen grapes", "hydrating and sweet"),
+                        m("grapes & pistachios", "hydrating and sweet"),
                         m("orange slices & almonds", "vitamin c and vitamin e")]
             )
         case .ovulation:
@@ -183,7 +183,7 @@ extension Moment {
                             m("turmeric tofu scramble", "anti-inflammatory, with protein"),
                             m("oats with ground flax & raspberries", "fiber helps clear peak estrogen")],
                 lunch: [m("salmon or sardine salad with greens", "omega-3s calm inflammation"),
-                        m("quinoa salad with raw veggies & beans", "fiber to clear estrogen"),
+                        m("warm quinoa salad with roasted veggies & beans", "fiber to keep digestion moving"),
                         m("lentil soup with turmeric", "fiber and an anti-inflammatory spice"),
                         m("tuna & white bean salad", "omega-3s and fiber")],
                 dinner: [m("baked salmon, asparagus & quinoa", "omega-3s and fiber"),
@@ -191,7 +191,7 @@ extension Moment {
                          m("trout or mackerel with roasted veg", "rich in omega-3s"),
                          m("chickpea & vegetable curry", "fiber and anti-inflammatory spices")],
                 snack: [m("walnuts & berries", "omega-3s and antioxidants"),
-                        m("raw veggies & guacamole", "fiber and good fats"),
+                        m("roasted veggies & guacamole", "fiber and good fats"),
                         m("a ripe pear", "fiber"),
                         m("edamame with sea salt", "fiber and protein")]
             )
@@ -218,7 +218,7 @@ extension Moment {
             MealPlan(
                 breakfast: [m("eggs, avocado & whole-grain toast", "protein to start, steady energy"),
                             m("greek yogurt with sunflower seeds", "protein, b6 and vitamin e"),
-                            m("tempeh & veggie breakfast hash", "plant protein and fiber"),
+                            m("turkey & veggie breakfast hash", "protein and fiber"),
                             m("cottage cheese with berries & oats", "protein and fiber")],
                 lunch: [m("chicken, quinoa & roasted squash bowl", "protein and fiber"),
                         m("tuna & chickpea salad", "protein and b6"),
@@ -246,7 +246,7 @@ extension Moment {
                 dinner: [m("salmon, brown rice & spinach", "omega-3 and magnesium together"),
                          m("beef & sweet potato chili", "protein, iron and slow carbs"),
                          m("trout with roasted potatoes", "omega-3s, plus potassium for bloating"),
-                         m("tofu & greens with buckwheat noodles", "magnesium and plant protein")],
+                         m("chicken & greens with buckwheat noodles", "magnesium and protein")],
                 snack: [m("dark chocolate & almonds", "magnesium for cravings"),
                         m("banana & peanut butter", "potassium and protein"),
                         m("pumpkin seeds & dried figs", "magnesium"),

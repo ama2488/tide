@@ -115,7 +115,7 @@ enum MomentLibrary {
         steep: [
             s("nettle leaf", "minerals to replenish",
               "nettle is rich in iron, calcium and magnesium. brew it strong and drink it warm.", need: "replenishing minerals"),
-            s("rooibos", "caffeine-free, easy on iron",
+            s("rooibos", "caffeine-free",
               "low in tannins, so unlike black tea or coffee it won't get in the way of the iron you're eating.", need: "skipping caffeine"),
             s("red date & goji tea", "warm and gently sweet",
               "simmer a handful of red dates and goji berries for fifteen minutes. a traditional chinese tea for rebuilding after your period.", need: "warmth")
@@ -163,7 +163,7 @@ enum MomentLibrary {
               "nettle keeps replenishing minerals; mint lifts it as your energy returns.", need: "replenishing minerals"),
             s("lemon balm", "lifts and settles",
               "lifts mood and settles nerves, without making you sleepy.", need: "mood"),
-            s("rooibos", "caffeine-free, easy on iron",
+            s("rooibos", "caffeine-free",
               "low in tannins, so unlike black tea or coffee it won't get in the way of the iron you're rebuilding.", need: "skipping caffeine")
         ],
         move: [
@@ -193,14 +193,14 @@ enum MomentLibrary {
             hormoneWhy: "estrogen is climbing steadily. it boosts serotonin and dopamine, which is why mood and motivation pick up now."
         ),
         nourish: [
-            n("something fresh: a big salad or citrus", "lighter food feels good now",
-              "appetite and digestion lighten as estrogen rises. fresh, crisp food fits how your body feels.")
+            n("something fresh: citrus, sprouts or lightly cooked greens", "lighter food feels good now",
+              "appetite and digestion lighten as estrogen rises. fresh flavors and lightly cooked greens fit that without chilling your digestion.")
         ],
         steep: [
             s("lemon balm", "bright and calm at once",
               "lemon balm lifts mood and settles nerves at the same time. good for a re-entry day.", need: "mood"),
             s("green tea", "clear, steady focus",
-              "a little caffeine with l-theanine for calm focus as your energy comes back.", need: "focus"),
+              "a little caffeine with l-theanine for calm focus as your energy comes back. keep it to the morning.", need: "focus"),
             s("nettle leaf", "minerals to rebuild",
               "a mineral-rich herbal tea, traditionally used to replenish after your period.", need: "replenishing minerals")
         ],
@@ -229,8 +229,8 @@ enum MomentLibrary {
             hormoneWhy: "estrogen rises each day as the leading follicle grows, and it starts rebuilding your lining. progesterone stays low."
         ),
         nourish: [
-            n("fermented foods: kimchi, kraut, yogurt", "support estrogen balance",
-              "gut bacteria help process and clear estrogen. fermented foods keep that system diverse as estrogen climbs."),
+            n("fermented foods: kimchi, kraut, yogurt", "for your gut and your mood",
+              "the bacteria in your gut shape digestion, mood and cravings. kimchi, sauerkraut, yogurt and kefir keep that system diverse. look for \"live and active cultures\" on the label."),
             n("citrus & leafy greens", "vitamin c and folate",
               "as estrogen rises and a new egg matures, folate and vitamin c support the work, and they help you absorb the iron you're rebuilding."),
             n("eggs & whole grains", "fuel the rising energy",
@@ -240,7 +240,7 @@ enum MomentLibrary {
         ],
         steep: [
             s("green tea", "clear, steady focus",
-              "gentle caffeine with l-theanine gives focus without the spike.", need: "focus"),
+              "gentle caffeine with l-theanine gives focus without the spike. keep it to the morning.", need: "focus"),
             s("rooibos with orange", "bright and caffeine-free",
               "a lift without caffeine, for the afternoons.", need: "skipping caffeine"),
             s("matcha, before noon", "calm, steady focus",
@@ -291,18 +291,18 @@ enum MomentLibrary {
               "cruciferous vegetables contain compounds that support how the liver breaks down estrogen, useful as it nears its peak."),
             n("bitter greens, beets & olive oil", "a traditional liver-supporting plate",
               "arugula, dandelion greens, beets and olive oil: traditional chinese medicine pairs bitter and sour flavors with liver support around the estrogen peak."),
-            n("ground flax & berries", "fiber to clear rising estrogen",
-              "fiber binds used estrogen in your gut so it leaves your body. two tablespoons of ground flax adds fiber and lignans; berries add more.")
+            n("ground flax & berries", "fiber and omega-3s",
+              "ground flax brings fiber and omega-3s, and berries add more fiber. grind the flax, or buy it ground, so your body can absorb it.")
         ],
         steep: [
             s("green tea", "focus for a high-output stretch",
-              "steady caffeine and l-theanine for long, productive days.", need: "focus"),
+              "steady caffeine and l-theanine for long, productive days. keep it to the morning and keep it modest.", need: "focus"),
             s("matcha before a hard session", "caffeine that fuels training",
-              "caffeine about 45 minutes before training helps you push harder.", need: "training hard"),
+              "caffeine about 45 minutes before training helps you push harder. earlier in the day is kinder to your sleep.", need: "training hard"),
             s("coconut water after training", "electrolytes for big efforts",
               "replaces the potassium you sweat out on hard days.", need: "hydration"),
-            s("iced hibiscus", "tart and cooling",
-              "rich in antioxidants and good cold as you warm up toward ovulation.", need: "cooling off")
+            s("iced hibiscus", "tart and cooling after hard efforts",
+              "rich in antioxidants. cold is welcome when you're hot from a hard session; the rest of the time, have it warm or at room temperature.", need: "cooling off")
         ],
         move: [
             m("intervals or a heavy lift", "your best window for intensity",
@@ -350,7 +350,7 @@ enum MomentLibrary {
             s("hibiscus", "cooling and tart",
               "a good match for the warmest, highest-energy part of the cycle.", need: "cooling off"),
             s("green tea", "focus for a busy day",
-              "caffeine with l-theanine gives clear focus without the jitters.", need: "focus"),
+              "caffeine with l-theanine gives clear focus without the jitters. keep it to the morning.", need: "focus"),
             s("coconut water", "electrolytes for big efforts",
               "replaces the potassium you sweat out when you're training hard.", need: "hydration")
         ],
@@ -379,16 +379,16 @@ enum MomentLibrary {
             hormoneWhy: "estrogen peaks, the egg is released, and testosterone bumps up. once the egg is out, progesterone begins to rise and your resting temperature lifts by a few tenths of a degree."
         ),
         nourish: [
-            n("salmon or sardines", "omega-3s for ovulation",
-              "ovulation is a small inflammatory event. omega-3 fats help keep inflammation in check."),
-            n("a quinoa bowl with raw veg", "fiber to clear estrogen",
-              "fiber binds estrogen your body is done with and carries it out, so less of it recirculates.")
+            n("salmon or sardines", "omega-3s, and calmer inflammation",
+              "omega-3 fats help keep inflammation in check. salmon, sardines, trout and mackerel all count."),
+            n("a warm quinoa bowl with sprouts on top", "fiber, and a little raw crunch",
+              "cooked vegetables are easier on digestion than a pile of raw ones. a few sprouts on top add freshness without chilling the bowl.")
         ],
         steep: [
             s("rose", "for the pleasure of it",
               "sip something beautiful. this is the season for pleasure.", need: "pleasure"),
-            s("turmeric with black pepper", "for ovulation twinges",
-              "turmeric is anti-inflammatory; black pepper helps you absorb it.", need: "ovulation twinges")
+            s("turmeric with black pepper", "warming, for aches",
+              "turmeric is warming and anti-inflammatory; black pepper helps you absorb it.", need: "aches & twinges")
         ],
         move: [
             m("sprint, lift, play", "your power peak",
@@ -458,9 +458,11 @@ enum MomentLibrary {
         ),
         nourish: [
             n("protein after training", "20–25 g within half an hour",
-              "progesterone breaks muscle down faster and makes rebuilding harder. aim for 20–25 g of protein within 30 minutes of a workout: eggs, greek yogurt, fish or tempeh."),
-            n("chickpeas, bananas & sunflower seeds", "vitamin b6 ahead of pms",
-              "b6 helps your body make serotonin and may ease pms mood symptoms. food sources are the gentle way to get more."),
+              "progesterone breaks muscle down faster and makes rebuilding harder. aim for 20–25 g of protein within 30 minutes of a workout: eggs, greek yogurt, cottage cheese or fish. whey is especially rich in leucine, the amino acid that rebuilds muscle."),
+            n("chickpeas, bananas & sunflower seeds", "steady energy and protein",
+              "appetite climbs after ovulation. chickpeas bring protein and fiber, bananas easy carbohydrate, and sunflower seeds good fats, so you stay full and steady."),
+            n("a few more carbs when you train hard", "your body saves carbs now",
+              "in the high-hormone half of your cycle your body leans on fat and spares its carbohydrate, which makes hard efforts feel harder. take in a little more carbohydrate than you did before ovulation, from real food like oats, rice or fruit, alongside some protein."),
             n("protein at every meal", "protect your muscle",
               "spreading protein across the day helps you hold on to muscle while progesterone is high."),
             n("squash & warm roots", "steady, warming carbs",
@@ -532,7 +534,9 @@ enum MomentLibrary {
             s("rooibos in the afternoon", "caffeine-free, so sleep stays deep",
               "sleep is getting lighter. switching to caffeine-free after noon protects it.", need: "skipping caffeine"),
             s("chamomile", "calms and relaxes muscle",
-              "relaxes smooth muscle and settles the nervous system.", need: "tension")
+              "relaxes smooth muscle and settles the nervous system.", need: "tension"),
+            s("tart cherry juice before bed", "a small, cold glass",
+              "tart cherry is naturally high in melatonin and calms inflammation, which can disrupt sleep. a cold glass about 30 minutes before bed also helps your core temperature drop, just what lighter luteal sleep needs. it's sweet, so keep it small.", need: "sleep")
         ],
         move: [
             m("yoga or a long walk", "lower intensity, longer time",
@@ -558,7 +562,7 @@ enum MomentLibrary {
         art: MomentArt(palette: palette(0x9A6B88, 0xC98A6B, 0xE2AE52, 0xE9CFC6),
                        lightText: false, motif: .arcs, weather: .leaves, intensity: 0.55),
         daily: Suggestion(kind: .nourish, name: "magnesium & omega-3s", action: "nightly, from a week before your period",
-                          why: "for the 7 nights before your period, 250 mg of magnesium and 1 g of omega-3s can reduce cramping and pms. from food: greens, pumpkin seeds and cacao for magnesium; salmon, sardines or walnuts for omega-3s.",
+                          why: "for the 7 nights before your period, 250 mg of magnesium and 1 g of omega-3s can reduce cramping and pms. from food: greens, pumpkin seeds and cacao for magnesium; salmon, sardines or walnuts for omega-3s. pumpkin seeds, oysters and beef also bring zinc, which the full protocol adds.",
                           details: ["250 mg magnesium", "1 g omega-3s"], tag: "every night · until you bleed")
     )
 
@@ -575,9 +579,9 @@ enum MomentLibrary {
         ),
         nourish: [
             n("beets, spinach & pomegranate", "for pre-period headaches",
-              "nitrate-rich foods help blood vessels stay relaxed through the hormone drop, which can head off pre-period headaches."),
-            n("yogurt or kefir", "calcium for mood & cravings",
-              "calcium has been shown to ease pms mood swings, bloating and cravings."),
+              "foods rich in nitric oxide, like beets, spinach, pomegranate and watermelon, help blood vessels stay relaxed through the hormone drop, which can head off pre-period headaches. staying hydrated helps too."),
+            n("yogurt or kefir", "probiotics and protein",
+              "live cultures look after your gut and your mood, and the protein keeps blood sugar steadier as cravings climb. look for \"live and active cultures\" on the label."),
             n("easy-to-digest meals", "your gut is touchier now",
               "digestive upset is more common in the days before your period. soups, stews and cooked vegetables are gentler than big raw salads."),
             n("salmon or sardines", "omega-3s for cramps and mood",
@@ -592,6 +596,8 @@ enum MomentLibrary {
               "calming, and studies suggest it can ease pms mood and cramping.", need: "low mood & cramps"),
             s("passionflower at night", "when sleep turns light",
               "sleep gets lighter and more broken before your period. passionflower is calming and may help you fall and stay asleep.", need: "sleep"),
+            s("valerian at night", "an old sleep herb",
+              "valerian tea or capsules helped people fall asleep faster and sleep better in studies. it's worth trying before melatonin. skip it, or ask your doctor first, if you take sleep or anxiety medicine.", need: "sleep"),
             s("lemon balm", "takes the edge off",
               "settles anxiety and irritability without making you sleepy.", need: "anxiety & irritability")
         ],

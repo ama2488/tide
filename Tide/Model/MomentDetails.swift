@@ -153,7 +153,7 @@ enum MomentDetails {
                 protein: .more, carbs: .usual, fats: .usual, calories: .usual,
                 fuelNote: "protein at every meal, and 20–25 g within half an hour of training.",
                 nutrients: [
-                    N(name: "protein", foods: ["eggs", "greek yogurt", "fish", "tempeh"]),
+                    N(name: "protein", foods: ["eggs", "greek yogurt", "cottage cheese", "fish"]),
                     N(name: "b6", foods: ["chickpeas", "turkey", "bananas"]),
                     N(name: "fiber", foods: ["squash", "oats", "lentils"])
                 ],
@@ -172,7 +172,7 @@ enum MomentDetails {
                     N(name: "omega-3", foods: ["salmon", "walnuts", "sardines"]),
                     N(name: "sodium", foods: ["salty broth before hot workouts"])
                 ],
-                easeOff: ["sweaty workouts without electrolytes", "late nights"],
+                easeOff: ["sweaty workouts without electrolytes", "late nights", "alcohol"],
                 intensity: 0.45,
                 bestFor: ["yoga", "pilates", "long walks", "easy cardio"],
                 expect: ["early bloating", "breast tenderness", "bigger appetite", "lighter sleep"]
@@ -202,7 +202,7 @@ enum MomentDetails {
                     N(name: "omega-3", foods: ["sardines", "walnuts"]),
                     N(name: "warmth", foods: ["soup", "fresh ginger", "chamomile"])
                 ],
-                easeOff: ["caffeine", "big plans for tomorrow"],
+                easeOff: ["caffeine", "alcohol", "big plans for tomorrow"],
                 intensity: 0.2,
                 bestFor: ["deep squats", "gentle stretching", "rest"],
                 expect: ["spotting", "cramps starting", "fatigue", "relief soon"]

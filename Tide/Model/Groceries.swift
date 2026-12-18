@@ -37,8 +37,8 @@ enum GroceryLibrary {
                 g(.pantry, "dark chocolate", "magnesium"),
                 g(.pantry, "bone broth", "warmth"),
                 g(.teas, "ginger tea", "warmth & cramps"),
-                g(.teas, "red raspberry leaf tea", "a gentle uterine tonic"),
-                g(.teas, "nettle leaf tea", "minerals"),
+                g(.teas, "red raspberry leaf tea", "a traditional uterine tonic"),
+                g(.teas, "nettle leaf tea", "minerals to replenish"),
                 g(.teas, "chamomile tea", "to unwind")
             ]
         case .follicular:
@@ -53,43 +53,44 @@ enum GroceryLibrary {
                 g(.fridge, "yogurt", "probiotics"),
                 g(.fridge, "kimchi or sauerkraut", "probiotics"),
                 g(.pantry, "oats", "fiber"),
-                g(.teas, "green tea", "a gentle lift"),
-                g(.teas, "matcha", "calm focus, before noon"),
+                g(.teas, "green tea", "steady focus, in the morning"),
+                g(.teas, "matcha", "calm, steady focus, before noon"),
                 g(.teas, "rooibos", "caffeine-free, afternoons"),
-                g(.teas, "hibiscus tea", "antioxidants")
+                g(.teas, "hibiscus tea", "tart and cooling")
             ]
         case .ovulatory:
             [
-                g(.produce, "broccoli & cauliflower", "help clear estrogen"),
+                g(.produce, "broccoli & cauliflower", "supports your liver"),
                 g(.produce, "arugula or radicchio", "bitter greens"),
                 g(.produce, "berries", "antioxidants"),
-                g(.produce, "fresh ginger", "calms inflammation"),
+                g(.produce, "fresh ginger", "warming"),
                 g(.protein, "salmon or sardines", "omega-3s"),
                 g(.protein, "beans", "fiber"),
                 g(.fridge, "coconut water", "fluids"),
                 g(.pantry, "quinoa", "fiber & steady carbs"),
                 g(.pantry, "chia seeds", "omega-3s"),
-                g(.teas, "hibiscus tea", "fluids & antioxidants"),
-                g(.teas, "green tea", "a gentle lift"),
-                g(.teas, "rose tea", "a little floral calm")
+                g(.teas, "hibiscus tea", "tart and cooling"),
+                g(.teas, "green tea", "steady focus, in the morning"),
+                g(.teas, "rose tea", "for the pleasure of it")
             ]
         case .earlyLuteal:
             [
                 g(.produce, "sweet potatoes & squash", "steady energy"),
-                g(.produce, "bananas", "b6"),
+                g(.produce, "bananas", "steady carbs"),
                 g(.produce, "leafy greens", "magnesium"),
-                g(.protein, "turkey", "b6"),
-                g(.protein, "chickpeas", "b6 & fiber"),
+                g(.protein, "turkey", "lean protein"),
+                g(.protein, "chickpeas", "protein & fiber"),
                 g(.protein, "salmon or sardines", "omega-3s"),
                 g(.fridge, "eggs", "protein"),
                 g(.fridge, "greek yogurt", "protein"),
                 g(.pantry, "brown rice", "steady carbs"),
                 g(.pantry, "oats", "fiber"),
                 g(.pantry, "walnuts", "omega-3s"),
-                g(.teas, "tulsi tea", "steadies stress"),
+                g(.pantry, "tart cherry juice", "a small, cold glass before bed"),
+                g(.teas, "tulsi tea", "steadying as progesterone rises"),
                 g(.teas, "peppermint tea", "settles your gut"),
                 g(.teas, "chamomile tea", "to unwind"),
-                g(.teas, "cinnamon tea", "warm & steadying")
+                g(.teas, "cinnamon tea", "steady blood sugar")
             ]
         case .lateLuteal:
             [
@@ -99,13 +100,14 @@ enum GroceryLibrary {
                 g(.produce, "fresh ginger", "bloating"),
                 g(.produce, "sweet potatoes & squash", "steady blood sugar"),
                 g(.protein, "salmon or sardines", "omega-3s"),
-                g(.fridge, "yogurt or kefir", "calcium"),
+                g(.fridge, "yogurt or kefir", "probiotics & protein"),
                 g(.pantry, "dark chocolate", "magnesium"),
                 g(.pantry, "almonds", "magnesium"),
                 g(.pantry, "walnuts", "omega-3s"),
                 g(.teas, "ginger tea", "bloating & a touchy gut"),
                 g(.teas, "chamomile tea", "a calmer night"),
-                g(.teas, "passionflower tea", "for nights sleep turns light"),
+                g(.teas, "passionflower tea", "when sleep turns light"),
+                g(.teas, "valerian tea", "an old sleep herb"),
                 g(.teas, "lemon balm tea", "anxiety & irritability")
             ]
         }
@@ -173,7 +175,9 @@ struct GroceryPlan {
                 let half = Library.seedHalf(forDay: day, ovulationDay: cycle.ovulationDay)
                 need(GroceryLibrary.seeds(half))
             }
-            if cycle.moment(forDay: day).content.daily != nil {
+            // the nightly pair runs for the 7 nights before your period
+            if cycle.moment(forDay: day).content.daily != nil,
+               cycle.daysUntilNextPeriod(from: date) <= 7 {
                 for item in GroceryLibrary.supplements { need(item) }
             }
         }

@@ -323,7 +323,7 @@ struct TodayView: View {
         return [
             Swatch(art: .eat, title: "eat", pick: page.support[0],
                    chips: detail.nutrients.map(\.name),
-                   extras: (page.content.daily.map { [$0] } ?? []) + (page.seeds.map { [$0] } ?? []) + mine(.nourish),
+                   extras: (page.daily.map { [$0] } ?? []) + (page.seeds.map { [$0] } ?? []) + mine(.nourish),
                    mealsLink: true),
             Swatch(art: .sip, title: "sip", pick: page.support[1],
                    extras: mine(.steep)),
