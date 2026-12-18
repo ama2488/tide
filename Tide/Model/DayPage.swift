@@ -24,11 +24,11 @@ struct DayPage {
     let dayInMoment: Int
 
     /// Today's meal ideas: two per meal, rotating through the moment.
-    var meals: [MealSlot]
+    var meals: [MealSlot] { moment.meals.forDay(dayInMoment) }
 
     /// The nightly magnesium & omega-3s, shown for the 7 nights before your
     /// period (and any days it runs late).
-    var daily: Suggestion? { daysUntilPeriod <= 7 ? content.daily : nil } { moment.meals.forDay(dayInMoment) }
+    var daily: Suggestion? { daysUntilPeriod <= 7 ? content.daily : nil }
 
     var moonPhase: Double { painting.moonPhase }
     var detail: MomentDetail { moment.detail }
