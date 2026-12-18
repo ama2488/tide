@@ -32,6 +32,22 @@ struct GroceriesSheet: View {
                     HStack(spacing: 26) {
                         switchButton("this week", .week)
                         switchButton("stock up", .stockUp)
+                        Spacer(minLength: 0)
+                        if ticks.ticked.keys.contains(where: { $0.hasPrefix(keyPrefix) }) {
+                            Button {
+                                withAnimation(.easeOut(duration: 0.2)) { ticks.clear(prefix: keyPrefix) }
+                                ticks.save()
+                            } label: {
+                                Text("clear all")
+                                    .font(TideFont.body(15))
+                                    .italic()
+                                    .foregroundStyle(Palette.ink.opacity(0.65))
+                                    .padding(.vertical, 6)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .transition(.opacity)
+                        }
                     }
 
                     Text(kind == .week
