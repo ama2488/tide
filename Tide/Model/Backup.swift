@@ -19,6 +19,7 @@ struct Backup: Codable {
     var periods: [PeriodEntry]
     var rituals: [Ritual]
     var hiddenSuggestions: [String]
+    var checkIns: [CheckIn]
 
     enum BackupError: LocalizedError {
         case notPersi
@@ -26,7 +27,8 @@ struct Backup: Codable {
     }
 
     init(lastPeriodStart: Date, cycleLength: Int, periodLength: Int, useHistory: Bool,
-         seedCycling: Bool, periods: [PeriodEntry], rituals: [Ritual], hiddenSuggestions: [String]) {
+         seedCycling: Bool, periods: [PeriodEntry], rituals: [Ritual], hiddenSuggestions: [String],
+         checkIns: [CheckIn] = []) {
         self.lastPeriodStart = lastPeriodStart
         self.cycleLength = cycleLength
         self.periodLength = periodLength
@@ -35,12 +37,13 @@ struct Backup: Codable {
         self.periods = periods
         self.rituals = rituals
         self.hiddenSuggestions = hiddenSuggestions
+        self.checkIns = checkIns
     }
 
     // Tolerant decoding, so backups from older or newer versions still load.
     private enum CodingKeys: String, CodingKey {
         case app, version, exportedAt, lastPeriodStart, cycleLength, periodLength,
-             useHistory, seedCycling, periods, rituals, hiddenSuggestions
+             useHistory, seedCycling, periods, rituals, hiddenSuggestions, checkIns
     }
 
     init(from decoder: Decoder) throws {
@@ -60,6 +63,7 @@ struct Backup: Codable {
         periods = try c.decodeIfPresent([PeriodEntry].self, forKey: .periods) ?? []
         rituals = try c.decodeIfPresent([Ritual].self, forKey: .rituals) ?? []
         hiddenSuggestions = try c.decodeIfPresent([String].self, forKey: .hiddenSuggestions) ?? []
+        checkIns = try c.decodeIfPresent([CheckIn].self, forKey: .checkIns) ?? []
     }
 
     // MARK: file format
@@ -113,7 +117,8 @@ extension CycleStore {
             seedCycling: seedCycling,
             periods: periods,
             rituals: rituals,
-            hiddenSuggestions: []   // retired feature; field kept so older backups still load
+            hiddenSuggestions: [],   // retired feature; field kept so older backups still load
+            checkIns: checkIns
         )
     }
 }

@@ -15,6 +15,7 @@ final class CycleStore: ObservableObject {
         static let dismissed = "tide.promptDismissed"
         static let seeds = "tide.seedCycling"
         static let rituals = "tide.rituals"
+        static let checkIns = "tide.checkIns"
     }
 
     private let defaults: UserDefaults
@@ -48,6 +49,13 @@ final class CycleStore: ObservableObject {
         }
     }
 
+    /// How you've said you feel, one entry per day, oldest first.
+    @Published private(set) var checkIns: [CheckIn] {
+        didSet {
+            if let data = try? JSONEncoder().encode(checkIns) { defaults.set(data, forKey: Keys.checkIns) }
+        }
+    }
+
     init(defaults: UserDefaults = .standard) {
         let cal = Calendar.current
         self.defaults = defaults
@@ -67,6 +75,8 @@ final class CycleStore: ObservableObject {
         let saved = defaults.data(forKey: Keys.periods)
             .flatMap { try? JSONDecoder().decode([PeriodEntry].self, from: $0) } ?? []
         periods = saved.sorted { $0.start < $1.start }
+        checkIns = defaults.data(forKey: Keys.checkIns)
+            .flatMap { try? JSONDecoder().decode([CheckIn].self, from: $0) } ?? []
 
         rituals = defaults.data(forKey: Keys.rituals)
             .flatMap { try? JSONDecoder().decode([Ritual].self, from: $0) } ?? []
@@ -110,6 +120,25 @@ final class CycleStore: ObservableObject {
     /// Everything the day's page shows, curated for this exact point in the cycle.
     func page(for date: Date) -> DayPage {
         DayPage.make(for: date, calendar: cycle, includeSeeds: seedCycling, rituals: rituals)
+    }
+
+    // MARK: - Check-ins
+
+    func checkIn(on date: Date) -> CheckIn? {
+        let cal = Calendar.current
+        return checkIns.first { cal.isDate($0.day, inSameDayAs: date) }
+    }
+
+    /// Saves how you feel for that day, replacing anything earlier. No
+    /// feelings removes the day's entry.
+    func saveCheckIn(_ feelings: [Feeling], on date: Date, cycleDay: Int) {
+        let cal = Calendar.current
+        var list = checkIns.filter { !cal.isDate($0.day, inSameDayAs: date) }
+        let ordered = Feeling.allCases.filter { feelings.contains($0) }
+        if !ordered.isEmpty {
+            list.append(CheckIn(day: cal.startOfDay(for: date), feelings: ordered, cycleDay: cycleDay))
+        }
+        checkIns = list.sorted { $0.day < $1.day }
     }
 
     // MARK: - Rituals
@@ -261,6 +290,7 @@ final class CycleStore: ObservableObject {
         seedCycling = backup.seedCycling
         periods = backup.periods.sorted { $0.start < $1.start }
         rituals = backup.rituals
+        checkIns = backup.checkIns.sorted { $0.day < $1.day }
         dismissedPrompt = ""
         hasOnboarded = true
     }
@@ -274,6 +304,7 @@ final class CycleStore: ObservableObject {
         useHistory = true
         seedCycling = true
         rituals = []
+        checkIns = []
         healthConnected = false
         lastHealthSync = nil
         dismissedPrompt = ""
