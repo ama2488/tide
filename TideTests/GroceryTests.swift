@@ -44,7 +44,7 @@ final class GroceryTests: XCTestCase {
 
     func testWeekIsOnlyFreshAisles() {
         let w = GroceryPlan.make(from: date(2026, 11, 17), calendar: make(), seedCycling: true, kind: .week)
-        XCTAssertEqual(w.aisles.map(\.aisle), [.produce, .protein, .fridge])
+        XCTAssertEqual(w.aisles.map(\.aisle), [.produce, .meatAndFish, .dairyAndEggs])
         XCTAssertFalse(names(w).contains("ginger tea"))
         XCTAssertFalse(names(w).contains("dark chocolate"))
         XCTAssertFalse(names(w).contains("magnesium"))

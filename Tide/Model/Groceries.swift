@@ -5,7 +5,19 @@ import Foundation
 // suggests. Look ahead a week, or a whole cycle, and buy once.
 
 enum Aisle: String, CaseIterable {
-    case produce, protein, fridge, pantry, teas, supplements
+    case produce, meatAndFish, dairyAndEggs, pantry, teas, supplements
+
+    /// Named like the signs in a store.
+    var label: String {
+        switch self {
+        case .produce: "produce"
+        case .meatAndFish: "meat & fish"
+        case .dairyAndEggs: "dairy & eggs"
+        case .pantry: "pantry"
+        case .teas: "teas"
+        case .supplements: "supplements"
+        }
+    }
 }
 
 struct GroceryItem: Hashable {
@@ -29,11 +41,11 @@ enum GroceryLibrary {
                 g(.produce, "lemons", "help your body absorb iron"),
                 g(.produce, "fresh ginger", "warmth for cramps"),
                 g(.produce, "beets", "iron & folate"),
-                g(.protein, "beef or lamb", "iron"),
-                g(.protein, "lentils", "iron & fiber"),
-                g(.protein, "salmon or sardines", "omega-3s, easier cramps"),
-                g(.protein, "chicken, for soup", "warmth"),
-                g(.fridge, "eggs", "b12"),
+                g(.meatAndFish, "beef or lamb", "iron"),
+                g(.pantry, "lentils", "iron & fiber"),
+                g(.meatAndFish, "salmon or sardines", "omega-3s, easier cramps"),
+                g(.meatAndFish, "chicken, for soup", "warmth"),
+                g(.dairyAndEggs, "eggs", "b12"),
                 g(.pantry, "dark chocolate", "magnesium"),
                 g(.pantry, "bone broth", "warmth"),
                 g(.teas, "ginger tea", "warmth & cramps"),
@@ -47,11 +59,11 @@ enum GroceryLibrary {
                 g(.produce, "bell peppers", "vitamin c"),
                 g(.produce, "sprouts", "fresh, light fiber"),
                 g(.produce, "leafy greens", "b vitamins"),
-                g(.protein, "fish", "lean protein"),
-                g(.protein, "beans", "protein & fiber"),
-                g(.fridge, "eggs", "protein & b vitamins"),
-                g(.fridge, "yogurt", "probiotics"),
-                g(.fridge, "kimchi or sauerkraut", "probiotics"),
+                g(.meatAndFish, "fish", "lean protein"),
+                g(.pantry, "beans", "protein & fiber"),
+                g(.dairyAndEggs, "eggs", "protein & b vitamins"),
+                g(.dairyAndEggs, "yogurt", "probiotics"),
+                g(.produce, "kimchi or sauerkraut", "probiotics"),
                 g(.pantry, "oats", "fiber"),
                 g(.teas, "green tea", "steady focus, in the morning"),
                 g(.teas, "matcha", "calm, steady focus, before noon"),
@@ -64,9 +76,9 @@ enum GroceryLibrary {
                 g(.produce, "arugula or radicchio", "bitter greens"),
                 g(.produce, "berries", "antioxidants"),
                 g(.produce, "fresh ginger", "warming"),
-                g(.protein, "salmon or sardines", "omega-3s"),
-                g(.protein, "beans", "fiber"),
-                g(.fridge, "coconut water", "fluids"),
+                g(.meatAndFish, "salmon or sardines", "omega-3s"),
+                g(.pantry, "beans", "fiber"),
+                g(.pantry, "coconut water", "fluids"),
                 g(.pantry, "quinoa", "fiber & steady carbs"),
                 g(.pantry, "chia seeds", "omega-3s"),
                 g(.teas, "hibiscus tea", "tart and cooling"),
@@ -78,11 +90,11 @@ enum GroceryLibrary {
                 g(.produce, "sweet potatoes & squash", "steady energy"),
                 g(.produce, "bananas", "steady carbs"),
                 g(.produce, "leafy greens", "magnesium"),
-                g(.protein, "turkey", "lean protein"),
-                g(.protein, "chickpeas", "protein & fiber"),
-                g(.protein, "salmon or sardines", "omega-3s"),
-                g(.fridge, "eggs", "protein"),
-                g(.fridge, "greek yogurt", "protein"),
+                g(.meatAndFish, "turkey", "lean protein"),
+                g(.pantry, "chickpeas", "protein & fiber"),
+                g(.meatAndFish, "salmon or sardines", "omega-3s"),
+                g(.dairyAndEggs, "eggs", "protein"),
+                g(.dairyAndEggs, "greek yogurt", "protein"),
                 g(.pantry, "brown rice", "steady carbs"),
                 g(.pantry, "oats", "fiber"),
                 g(.pantry, "walnuts", "omega-3s"),
@@ -99,8 +111,8 @@ enum GroceryLibrary {
                 g(.produce, "pomegranate", "nitrates"),
                 g(.produce, "fresh ginger", "bloating"),
                 g(.produce, "sweet potatoes & squash", "steady blood sugar"),
-                g(.protein, "salmon or sardines", "omega-3s"),
-                g(.fridge, "yogurt or kefir", "probiotics & protein"),
+                g(.meatAndFish, "salmon or sardines", "omega-3s"),
+                g(.dairyAndEggs, "yogurt or kefir", "probiotics & protein"),
                 g(.pantry, "dark chocolate", "magnesium"),
                 g(.pantry, "almonds", "magnesium"),
                 g(.pantry, "walnuts", "omega-3s"),
@@ -139,7 +151,7 @@ struct GroceryPlan {
 
         var aisles: [Aisle] {
             switch self {
-            case .week: [.produce, .protein, .fridge]
+            case .week: [.produce, .meatAndFish, .dairyAndEggs]
             case .stockUp: [.pantry, .teas, .supplements]
             }
         }

@@ -65,7 +65,7 @@ struct GroceriesSheet: View {
 
                     ForEach(current.aisles) { group in
                         VStack(alignment: .leading, spacing: 20) {
-                            Eyebrow(group.aisle.rawValue)
+                            Eyebrow(group.aisle.label)
                             ForEach(group.items, id: \.name) { item in
                                 row(item)
                             }
