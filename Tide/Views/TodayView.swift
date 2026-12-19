@@ -358,7 +358,6 @@ struct TodayView: View {
         let sip = CheckIn.bestSip(for: felt, in: page.content.steep, usual: page.support[1])
         return [
             Swatch(art: .eat, title: "eat", pick: page.support[0],
-                   chips: detail.nutrients.map(\.name),
                    extras: (page.daily.map { [$0] } ?? []) + (page.seeds.map { [$0] } ?? []) + mine(.nourish),
                    mealsLink: true),
             Swatch(art: .sip, title: "sip", pick: sip ?? page.support[1],
