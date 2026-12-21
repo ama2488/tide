@@ -167,18 +167,30 @@ enum DailyLines {
     /// so nothing repeats for about three cycles.
     static func line(on date: Date, calendar: CycleCalendar, cycleNumber: Int,
                      checkIns: [CheckIn], cal: Calendar = .current) -> String {
-        if let mood = mood(from: checkIns, on: date, cal: cal) {
-            let pool = lines(for: mood)
-            return pool[wrap(dayCount(date, cal: cal), pool.count)]
-        }
         let day = calendar.cycleDay(on: date)
         let window = calendar.window(forDay: day)
-        let pool = lines(for: window)
         let days = (1...max(1, calendar.cycleLength)).filter { calendar.window(forDay: $0) == window }
         let length = max(1, days.count)
         let first = days.first ?? 1
         let inWindow = max(0, day - first)
+        if let mood = mood(from: checkIns, on: date, cal: cal),
+           mood != .tired || tiredFits(window: window, dayInWindow: inWindow, windowLength: length) {
+            let pool = lines(for: mood)
+            return pool[wrap(dayCount(date, cal: cal), pool.count)]
+        }
+        let pool = lines(for: window)
         return pool[wrap(cycleNumber * length + inWindow, pool.count)]
+    }
+
+    /// "tired" lines only make sense in the mid-to-late luteal phase: the
+    /// second half of early luteal, and late luteal. Elsewhere the cycle's own
+    /// line stands in.
+    static func tiredFits(window: CycleWindow, dayInWindow: Int, windowLength: Int) -> Bool {
+        switch window {
+        case .lateLuteal: return true
+        case .earlyLuteal: return dayInWindow * 2 >= windowLength
+        default: return false
+        }
     }
 
     private static func dayCount(_ date: Date, cal: Calendar) -> Int {

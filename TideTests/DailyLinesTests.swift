@@ -126,4 +126,21 @@ final class DailyLinesTests: XCTestCase {
         let day = date(2026, 11, 15, 0)
         XCTAssertEqual(plan[5].body, DailyLines.line(on: day, calendar: calendar28(), cycleNumber: 1, checkIns: [], cal: cal))
     }
+
+    func testTiredOnlyFitsMidToLateLuteal() {
+        XCTAssertFalse(DailyLines.tiredFits(window: .ovulatory, dayInWindow: 2, windowLength: 3))
+        XCTAssertFalse(DailyLines.tiredFits(window: .earlyLuteal, dayInWindow: 0, windowLength: 8))
+        XCTAssertFalse(DailyLines.tiredFits(window: .earlyLuteal, dayInWindow: 3, windowLength: 8))
+        XCTAssertTrue(DailyLines.tiredFits(window: .earlyLuteal, dayInWindow: 4, windowLength: 8))
+        XCTAssertTrue(DailyLines.tiredFits(window: .lateLuteal, dayInWindow: 0, windowLength: 5))
+        XCTAssertFalse(DailyLines.tiredFits(window: .menstrual, dayInWindow: 1, windowLength: 5))
+    }
+
+    func testTiredCheckInEarlyLutealStaysWithTheCycle() {
+        let cal28 = calendar28()
+        let day = date(2026, 11, 17, 12) // cycle day 17, first days of early luteal
+        let tired = CheckIn(day: cal.startOfDay(for: day), feelings: [.tired], cycleDay: 17)
+        let line = DailyLines.line(on: day, calendar: cal28, cycleNumber: 1, checkIns: [tired], cal: cal)
+        XCTAssertFalse(DailyLines.lines(for: .tired).contains(line))
+    }
 }
