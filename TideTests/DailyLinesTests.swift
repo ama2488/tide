@@ -79,13 +79,14 @@ final class DailyLinesTests: XCTestCase {
         XCTAssertNil(DailyLines.mood(from: [checkIn([.foggy], daysAgo: 0, from: now)], on: now, cal: cal))
     }
 
-    func testOldCheckInsDontCount() {
+    func testOnlyTodaysCheckInCounts() {
         let now = date(2026, 11, 10)
-        XCTAssertNil(DailyLines.mood(from: [checkIn([.low], daysAgo: 3, from: now)], on: now, cal: cal))
-        XCTAssertEqual(DailyLines.mood(from: [checkIn([.low], daysAgo: 2, from: now)], on: now, cal: cal), .low)
+        XCTAssertNil(DailyLines.mood(from: [checkIn([.low], daysAgo: 1, from: now)], on: now, cal: cal))
+        XCTAssertNil(DailyLines.mood(from: [checkIn([.low], daysAgo: 2, from: now)], on: now, cal: cal))
+        XCTAssertEqual(DailyLines.mood(from: [checkIn([.low], daysAgo: 0, from: now)], on: now, cal: cal), .low)
     }
 
-    func testTheLatestCheckInWins() {
+    func testYesterdayDoesNotOverrideToday() {
         let now = date(2026, 11, 10)
         let ins = [checkIn([.low], daysAgo: 1, from: now), checkIn([.happy], daysAgo: 0, from: now)]
         XCTAssertEqual(DailyLines.mood(from: ins, on: now, cal: cal), .good)

@@ -146,14 +146,11 @@ enum DailyLines {
         }
     }
 
-    /// The list your latest check-in (today or the 2 days before) points to,
+    /// The list today's check-in points to (earlier days never count),
     /// or nil to stay with the cycle's.
     static func mood(from checkIns: [CheckIn], on date: Date, cal: Calendar = .current) -> LineMood? {
         let today = cal.startOfDay(for: date)
-        guard let earliest = cal.date(byAdding: .day, value: -2, to: today),
-              let latest = checkIns
-                .filter({ $0.day >= earliest && $0.day <= today })
-                .max(by: { $0.day < $1.day }) else { return nil }
+        guard let latest = checkIns.first(where: { cal.isDate($0.day, inSameDayAs: today) }) else { return nil }
         let felt = Set(latest.feelings)
         if felt.contains(.low) { return .low }
         if felt.contains(.anxious) || felt.contains(.irritable) { return .anxious }
