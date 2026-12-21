@@ -180,6 +180,12 @@ struct TodayView: View {
                     .italic()
                     .foregroundStyle(titleColor)
                     .padding(.top, 8)
+                Text(store.dailyLine(on: today))
+                    .font(TideFont.body(15))
+                    .italic()
+                    .foregroundStyle(titleColor.opacity(0.85))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.top, 6)
             }
             .padding(.top, 78)
             .padding(.horizontal, 24)

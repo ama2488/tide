@@ -91,6 +91,15 @@ final class CycleStore: ObservableObject {
 
     var latestPeriod: PeriodEntry? { periods.last }
 
+    /// How many periods have started so far: a counter that only goes up, so
+    /// the daily lines carry on from cycle to cycle.
+    var cycleNumber: Int { periods.filter { $0.start <= Date() }.count }
+
+    /// Today's line, from your cycle or your recent check-ins.
+    func dailyLine(on date: Date) -> String {
+        DailyLines.line(on: date, calendar: cycle, cycleNumber: cycleNumber, checkIns: checkIns)
+    }
+
     var learnedCycleLength: Int? { CycleStats.averageCycleLength(periods) }
     var learnedPeriodLength: Int? { CycleStats.averagePeriodLength(periods) }
     var cyclesLogged: Int { min(CycleStats.cycleLengths(periods).count, CycleStats.recentWindow) }
