@@ -18,9 +18,9 @@ final class DailyLinesTests: XCTestCase {
 
     func testCountsAreTheApprovedOnes() {
         let counts = CycleWindow.allCases.map { DailyLines.lines(for: $0).count }
-        XCTAssertEqual(counts, [15, 21, 9, 24, 15])
+        XCTAssertEqual(counts, [23, 28, 14, 30, 20])
         XCTAssertEqual(LineMood.allCases.map { DailyLines.lines(for: $0).count }, [5, 5, 5, 5, 4])
-        XCTAssertEqual(counts.reduce(0, +) + 24, 108)
+        XCTAssertEqual(counts.reduce(0, +) + 24, 139)
     }
 
     func testNoDuplicatesAndAllLowercase() {

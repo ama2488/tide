@@ -6,7 +6,8 @@ enum LineMood: CaseIterable {
 }
 
 /// One original line a day. Written in tidaily's voice, reviewed and edited
-/// by Amanda: none of them is a quote.
+/// by Amanda: none of them is a quote. The short nudges ("lift heavy.") are
+/// the old day words, merged in.
 enum DailyLines {
     static func lines(for window: CycleWindow) -> [String] {
         switch window {
@@ -26,6 +27,14 @@ enum DailyLines {
             "let what's heavy pass through you.",
             "every cycle begins in the dark, the way every seed does.",
             "today, being is enough.",
+            "cancel something.",
+            "do less, on purpose.",
+            "the bare minimum is plenty today.",
+            "rest counts.",
+            "slow is fine.",
+            "you don't have to earn a quiet day.",
+            "ease back in.",
+            "no need to sprint.",
         ]
         case .follicular: [
             "something in you is waking up. follow it.",
@@ -49,6 +58,13 @@ enum DailyLines {
             "make the plan.",
             "you're allowed to want more.",
             "the new you is only as far as the next choice you make.",
+            "start small.",
+            "one thing, then the next.",
+            "try the new thing.",
+            "say yes before you overthink it.",
+            "lift heavy.",
+            "go for it.",
+            "ask.",
         ]
         case .ovulatory: [
             "let yourself be seen today.",
@@ -60,6 +76,11 @@ enum DailyLines {
             "take up all the space you need.",
             "pleasure isn't a reward. it's part of being fully alive.",
             "be generous with your warmth. it finds its way back.",
+            "pick one.",
+            "commit.",
+            "say it out loud.",
+            "be seen.",
+            "take up room.",
         ]
         case .earlyLuteal: [
             "finish what you start. that's its own kind of magic.",
@@ -86,6 +107,12 @@ enum DailyLines {
             "friction is information.",
             "what's one gift you can give yourself today?",
             "there's nothing to fix. only something to tend.",
+            "take stock.",
+            "look at what you did.",
+            "finish what you started.",
+            "steady wins.",
+            "say no to one thing.",
+            "keep only what matters.",
         ]
         case .lateLuteal: [
             "let yourself be held.",
@@ -103,6 +130,11 @@ enum DailyLines {
             "create space for all of it.",
             "be your own warm place to land.",
             "you already know the way through. listen.",
+            "hold off on big decisions.",
+            "keep it simple.",
+            "three things, max.",
+            "clear tomorrow.",
+            "almost there.",
         ]
         }
     }
