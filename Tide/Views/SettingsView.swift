@@ -32,6 +32,8 @@ struct SettingsView: View {
                             .tint(Phase.menstrual.color)
                         }
 
+                        morningLine
+
                         VStack(alignment: .leading, spacing: 20) {
                             Text("everything stays on your phone. tidaily has no account and sends nothing anywhere.")
                                 .font(TideFont.body(15))
@@ -66,6 +68,56 @@ struct SettingsView: View {
     }
 
     // MARK: sections
+
+    /// The optional morning notification: off until turned on, asks the phone
+    /// for permission the first time, and turns itself back off if refused.
+    private var morningLine: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Eyebrow("a line each morning")
+            Toggle(isOn: Binding(
+                get: { store.lineNotifications },
+                set: { on in
+                    if on {
+                        Task { @MainActor in
+                            let allowed = await LineNotifier.requestPermission()
+                            withAnimation(.easeInOut(duration: 0.3)) { store.lineNotifications = allowed }
+                            await LineNotifier.reschedule(store: store)
+                        }
+                    } else {
+                        withAnimation(.easeInOut(duration: 0.3)) { store.lineNotifications = false }
+                        Task { await LineNotifier.reschedule(store: store) }
+                    }
+                }
+            )) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("today's line")
+                        .font(TideFont.body(17))
+                        .foregroundStyle(Palette.ink)
+                    Eyebrow("one quiet line, at the time you pick")
+                }
+            }
+            .tint(Phase.menstrual.color)
+
+            if store.lineNotifications {
+                DatePicker(selection: Binding(
+                    get: {
+                        Calendar.current.date(byAdding: .minute, value: store.lineMinutes,
+                                              to: Calendar.current.startOfDay(for: Date())) ?? Date()
+                    },
+                    set: { date in
+                        let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
+                        store.lineMinutes = (parts.hour ?? 8) * 60 + (parts.minute ?? 0)
+                        Task { await LineNotifier.reschedule(store: store) }
+                    }
+                ), displayedComponents: .hourAndMinute) {
+                    Text("at")
+                        .font(TideFont.body(17))
+                        .foregroundStyle(Palette.ink)
+                }
+                .tint(Phase.menstrual.color)
+            }
+        }
+    }
 
     private var periodLog: some View {
         VStack(alignment: .leading, spacing: 12) {

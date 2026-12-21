@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import UserNotifications
 
 /// App state, persisted to UserDefaults. Everything stays on device.
 final class CycleStore: ObservableObject {
@@ -16,6 +17,8 @@ final class CycleStore: ObservableObject {
         static let seeds = "tide.seedCycling"
         static let rituals = "tide.rituals"
         static let checkIns = "tide.checkIns"
+        static let lineNotify = "tide.lineNotify"
+        static let lineMinutes = "tide.lineMinutes"
     }
 
     private let defaults: UserDefaults
@@ -29,6 +32,10 @@ final class CycleStore: ObservableObject {
     @Published var periodLength: Int { didSet { defaults.set(periodLength, forKey: Keys.period) } }
     /// Prefer averages learned from the log over the numbers above.
     @Published var useHistory: Bool { didSet { defaults.set(useHistory, forKey: Keys.useHistory) } }
+    /// A line each morning as a notification. Off until you turn it on.
+    @Published var lineNotifications: Bool { didSet { defaults.set(lineNotifications, forKey: Keys.lineNotify) } }
+    /// Minutes after midnight for that notification; 480 is 8:00.
+    @Published var lineMinutes: Int { didSet { defaults.set(lineMinutes, forKey: Keys.lineMinutes) } }
     /// Show a daily seed-cycling action.
     @Published var seedCycling: Bool { didSet { defaults.set(seedCycling, forKey: Keys.seeds) } }
 
@@ -68,6 +75,8 @@ final class CycleStore: ObservableObject {
         periodLength = period == 0 ? 5 : period
         useHistory = defaults.object(forKey: Keys.useHistory) as? Bool ?? true
         seedCycling = defaults.object(forKey: Keys.seeds) as? Bool ?? true
+        lineNotifications = defaults.bool(forKey: Keys.lineNotify)
+        lineMinutes = defaults.object(forKey: Keys.lineMinutes) as? Int ?? 480
         healthConnected = defaults.bool(forKey: Keys.health)
         lastHealthSync = defaults.object(forKey: Keys.healthSync) as? Date
         dismissedPrompt = defaults.string(forKey: Keys.dismissed) ?? ""
@@ -312,6 +321,9 @@ final class CycleStore: ObservableObject {
         periodLength = 5
         useHistory = true
         seedCycling = true
+        lineNotifications = false
+        lineMinutes = 480
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
         rituals = []
         checkIns = []
         healthConnected = false

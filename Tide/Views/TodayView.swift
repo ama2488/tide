@@ -148,10 +148,20 @@ struct TodayView: View {
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
                 today = Date()
-                Task { await store.syncHealth() }
+                Task {
+                    await store.syncHealth()
+                    await LineNotifier.reschedule(store: store)
+                }
             }
         }
-        .task { await store.syncHealth() }
+        // a check-in or a logged period can change the coming lines
+        .onChange(of: sheet == nil) { _, closed in
+            if closed { Task { await LineNotifier.reschedule(store: store) } }
+        }
+        .task {
+            await store.syncHealth()
+            await LineNotifier.reschedule(store: store)
+        }
         .task(id: page.cycleDay) { SheetPaint.state = page.painting }
     }
 

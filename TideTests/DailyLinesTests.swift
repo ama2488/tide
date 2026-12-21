@@ -97,4 +97,33 @@ final class DailyLinesTests: XCTestCase {
                                    checkIns: [checkIn([.tired], daysAgo: 0, from: now)], cal: cal)
         XCTAssertTrue(DailyLines.lines(for: .tired).contains(line))
     }
+
+    // MARK: the morning notification
+
+    func testAfterTheTimeItStartsTomorrow() {
+        let plan = LineNotifier.plan(from: date(2026, 11, 10, 9), minutes: 480, calendar: calendar28(),
+                                     cycleNumber: 1, checkIns: [], cal: cal)
+        XCTAssertEqual(plan.first?.id, "tide.line.2026-11-11")
+        XCTAssertEqual(plan.first?.fire.hour, 8)
+        XCTAssertEqual(plan.first?.fire.minute, 0)
+    }
+
+    func testBeforeTheTimeTodayIsIncluded() {
+        let plan = LineNotifier.plan(from: date(2026, 11, 10, 7), minutes: 510, calendar: calendar28(),
+                                     cycleNumber: 1, checkIns: [], cal: cal)
+        XCTAssertEqual(plan.first?.id, "tide.line.2026-11-10")
+        XCTAssertEqual(plan.first?.fire.hour, 8)
+        XCTAssertEqual(plan.first?.fire.minute, 30)
+    }
+
+    func testTwoWeeksOfLinesEachMatchingItsDay() {
+        let plan = LineNotifier.plan(from: date(2026, 11, 10, 7), minutes: 480, calendar: calendar28(),
+                                     cycleNumber: 1, checkIns: [], cal: cal)
+        XCTAssertEqual(plan.count, 14)
+        XCTAssertEqual(Set(plan.map(\.id)).count, 14)
+        XCTAssertEqual(plan.last?.id, "tide.line.2026-11-23")
+        XCTAssertTrue(plan.allSatisfy { $0.id.hasPrefix(LineNotifier.prefix) })
+        let day = date(2026, 11, 15, 0)
+        XCTAssertEqual(plan[5].body, DailyLines.line(on: day, calendar: calendar28(), cycleNumber: 1, checkIns: [], cal: cal))
+    }
 }
