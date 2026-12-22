@@ -235,7 +235,6 @@ Run `npm run content` after changing anything here.
 - **being overlooked can sting more here.** the wish to be seen is strong, so attention matters.
 - **mood can dip just after.** estrogen drops after its peak. some people notice a short dip, and many don’t.
 - **ovulation is the main event of the cycle.** a period is what follows it about two weeks later.
-- **a one-sided twinge is common.** it can happen as the egg is released, and it usually passes quickly.
 - **temperature rises slightly afterward.** it stays a little higher until the next period.
 ## After ovulation
 ### Into luteal (day 16)
