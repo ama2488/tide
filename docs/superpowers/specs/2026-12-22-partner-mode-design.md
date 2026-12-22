@@ -18,8 +18,8 @@ sharing settings and their first screen.
 
 ## Non-goals and anti-goals
 
-- No fertile days, conception or libido for the partner. The app can't predict the
-  first two safely, and the third could read as pressure.
+- No fertile days, conception or cervical fluid for the partner. The app can't predict the
+  first two safely. Libido is shown as a typical pattern, with what's behind it.
 - No location, messages, reminders to the sharer, or read receipts.
 - No live shared grocery ticks in this version. The partner's browser keeps its own.
 - It must never feel like being watched. Nothing about partners shows unless the

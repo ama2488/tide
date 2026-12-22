@@ -115,7 +115,8 @@
     "sleep": 0.5,
     "digestion": 0.4,
     "mood": 0.35,
-    "focus": 0.35
+    "focus": 0.35,
+    "libido": 0.25
    },
    "plate": [
     [
@@ -254,8 +255,8 @@
      "text": "sweet, simple and a good source of vitamin c."
     },
     {
-     "title": "make hot cocoa",
-     "text": "warm, comforting and easy with real cocoa and milk."
+     "title": "make hot cacao",
+     "text": "warm, comforting and easy with real cacao and milk."
     },
     {
      "title": "bring home something from their favorite bakery",
@@ -341,7 +342,8 @@
     "sleep": 0.6,
     "digestion": 0.55,
     "mood": 0.45,
-    "focus": 0.45
+    "focus": 0.45,
+    "libido": 0.3
    },
    "plate": [
     [
@@ -512,7 +514,8 @@
     "sleep": 0.75,
     "digestion": 0.7,
     "mood": 0.6,
-    "focus": 0.6
+    "focus": 0.6,
+    "libido": 0.4
    },
    "plate": [
     [
@@ -681,7 +684,8 @@
     "sleep": 0.8,
     "digestion": 0.75,
     "mood": 0.7,
-    "focus": 0.7
+    "focus": 0.7,
+    "libido": 0.5
    },
    "plate": [
     [
@@ -814,7 +818,7 @@
      "text": "songs that remind you of them."
     },
     {
-     "title": "go out for frozen yogurt or gelato",
+     "title": "go out for warm cookies",
      "text": "an easy treat on a weeknight."
     }
    ],
@@ -893,7 +897,8 @@
     "sleep": 0.85,
     "digestion": 0.8,
     "mood": 0.8,
-    "focus": 0.8
+    "focus": 0.8,
+    "libido": 0.6
    },
    "plate": [
     [
@@ -1015,16 +1020,16 @@
      "text": "praise in front of others means a lot."
     },
     {
-     "title": "go for ice cream",
-     "text": "walk there and it’s exercise."
+     "title": "walk to a bakery",
+     "text": "get something warm to share on the way home."
     },
     {
      "title": "get tickets to something they’d love",
      "text": "a concert, a game or a show."
     },
     {
-     "title": "make a smoothie after a workout",
-     "text": "protein and carbs help recovery."
+     "title": "make a protein shake after a workout",
+     "text": "protein helps muscles recover."
     },
     {
      "title": "send flowers to their work",
@@ -1106,7 +1111,8 @@
     "sleep": 0.85,
     "digestion": 0.8,
     "mood": 0.9,
-    "focus": 0.9
+    "focus": 0.9,
+    "libido": 0.8
    },
    "plate": [
     [
@@ -1161,6 +1167,7 @@
    ],
    "expect": [
     "peak confidence",
+    "rising libido",
     "strong workouts"
    ]
   },
@@ -1275,7 +1282,8 @@
     "sleep": 0.8,
     "digestion": 0.75,
     "mood": 0.9,
-    "focus": 0.85
+    "focus": 0.85,
+    "libido": 0.95
    },
    "plate": [
     [
@@ -1320,6 +1328,7 @@
     "sport"
    ],
    "expect": [
+    "high libido",
     "confidence",
     "a brief wobble for some"
    ]
@@ -1385,7 +1394,7 @@
      "text": "one that belongs to both of you."
     },
     {
-     "title": "get gelato and eat it outside",
+     "title": "get churros and eat them outside",
      "text": "a short outing with time to talk."
     },
     {
@@ -1464,7 +1473,8 @@
     "sleep": 0.75,
     "digestion": 0.7,
     "mood": 0.95,
-    "focus": 0.8
+    "focus": 0.8,
+    "libido": 1
    },
    "plate": [
     [
@@ -1519,6 +1529,7 @@
    ],
    "expect": [
     "peak energy",
+    "high libido",
     "slight bloating"
    ]
   },
@@ -1633,7 +1644,8 @@
     "sleep": 0.7,
     "digestion": 0.6,
     "mood": 0.75,
-    "focus": 0.75
+    "focus": 0.75,
+    "libido": 0.7
    },
    "plate": [
     [
@@ -1839,7 +1851,8 @@
     "sleep": 0.6,
     "digestion": 0.5,
     "mood": 0.7,
-    "focus": 0.75
+    "focus": 0.75,
+    "libido": 0.55
    },
    "plate": [
     [
@@ -2069,7 +2082,8 @@
     "sleep": 0.55,
     "digestion": 0.45,
     "mood": 0.55,
-    "focus": 0.65
+    "focus": 0.65,
+    "libido": 0.45
    },
    "plate": [
     [
@@ -2207,7 +2221,7 @@
     },
     {
      "title": "make a warm drink for bed",
-     "text": "chamomile, cocoa or golden milk."
+     "text": "chamomile, cacao or golden milk."
     },
     {
      "title": "change the sheets",
@@ -2309,7 +2323,8 @@
     "sleep": 0.4,
     "digestion": 0.35,
     "mood": 0.35,
-    "focus": 0.45
+    "focus": 0.45,
+    "libido": 0.35
    },
    "plate": [
     [
@@ -2478,7 +2493,8 @@
     "sleep": 0.45,
     "digestion": 0.4,
     "mood": 0.3,
-    "focus": 0.4
+    "focus": 0.4,
+    "libido": 0.3
    },
    "plate": [
     [
@@ -2986,6 +3002,7 @@
   "metabolism": "the body uses slightly more energy at rest after ovulation. it’s one reason appetite goes up before the period.",
   "energy": "builds from the end of the period to ovulation, then eases off. it’s the clearest place to see that the same person has different amounts to give in different weeks.",
   "mood": "estrogen supports serotonin and dopamine, so mood often lifts in the first half. when both hormones fall before the period, lows and irritation can come more easily. it’s a pattern, so go by how {name} seems and what they say.",
+  "libido": "desire often climbs with estrogen and peaks around ovulation, when testosterone rises a little too. it usually dips before and during the period. a dip is mostly hormones and energy, so it’s rarely about you.",
   "recovery": "the body bounces back fastest in the first half. after ovulation, it can take longer to feel ready again, after a hard workout or a hard day."
  }
 }

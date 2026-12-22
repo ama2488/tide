@@ -77,7 +77,7 @@ export function build() {
 }
 
 // Things the app says to the person themselves, which stay between them and it.
-const PRIVATE = /libido|cervical|twinge/;
+const PRIVATE = /cervical|twinge/;
 
 /** The numbers and short words from the app's own dive deeper page. */
 function detail(body, id) {
@@ -93,8 +93,8 @@ function detail(body, id) {
     expect: words('expect').filter(w => !PRIVATE.test(w)),
   };
 }
-// BodySignal.allCases, in order. The ninth, libido, is private.
-const SIGNALS = ['strength', 'recovery', 'metabolism', 'temperature', 'sleep', 'digestion', 'mood', 'focus'];
+// BodySignal.allCases, in order.
+const SIGNALS = ['strength', 'recovery', 'metabolism', 'temperature', 'sleep', 'digestion', 'mood', 'focus', 'libido'];
 
 const depths = { 'The science': 'science', 'From the inside': 'inside', 'Energy': 'energyWhy',
   'Attention': 'attentionWhy', 'Why be there': 'whyBeThere',

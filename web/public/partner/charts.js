@@ -8,7 +8,7 @@ const PHASES = [['menstrual', 'period', 3], ['follicular', 'follicular', 17], ['
 const NAMES = { lh: 'LH', fsh: 'FSH', temperature: 'body temp' };
 const nameOf = id => NAMES[id] ?? id;
 // in reading order: how they are, then what the body is doing
-const GRID = [['energy', 'ochre'], ['mood', 'ochre'], ['focus', 'ochre'], ['sleep', 'teal'], ['strength', 'sage'],
+const GRID = [['mood', 'ochre'], ['focus', 'ochre'], ['libido', 'rose'], ['sleep', 'teal'], ['strength', 'sage'],
   ['recovery', 'sage'], ['digestion', 'teal'], ['temperature', 'clay'], ['metabolism', 'clay']];
 const W = 334;
 
@@ -270,5 +270,8 @@ export function makeCharts({ cycle, content, today, say, open }) {
     return [word, caption(), p.art, axis(), make('p', 'label across', 'across the cycle'), make('p', 'about', say(content.signals[s]))];
   }
 
-  return { hormones, signals, curves: () => detail('hormones', () => curves(null)), wheel: () => detail('the cycle at a glance', wheel) };
+  /** Energy's own page: the art it's given, its curve, then anything else. */
+  const energy = (art, ...after) => detail('energy', () => [art, ...signal('energy', 'water'), ...after]);
+
+  return { hormones, signals, energy, curves: () => detail('hormones', () => curves(null)), wheel: () => detail('the cycle at a glance', wheel) };
 }

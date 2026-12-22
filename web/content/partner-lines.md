@@ -45,7 +45,7 @@ Run `npm run content` after changing anything here.
 - **offer a foot or back rub.** ten minutes can ease a lot of tension.
 - **send a kind message midday.** a small check-in helps them feel thought of.
 - **strawberries dipped in dark chocolate.** sweet, simple and a good source of vitamin c.
-- **make hot cocoa.** warm, comforting and easy with real cocoa and milk.
+- **make hot cacao.** warm, comforting and easy with real cacao and milk.
 - **bring home something from their favorite bakery.** a croissant has never made a day worse.
 - **dates with nut butter.** sweet, filling and steadying.
 **Plan**
@@ -129,7 +129,7 @@ Run `npm run content` after changing anything here.
 - **learn about something they love.** ask them to show you.
 - **bring home something new to taste.** a fruit or a chocolate neither of you has tried.
 - **make them a playlist.** songs that remind you of them.
-- **go out for frozen yogurt or gelato.** an easy treat on a weeknight.
+- **go out for warm cookies.** an easy treat on a weeknight.
 **Plan**
 - **do something new to you both.** a class, a trail, a different neighborhood.
 - **begin a shared project.** this is a good stretch for starting things.
@@ -161,9 +161,9 @@ Run `npm run content` after changing anything here.
 - **tell them what you admire.** be specific about what you’ve seen them do.
 - **take care of a few basics.** meals and errands covered means more room for what matters to them.
 - **let them hear you speak well of them.** praise in front of others means a lot.
-- **go for ice cream.** walk there and it’s exercise.
+- **walk to a bakery.** get something warm to share on the way home.
 - **get tickets to something they’d love.** a concert, a game or a show.
-- **make a smoothie after a workout.** protein and carbs help recovery.
+- **make a protein shake after a workout.** protein helps muscles recover.
 - **send flowers to their work.** no occasion needed.
 **Plan**
 - **something active.** a hike, a swim, a long ride.
@@ -219,7 +219,7 @@ Run `npm run content` after changing anything here.
 - **celebrate something they’ve done.** say it to them, and say it in front of others.
 - **share something true about yourself.** openness goes both ways.
 - **bring up a good memory.** one that belongs to both of you.
-- **get gelato and eat it outside.** a short outing with time to talk.
+- **get churros and eat them outside.** a short outing with time to talk.
 - **flowers or fruit in season.** whatever looks best at the market.
 - **good chocolate to share.** choose a few and try them together.
 **Plan**
@@ -359,7 +359,7 @@ Run `npm run content` after changing anything here.
 - **bring their favorite chocolate.** dark has the most magnesium, but go with what they love.
 - **something salty and sweet.** chocolate-covered pretzels or salted nuts.
 - **roast sweet potatoes.** slow carbs can help keep energy and mood steady.
-- **make a warm drink for bed.** chamomile, cocoa or golden milk.
+- **make a warm drink for bed.** chamomile, cacao or golden milk.
 - **change the sheets.** a small comfort when sleep is lighter.
 **Plan**
 - **a lighter few days.** leave open space where you can.

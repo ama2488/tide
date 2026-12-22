@@ -8,7 +8,7 @@
   --paper: #f3ece0; --ink: #1f1b17; --soft: #5a5148; --quiet: #675d53; --title: #2a2420;
   --menstrual: #b4523a; --follicular: #7e9466; --ovulatory: #d99a2b; --luteal: #8a5a78;
   --estrogen: #e2ae52; --progesterone: #9a6b88; --testosterone: #c2654c; --lh: #8fa37a; --fsh: #7fa3a8;
-  --ochre: #e2ae52; --sage: #8fa37a; --teal: #7fa3a8; --clay: #c98a5a; --rust: #c2654c; --plum: #9a6b88; --water: #5e8c95;
+  --ochre: #e2ae52; --sage: #8fa37a; --teal: #7fa3a8; --clay: #c98a5a; --rust: #c2654c; --plum: #9a6b88; --water: #5e8c95; --rose: #d97f7f;
   --serif: ui-serif, 'New York', Newsreader, Georgia, serif;
   --mono: ui-monospace, 'SF Mono', Plex, Menlo, monospace;
 }
@@ -187,6 +187,8 @@ dialog[open] { animation: rise .35s ease-out; }
 .steps .on { background: var(--sage); }
 .ends { display: flex; justify-content: space-between; margin: 6px 0 16px; }
 .orbs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 40px; }
+.orbs button { text-align: left; align-self: start; }
+.orbs span { display: block; }
 .orbs .orb { width: 64px; height: 64px; margin-bottom: 10px; }
 .orbs .label { letter-spacing: .04em; margin-bottom: 4px; }
 .orbs .detail { font-size: 15px; }

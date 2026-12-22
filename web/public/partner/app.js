@@ -243,27 +243,29 @@ function accent() {
 function orbs(p) {
   const el = make('div', 'orbs');
   el.append(...['energy', 'attention'].map(id => {
-    const box = make('div');
-    box.append(art[id](p), make('p', 'label', `${id} · ${p[id].label}`), make('p', 'detail', p[id].why));
+    const box = make('button');
+    box.append(art[id](p), make('span', 'label', `${id} · ${p[id].label}`), make('span', 'detail', p[id].why));
+    box.addEventListener('click', () => openReading(id, p));
     return box;
   }));
   return el;
 }
 
+function openReading(id, p) {
+  if (id === 'hormones') return charts.curves();
+  const big = make('div', 'big-orb'), today = [make('p', 'label across', 'today'), make('p', 'about', p[id].why)];
+  big.append(art[id](p));
+  if (id === 'energy') return charts.energy(big, ...today);
+  openDetail(id, big, make('p', 'value', p[id].label), make('p', 'label', 'a wide halo when outward · a dense core when inward'),
+    ...today, make('p', 'label across', 'mood and company'), make('p', 'about', `${p.mood}. ${p.company}.`));
+}
+
 /** The three readings under today's words. Each opens what's behind it. */
-const SCALES = { energy: 'low tide → high tide over the cycle', attention: 'a wide halo when outward · a dense core when inward' };
 function readings(p) {
   return ['energy', 'attention', 'hormones'].map(id => {
     const button = make('button', 'one');
     button.append(art[id](p), make('span', 'label', id), make('span', 'reading', p[id].label));
-    button.addEventListener('click', () => {
-      if (id === 'hormones') return charts.curves();
-      const big = make('div', 'big-orb');
-      big.append(art[id](p));
-      openDetail(id, big, make('p', 'value', p[id].label), make('p', 'label', SCALES[id]),
-        make('p', 'label across', 'today'), make('p', 'about', p[id].why),
-        ...(id === 'attention' ? [make('p', 'label across', 'mood and company'), make('p', 'about', `${p.mood}. ${p.company}.`)] : []));
-    });
+    button.addEventListener('click', () => openReading(id, p));
     return button;
   });
 }

@@ -3,7 +3,7 @@
 
 export const HORMONES = ['estrogen', 'progesterone', 'testosterone', 'lh', 'fsh'];
 /** The app's body signals, in its order. */
-export const SIGNALS = ['strength', 'recovery', 'metabolism', 'temperature', 'sleep', 'digestion', 'mood', 'focus'];
+export const SIGNALS = ['strength', 'recovery', 'metabolism', 'temperature', 'sleep', 'digestion', 'mood', 'focus', 'libido'];
 
 const g = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
 const clamp = (v, low, high) => Math.min(Math.max(v, low), high);

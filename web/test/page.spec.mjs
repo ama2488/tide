@@ -160,7 +160,7 @@ test('today’s three readings, painted like the app, each open', async () => {
     await one.nth(i).click();
     assert.equal(await t.text('detail-title'), title);
     if (title === 'hormones') assert.equal(await detail.locator('.role[aria-pressed="true"]').count(), 0);
-    else assert.equal(await detail.locator('.value').textContent(), label);
+    else assert.equal(await detail.locator('.value, .now').textContent(), label);
     await detail.locator('.close').click();
   }
   assert.deepEqual(t.problems, []);
@@ -218,7 +218,9 @@ test('any day of the cycle is a touch away', async () => {
     assert.equal(await plot.getAttribute('aria-valuetext'), 'day 13, into ovulation');
     await detail.locator('.close').click();
 
-    // and any signal's own curve
+    // and any signal's own curve, the app's nine
+    assert.equal(await closer.locator('.signal').count(), 9);
+    assert.equal(await closer.locator('.signal', { hasText: 'libido' }).count(), 1);
     await closer.locator('.signal', { hasText: 'sleep' }).click();
     assert.equal(await t.text('detail-title'), 'sleep');
     assert.equal(await detail.locator('.now').textContent(), n === 21 ? 'steady' : 'lighter');

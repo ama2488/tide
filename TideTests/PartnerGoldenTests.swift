@@ -66,7 +66,7 @@ final class PartnerGoldenTests: XCTestCase {
                 XCTAssertEqual(hormones.trend(h, day: d.cycleDay).word, d.trends[i], what)
                 XCTAssertEqual(HormoneModel.word(level), d.hormoneWords[i], what)
             }
-            for (i, signal) in BodySignal.allCases.filter({ $0 != .libido }).enumerated() {
+            for (i, signal) in BodySignal.allCases.enumerated() {
                 let value = page.value(signal)
                 XCTAssertEqual(value, d.signals[i], accuracy: 1e-6, what)
                 XCTAssertEqual(signal.word(for: value), d.signalWords[i], what)

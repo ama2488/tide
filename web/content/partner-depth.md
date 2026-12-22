@@ -139,4 +139,5 @@ The words behind the hero on the partner page. {name} is what the sharer asks to
 - **metabolism.** the body uses slightly more energy at rest after ovulation. it’s one reason appetite goes up before the period.
 - **energy.** builds from the end of the period to ovulation, then eases off. it’s the clearest place to see that the same person has different amounts to give in different weeks.
 - **mood.** estrogen supports serotonin and dopamine, so mood often lifts in the first half. when both hormones fall before the period, lows and irritation can come more easily. it’s a pattern, so go by how {name} seems and what they say.
+- **libido.** desire often climbs with estrogen and peaks around ovulation, when testosterone rises a little too. it usually dips before and during the period. a dip is mostly hormones and energy, so it’s rarely about you.
 - **recovery.** the body bounces back fastest in the first half. after ovulation, it can take longer to feel ready again, after a hard workout or a hard day.
