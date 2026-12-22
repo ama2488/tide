@@ -277,7 +277,7 @@ Run `npm run content` after changing anything here.
 - **pack them a snack.** nuts, fruit or cheese for the afternoon.
 - **make a cheese and fruit plate.** protein and something sweet, ready when they are.
 - **dark chocolate with almonds.** both are good sources of magnesium.
-- **make iced herbal tea.** they may be running a little warm.
+- **make ginger tea.** digestion slows down around now, and ginger can help with bloating.
 - **popcorn with olive oil and parmesan.** a good snack for a night in.
 **Plan**
 - **cook together.** make extra for later in the week.

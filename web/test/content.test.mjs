@@ -49,3 +49,9 @@ test('food notes are about them, not the partner', () => {
 test('the committed file is current (run npm run content)', () => {
   assert.equal(readFileSync(outFile, 'utf8'), render());
 });
+
+test('nothing iced is ever suggested to a partner', () => {
+  for (const [id, m] of Object.entries(c.moments)) {
+    for (const i of [...m.beThere, ...m.plan, ...m.dinners]) assert.doesNotMatch(`${i.title} ${i.text}`, /\biced?\b(?! cream)/i, id);
+  }
+});
