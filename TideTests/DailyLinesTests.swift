@@ -17,14 +17,14 @@ final class DailyLinesTests: XCTestCase {
     // MARK: the lines
 
     func testCountsAreTheApprovedOnes() {
-        let counts = CycleWindow.allCases.map { DailyLines.lines(for: $0).count }
-        XCTAssertEqual(counts, [23, 28, 14, 30, 20])
+        let counts = Moment.allCases.map { DailyLines.lines(for: $0).count }
+        XCTAssertEqual(counts, [7, 11, 5, 7, 10, 11, 5, 9, 6, 10, 14, 15, 5])
         XCTAssertEqual(LineMood.allCases.map { DailyLines.lines(for: $0).count }, [5, 5, 5, 5, 4])
         XCTAssertEqual(counts.reduce(0, +) + 24, 139)
     }
 
     func testNoDuplicatesAndAllLowercase() {
-        let all = CycleWindow.allCases.flatMap { DailyLines.lines(for: $0) }
+        let all = Moment.allCases.flatMap { DailyLines.lines(for: $0) }
             + LineMood.allCases.flatMap { DailyLines.lines(for: $0) }
         XCTAssertEqual(Set(all).count, all.count)
         XCTAssertTrue(all.allSatisfy { $0 == $0.lowercased() })
@@ -34,23 +34,23 @@ final class DailyLinesTests: XCTestCase {
 
     func testNoRepeatAcrossThreeCycles() {
         let c = calendar28()
-        for window in CycleWindow.allCases {
+        for moment in Moment.allCases {
             var seen: [String] = []
             for cycle in 0..<3 {
-                for day in 1...28 where c.window(forDay: day) == window {
+                for day in 1...28 where c.moment(forDay: day) == moment {
                     let d = cal.date(byAdding: .day, value: day - 1, to: date(2026, 11, 1))!
                     seen.append(DailyLines.line(on: d, calendar: c, cycleNumber: cycle, checkIns: [], cal: cal))
                 }
             }
-            XCTAssertEqual(Set(seen).count, seen.count, "\(window) repeats within three cycles")
+            XCTAssertEqual(Set(seen).count, seen.count, "\(moment) repeats within three cycles")
         }
     }
 
-    func testLatePeriodStaysOnTheLateLutealList() {
+    func testLatePeriodStaysOnTheLastDayList() {
         let c = calendar28(late: 10)
         let d = cal.date(byAdding: .day, value: 29, to: date(2026, 11, 1))!   // cycle day 30
         let line = DailyLines.line(on: d, calendar: c, cycleNumber: 1, checkIns: [], cal: cal)
-        XCTAssertTrue(DailyLines.lines(for: .lateLuteal).contains(line))
+        XCTAssertTrue(DailyLines.lines(for: .beforeBleeding).contains(line))
     }
 
     func testNoPeriodsYetStillGivesALine() {
@@ -95,6 +95,13 @@ final class DailyLinesTests: XCTestCase {
     func testACheckInTodayPicksFromThatList() {
         let now = date(2026, 11, 10)
         let line = DailyLines.line(on: now, calendar: calendar28(), cycleNumber: 0,
+                                   checkIns: [checkIn([.low], daysAgo: 0, from: now)], cal: cal)
+        XCTAssertTrue(DailyLines.lines(for: .low).contains(line))
+    }
+
+    func testATiredCheckInInMidAutumnPicksTheTiredList() {
+        let now = date(2026, 11, 21)   // cycle day 21, mid luteal
+        let line = DailyLines.line(on: now, calendar: calendar28(), cycleNumber: 0,
                                    checkIns: [checkIn([.tired], daysAgo: 0, from: now)], cal: cal)
         XCTAssertTrue(DailyLines.lines(for: .tired).contains(line))
     }
@@ -128,13 +135,9 @@ final class DailyLinesTests: XCTestCase {
         XCTAssertEqual(plan[5].body, DailyLines.line(on: day, calendar: calendar28(), cycleNumber: 1, checkIns: [], cal: cal))
     }
 
-    func testTiredOnlyFitsMidToLateLuteal() {
-        XCTAssertFalse(DailyLines.tiredFits(window: .ovulatory, dayInWindow: 2, windowLength: 3))
-        XCTAssertFalse(DailyLines.tiredFits(window: .earlyLuteal, dayInWindow: 0, windowLength: 8))
-        XCTAssertFalse(DailyLines.tiredFits(window: .earlyLuteal, dayInWindow: 3, windowLength: 8))
-        XCTAssertTrue(DailyLines.tiredFits(window: .earlyLuteal, dayInWindow: 4, windowLength: 8))
-        XCTAssertTrue(DailyLines.tiredFits(window: .lateLuteal, dayInWindow: 0, windowLength: 5))
-        XCTAssertFalse(DailyLines.tiredFits(window: .menstrual, dayInWindow: 1, windowLength: 5))
+    func testTiredOnlyFitsMidLutealOn() {
+        let fits = Moment.allCases.filter { DailyLines.tiredFits($0) }
+        XCTAssertEqual(fits, [.midLuteal, .lateLuteal, .beforeBleeding])
     }
 
     func testTiredCheckInEarlyLutealStaysWithTheCycle() {
