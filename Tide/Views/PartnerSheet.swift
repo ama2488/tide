@@ -22,7 +22,7 @@ struct PartnerView: View {
                         nameField
                         feelings
                         invite
-                        newLink
+                        if partner.link != nil { newLink }
                     }
                     if !partner.isSharing, partner.hasUnfinishedDeletes {
                         quiet("sharing is off. their page goes away as soon as you're online.")
@@ -44,8 +44,8 @@ struct PartnerView: View {
             }
             Button("cancel", role: .cancel) {}
         }
-        .confirmationDialog("make a new link? the old one stops working.", isPresented: $confirmNewLink, titleVisibility: .visible) {
-            Button("make a new link", role: .destructive) { attempt { try partner.newLink() } }
+        .confirmationDialog("replace the link? the old one stops working, and you'll send your partner a new one.", isPresented: $confirmNewLink, titleVisibility: .visible) {
+            Button("replace it", role: .destructive) { attempt { try partner.newLink() } }
             Button("cancel", role: .cancel) {}
         }
         .alert("that didn't work. try again in a moment.", isPresented: $failed) {
@@ -149,7 +149,7 @@ struct PartnerView: View {
 
     private var newLink: some View {
         VStack(alignment: .leading, spacing: 12) {
-            InkLink(title: "make a new link") { confirmNewLink = true }
+            InkLink(title: "replace the link") { confirmNewLink = true }
             quiet("if the old one went somewhere it shouldn't have.")
         }
     }
