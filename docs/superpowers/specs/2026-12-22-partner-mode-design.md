@@ -34,6 +34,21 @@ sharing settings and their first screen.
   with a useful detail instead of a punchline.
 - Good to know leads with what the phase can be like emotionally, then the body.
 
+## Open: the iCloud approach conflicts with an App Store rule
+
+Found 2026-12-22, after iCloud was picked. App Review Guideline 5.1.3(ii): apps "may not
+store personal health information in iCloud." Cycle dates and feelings very likely
+count, and nothing found says encryption is an exception. Other period apps advertise
+iCloud sharing, so review may not always enforce it. The build waits for the owner to
+choose again:
+
+- **A private relay (recommended).** The sharer's phone encrypts the one small record; a
+  small server holds only the scrambled copy; the key travels in the invite link, so
+  the server can't read it. Automatic updates, no accounts, no iCloud setup. It means
+  running a server and changing the "sends nothing anywhere" promise and privacy labels.
+- **iCloud anyway.** As designed below, with a real chance of rejection.
+- **A new link each time.** Nothing stored anywhere, nothing automatic.
+
 ## Approaches
 
 1. **iCloud sharing with CloudKit (picked).** One invite link, then automatic updates.
