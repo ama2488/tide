@@ -172,6 +172,46 @@ struct InkLinkLabel: View {
     }
 }
 
+/// "are you sure?" on tidaily's own paper, in place of the phone's pop-up.
+struct InkConfirm: View {
+    @Environment(\.dismiss) private var dismiss
+    let title: String
+    let message: String
+    let yes: String
+    let no: String
+    let action: () -> Void
+
+    var body: some View {
+        ZStack {
+            PaperBackground()
+            VStack(spacing: 24) {
+                VStack(spacing: 10) {
+                    Text(title)
+                        .font(TideFont.display(32))
+                        .italic()
+                        .foregroundStyle(Palette.ink)
+                    Text(message)
+                        .font(TideFont.body(17))
+                        .lineSpacing(3)
+                        .foregroundStyle(Palette.soft)
+                }
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+
+                InkButton(title: yes, filled: true, seed: 61) {
+                    dismiss()
+                    action()
+                }
+                InkLink(title: no) { dismiss() }
+            }
+            .padding(28)
+        }
+        .presentationDetents([.height(330), .large])
+        .presentationBackground(Palette.paper)
+        .presentationCornerRadius(28)
+    }
+}
+
 /// A big number with a quiet note beneath, for values tide has learned.
 struct LearnedValue: View {
     let value: Int

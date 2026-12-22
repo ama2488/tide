@@ -6,10 +6,14 @@ struct PartnerView: View {
     @EnvironmentObject private var store: CycleStore
     @EnvironmentObject private var partner: PartnerSync
     @State private var name = ""
-    @State private var confirmStop = false
-    @State private var confirmNewLink = false
+    @State private var asking: Question?
     @State private var failed = false
     @FocusState private var naming: Bool
+
+    private enum Question: String, Identifiable {
+        case stop, replace
+        var id: String { rawValue }
+    }
 
     var body: some View {
         ZStack {
@@ -38,18 +42,21 @@ struct PartnerView: View {
         .onChange(of: name) {
             if name.count > PartnerRecord.longestName { name = String(name.prefix(PartnerRecord.longestName)) }
         }
-        .confirmationDialog("stop sharing? their page will stop working.", isPresented: $confirmStop, titleVisibility: .visible) {
-            Button("stop sharing", role: .destructive) {
-                withAnimation(.easeInOut(duration: 0.3)) { partner.stop() }
+        .sheet(item: $asking) { question in
+            switch question {
+            case .stop:
+                InkConfirm(title: "stop sharing?",
+                           message: "their page goes away, and the link stops working.",
+                           yes: "stop sharing", no: "keep sharing") {
+                    withAnimation(.easeInOut(duration: 0.3)) { partner.stop() }
+                }
+            case .replace:
+                InkConfirm(title: "replace the link?",
+                           message: "the old one stops working, and you'll send your partner a new one.",
+                           yes: "replace it", no: "keep this one") {
+                    attempt { try partner.newLink() }
+                }
             }
-            Button("cancel", role: .cancel) {}
-        }
-        .confirmationDialog("replace the link? the old one stops working, and you'll send your partner a new one.", isPresented: $confirmNewLink, titleVisibility: .visible) {
-            Button("replace it", role: .destructive) { attempt { try partner.newLink() } }
-            Button("cancel", role: .cancel) {}
-        }
-        .alert("that didn't work. try again in a moment.", isPresented: $failed) {
-            Button("ok", role: .cancel) {}
         }
     }
 
@@ -79,7 +86,7 @@ struct PartnerView: View {
                         withAnimation(.easeInOut(duration: 0.3)) { attempt { try partner.start() } }
                         if !partner.hasName { naming = true }
                     } else {
-                        confirmStop = true
+                        asking = .stop
                     }
                 }
             )) {
@@ -88,6 +95,7 @@ struct PartnerView: View {
                     .foregroundStyle(Palette.ink)
             }
             .tint(Phase.menstrual.color)
+            if failed { quiet("that didn't work. try again in a moment.") }
             quiet("shared: your latest period's first day, and your cycle and period lengths.")
             quiet("never shared: flow, past periods, your patterns, your rituals.")
             if store.healthConnected {
@@ -149,7 +157,7 @@ struct PartnerView: View {
 
     private var newLink: some View {
         VStack(alignment: .leading, spacing: 12) {
-            InkLink(title: "replace the link") { confirmNewLink = true }
+            InkLink(title: "replace the link") { asking = .replace }
             quiet("if the old one went somewhere it shouldn't have.")
         }
     }
@@ -171,7 +179,10 @@ struct PartnerView: View {
     }
 
     private func attempt(_ change: () throws -> Void) {
-        do { try change() } catch { failed = true }
+        do {
+            try change()
+            failed = false
+        } catch { failed = true }
     }
 }
 
