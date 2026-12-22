@@ -25,7 +25,7 @@ final class MonthGridTests: XCTestCase {
         let days = MonthGrid.days(inMonthOf: date(2026, 12, 4, c), calendar: c)
         XCTAssertNil(days[0] ?? nil)
         XCTAssertNil(days[1] ?? nil)
-        XCTAssertEqual(c.component(.day, from: days[2]!!), 1)    // Dec 1 2026 is a Tuesday
+        XCTAssertEqual(c.component(.day, from: days[2]!), 1)    // Dec 1 2026 is a Tuesday
         XCTAssertEqual(days.compactMap { $0 }.count, 31)
     }
 

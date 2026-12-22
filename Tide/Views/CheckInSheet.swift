@@ -4,6 +4,7 @@ import SwiftUI
 /// saved at once, and a quiet line says what it changed.
 struct CheckInSheet: View {
     @EnvironmentObject private var store: CycleStore
+    @EnvironmentObject private var partner: PartnerSync
     @Environment(\.dismiss) private var dismiss
     let page: DayPage
 
@@ -23,7 +24,7 @@ struct CheckInSheet: View {
                         .italic()
                         .foregroundStyle(Palette.ink)
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("tap whatever's true. it's just for you.")
+                    Text(sharing ? "tap whatever's true. your partner sees it too." : "tap whatever's true. it's just for you.")
                         .font(TideFont.body(18))
                         .italic()
                         .foregroundStyle(Palette.ink.opacity(0.62))
@@ -39,9 +40,11 @@ struct CheckInSheet: View {
                         FlowLayout(spacing: 12, lineSpacing: 14) {
                             ForEach(Flow.allCases) { flowChip($0) }
                         }
+                        if sharing { Eyebrow("just for you") }
                     }
                 }
 
+                if sharing, !chosen.isEmpty { PartnerNote() }
             }
             .padding(28)
             }
@@ -56,6 +59,8 @@ struct CheckInSheet: View {
         .presentationDetents([.large])
         .presentationBackground(Palette.paper)
     }
+
+    private var sharing: Bool { partner.link != nil && partner.sharesFeelings }
 
     private func group(_ title: String, good: Bool) -> some View {
         VStack(alignment: .leading, spacing: 14) {

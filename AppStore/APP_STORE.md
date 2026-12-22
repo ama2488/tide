@@ -10,9 +10,9 @@ Everything Apple will ask for, in order. Items in **[BRACKETS]** are yours to fi
   - *Individual* is quickest, but the App Store lists **your legal name** as the seller.
   - *Organization* (e.g. an LLC) shows the business name instead, but needs a free
     D-U-N-S number and takes longer to approve.
-- [ ] **Host the privacy policy** (`AppStore/privacy.html`) at a public link. Fill in the
-  date and support email first. Easy options: GitHub Pages, Netlify Drop (drag the file
-  in), or paste the text into a Notion/Carrd page.
+- [ ] **Host the privacy policy** (`web/public/index.html`) at tidaily.netlify.app. The same
+  site serves the partner page, so publish it by connecting this repo to Netlify, not by
+  dragging the file in. Read it through and check the date first.
 - [ ] **Choose the final bundle ID**, e.g. `com.[yourname].tidaily`. It can never change
   after the first upload. Users never see it.
   - Keep the one already on your phone if you want your current data to carry over.
@@ -88,7 +88,10 @@ compliance on each upload).
 > Add the teas, supplements, and practices you already use, for the phases they belong to. They appear alongside tidaily's pick on the right days.
 >
 > PRIVATE BY DESIGN
-> No account. No ads. Your data never leaves your phone.
+> No account. No ads. Your data stays on your phone unless you choose to share it.
+>
+> FOR YOUR PARTNER, IF YOU WANT
+> Send one private link. They see where you are in your cycle, what's happening in your body and good ways to be there today. It's encrypted, and you can stop any time.
 >
 > tidaily offers suggestions to support your cycle. It is not medical advice and not a contraceptive or fertility tool.
 
@@ -104,8 +107,18 @@ compliance on each upload).
 - **Do you or your third-party partners collect data from this app?** → **No**
 - Result shown on the App Store: **Data Not Collected**
 
-This is accurate because nothing ever leaves the device. If you ever add analytics, sync,
-purchases tied to an account, or sponsors that track, this answer must change.
+**Your call to make, since partner sharing sends something.** Apple counts data as collected
+when it's sent off the device in a way that lets you or your partners *access* it for longer
+than it takes to answer the request. The partner record is encrypted on the phone and the key
+never reaches the server, so nobody but the person with the link can read it. On that reading
+"Data Not Collected" still holds. The cautious alternative is **Yes → Health**, for *app
+functionality*, *not linked to you*, *not used for tracking*. Check Apple's current wording at
+developer.apple.com/app-store/app-privacy-details before you submit.
+
+If you ever add analytics, accounts, or sponsors that track, this answer must change.
+
+**Encryption question:** the partner record uses Apple's own CryptoKit, and nothing else in
+the app adds encryption.
 
 ## 6. Age rating
 
@@ -133,11 +146,15 @@ paintings. Light mode reads best in the store.
 
 Paste into *App Review Information → Notes*:
 
-> tidaily works fully offline with no account or login. To review: complete the short
+> tidaily works offline with no account or login. To review: complete the short
 > onboarding (any dates work). The Today screen shows the current cycle phase and daily
 > suggestions; tap "why" on any row for details. Apple Health access is optional and
 > read-only (menstrual flow days only). It can be tested in Settings → connect apple
-> health. No data leaves the device. The app offers general wellness information with a
+> health. Settings →
+> share with a partner is optional and off by default. It sends one record (a name, the first
+> day of the latest period, cycle and period lengths, and today's check-in if allowed) to our
+> server, encrypted on the device. The key is only in the link the user sends, so we can't
+> read it. The app offers general wellness information with a
 > clear "not medical advice" disclaimer in settings and on herb details.
 
 No demo account is needed.
@@ -146,8 +163,8 @@ No demo account is needed.
 
 | Guideline | What Apple checks | tidaily |
 |---|---|---|
-| 5.1.1 Privacy | Privacy policy link, accurate privacy label | `privacy.html`, "Data Not Collected" |
-| 5.1.3 Health data | HealthKit data never used for ads or stored in iCloud | read-only, on-device only |
+| 5.1.1 Privacy | Privacy policy link, accurate privacy label | `web/public/index.html`, and see section 5 |
+| 5.1.3 Health data | HealthKit data never used for ads or stored in iCloud | read-only, never in iCloud; shared only with a partner the user picks, encrypted |
 | 2.5.1 HealthKit | Health integration is clear in the app | "connect apple health" in settings and onboarding, with explanation |
 | 1.4.1 Medical | No unproven medical claims | "may", "traditionally used", disclaimers |
 | 4.2 Minimum functionality | More than a simple website | native, interactive, personalized |

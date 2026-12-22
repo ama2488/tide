@@ -170,7 +170,7 @@ struct OnboardingView: View {
     private var appleHealth: some View {
         VStack(spacing: 32) {
             question("already track your cycle somewhere?",
-                     hint: "tidaily can read the period days in apple health — from apple's cycle tracking, oura and other apps. it only reads, and nothing leaves your phone.")
+                     hint: "tidaily can read the period days in apple health — from apple's cycle tracking, oura and other apps. it only reads, and nothing leaves your phone unless you choose to share with a partner.")
         }
         .padding(.vertical, 12)
         .background { PaperGlow() }

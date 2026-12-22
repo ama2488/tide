@@ -12,7 +12,7 @@ and the full menu for each phase is one tap further down.
 
 ## App Store
 
-See [`AppStore/APP_STORE.md`](AppStore/APP_STORE.md) for the step-by-step checklist, listing copy and review notes, and [`AppStore/privacy.html`](AppStore/privacy.html) for the privacy policy to host.
+See [`AppStore/APP_STORE.md`](AppStore/APP_STORE.md) for the step-by-step checklist, listing copy and review notes, and [`web/public/index.html`](web/public/index.html) for the privacy policy (tidaily.netlify.app).
 
 ## Running it
 
@@ -23,8 +23,15 @@ Requirements: a Mac with **Xcode 16+**, iOS 17+ simulator or device.
 3. ⌘R. (To run on a device, set your team under *Signing & Capabilities*.)
 4. ⌘U runs the unit tests for the cycle math and content.
 
-No dependencies, no accounts, no network. Everything is stored on the device
-in `UserDefaults`.
+No dependencies and no accounts. Everything is stored on the device in
+`UserDefaults`. The one thing that uses the network is partner sharing, which is
+off until you turn it on.
+
+### The partner page
+`web/` is the page a partner opens, and the small Netlify function that holds the
+encrypted record. Its words come from the app's Swift files and
+`web/content/partner-lines.md`. After changing either, run `npm run content` in
+`web/`, then `npm test`, `npm run test:page` and the app's own tests (⌘U).
 
 ### Trying Apple Health in the simulator
 The simulator has its own Health app. Open it → *Browse* → *Cycle Tracking* →

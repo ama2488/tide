@@ -66,6 +66,7 @@ struct PeriodPromptCard: View {
 
 struct LogPeriodSheet: View {
     @EnvironmentObject private var store: CycleStore
+    @EnvironmentObject private var partner: PartnerSync
     @Environment(\.dismiss) private var dismiss
 
     let existing: PeriodEntry?
@@ -119,6 +120,12 @@ struct LogPeriodSheet: View {
                         Text("imported from apple health. edits here stay in tidaily and may be refreshed on the next sync.")
                             .font(TideFont.label(10))
                             .lineSpacing(3)
+                            .foregroundStyle(Palette.soft)
+                    }
+
+                    if partner.link != nil {
+                        Text("your partner's page updates when you save.")
+                            .font(TideFont.label(10))
                             .foregroundStyle(Palette.soft)
                     }
 
@@ -176,6 +183,7 @@ struct PeriodHistoryView: View {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 36) {
                     summary
+                    PartnerNote()
 
                     VStack(spacing: 0) {
                         ForEach(Array(newestFirst.enumerated()), id: \.element.id) { index, entry in

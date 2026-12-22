@@ -2,7 +2,8 @@ import Foundation
 import Combine
 import UserNotifications
 
-/// App state, persisted to UserDefaults. Everything stays on device.
+/// App state, persisted to UserDefaults. Everything stays on device, except
+/// what PartnerSync sends when sharing is on.
 final class CycleStore: ObservableObject {
     private enum Keys {
         static let onboarded = "tide.onboarded"

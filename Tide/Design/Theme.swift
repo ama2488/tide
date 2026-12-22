@@ -109,24 +109,36 @@ struct InkButton: View {
 
     var body: some View {
         Button(action: action) {
-            Text(title)
-                .font(TideFont.body(18))
-                .foregroundStyle(filled ? Palette.paper : Palette.ink)
-                .padding(.vertical, 17)
-                .frame(maxWidth: .infinity)
-                .background {
-                    ZStack {
-                        WobblyCapsule(seed: seed, cornerRadius: cornerRadius)
-                            .fill(filled ? Palette.ink : Color.clear)
-                        WobblyCapsule(seed: seed, cornerRadius: cornerRadius)
-                            .stroke(Palette.ink, lineWidth: 1.2)
-                        WobblyCapsule(seed: seed &+ 11, amount: 2.2, cornerRadius: cornerRadius)
-                            .stroke(Palette.ink.opacity(0.25), lineWidth: 0.8)
-                    }
-                }
-                .contentShape(Rectangle())
+            InkButtonLabel(title: title, filled: filled, seed: seed, cornerRadius: cornerRadius)
         }
         .buttonStyle(PressStyle())
+    }
+}
+
+/// The look of an InkButton, for use inside a ShareLink.
+struct InkButtonLabel: View {
+    let title: String
+    var filled: Bool = false
+    var seed: UInt64 = 7
+    var cornerRadius: Double? = nil
+
+    var body: some View {
+        Text(title)
+            .font(TideFont.body(18))
+            .foregroundStyle(filled ? Palette.paper : Palette.ink)
+            .padding(.vertical, 17)
+            .frame(maxWidth: .infinity)
+            .background {
+                ZStack {
+                    WobblyCapsule(seed: seed, cornerRadius: cornerRadius)
+                        .fill(filled ? Palette.ink : Color.clear)
+                    WobblyCapsule(seed: seed, cornerRadius: cornerRadius)
+                        .stroke(Palette.ink, lineWidth: 1.2)
+                    WobblyCapsule(seed: seed &+ 11, amount: 2.2, cornerRadius: cornerRadius)
+                        .stroke(Palette.ink.opacity(0.25), lineWidth: 0.8)
+                }
+            }
+            .contentShape(Rectangle())
     }
 }
 

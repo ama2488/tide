@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @EnvironmentObject private var store: CycleStore
+    @EnvironmentObject private var partner: PartnerSync
     @Environment(\.dismiss) private var dismiss
     @State private var confirmReset = false
     @State private var connecting = false
@@ -16,6 +17,7 @@ struct SettingsView: View {
 
                         periodLog
                         ritualsLink
+                        partnerLink
                         if store.healthAvailable { appleHealth }
                         lengths
 
@@ -35,7 +37,7 @@ struct SettingsView: View {
                         morningLine
 
                         VStack(alignment: .leading, spacing: 20) {
-                            Text("everything stays on your phone. tidaily has no account and sends nothing anywhere.")
+                            Text("everything stays on your phone unless you share your cycle with a partner. what you share is scrambled before it leaves, and only their link can open it. tidaily has no accounts.")
                                 .font(TideFont.body(15))
                                 .foregroundStyle(Palette.soft)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -61,6 +63,7 @@ struct SettingsView: View {
         .confirmationDialog("start over? this clears your settings and period log.", isPresented: $confirmReset, titleVisibility: .visible) {
             Button("start over", role: .destructive) {
                 dismiss()
+                partner.reset()
                 store.reset()
             }
             Button("cancel", role: .cancel) {}
@@ -159,10 +162,30 @@ struct SettingsView: View {
         }
     }
 
+    private var partnerLink: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Eyebrow("your partner")
+            NavigationLink { PartnerView() } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("share with a partner")
+                            .font(TideFont.body(20))
+                            .foregroundStyle(Palette.ink)
+                        Eyebrow(partner.isSharing ? "on" : "off")
+                    }
+                    Spacer()
+                    Text("→").font(TideFont.body(17)).foregroundStyle(Palette.soft)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
     private var appleHealth: some View {
         VStack(alignment: .leading, spacing: 16) {
             Eyebrow("apple health")
-            Text("tidaily can read the period days you log in apple health — from apple's cycle tracking, oura, or any app that saves them there. it only reads, and nothing leaves your phone.")
+            Text("tidaily can read the period days you log in apple health — from apple's cycle tracking, oura, or any app that saves them there. it only reads, and nothing leaves your phone unless you share your cycle with a partner.")
                 .font(TideFont.body(15))
                 .lineSpacing(3)
                 .foregroundStyle(Palette.soft)
