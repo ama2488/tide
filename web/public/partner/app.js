@@ -92,23 +92,30 @@ function dot(color) {
   return el;
 }
 
-// A wash of today's sky at the top of the page that's open. It stays put while
-// the words move over it, as in the app.
-function paintSheet(dialog) {
-  if (!record || !dialog.open) return;
-  const canvas = dialog.querySelector('.sky'), cycle = makeCycle(record);
-  canvas.style.height = canvas.style.marginBottom = '0';   // the words alone decide how tall the page is
-  const width = dialog.clientWidth, height = dialog.clientHeight;
-  canvas.style.height = `${height}px`;
-  canvas.style.marginBottom = `${-height}px`;
-  const state = paintState(cycle, cycle.cycleDay(shownDay), content);
-  const scale = Math.min(devicePixelRatio || 1, 2);
+// A wash of today's sky for the pages that open over this one. It's painted
+// once, ahead of time and as tall as the screen, so opening one only has to
+// show words.
+let washed, wash;
+function paintSheets() {
+  if (!record || $('page').hidden) return;
+  const cycle = makeCycle(record), state = paintState(cycle, cycle.cycleDay(shownDay), content);
+  const width = $('page').clientWidth, height = Math.max(screen.height, innerHeight), scale = Math.min(devicePixelRatio || 1, 2);
   const key = JSON.stringify([state, width, height, night.matches, scale]);
-  if (canvas.dataset.painted === key) return;
-  canvas.dataset.painted = key;
+  if (key === washed) return;
+  washed = key;
+  const canvas = document.createElement('canvas');
   paint(canvas, { state, width, height, skyHeight: 430, night: night.matches, scale, sheet: true });
+  // a plain picture behind the words: iPhones can lose a live canvas when a
+  // page closes and opens again
+  canvas.toBlob(blob => {
+    if (key !== washed || !blob) return;
+    const old = wash, page = document.documentElement.style;
+    wash = URL.createObjectURL(blob);
+    page.setProperty('--wash', `url("${wash}")`);
+    page.setProperty('--wash-size', `${width}px ${height}px`);
+    if (old) setTimeout(() => URL.revokeObjectURL(old), 5000);
+  }, 'image/jpeg', .92);
 }
-const paintSheets = () => { for (const d of document.querySelectorAll('dialog[open]')) paintSheet(d); };
 
 function show() {
   shownDay = today();
@@ -141,7 +148,7 @@ function show() {
   showCloser(p);
   $('readings').replaceChildren(...readings(p));
   showGroceries();
-  repaint();
+  repaintAll();
 }
 
 // MARK: look closer. What's going on first, the ideas after.
@@ -182,7 +189,7 @@ function entries(id, items, first, start = 0) {
       const open = toggle.getAttribute('aria-expanded') !== 'true', was = toggle.getBoundingClientRect().top;
       show(open);
       // folding up keeps the button under the thumb, instead of jumping down the page
-      if (!open) toggle.closest('dialog').scrollTop += toggle.getBoundingClientRect().top - was;
+      if (!open) toggle.closest('.sheet').scrollTop += toggle.getBoundingClientRect().top - was;
     });
     el.append(toggle);
   }
@@ -274,8 +281,7 @@ function openDetail(title, ...parts) {
   put('detail-title', title);
   $('detail-body').replaceChildren(...parts);
   $('detail').showModal();
-  $('detail').scrollTop = 0;
-  paintSheet($('detail'));
+  $('detail').querySelector('.sheet').scrollTop = 0;
 }
 
 let closerFor, charts;
@@ -367,8 +373,7 @@ function showGroceries() {
 const hero = mountHero($('hero'), $('hero-art'), () => { if (record) openSheet('closer'); else hero.back(); });
 function openSheet(id) {
   $(id).showModal();
-  paintSheet($(id));
-  $(id).scrollTop = 0;
+  $(id).querySelector('.sheet').scrollTop = 0;
 }
 $('closer').addEventListener('close', () => hero.back());
 $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('detail').close(); });
@@ -384,6 +389,6 @@ const repaintAll = () => { repaint(); paintSheets(); };
 night.addEventListener('change', repaintAll);
 let resizing;
 const watcher = new ResizeObserver(() => { clearTimeout(resizing); resizing = setTimeout(repaintAll, 150); });
-for (const el of [$('page'), ...document.querySelectorAll('.sheet')]) watcher.observe(el);
+watcher.observe($('page'));
 
 refresh();

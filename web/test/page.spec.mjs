@@ -176,7 +176,7 @@ test('the hero flies, then opens everything for the moment', async () => {
     await t.page.locator('#closer').waitFor({ state: 'visible', timeout: 6000 });
     assert.equal(await t.page.locator('#closer .entry').count(), 32);
     assert.equal(await t.page.evaluate(() => document.activeElement.classList.contains('close')), false);
-    assert.equal(await t.page.evaluate(() => { const d = document.querySelector('#closer'); return d.scrollWidth <= d.clientWidth; }), true);
+    assert.equal(await t.page.evaluate(() => { const d = document.querySelector('#closer .sheet'); return d.scrollWidth <= d.clientWidth; }), true);
     if (shots && motion === 'reduce') await t.page.screenshot({ path: `${shots}/closer.png` });
     await t.page.locator('#closer .close').first().click();
     await t.page.locator('#closer').waitFor({ state: 'hidden' });
@@ -203,7 +203,7 @@ test('any day of the cycle is a touch away', async () => {
     await closer.locator('.hormone', { hasText: 'progesterone' }).click();
     await detail.waitFor();
     assert.equal(await detail.locator('.role[aria-pressed="true"] b').textContent(), 'progesterone');
-    assert.equal(await detail.evaluate(d => d.scrollWidth <= d.clientWidth), true);
+    assert.equal(await detail.locator('.sheet').evaluate(d => d.scrollWidth <= d.clientWidth), true);
     if (shots) { await t.page.waitForTimeout(500); await t.page.screenshot({ path: `${shots}/detail${width}.png` }); }
     const plot = detail.locator('.plot');
     await t.page.waitForTimeout(400);
@@ -228,16 +228,23 @@ test('any day of the cycle is a touch away', async () => {
     await detail.waitFor({ state: 'hidden' });
 
     // today's sky stays put at the top of the page, and melts into bare paper
-    assert.deepEqual(await closer.evaluate(d => {
-      const c = d.querySelector('.sky'), box = c.getBoundingClientRect();
+    const [scrolled, tall, wide, far] = await closer.evaluate(async d => {
+      const look = getComputedStyle(d), [w, h] = look.backgroundSize.split(' ').map(parseFloat);
+      const img = new Image();
+      img.src = look.backgroundImage.match(/url\("(blob:.+?)"\)/)[1];
+      await img.decode();
+      const c = document.createElement('canvas');
+      [c.width, c.height] = [img.width, img.height];
+      c.getContext('2d').drawImage(img, 0, 0);
       const all = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, average = y => {
         const p = all.subarray(y * c.width * 4, (y + 60) * c.width * 4), sum = [0, 0, 0];
         for (let i = 0; i < p.length; i++) if (i % 4 < 3) sum[i % 4] += p[i] / (p.length / 4);
         return sum;
       };
       const top = average(40), bottom = average(c.height - 60);
-      return [d.scrollTop > 0, Math.round(box.top), Math.round(box.height) === d.clientHeight, Math.hypot(...top.map((v, i) => v - bottom[i])) > 12];
-    }), [true, 0, true, true]);
+      return [d.querySelector('.sheet').scrollTop, h - d.clientHeight, w - d.clientWidth, Math.hypot(...top.map((v, i) => v - bottom[i]))];
+    });
+    assert.ok(scrolled > 0 && tall >= 0 && wide === 0 && far > 12, JSON.stringify([scrolled, tall, wide, far]));
 
     if (n === 21) {   // a short list shows in full, with nothing more to open
       const count = () => closer.locator('.entry:visible').count(), before = await count(), more = closer.locator('.rest').first();
@@ -251,6 +258,11 @@ test('any day of the cycle is a touch away', async () => {
 
     // the wheel, any phase, then home
     await closer.getByText('the cycle at a glance').click();
+    // the words are really there to see, from the top, over the painting
+    assert.deepEqual(await detail.evaluate(d => {
+      const s = d.querySelector('.sheet'), b = d.querySelector('.wheel svg').getBoundingClientRect();
+      return [s.scrollTop, d.scrollTop, b.top > d.getBoundingClientRect().top, document.elementFromPoint(b.x + b.width / 2, b.y + 60).closest('.wheel') !== null];
+    }), [0, 0, true, true]);
     assert.equal(await detail.locator('.wheel .big').textContent(), String(n));
     await detail.locator('.phase', { hasText: 'follicular' }).click();
     assert.equal(await detail.locator('.wheel .big').textContent(), '9');
@@ -263,7 +275,7 @@ test('any day of the cycle is a touch away', async () => {
     await again;
     await t.page.waitForTimeout(200);
     assert.equal(await detail.locator('.wheel .big').textContent(), '9');
-    assert.equal(await closer.evaluate(d => d.scrollWidth <= d.clientWidth), true);
+    assert.equal(await closer.locator('.sheet').evaluate(d => d.scrollWidth <= d.clientWidth), true);
     assert.deepEqual(t.problems, []);
     await t.context.close();
   }

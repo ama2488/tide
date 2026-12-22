@@ -76,14 +76,13 @@ h1 { font-size: 46px; line-height: 1.15; margin: 4px 0; }
 footer { margin-top: 44px; font-size: 14px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
 footer p + p { margin-top: 10px; }
 
-dialog { width: 100%; max-width: 480px; height: 100dvh; max-height: none; margin: 0 auto; border: 0; padding: 0; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+/* today's sky stays put behind each page; the words scroll in their own layer over it */
+dialog { width: 100%; max-width: 480px; height: 100dvh; max-height: none; margin: 0 auto; border: 0; padding: 0; background: var(--paper) var(--wash, none) 0 0 / var(--wash-size, auto) no-repeat; color: var(--ink); overflow: hidden; }
 dialog::backdrop { background: var(--paper); }
-dialog[open] { animation: rise .35s ease-out; }
+dialog[open] { display: flex; flex-direction: column; animation: rise .35s ease-out; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-.sheet { position: relative; padding: calc(74px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom)); }
+.sheet { position: relative; flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(74px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom)); }
 .sheet > * { position: relative; }
-/* today's sky, staying put behind the words */
-.sky { position: sticky; top: 0; display: block; width: 100%; height: 0; }
 .sheet > .label.close { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px; padding: 12px; color: var(--ink); }
 .sheet > h2 { font-size: 42px; line-height: 1.15; text-align: center; color: var(--ink); outline: none; }
 #closer .sheet > h2 { text-align: left; margin: 14px 0 6px; font-size: 38px; }
@@ -121,6 +120,7 @@ dialog[open] { animation: rise .35s ease-out; }
 .wheel text { text-anchor: middle; fill: var(--ink); }
 .wheel .big { font: italic 400 72px var(--serif); }
 .wheel .small { font: 500 11px var(--mono); letter-spacing: .145em; fill: var(--quiet); }
+.wheel .here { font: 500 11px var(--mono); }
 .when { text-align: center; margin: 10px 0 2px; }
 .when .link { font-size: 16px; line-height: 20px; padding: 12px 20px; margin: -12px 0; }
 .when .gone { visibility: hidden; }
@@ -149,9 +149,9 @@ dialog[open] { animation: rise .35s ease-out; }
 .signal { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px; min-width: 0; text-align: left; border-radius: 14px 11px 15px 12px; }
 .signal .label { letter-spacing: .04em; }
 .signal .word { font-style: italic; font-size: 15px; line-height: 1.2; }
-#detail { height: fit-content; max-height: 92dvh; margin: auto auto 0; border-radius: 28px 28px 0 0; }
+#detail { height: fit-content; min-height: 460px; max-height: 92dvh; margin: auto auto 0; border-radius: 28px 28px 0 0; }
 #detail::backdrop { background: rgb(20 16 12 / .35); }
-#detail .sheet { padding: 28px 28px calc(36px + env(safe-area-inset-bottom)); min-height: 460px; }
+#detail .sheet { padding: 28px 28px calc(36px + env(safe-area-inset-bottom)); }
 #detail .sheet > h2, #groceries .sheet > h2 { font: 500 12px/1.5 var(--mono); letter-spacing: .145em; text-align: left; color: var(--quiet); }
 #groceries .sheet > h2 { margin-top: calc(env(safe-area-inset-top) - 0px); }
 #detail .sheet > .close { z-index: 1; top: 14px; color: var(--ink); }
@@ -198,4 +198,4 @@ dialog[open] { animation: rise .35s ease-out; }
 .rest { display: block; padding: 10px 27px; }
 
 @media (prefers-reduced-motion: reduce) { .meter i { transition: none; } .water { animation: none; } }
-@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { dialog[open] { display: flex; flex-direction: column; animation: none; } }

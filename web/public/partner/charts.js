@@ -100,14 +100,15 @@ export function makeCharts({ cycle, content, today, say, open }) {
     const home = svg('circle', { r: 5, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5 });
     const [hx, hy] = at((inCycle - .5) / length, R);
     home.setAttribute('cx', f(hx)); home.setAttribute('cy', f(hy));
+    const [tx, ty] = at((inCycle - .5) / length, R - 46), here = svg('text', { x: f(tx), y: f(ty + 4), class: 'here' }, 'today');
     const mark = svg('circle', { r: 10, fill: 'var(--ink)', stroke: 'var(--paper)', 'stroke-width': 2.5 });
     const big = svg('text', { x: C, y: C + 22, class: 'big' });
-    art.append(home, mark, svg('text', { x: C, y: C - 36, class: 'small' }, 'day'), big,
+    art.append(home, here, mark, svg('text', { x: C, y: C - 36, class: 'small' }, 'day'), big,
       svg('text', { x: C, y: C + 48, class: 'small' }, `of ${cycle.cycle}`));
     art.addEventListener('click', e => {
       const box = art.getBoundingClientRect();
       const x = (e.clientX - box.left) / box.width * 300 - C, y = (e.clientY - box.top) / box.height * 300 - C;
-      if (Math.hypot(x, y) < 70) return;
+      if (Math.hypot(x, y) < 88) return;   // the middle isn't a day
       const turn = (Math.atan2(y, x) / (2 * Math.PI) + 1.25) % 1;
       go(Math.floor(turn * length) + 1);
     });
@@ -127,6 +128,7 @@ export function makeCharts({ cycle, content, today, say, open }) {
       const [x, y] = at((Math.min(d, length) - .5) / length, R);
       mark.setAttribute('cx', f(x)); mark.setAttribute('cy', f(y));
       big.textContent = d;
+      here.setAttribute('opacity', d === today ? 0 : 1);
       art.setAttribute('aria-label', `day ${d} of ${cycle.cycle}, ${nameDay(d)}`);
     });
     const feel = make('p', 'about');

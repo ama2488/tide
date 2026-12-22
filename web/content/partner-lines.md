@@ -219,7 +219,7 @@ Run `npm run content` after changing anything here.
 - **celebrate something they’ve done.** say it to them, and say it in front of others.
 - **share something true about yourself.** openness goes both ways.
 - **bring up a good memory.** one that belongs to both of you.
-- **get churros and eat them outside.** a short outing with time to talk.
+- **get a treat and eat it outside.** a short outing with time to talk.
 - **flowers or fruit in season.** whatever looks best at the market.
 - **good chocolate to share.** choose a few and try them together.
 **Plan**
