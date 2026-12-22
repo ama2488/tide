@@ -14,6 +14,8 @@ final class PartnerGoldenTests: XCTestCase {
             let until, dayInMoment: Int
             let line, dinner, energy: String
             let hexes: [UInt32]
+            let hormones, signals: [Double]
+            let trends, hormoneWords, signalWords: [String]
         }
         struct Example: Decodable { let id, key, blob: String; let record: PartnerRecord }
         let start: String
@@ -56,6 +58,19 @@ final class PartnerGoldenTests: XCTestCase {
             XCTAssertEqual(page.meals[2].meals[0].name, d.dinner, what)
             XCTAssertEqual(page.content.readings.energyLabel, d.energy, what)
             XCTAssertEqual(page.painting.hexes, d.hexes, what)
+
+            let hormones = HormoneModel(calendar: c)
+            for (i, h) in HormoneModel.Hormone.allCases.enumerated() {
+                let level = hormones.level(h, day: d.cycleDay)
+                XCTAssertEqual(level, d.hormones[i], accuracy: 1e-6, what)
+                XCTAssertEqual(hormones.trend(h, day: d.cycleDay).word, d.trends[i], what)
+                XCTAssertEqual(HormoneModel.word(level), d.hormoneWords[i], what)
+            }
+            for (i, signal) in BodySignal.allCases.filter({ $0 != .libido }).enumerated() {
+                let value = page.value(signal)
+                XCTAssertEqual(value, d.signals[i], accuracy: 1e-6, what)
+                XCTAssertEqual(signal.word(for: value), d.signalWords[i], what)
+            }
         }
     }
 

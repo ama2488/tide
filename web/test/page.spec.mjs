@@ -155,7 +155,7 @@ test('the hero flies, then opens everything for the moment', async () => {
     await t.page.locator('#hero').scrollIntoViewIfNeeded();
     await t.page.locator('#hero').click();
     await t.page.locator('#closer').waitFor({ state: 'visible', timeout: 6000 });
-    assert.equal(await t.page.locator('#closer .entry').count(), 28);
+    assert.equal(await t.page.locator('#closer .entry').count(), 32);
     assert.equal(await t.page.evaluate(() => document.activeElement.classList.contains('close')), false);
     assert.equal(await t.page.evaluate(() => { const d = document.querySelector('#closer'); return d.scrollWidth <= d.clientWidth; }), true);
     if (shots && motion === 'reduce') await t.page.screenshot({ path: `${shots}/closer.png` });
@@ -164,6 +164,60 @@ test('the hero flies, then opens everything for the moment', async () => {
     await t.page.waitForTimeout(1700);
     await t.page.locator('#hero').click();
     await t.page.locator('#closer').waitFor({ state: 'visible', timeout: 6000 });
+    assert.deepEqual(t.problems, []);
+    await t.context.close();
+  }
+});
+
+test('any day of the cycle is a touch away', async () => {
+  for (const [width, dark, start] of [[320, false, onDay(21)], [390, true, onDay(33)]]) {
+    const t = await openPage(record({ start }), { width, dark });
+    await t.ready();
+    const n = start === onDay(21) ? 21 : 33, closer = t.page.locator('#closer');
+    await t.page.locator('#hero').click();
+    await closer.waitFor();
+    const says = () => closer.locator('.when .label').allTextContents();
+    assert.deepEqual(new Set(await says()), new Set([`today · day ${n} · ${n === 21 ? 'mid luteal' : 'before bleeding'}`]));
+
+    // slide along the hormones: all three pictures follow
+    const plot = closer.locator('.plot').first();
+    await plot.scrollIntoViewIfNeeded();
+    const box = await plot.boundingBox(), x = d => box.x + ((d - .5) / 28 * 326 + 4) / 334 * box.width;
+    await t.page.mouse.move(x(3), box.y + 60);
+    await t.page.mouse.down();
+    await t.page.mouse.move(x(9), box.y + 60);
+    await t.page.mouse.move(x(14), box.y + 60);
+    await t.page.mouse.up();
+    assert.deepEqual(new Set(await says()), new Set(['day 14 · ovulation']));
+    assert.equal(await closer.locator('.wheel .big').textContent(), '14');
+    assert.match(await closer.locator('.signal').first().textContent(), /energyhigh|energypeak/);
+    await plot.press('ArrowLeft');
+    assert.equal(await plot.getAttribute('aria-valuetext'), 'day 13, into ovulation');
+
+    // the wheel, then home
+    await closer.locator('.phase', { hasText: 'follicular' }).click();
+    assert.equal(await closer.locator('.wheel .big').textContent(), '9');
+    await closer.locator('.when .link').first().click();
+    assert.equal((await says())[0].startsWith(`today · day ${n}`), true);
+
+    // one hormone at a time, and any signal's own curve
+    await closer.locator('.hormone', { hasText: 'progesterone' }).click();
+    assert.equal(await closer.locator('.role:visible').count(), 1);
+    await closer.locator('.signal', { hasText: 'sleep' }).click();
+    assert.match(await closer.locator('.signal-now h4').textContent(), /^sleep · /);
+    if (n === 21) {   // a short list shows in full, with nothing more to open
+      const before = await closer.locator('.entry:visible').count();
+      await closer.locator('.rest').first().click();
+      assert.ok(await closer.locator('.entry:visible').count() > before);
+    }
+    // looking at another app and coming back keeps the place
+    await plot.press('Home');
+    const again = t.page.waitForResponse('**/api/partner');
+    await t.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await again;
+    await t.page.waitForTimeout(200);
+    assert.equal(await closer.locator('.wheel .big').textContent(), '1');
+    assert.equal(await closer.evaluate(d => d.scrollWidth <= d.clientWidth), true);
     assert.deepEqual(t.problems, []);
     await t.context.close();
   }

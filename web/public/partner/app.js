@@ -4,6 +4,7 @@ import { pageFor } from './words.js';
 import { weekList } from './groceries.js';
 import { paintState } from './paint-state.js';
 import { paint } from './painting.js';
+import { makeCharts, meter } from './charts.js';
 import { mountHero } from './hero.js';
 
 const $ = id => document.getElementById(id);
@@ -137,20 +138,97 @@ function show() {
     return row;
   }));
 
-  put('closer-title', p.momentName);
-  $('closer-body').replaceChildren(
-    make('p', 'prose', p.happening), make('p', 'prose feel', p.canFeel),
-    ...['goodToKnow', 'beThere', 'plan'].flatMap(id => [
-      sectionHead(id),
-      ...p.all[id].map(i => {
-        const entry = make('div', 'entry'), words = make('div');
-        words.append(make('h4', '', i.title), make('p', 'detail', i.text));
-        entry.append(dot(ROWS.find(r => r[0] === id)[2]), words);
-        return entry;
-      })]));
-
+  showCloser(p);
   showGroceries();
   repaint();
+}
+
+// MARK: look closer. What's going on first, the ideas after.
+
+function chapter(title, note) {
+  const head = make('div', 'chapter');
+  head.append(make('h3', '', title));
+  if (note) head.append(make('p', 'note', note));
+  return head;
+}
+
+function chips(words) {
+  const el = make('ul', 'chips');
+  el.append(...words.map(w => make('li', '', w)));
+  return el;
+}
+
+/** The first few things, today's first, and the rest when asked for. */
+function entries(id, items, first, start = 0) {
+  const color = ROWS.find(r => r[0] === id)[2], el = make('div', 'entries');
+  const all = [...items.slice(start), ...items.slice(0, start)].map(i => {
+    const entry = make('div', 'entry'), words = make('div');
+    words.append(make('h4', '', i.title), make('p', 'detail', i.text));
+    entry.append(dot(color), words);
+    return entry;
+  });
+  el.append(...all);
+  if (all.length > first + 1) {
+    for (const entry of all.slice(first)) entry.hidden = true;
+    const more = make('button', 'link rest', `${all.length - first} more`);
+    more.addEventListener('click', () => {
+      for (const entry of all) entry.hidden = false;
+      all[first].tabIndex = -1;
+      all[first].focus({ preventScroll: true });
+      more.remove();
+    });
+    el.append(more);
+  }
+  return el;
+}
+
+const WAYS = { more: '↑', usual: '→', less: '↓' };
+function plate(p) {
+  const el = make('div', 'plate'), needs = make('div', 'needs');
+  for (const [need, way] of p.plate) {
+    const one = make('div', `need ${way}`), arrow = make('span', 'way', WAYS[way]);
+    arrow.setAttribute('aria-hidden', 'true');
+    one.append(arrow, make('span', 'word', way), make('span', 'label', need));
+    needs.append(one);
+  }
+  el.append(make('p', 'label', 'what the body needs, next to usual'), needs, ...p.nutrients.map(n => {
+    const row = make('p', 'nutrient');
+    row.append(make('b', '', n.name), ` ${n.foods.join(', ')}`);
+    return row;
+  }));
+  return el;
+}
+
+function movement(p) {
+  const v = p.movement.level, el = make('div', 'movement');
+  const word = v >= .85 ? 'all out' : v >= .65 ? 'strong' : v >= .45 ? 'moderate' : v >= .25 ? 'gentle' : 'rest';
+  el.append(make('p', 'label', `movement that suits today · ${word}`), meter(v, 'var(--sage)'), chips(p.movement.bestFor));
+  return el;
+}
+
+let closerFor;
+function showCloser(p) {
+  // nothing new since last time: keep the day and the lists as they were left
+  const key = JSON.stringify([shownDay, record]);
+  if (key === closerFor) return;
+  closerFor = key;
+  const cycle = makeCycle(record);
+  const charts = makeCharts({ cycle, content, today: cycle.cycleDay(shownDay), say: s => s.replaceAll('{name}', () => record.name) });
+  const start = id => Math.max(p.all[id].findIndex(i => i.title === p[id].title), 0);
+  put('closer-title', p.momentName);
+  $('closer-body').replaceChildren(
+    charts.wheel(),
+    chapter('what’s happening'), make('p', 'prose', p.happening), make('p', 'prose', p.science),
+    chapter('the hormones', 'slide along the curves to see any day. tap one to see what it does.'), charts.hormones(),
+    chapter('the body', 'tap any of these to follow it through the cycle.'), charts.signals(),
+    make('p', 'note low', `these are drawn from typical patterns. ${record.name} may feel different.`),
+    chapter('what it can feel like'), make('p', 'prose', p.canFeel), make('p', 'prose', p.inside),
+    make('p', 'label center', 'they might notice'), chips(p.expect),
+    sectionHead('goodToKnow'), entries('goodToKnow', p.all.goodToKnow, 4, start('goodToKnow')),
+    ...['beThere', 'cook', 'plan'].flatMap(id => [
+      sectionHead(id), make('p', 'label center', 'why it helps'), make('p', 'prose why', p.why[id]),
+      ...(id === 'cook' ? [plate(p)] : id === 'plan' ? [movement(p)] : []),
+      make('p', 'label center ideas', 'a few ideas'), entries(id, p.all[id], 3, start(id))]));
 }
 
 let painted;

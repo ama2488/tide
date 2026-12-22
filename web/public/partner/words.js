@@ -59,7 +59,14 @@ export function pageFor(record, day, content) {
     cook: m.dinners[(inMoment * 2) % m.dinners.length],
     plan: item(pick(m.plan)),
     goodToKnow: item(pick(m.goodToKnow)),
-    all: { beThere: m.beThere.map(item), plan: m.plan.map(item), goodToKnow: m.goodToKnow.map(item) },
+    science: say(m.science),
+    inside: say(m.inside),
+    expect: m.expect,
+    why: { beThere: say(m.whyBeThere), cook: say(m.whyCook), plan: say(m.whyPlan) },
+    plate: m.plate,
+    nutrients: m.nutrients,
+    movement: { level: m.intensity, bestFor: m.bestFor },
+    all: { cook: m.dinners, beThere: m.beThere.map(item), plan: m.plan.map(item), goodToKnow: m.goodToKnow.map(item) },
     stale: cycle.isStale(day),
   };
 }

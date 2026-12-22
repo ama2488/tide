@@ -96,6 +96,87 @@
      "title": "rest and movement can both help",
      "text": "{name} will know which one today calls for."
     }
+   ],
+   "science": "the uterus is releasing the lining it built last month. it does that with prostaglandins, chemicals that make the muscle tighten. more of them usually means stronger cramps. they can reach the gut too, which is why digestion can be off today.",
+   "inside": "picture a deep ache that comes in waves while the day carries on as usual. many people work, parent and answer emails through it without mentioning it. others feel lighter today than they have all week. it’s hard to tell from the outside, so asking matters.",
+   "whyBeThere": "heat and ginger both work on the cramping itself. and when so much attention is on the body, being asked and believed takes some of the effort away.",
+   "whyCook": "bleeding uses up iron, and cramping can make a heavy meal unappealing. warm, soft food gives the body what it needs without asking much of it.",
+   "whyPlan": "how today goes is hard to know in advance, even for {name}. a flexible plan means not having to choose between their body and letting someone down.",
+   "forecast": {
+    "strength": 0.45,
+    "recovery": 0.6,
+    "metabolism": 0.3,
+    "temperature": 0.2,
+    "sleep": 0.5,
+    "digestion": 0.4,
+    "mood": 0.35,
+    "focus": 0.35
+   },
+   "plate": [
+    [
+     "protein",
+     "usual"
+    ],
+    [
+     "carbs",
+     "usual"
+    ],
+    [
+     "fats",
+     "more"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "iron",
+     "foods": [
+      "red meat",
+      "lentils",
+      "spinach"
+     ]
+    },
+    {
+     "name": "magnesium",
+     "foods": [
+      "dark chocolate",
+      "pumpkin seeds",
+      "leafy greens"
+     ]
+    },
+    {
+     "name": "omega-3",
+     "foods": [
+      "salmon",
+      "sardines",
+      "walnuts"
+     ]
+    },
+    {
+     "name": "warmth",
+     "foods": [
+      "bone broth",
+      "chicken & ginger soup",
+      "red date tea"
+     ]
+    }
+   ],
+   "intensity": 0.15,
+   "bestFor": [
+    "rest",
+    "walking",
+    "gentle yoga",
+    "deep squats"
+   ],
+   "expect": [
+    "cramps",
+    "low back ache",
+    "fatigue",
+    "looser digestion",
+    "wanting to withdraw"
    ]
   },
   "menstrual": {
@@ -236,6 +317,78 @@
      "title": "iron takes time to rebuild",
      "text": "meals this week and next both count."
     }
+   ],
+   "science": "with estrogen and progesterone both low, the brain sends out follicle-stimulating hormone, which wakes a new group of eggs in the ovaries. so while one cycle is still finishing, the next has already started.",
+   "inside": "the body is doing two jobs at once, sometimes on less sleep than usual. quiet here is often just someone with a little less to spare. it can also be a clear-headed time, when it’s easier to see what matters.",
+   "whyBeThere": "energy is coming back, but not all at once. when something is handled at home, that energy can go to recovering instead of catching up.",
+   "whyCook": "blood needs iron to carry oxygen, and each period uses some up. when iron runs low, everything takes more effort. vitamin c in the same meal helps the body absorb more of it from plants.",
+   "whyPlan": "gentle movement can ease cramps and lift mood. slow plans leave room for a day that turns out better, or harder, than expected.",
+   "forecast": {
+    "strength": 0.6,
+    "recovery": 0.7,
+    "metabolism": 0.3,
+    "temperature": 0.2,
+    "sleep": 0.6,
+    "digestion": 0.55,
+    "mood": 0.45,
+    "focus": 0.45
+   },
+   "plate": [
+    [
+     "protein",
+     "more"
+    ],
+    [
+     "carbs",
+     "usual"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "iron + vitamin c",
+     "foods": [
+      "lentils with lemon",
+      "sardines",
+      "spinach",
+      "citrus"
+     ]
+    },
+    {
+     "name": "zinc",
+     "foods": [
+      "pumpkin seeds",
+      "beef",
+      "chickpeas"
+     ]
+    },
+    {
+     "name": "b12",
+     "foods": [
+      "eggs",
+      "fish",
+      "yogurt"
+     ]
+    }
+   ],
+   "intensity": 0.45,
+   "bestFor": [
+    "strength, if they feel good",
+    "walking",
+    "yoga"
+   ],
+   "expect": [
+    "tapering flow",
+    "lingering cramps",
+    "tiredness lifting",
+    "a clearer head"
    ]
   },
   "endOfBleed": {
@@ -330,6 +483,76 @@
      "title": "the lining starts rebuilding now",
      "text": "good food and sleep still matter after the bleeding ends."
     }
+   ],
+   "science": "the estrogen from that follicle tells the uterus to start rebuilding its lining. it also acts on the brain, which is part of why mood and motivation begin to lift.",
+   "inside": "it can feel like coming back into the room after a few days somewhere quieter. there may be a pile of things waiting, and a wish to get to all of them. some days the wanting arrives before the energy does.",
+   "whyBeThere": "a change like this is easy to miss from the outside. noticing it shows you’ve been paying attention to all of it, not only the hard days.",
+   "whyCook": "the body is making new blood cells, which takes iron, folate and b12. that goes on for weeks, so it doesn’t end when the bleeding does.",
+   "whyPlan": "daylight and fresh air help set the body clock, and moving again can feel good after a slower week. looking ahead together also means the planning isn’t all theirs.",
+   "forecast": {
+    "strength": 0.7,
+    "recovery": 0.8,
+    "metabolism": 0.35,
+    "temperature": 0.2,
+    "sleep": 0.75,
+    "digestion": 0.7,
+    "mood": 0.6,
+    "focus": 0.6
+   },
+   "plate": [
+    [
+     "protein",
+     "usual"
+    ],
+    [
+     "carbs",
+     "usual"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "iron",
+     "foods": [
+      "beets",
+      "dark greens",
+      "beef"
+     ]
+    },
+    {
+     "name": "folate",
+     "foods": [
+      "lentils",
+      "beets",
+      "asparagus"
+     ]
+    },
+    {
+     "name": "zinc",
+     "foods": [
+      "pumpkin seeds",
+      "oysters",
+      "chickpeas"
+     ]
+    }
+   ],
+   "intensity": 0.55,
+   "bestFor": [
+    "brisk walks",
+    "strength",
+    "cycling"
+   ],
+   "expect": [
+    "energy returning",
+    "lighter mood",
+    "bleeding ending"
    ]
   },
   "intoFollicular": {
@@ -424,6 +647,77 @@
      "title": "new energy builds over days",
      "text": "it doesn’t have to be spent all at once."
     }
+   ],
+   "science": "estrogen affects how the brain makes and uses serotonin and dopamine. serotonin helps steady mood, and dopamine helps effort feel worth it. that’s why interest in things can come back before anything around them has changed.",
+   "inside": "things that felt like too much last week may look possible again. that can be exciting and a little disorienting, because it’s the same life seen with more energy. it can also bring pressure to make up for lost time.",
+   "whyBeThere": "a new idea is fragile at first. curiosity gives it room to grow. the practical questions can wait a day or two.",
+   "whyCook": "appetite often eases as estrogen rises, so lighter, fresher meals may sound better. protein and fiber help the new energy last through the afternoon.",
+   "whyPlan": "new things and something to look forward to can feel especially rewarding now. the looking forward is part of the enjoyment.",
+   "forecast": {
+    "strength": 0.75,
+    "recovery": 0.8,
+    "metabolism": 0.35,
+    "temperature": 0.25,
+    "sleep": 0.8,
+    "digestion": 0.75,
+    "mood": 0.7,
+    "focus": 0.7
+   },
+   "plate": [
+    [
+     "protein",
+     "usual"
+    ],
+    [
+     "carbs",
+     "usual"
+    ],
+    [
+     "fats",
+     "less"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "fiber",
+     "foods": [
+      "big salads",
+      "sprouts",
+      "whole grains"
+     ]
+    },
+    {
+     "name": "vitamin c",
+     "foods": [
+      "citrus",
+      "berries",
+      "peppers"
+     ]
+    },
+    {
+     "name": "b vitamins",
+     "foods": [
+      "eggs",
+      "oats",
+      "leafy greens"
+     ]
+    }
+   ],
+   "intensity": 0.6,
+   "bestFor": [
+    "dance",
+    "a new class",
+    "strength",
+    "cardio"
+   ],
+   "expect": [
+    "a surge of energy",
+    "restlessness",
+    "optimism"
    ]
   },
   "earlyFollicular": {
@@ -560,6 +854,78 @@
      "title": "this phase varies the most in length",
      "text": "it’s the main reason cycles differ from month to month."
     }
+   ],
+   "science": "the leading egg’s follicle makes more estrogen every day. that thickens the lining of the uterus, and it also reaches the brain, muscles and skin, so the change can show up all over.",
+   "inside": "concentration can come more easily, and people can feel like less work. some describe feeling most like themselves here. that can make the other weeks seem like falling short, when they’re only a different part of the same rhythm.",
+   "whyBeThere": "confidence grows when someone takes an interest. time matters too, because this energy is easily spent on everyone else first.",
+   "whyCook": "the body handles carbs well now, and uses them for movement, focus and recovery. fiber feeds the gut, which helps the body clear estrogen it has finished with.",
+   "whyPlan": "trying things can feel more rewarding as estrogen rises, and sleep and recovery tend to be good. it also gives you both something that isn’t work or chores.",
+   "forecast": {
+    "strength": 0.85,
+    "recovery": 0.85,
+    "metabolism": 0.4,
+    "temperature": 0.25,
+    "sleep": 0.85,
+    "digestion": 0.8,
+    "mood": 0.8,
+    "focus": 0.8
+   },
+   "plate": [
+    [
+     "protein",
+     "usual"
+    ],
+    [
+     "carbs",
+     "more"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "probiotics",
+     "foods": [
+      "kimchi",
+      "sauerkraut",
+      "yogurt"
+     ]
+    },
+    {
+     "name": "fiber",
+     "foods": [
+      "ground flax",
+      "oats",
+      "berries"
+     ]
+    },
+    {
+     "name": "protein",
+     "foods": [
+      "eggs",
+      "fish",
+      "beans"
+     ]
+    }
+   ],
+   "intensity": 0.8,
+   "bestFor": [
+    "heavy lifting",
+    "intervals",
+    "new skills",
+    "running"
+   ],
+   "expect": [
+    "rising energy",
+    "better mood",
+    "curiosity",
+    "clearer skin"
    ]
   },
   "lateFollicular": {
@@ -696,6 +1062,76 @@
      "title": "full weeks are easy to fill",
      "text": "leaving one evening open helps later."
     }
+   ],
+   "science": "estrogen is climbing to its highest point of the cycle, and testosterone, which the ovaries also make, rises alongside it. together they support drive, strength and confidence.",
+   "inside": "there may be a sense of being able to do anything, and of being wanted everywhere. it feels good, and it’s easy to promise this energy to a week when the body may not have it. some people also feel wired or overstretched.",
+   "whyBeThere": "when someone is doing well, support can quietly stop because they don’t seem to need it. being backed at their best matters as much as being looked after on a hard day.",
+   "whyCook": "busier days and harder workouts use more fuel, and it’s easy to skip meals when energy is high. carbs and protein keep that strength available.",
+   "whyPlan": "the body often recovers quickly now, and being around people can take less out of them. plans that would be tiring in two weeks can give energy today.",
+   "forecast": {
+    "strength": 0.95,
+    "recovery": 0.9,
+    "metabolism": 0.45,
+    "temperature": 0.3,
+    "sleep": 0.85,
+    "digestion": 0.8,
+    "mood": 0.9,
+    "focus": 0.9
+   },
+   "plate": [
+    [
+     "protein",
+     "usual"
+    ],
+    [
+     "carbs",
+     "more"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "cruciferous veg",
+     "foods": [
+      "broccoli",
+      "cauliflower",
+      "brussels sprouts"
+     ]
+    },
+    {
+     "name": "complex carbs",
+     "foods": [
+      "quinoa",
+      "oats",
+      "rice"
+     ]
+    },
+    {
+     "name": "bitter greens",
+     "foods": [
+      "arugula",
+      "dandelion greens",
+      "radicchio"
+     ]
+    }
+   ],
+   "intensity": 0.95,
+   "bestFor": [
+    "personal bests",
+    "intervals",
+    "heavy lifts",
+    "team sports"
+   ],
+   "expect": [
+    "peak confidence",
+    "strong workouts"
    ]
   },
   "intoOvulation": {
@@ -790,6 +1226,67 @@
      "title": "timing shifts",
      "text": "stress, travel or illness can move ovulation, so the app’s day is an estimate."
     }
+   ],
+   "science": "for most of the month, estrogen holds back a hormone called LH. once estrogen has been high for about two days it does the opposite, and LH surges. the egg is released roughly a day and a half after the surge begins.",
+   "inside": "words may come quickly, and feelings may be easy to read. wanting to be close and listened to can be strong. if that meets a distracted answer, the distance can feel bigger than it looks from your side.",
+   "whyBeThere": "full attention is rare, and it’s what matters most here. putting the phone away is a small thing that says they’re worth your time.",
+   "whyCook": "full days make it easy to forget water. berries and greens bring fluid along with vitamins, and a proper meal keeps the energy steady.",
+   "whyPlan": "talking and connecting often feel natural now, so time together can go deeper with less effort.",
+   "forecast": {
+    "strength": 0.95,
+    "recovery": 0.85,
+    "metabolism": 0.5,
+    "temperature": 0.35,
+    "sleep": 0.8,
+    "digestion": 0.75,
+    "mood": 0.9,
+    "focus": 0.85
+   },
+   "plate": [
+    [
+     "protein",
+     "usual"
+    ],
+    [
+     "carbs",
+     "more"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "antioxidants",
+     "foods": [
+      "berries",
+      "citrus",
+      "leafy greens"
+     ]
+    },
+    {
+     "name": "fluids",
+     "foods": [
+      "water",
+      "coconut water",
+      "hibiscus tea"
+     ]
+    }
+   ],
+   "intensity": 0.9,
+   "bestFor": [
+    "group classes",
+    "high intensity",
+    "sport"
+   ],
+   "expect": [
+    "confidence",
+    "a brief wobble for some"
    ]
   },
   "ovulation": {
@@ -913,6 +1410,76 @@
      "title": "temperature rises slightly afterward",
      "text": "it stays a little higher until the next period."
     }
+   ],
+   "science": "the follicle opens and lets the egg go. estrogen drops for a few days, and what’s left of the follicle starts making progesterone. that one change shapes the next two weeks.",
+   "inside": "some people feel open, warm and sure of themselves. others notice a dip as estrogen falls, and may not know why their mood changed in the middle of a good week. it’s the same event, felt differently.",
+   "whyBeThere": "closeness is easier when both people bring something. sharing a little of yourself lets {name} be with you, instead of only being looked after.",
+   "whyCook": "steady meals help while hormones change direction. fish, fiber and plenty of vegetables are a good base for the two weeks ahead.",
+   "whyPlan": "social energy is often at its highest, and it may start turning inward soon. it’s a good moment to be out together and to talk about what you both want.",
+   "forecast": {
+    "strength": 1,
+    "recovery": 0.8,
+    "metabolism": 0.55,
+    "temperature": 0.5,
+    "sleep": 0.75,
+    "digestion": 0.7,
+    "mood": 0.95,
+    "focus": 0.8
+   },
+   "plate": [
+    [
+     "protein",
+     "usual"
+    ],
+    [
+     "carbs",
+     "more"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "omega-3",
+     "foods": [
+      "salmon",
+      "sardines",
+      "chia"
+     ]
+    },
+    {
+     "name": "fiber",
+     "foods": [
+      "quinoa",
+      "raw vegetables",
+      "beans"
+     ]
+    },
+    {
+     "name": "anti-inflammatory",
+     "foods": [
+      "turmeric",
+      "ginger",
+      "berries"
+     ]
+    }
+   ],
+   "intensity": 1,
+   "bestFor": [
+    "sprints",
+    "power lifts",
+    "dance",
+    "sport"
+   ],
+   "expect": [
+    "peak energy",
+    "slight bloating"
    ]
   },
   "intoLuteal": {
@@ -1007,6 +1574,67 @@
      "title": "progesterone is made fresh every cycle",
      "text": "it only rises after ovulation."
     }
+   ],
+   "science": "the empty follicle becomes a small temporary gland called the corpus luteum, and it makes progesterone for about two weeks. the body turns some of that into a compound that acts on the brain’s own calming system.",
+   "inside": "after a stretch of being switched on, the volume starts to come down. that can be a relief, or it can feel like losing something. they may say yes to plans out of habit, then realize they’d rather be home.",
+   "whyBeThere": "this change starts on the inside, so you may not see it yet. a real question gives them a chance to notice it too.",
+   "whyCook": "the body begins using a little more energy as progesterone rises. protein and slow carbs keep blood sugar steady, which helps energy and mood stay steady too.",
+   "whyPlan": "less noise suits a body that’s settling. finishing something together can feel better than starting something new.",
+   "forecast": {
+    "strength": 0.8,
+    "recovery": 0.65,
+    "metabolism": 0.65,
+    "temperature": 0.75,
+    "sleep": 0.7,
+    "digestion": 0.6,
+    "mood": 0.75,
+    "focus": 0.75
+   },
+   "plate": [
+    [
+     "protein",
+     "more"
+    ],
+    [
+     "carbs",
+     "usual"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "complex carbs",
+     "foods": [
+      "sweet potato",
+      "squash",
+      "brown rice"
+     ]
+    },
+    {
+     "name": "protein",
+     "foods": [
+      "turkey",
+      "eggs",
+      "chickpeas"
+     ]
+    }
+   ],
+   "intensity": 0.65,
+   "bestFor": [
+    "moderate strength",
+    "steady cardio"
+   ],
+   "expect": [
+    "energy settling",
+    "feeling warmer",
+    "wanting to finish things"
    ]
   },
   "earlyLuteal": {
@@ -1147,6 +1775,70 @@
      "title": "heat and hard exercise feel harder",
      "text": "there’s less fluid in the blood, so water matters more."
     }
+   ],
+   "science": "progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen is rising again too, more gently this time.",
+   "inside": "they may be warm when you’re comfortable, hungry again soon after eating, or full and heavy for no obvious reason. underneath, many people feel calm and focused. small unfinished things can take up more space in the mind than they did last week.",
+   "whyBeThere": "steadiness is what helps most here. when meals happen and promises are kept, there’s less to hold in their head and more room to enjoy the calm.",
+   "whyCook": "the body burns slightly more at rest now, so extra hunger is a real need. protein and fiber satisfy it for longer, and going too long without food can feel rougher than usual.",
+   "whyPlan": "steady movement helps a slower gut, and it’s easier than hard effort when the body is already warm. getting the house settled now also makes the weeks ahead lighter.",
+   "forecast": {
+    "strength": 0.7,
+    "recovery": 0.55,
+    "metabolism": 0.7,
+    "temperature": 0.85,
+    "sleep": 0.6,
+    "digestion": 0.5,
+    "mood": 0.7,
+    "focus": 0.75
+   },
+   "plate": [
+    [
+     "protein",
+     "more"
+    ],
+    [
+     "carbs",
+     "usual"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "usual"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "protein",
+     "foods": [
+      "eggs",
+      "greek yogurt",
+      "cottage cheese",
+      "fish"
+     ]
+    },
+    {
+     "name": "fiber",
+     "foods": [
+      "squash",
+      "oats",
+      "lentils"
+     ]
+    }
+   ],
+   "intensity": 0.6,
+   "bestFor": [
+    "moderate strength",
+    "pilates",
+    "steady endurance"
+   ],
+   "expect": [
+    "running warmer",
+    "slower digestion",
+    "bigger appetite",
+    "steady focus"
    ]
   },
   "midLuteal": {
@@ -1308,6 +2000,76 @@
      "title": "the body holds fluid differently now",
      "text": "bloating is common, whatever they’ve been eating."
     }
+   ],
+   "science": "progesterone is at its highest point of the whole cycle. a warmer body makes sleep easier to break. hormones also change how the body holds salt and water, which is part of where bloating comes from.",
+   "inside": "it can feel like having one less layer between them and the world. a tone of voice, a messy kitchen or a kind word can all land harder. they may be handling it well and still find it tiring, because noticing everything takes energy.",
+   "whyBeThere": "when everything asks for attention, even explaining what would help is work. choosing something yourself and finishing it takes care of the job and the managing of it.",
+   "whyCook": "appetite often goes up because the body is using a little more. slow carbs with protein keep energy even, and magnesium helps muscles and nerves work well.",
+   "whyPlan": "hard exercise can feel harder when the body is warm and holding fluid differently. slower plans fit what’s already happening.",
+   "forecast": {
+    "strength": 0.6,
+    "recovery": 0.45,
+    "metabolism": 0.8,
+    "temperature": 0.9,
+    "sleep": 0.55,
+    "digestion": 0.45,
+    "mood": 0.55,
+    "focus": 0.65
+   },
+   "plate": [
+    [
+     "protein",
+     "more"
+    ],
+    [
+     "carbs",
+     "more"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "more"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "magnesium",
+     "foods": [
+      "pumpkin seeds",
+      "cacao",
+      "leafy greens"
+     ]
+    },
+    {
+     "name": "omega-3",
+     "foods": [
+      "salmon",
+      "walnuts",
+      "sardines"
+     ]
+    },
+    {
+     "name": "sodium",
+     "foods": [
+      "salty broth before hot workouts"
+     ]
+    }
+   ],
+   "intensity": 0.45,
+   "bestFor": [
+    "yoga",
+    "pilates",
+    "long walks",
+    "easy cardio"
+   ],
+   "expect": [
+    "early bloating",
+    "breast tenderness",
+    "bigger appetite",
+    "lighter sleep"
    ]
   },
   "lateLuteal": {
@@ -1473,6 +2235,80 @@
      "title": "exercise can feel harder",
      "text": "that’s the hormones, not a loss of fitness."
     }
+   ],
+   "science": "the gland that made progesterone is winding down, so progesterone and estrogen fall together. the brain has been working with both for two weeks, and now it adjusts within days. how strongly someone feels that depends a lot on how sensitive their brain is to the change.",
+   "inside": "picture being tired and sore while everything lands a little harder, and part of you wonders if you’re overreacting. people are often very aware of this in themselves. hearing “it’s just hormones” can hurt, because hormones can make a feeling louder without making it up.",
+   "whyBeThere": "being believed is calming in a way advice usually isn’t. asking “company or quiet?” works because it gives a choice and doesn’t ask for an explanation.",
+   "whyCook": "cravings are common while hormones fall, and the body is using a little more energy. regular meals with slow carbs and protein soften the dips. and sometimes chocolate is just chocolate.",
+   "whyPlan": "sleep can be lighter and stress harder to shake off, so an empty evening does real good. what you get ready this week also makes the first days of the period easier.",
+   "forecast": {
+    "strength": 0.45,
+    "recovery": 0.35,
+    "metabolism": 0.9,
+    "temperature": 0.85,
+    "sleep": 0.4,
+    "digestion": 0.35,
+    "mood": 0.35,
+    "focus": 0.45
+   },
+   "plate": [
+    [
+     "protein",
+     "more"
+    ],
+    [
+     "carbs",
+     "more"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "more"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "calcium",
+     "foods": [
+      "yogurt",
+      "kefir",
+      "sesame"
+     ]
+    },
+    {
+     "name": "magnesium",
+     "foods": [
+      "dark chocolate",
+      "almonds",
+      "spinach"
+     ]
+    },
+    {
+     "name": "nitrates",
+     "foods": [
+      "beets",
+      "spinach",
+      "pomegranate"
+     ]
+    }
+   ],
+   "intensity": 0.3,
+   "bestFor": [
+    "stretching",
+    "swimming",
+    "walking",
+    "rest"
+   ],
+   "expect": [
+    "bloating",
+    "cravings",
+    "irritability",
+    "low mood",
+    "headaches",
+    "breakouts"
    ]
   },
   "beforeBleeding": {
@@ -1563,6 +2399,75 @@
      "title": "emotions can ease once bleeding starts",
      "text": "hormones settle at a low, steady level."
     }
+   ],
+   "science": "progesterone has been holding the lining in place. as the last of it goes, prostaglandins build up and the blood vessels in the lining tighten. that’s why cramps can start before any bleeding does.",
+   "inside": "there can be a heaviness, in the body and in the mood, and a sense of waiting. some people feel a sadness that doesn’t match anything in the day. it often lifts once the period starts, though knowing that doesn’t always make tonight lighter.",
+   "whyBeThere": "getting things ready now means nobody has to ask for them tomorrow. tonight, company without many questions is often enough.",
+   "whyCook": "warm, simple food is easy on a body that may be starting to cramp. making extra tonight means tomorrow’s meal is already done.",
+   "whyPlan": "sleep helps with almost everything the next few days can bring. an early, quiet evening gives it the best chance.",
+   "forecast": {
+    "strength": 0.4,
+    "recovery": 0.4,
+    "metabolism": 0.85,
+    "temperature": 0.6,
+    "sleep": 0.45,
+    "digestion": 0.4,
+    "mood": 0.3,
+    "focus": 0.4
+   },
+   "plate": [
+    [
+     "protein",
+     "usual"
+    ],
+    [
+     "carbs",
+     "usual"
+    ],
+    [
+     "fats",
+     "usual"
+    ],
+    [
+     "calories",
+     "more"
+    ]
+   ],
+   "nutrients": [
+    {
+     "name": "magnesium",
+     "foods": [
+      "dark chocolate",
+      "pumpkin seeds"
+     ]
+    },
+    {
+     "name": "omega-3",
+     "foods": [
+      "sardines",
+      "walnuts"
+     ]
+    },
+    {
+     "name": "warmth",
+     "foods": [
+      "soup",
+      "fresh ginger",
+      "chamomile"
+     ]
+    }
+   ],
+   "intensity": 0.2,
+   "bestFor": [
+    "deep squats",
+    "gentle stretching",
+    "rest"
+   ],
+   "expect": [
+    "spotting",
+    "cramps starting",
+    "fatigue",
+    "relief soon"
    ]
   }
  },
@@ -1999,5 +2904,23 @@
     "why": "anxiety & irritability"
    }
   ]
+ },
+ "hormones": {
+  "estrogen": "builds the lining of the uterus, and supports mood, focus and energy.",
+  "progesterone": "made after ovulation. it warms the body, slows digestion and can be calming. when it falls, the period starts.",
+  "testosterone": "made in small amounts all month. it supports drive, strength and confidence.",
+  "lh": "short for luteinizing hormone. a message from the brain that stays quiet most of the month, then surges for about a day to release the egg.",
+  "fsh": "short for follicle-stimulating hormone. another message from the brain. it rises around the period to wake the next group of eggs."
+ },
+ "signals": {
+  "sleep": "estrogen supports deeper sleep. after ovulation the body runs warmer, and good sleep needs it to cool down, so sleep can get lighter toward the period and in the first days of bleeding.",
+  "focus": "ideas and words often come most easily as estrogen rises. after ovulation, focus can shift toward detail and finishing, then get foggier just before the period. some people notice very little change.",
+  "strength": "many people feel strongest as estrogen climbs toward ovulation. later in the cycle the same effort can feel harder, even though fitness hasn’t changed.",
+  "digestion": "usually easiest in the first half. progesterone slows the gut after ovulation. around the start of the period, the same chemicals that cause cramps can unsettle the stomach.",
+  "temperature": "lower until ovulation, then a few tenths of a degree higher until the period. warm rooms and hard workouts can feel hotter in the second half.",
+  "metabolism": "the body uses slightly more energy at rest after ovulation. it’s one reason appetite goes up before the period.",
+  "energy": "builds from the end of the period to ovulation, then eases off. it’s the clearest place to see that the same person has different amounts to give in different weeks.",
+  "mood": "estrogen supports serotonin and dopamine, so mood often lifts in the first half. when both hormones fall before the period, lows and irritation can come more easily. it’s a pattern, so go by how {name} seems and what they say.",
+  "recovery": "the body bounces back fastest in the first half. after ovulation, it can take longer to feel ready again, after a hard workout or a hard day."
  }
 }

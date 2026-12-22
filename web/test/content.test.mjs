@@ -30,6 +30,17 @@ test('no markup left over, no mention of what stays out', () => {
   assert.doesNotMatch(text, /\*\*|\[name\]|fertile|pregnan|libido/i);
 });
 
+test('the depth behind each moment is all there, and leaves out what’s private', () => {
+  for (const [id, m] of Object.entries(c.moments)) {
+    for (const k of ['science', 'inside', 'whyBeThere', 'whyCook', 'whyPlan']) assert.ok(m[k], `${id} ${k}`);
+    for (const k of ['expect', 'bestFor', 'nutrients']) assert.ok(m[k].length >= 2, `${id} ${k}`);
+    assert.doesNotMatch(JSON.stringify([m.expect, m.bestFor, m.nutrients]), /\byou|cervical|twinge/, id);
+    assert.equal(Object.keys(m.forecast).length, 8);
+  }
+  assert.equal(Object.keys(c.signals).length, 9);
+  assert.equal(Object.keys(c.hormones).length, 5);
+});
+
 test('food notes are about them, not the partner', () => {
   const notes = [...Object.values(c.moments).flatMap(m => m.dinners), ...Object.values(c.groceries).flat()];
   assert.deepEqual(notes.filter(n => /\byou/.test(JSON.stringify(n))), []);

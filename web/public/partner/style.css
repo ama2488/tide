@@ -6,11 +6,16 @@
 :root {
   color-scheme: light dark;
   --paper: #f3ece0; --ink: #1f1b17; --soft: #5a5148; --quiet: #675d53; --title: #2a2420;
+  --menstrual: #b4523a; --follicular: #7e9466; --ovulatory: #d99a2b; --luteal: #8a5a78;
+  --estrogen: #ad7a10; --progesterone: #8f3568; --testosterone: #1f8ab8; --lh: var(--soft); --fsh: var(--soft);
+  --ochre: #e2ae52; --sage: #8fa37a; --teal: #7fa3a8; --clay: #c98a5a;
   --serif: ui-serif, Newsreader, Georgia, serif;
   --mono: ui-monospace, Plex, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #141210; --ink: #eee6d8; --soft: #c3b9aa; --quiet: #b0a698; --title: #fbf4ea; }
+  :root { --paper: #141210; --ink: #eee6d8; --soft: #c3b9aa; --quiet: #b0a698; --title: #fbf4ea;
+    --menstrual: #d9785e; --follicular: #a9c08e; --ovulatory: #edb851; --luteal: #b88aa6;
+    --estrogen: #c08a1e; --progesterone: #b8508c; --testosterone: #3a9bd0; }
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -80,7 +85,7 @@ dialog[open] { animation: rise .35s ease-out; }
 .sheet > h2 { font-size: 42px; line-height: 1.15; text-align: center; color: var(--title); outline: none; }
 .light-title .sheet > h2, .light-title .sheet > .label.close { color: #fbf4ea; }
 .sheet .prose { text-align: center; }
-#closer-body > .prose:first-child, .lead { margin-top: 104px; }
+.lead { margin-top: 104px; }
 .section { display: flex; flex-direction: column; align-items: center; margin: 58px 0 26px; }
 .section h3 { font: italic 400 26px/1.2 var(--serif); margin-top: 2px; }
 .aisle { display: flex; align-items: center; gap: 12px; margin: 40px 0 10px; }
@@ -99,4 +104,62 @@ dialog[open] { animation: rise .35s ease-out; }
 .item b { display: block; font-weight: 400; font-size: 18px; line-height: 1.35; }
 .item small { font-size: 15.5px; line-height: 1.4; color: var(--soft); }
 
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wheel { margin-top: 44px; text-align: center; }
+.wheel svg { display: block; width: 100%; max-width: 300px; margin: 0 auto; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.wheel text { text-anchor: middle; fill: var(--ink); }
+.wheel .big { font: italic 400 72px var(--serif); }
+.wheel .small { font: 500 11px var(--mono); letter-spacing: .12em; fill: var(--quiet); }
+.when { text-align: center; margin: 10px 0 2px; }
+.when .link { font-size: 16px; line-height: 20px; padding: 12px 20px; margin: -12px 0; }
+.when .gone { visibility: hidden; }
+.phases { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; }
+.phase { display: inline-flex; align-items: center; gap: 7px; padding: 10px 4px; font-size: 15.5px; color: var(--soft); }
+.phase .dot { width: 11px; height: 10px; opacity: 1; }
+.phase[aria-pressed="true"] { font-style: italic; color: var(--ink); }
+.chapter { margin: 58px 0 18px; text-align: center; }
+.chapter h3 { font: italic 400 26px/1.2 var(--serif); }
+.note { font-size: 16px; line-height: 1.4; color: var(--soft); text-align: center; text-wrap: balance; margin-top: 6px; }
+.note.low { margin-top: 20px; }
+.prose + .prose { margin-top: 14px; }
+.center { text-align: center; margin-top: 28px; }
+.section + .center { margin-top: 0; margin-bottom: 6px; }
+.section { margin-bottom: 14px; }
+.ideas { margin: 34px 0 16px; }
+.plot { display: block; width: 100%; cursor: ew-resize; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; outline-offset: 4px; }
+.plot:focus:not(:focus-visible) { outline: none; }
+.axis { position: relative; display: flex; justify-content: space-between; letter-spacing: .04em; margin-top: 2px; }
+.axis span:nth-child(2) { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.meter { display: block; height: 10px; border-radius: 6px 5px 7px 4px / 5px 6px 4px 6px; background: color-mix(in srgb, var(--soft) 20%, transparent); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: inherit; opacity: .8; transition: width .2s ease-out; }
+.hormones { margin-top: 22px; }
+.hormone { position: relative; display: grid; grid-template-columns: 104px 1fr 18px 66px; align-items: center; gap: 10px; width: 100%; min-height: 44px; text-align: left; font-size: 17px; }
+.hormone .label { text-align: right; letter-spacing: .04em; }
+.hormone .arrow { text-align: center; }
+.hormone[aria-expanded="true"] .name { font-style: italic; }
+.role { padding: 0 0 12px; }
+.signals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px 10px; margin: 8px -8px 0; }
+.signal { display: flex; flex-direction: column; gap: 6px; padding: 10px 8px; min-width: 0; text-align: left; border-radius: 14px 11px 15px 12px; }
+.signal .label { letter-spacing: .04em; }
+.signal .word { font-style: italic; font-size: 16px; line-height: 1.2; }
+.signal[aria-pressed="true"] { background: color-mix(in srgb, var(--soft) 13%, transparent); }
+.signal-now { margin-top: 26px; }
+.signal-now h4 { font: italic 400 21px/1.3 var(--serif); }
+.signal-now .detail { margin-top: 14px; }
+.chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+.chips li { font-size: 16px; line-height: 1.3; padding: 6px 13px; border-radius: 17px 14px 18px 15px; background: color-mix(in srgb, var(--soft) 13%, transparent); }
+.plate, .movement { margin-top: 28px; text-align: center; }
+.needs { display: flex; margin: 10px 0 14px; }
+.need { flex: 1; display: flex; flex-direction: column; align-items: center; color: var(--soft); }
+.need .label { letter-spacing: .02em; }
+.need .way { font-size: 24px; line-height: 1.2; }
+.need .word { font-style: italic; font-size: 17px; }
+.need.more, .need.less { color: var(--ink); }
+.nutrient { font-size: 16px; line-height: 1.45; color: var(--soft); margin-top: 6px; }
+.nutrient b { font-weight: 400; font-style: italic; font-size: 17.5px; color: var(--ink); margin-right: 5px; }
+.movement .meter { max-width: 240px; margin: 12px auto 0; }
+.entry:focus { outline: none; }
+.rest { display: block; margin: 0 auto; padding: 10px 20px; }
+
+@media (prefers-reduced-motion: reduce) { .meter i { transition: none; } }
 @media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }
