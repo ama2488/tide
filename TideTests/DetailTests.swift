@@ -75,4 +75,16 @@ final class DetailTests: XCTestCase {
         XCTAssertEqual(m.trend(.estrogen, day: 10), .rising)
         XCTAssertEqual(m.trend(.progesterone, day: 26), .falling)
     }
+
+    // warm by default, as awakening fertility has it
+    func testNoMealIsIcedOrBlended() {
+        for moment in Moment.allCases {
+            let plan = moment.meals
+            for meal in plan.breakfast + plan.lunch + plan.dinner + plan.snack {
+                for word in ["smoothie", "overnight", "iced", "frozen"] {
+                    XCTAssertFalse(meal.name.split(separator: " ").contains { $0 == word }, "\(moment): \(meal.name)")
+                }
+            }
+        }
+    }
 }

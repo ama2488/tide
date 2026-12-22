@@ -85,7 +85,7 @@ extension Moment {
             MealPlan(
                 breakfast: [m("spinach & feta omelet", "folate and iron to rebuild"),
                             m("avocado toast with an egg & sprouts", "folate, good fats and protein"),
-                            m("beet & berry smoothie with yogurt", "folate for the new follicle"),
+                            m("beet & potato hash with eggs", "folate for the new follicle, plus protein"),
                             m("oats with ground flax & berries", "fiber and fresh energy")],
                 lunch: [m("roasted beet & lentil salad", "folate and iron together"),
                         m("asparagus & chicken grain bowl", "folate and protein"),
@@ -102,8 +102,8 @@ extension Moment {
             )
         case .intoFollicular:
             MealPlan(
-                breakfast: [m("overnight oats with berries", "fiber and b vitamins"),
-                            m("green smoothie with kiwi & spinach", "vitamin c and folate, light and fresh"),
+                breakfast: [m("warm oats with berries", "fiber and b vitamins"),
+                            m("spinach & mushroom frittata, kiwi on the side", "folate and vitamin c, still light"),
                             m("eggs on whole-grain toast with sprouts", "b vitamins for rising energy"),
                             m("yogurt with citrus & granola", "probiotics and vitamin c")],
                 lunch: [m("chickpea & roasted vegetable salad", "fiber and plant protein"),
@@ -121,7 +121,7 @@ extension Moment {
             )
         case .earlyFollicular:
             MealPlan(
-                breakfast: [m("kefir smoothie with flax & banana", "probiotics and carbs for training"),
+                breakfast: [m("warm buckwheat with banana & kefir", "probiotics and carbs for training"),
                             m("yogurt parfait with ground flax", "probiotics and fiber"),
                             m("oats with banana & nut butter", "carbs to fuel training"),
                             m("veggie egg scramble with sourdough", "protein and easy carbs")],
@@ -143,7 +143,7 @@ extension Moment {
                 breakfast: [m("oats with berries & greek yogurt", "carbs and protein for hard sessions"),
                             m("egg & veggie breakfast burrito", "protein and carbs before training"),
                             m("sweet potato hash with eggs", "slow carbs to fuel your peak"),
-                            m("banana, oat & protein smoothie", "fuel you can drink")],
+                            m("banana oat pancakes with greek yogurt", "carbs and protein, warm off the pan")],
                 lunch: [m("quinoa bowl with roasted broccoli", "cruciferous veg help clear estrogen as it climbs"),
                         m("arugula, chicken & farro salad", "bitter greens support your liver"),
                         m("turkey wrap with brussels sprout slaw", "cruciferous crunch and protein"),
@@ -256,7 +256,7 @@ extension Moment {
             MealPlan(
                 breakfast: [m("yogurt with oats, berries & sesame", "calcium and steady blood sugar"),
                             m("eggs, spinach & whole-grain toast", "protein and magnesium, no crash"),
-                            m("kefir smoothie with banana & almond butter", "calcium and magnesium for pms"),
+                            m("oats cooked in milk with banana & almond butter", "calcium and magnesium for pms"),
                             m("warm buckwheat porridge with cinnamon", "slow carbs; cinnamon steadies blood sugar")],
                 lunch: [m("beet, lentil & goat cheese salad", "nitrates for headaches, plus calcium"),
                         m("salmon & spinach salad with sesame", "calcium, magnesium and omega-3"),
