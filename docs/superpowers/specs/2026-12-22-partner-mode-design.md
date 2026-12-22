@@ -29,7 +29,8 @@ sharing settings and their first screen.
   difficult or in need of rescue. The writing explains what is happening in the body and
   treats every phase as having its own strengths. Experiences vary, so it says "can" and
   "some people".
-- Warm and plain, not jokey. Treats and date nights sit inside be there and plan, each
+- Warm and plain, with a little dry humor (one or two light lines a moment, never on the
+  emotional notes). Treats and date nights sit inside be there and plan, each
   with a useful detail instead of a punchline.
 - Good to know leads with what the phase can be like emotionally, then the body.
 
