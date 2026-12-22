@@ -1,0 +1,40 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { build, render, outFile } from '../tools/extract.mjs';
+
+const c = build();
+
+test('thirteen moments, every section filled', () => {
+  assert.equal(Object.keys(c.moments).length, 13);
+  for (const [id, m] of Object.entries(c.moments)) {
+    for (const k of ['happening', 'canFeel', 'mood', 'company', 'energyLabel', 'phase']) assert.ok(m[k], `${id} ${k}`);
+    for (const k of ['lines', 'beThere', 'plan', 'goodToKnow']) assert.ok(m[k].length >= 3, `${id} ${k}`);
+    for (const k of ['beThere', 'plan', 'goodToKnow']) for (const i of m[k]) assert.ok(i.title && i.text, `${id} ${k} ${i.title}`);
+    assert.equal(m.dinners.length, 4, id);
+    assert.equal(m.palette.length, 4, id);
+  }
+  assert.equal(c.moments.firstDay.energyLabel, 'turning');
+});
+
+test('six check-in groups, every feeling named, every grocery window filled', () => {
+  assert.deepEqual(Object.keys(c.checkIns), ['low', 'anxious', 'tired', 'achy', 'foggy', 'good']);
+  for (const g of Object.values(c.checkIns)) assert.ok(g.length >= 3);
+  assert.equal(Object.keys(c.feelings).length, 17);
+  assert.equal(Object.keys(c.aisles).length, 6);
+  for (const g of Object.values(c.groceries)) assert.ok(g.length > 10);
+});
+
+test('no markup left over, no mention of what stays out', () => {
+  const text = JSON.stringify(c);
+  assert.doesNotMatch(text, /\*\*|\[name\]|fertile|pregnan|libido/i);
+});
+
+test('food notes are about them, not the partner', () => {
+  const notes = [...Object.values(c.moments).flatMap(m => m.dinners), ...Object.values(c.groceries).flat()];
+  assert.deepEqual(notes.filter(n => /\byou/.test(JSON.stringify(n))), []);
+});
+
+test('the committed file is current (run npm run content)', () => {
+  assert.equal(readFileSync(outFile, 'utf8'), render());
+});

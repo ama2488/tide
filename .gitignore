@@ -5,3 +5,7 @@ DerivedData/
 xcuserdata/
 *.xcscmblueprint
 .DS_Store
+
+# Web
+node_modules/
+.netlify/

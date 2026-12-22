@@ -1,0 +1,90 @@
+/* On Apple devices ui-serif and ui-monospace are the app's own fonts. */
+@font-face { font-family: Newsreader; src: url(fonts/newsreader-latin-400-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Newsreader; font-style: italic; src: url(fonts/newsreader-latin-400-italic.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Plex; font-weight: 500; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2'); font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --paper: #f3ece0; --ink: #1f1b17; --soft: #5a5148; --quiet: #675d53; --title: #2a2420;
+  --serif: ui-serif, Newsreader, Georgia, serif;
+  --mono: ui-monospace, Plex, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #141210; --ink: #eee6d8; --soft: #c3b9aa; --quiet: #b0a698; --title: #fbf4ea; }
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 18px/1.5 var(--serif); overflow-wrap: break-word; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: 6px; }
+.defs { position: absolute; }
+
+.label { font: 500 11px/1.5 var(--mono); letter-spacing: .12em; color: var(--quiet); }
+.link { font-style: italic; font-size: 17px; color: var(--soft); padding: 10px 0; }
+h1, h2 { font-weight: 400; font-style: italic; letter-spacing: -.01em; }
+
+#message { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 32px; text-align: center; }
+#message p { font-size: 20px; font-style: italic; max-width: 17em; text-wrap: balance; }
+
+#page { position: relative; max-width: 480px; margin: 0 auto; overflow: hidden; text-align: center; }
+#painting { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+header { position: relative; min-height: 430px; padding: calc(64px + env(safe-area-inset-top)) 28px 0; color: var(--title); }
+#page.light-title header { color: #fbf4ea; }
+header .label { color: inherit; opacity: .88; }
+h1 { font-size: 47px; line-height: 1.15; margin: 4px 0; }
+.line { font-style: italic; font-size: 19px; line-height: 1.4; margin-top: 14px; text-wrap: balance; }
+
+.body { position: relative; padding: 0 24px calc(48px + env(safe-area-inset-bottom)); }
+.stale { font-style: italic; font-size: 16px; color: var(--soft); margin-bottom: 20px; }
+.felt { position: relative; isolation: isolate; padding: 24px 22px 26px; margin-bottom: 34px; }
+.felt::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 42% 58% 47% 53% / 58% 44% 56% 42%; background: #e89682; opacity: .3; filter: blur(5px); }
+.felt-words { font-style: italic; font-size: 26px; line-height: 1.25; margin: 6px 0; text-wrap: balance; }
+.detail { font-size: 16px; line-height: 1.42; color: var(--soft); }
+.felt .detail { color: var(--ink); text-wrap: balance; }
+.glow { background: radial-gradient(closest-side, var(--paper), transparent); padding: 6px 4px; }
+.prose { font-size: 18.5px; line-height: 1.5; text-wrap: pretty; }
+.feel { font-style: italic; margin-top: 14px; }
+.left { text-align: left; }
+
+.readings { display: flex; margin: 32px 0 0; }
+.readings > div { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+.orb { width: 62px; }
+.reading { font-style: italic; font-size: 17px; line-height: 1.3; }
+
+.body h2 { font-size: 24px; margin: 52px 0 28px; }
+.row { display: flex; align-items: center; gap: 14px; text-align: left; margin-bottom: 40px; }
+.row:nth-child(even) { flex-direction: row-reverse; text-align: right; }
+.art { flex: none; width: 116px; height: 93px; overflow: visible; }
+.art use, .basket path { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; opacity: .8; }
+.row > div { flex: 1; min-width: 0; }
+.row h3 { font: 400 20px/1.25 var(--serif); margin: 4px 0 5px; text-wrap: balance; }
+
+#hero { display: block; margin: 56px auto 0; color: var(--ink); transition: opacity .25s; }
+#hero.faded { opacity: 0; }
+#hero-art { display: block; width: 200px; height: 188px; overflow: visible; margin: 0 auto; }
+.basket { display: inline-flex; align-items: center; gap: 11px; font-style: italic; font-size: 18px; padding: 14px; margin-top: 18px; }
+.basket svg { width: 26px; }
+.basket path { stroke-width: 1.3; }
+footer { margin-top: 44px; font-size: 14px; line-height: 1.5; color: var(--soft); text-wrap: pretty; }
+footer p + p { margin-top: 10px; }
+
+dialog { width: 100%; max-width: 480px; height: 100dvh; max-height: none; margin: 0 auto; border: 0; padding: 0; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
+dialog::backdrop { background: var(--paper); }
+dialog[open] { animation: rise .35s ease-out; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.sheet { padding: calc(36px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom)); }
+.sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+.sheet-head h2 { font-size: 34px; line-height: 1.2; }
+.sheet h3.label { margin: 38px 0 12px; }
+.entry { margin-bottom: 18px; }
+.entry h4 { font: 400 19px/1.3 var(--serif); }
+.clear { text-align: right; min-height: 48px; }
+.item { display: flex; gap: 14px; width: 100%; text-align: left; padding: 9px 0; }
+.item i { flex: none; width: 21px; height: 21px; margin-top: 3px; border: 1.2px solid var(--soft); border-radius: 48% 52% 50% 50%; }
+.item[aria-pressed="true"] i { background: #96beaa; }
+.item[aria-pressed="true"] span { opacity: .55; }
+.item b { display: block; font-weight: 400; font-size: 18px; line-height: 1.35; }
+.item small { font-size: 15.5px; line-height: 1.4; color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) { dialog[open] { animation: none; } }

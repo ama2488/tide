@@ -1,0 +1,20 @@
+# The website: the privacy policy and the partner page. The iOS app isn't built here.
+[build]
+  base = "web"
+  publish = "public"
+  command = "npm test"
+  # only publish when something in web/ changed
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- ."
+
+[functions]
+  directory = "functions"
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/partner/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"
+    X-Content-Type-Options = "nosniff"
+    Cache-Control = "no-cache"

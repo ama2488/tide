@@ -51,8 +51,8 @@ enum MomentLibrary {
         body: "estrogen and progesterone are at their lowest and your lining begins to shed. most of it leaves in the first day or two.",
         focus: "rest · warmth · less",
         readings: MomentReadings(
-            energy: 0.15, energyLabel: "low tide",
-            energyWhy: "both hormones are at the bottom and your body is doing the work of shedding, so energy is at its lowest point of the cycle. it climbs back over the next few days.",
+            energy: 0.3, energyLabel: "turning",
+            energyWhy: "hormones are at the bottom, which can feel like a relief. some people feel energy coming back today, while cramps or heavy bleeding keep others on the couch. go by how you feel.",
             attention: 0.92, attentionLabel: "inward",
             attentionWhy: "the first day of bleeding pulls attention inward. it's the natural day to cancel, retreat and do as little as your life allows.",
             hormoneLabel: "both at their lowest",
