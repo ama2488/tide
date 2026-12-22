@@ -1,6 +1,7 @@
 // Everything the page says on a given day.
 import { makeCycle, dayNumber } from './cycle.js';
 
+const SEASONS = { menstrual: 'inner winter', follicular: 'inner spring', ovulatory: 'inner summer', luteal: 'inner autumn' };
 const wrap = (i, n) => ((i % n) + n) % n;
 
 /** Which check-in note fits, first match first. */
@@ -45,13 +46,16 @@ export function pageFor(record, day, content) {
   return {
     moment: id,
     eyebrow: n > cycle.cycle ? `${record.name} · day ${n}` : `${record.name} · day ${n} of ${cycle.cycle}`,
+    depthEyebrow: `day ${n}${n > cycle.cycle ? '' : ` of ${cycle.cycle}`} · ${SEASONS[m.phase]}`,
+    phase: m.phase,
     momentName: m.name,
     periodLine: cycle.periodLine(day),
     line: say(pick(m.lines)),
     checkIn: note && { words: note.words, note: say(note.note) },
     happening: say(m.happening),
     canFeel: say(m.canFeel),
-    energy: { level: m.energy, label: m.energyLabel },
+    energy: { level: m.energy, label: m.energyLabel, why: say(m.energyWhy) },
+    attention: { level: m.attention, label: m.attentionLabel, why: say(m.attentionWhy) },
     mood: m.mood,
     company: m.company,
     beThere: item(pick(m.beThere)),

@@ -10,7 +10,7 @@ const DAY = rgb(0xF6F1E7), NIGHT = rgb(0x141210), NIGHT_PIGMENT = rgb(0x24203A);
 const SEA = rgb(0x86A2B4), MOON = [252, 247, 238], GLOW = rgb(0xF8EBD2);
 const TAU = 2 * Math.PI;
 
-export function paint(canvas, { state, width: w, height: h, skyHeight, night, scale }) {
+export function paint(canvas, { state, width: w, height: h, skyHeight, night, scale, sheet = false }) {
   canvas.width = Math.round(w * scale);
   canvas.height = Math.round(h * scale);
   const ctx = canvas.getContext('2d');
@@ -78,16 +78,20 @@ export function paint(canvas, { state, width: w, height: h, skyHeight, night, sc
 
   const p = state.hexes.map(rgb), phase = state.moonPhase;
   const tide = Math.sin(Math.PI * phase);
-  const horizon = skyHeight * 0.97 - 45 * tide;
+  const low = sheet === 'low';   // only the pale colors, with charts to read over them
+  const horizon = low ? -40 : skyHeight * 0.97 - 45 * tide;
 
-  // the sky
-  wash(w * 0.3, 40, 300, 150, mix(p[0], paper, 0.15), 0.05);
-  wash(w * 0.8, 90, 260, 140, mix(p[1], paper, 0.15), 0.05);
-  wash(w * 0.5, horizon * 0.55, 320, 120, mix(p[2], paper, 0.1), 0.05);
-  wash(w * 0.2, horizon - 60, 260, 90, mix(p[3], paper, 0.05), 0.06);
-  wash(w * 0.8, horizon - 40, 240, 70, mix(p[3], paper, 0.05), 0.05);
+  // the sky, dimmer at night where words sit over it
+  const dim = t => sheet && night ? 0.68 : t;
+  if (!low) {
+    wash(w * 0.3, 40, 300, 150, mix(p[0], paper, 0.15), 0.05);
+    wash(w * 0.8, 90, 260, 140, mix(p[1], paper, 0.15), 0.05);
+    wash(w * 0.5, horizon * 0.55, 320, 120, mix(p[2], paper, dim(0.1)), 0.05);
+    wash(w * 0.2, horizon - 60, 260, 90, mix(p[3], paper, dim(0.05)), 0.06);
+    wash(w * 0.8, horizon - 40, 240, 70, mix(p[3], paper, dim(0.05)), 0.05);
+  }
 
-  if (night) {
+  if (night && !low) {
     for (let i = 0; i < 70; i++) {
       const x = unit() * w, y = Math.pow(unit(), 1.4) * horizon, r = 0.4 + unit();
       dot(x, y, r, css(MOON, 0.35 + unit() * 0.55));
@@ -100,71 +104,80 @@ export function paint(canvas, { state, width: w, height: h, skyHeight, night, sc
     }
   }
 
-  // the moon, in the cycle's phase
-  const lit = 0.5 - 0.5 * Math.cos(TAU * phase), mr = 40;
-  const mx = w * (0.26 + 0.48 * phase), my = horizon - 72;
-  if (night) wash(mx, my, mr * 2.6, mr * 2.4, GLOW, 0.012 + 0.02 * lit, { layers: 18, wet: true });
-  else wash(mx, my, mr * 2.2, mr * 2, mix(p[1], p[0], 0.3), 0.014, { layers: 18, wet: true });
-  wash(mx, my, mr * 3, mr * 2.6, mix(GLOW, p[3], 0.4), 0.025 * lit, { layers: 16, wet: true });
+  if (sheet) {
+    // a page that opens over the day: the same colors, loose and pale, all the way down
+    for (let i = 0; i * 210 < h - horizon; i++) {
+      const y = horizon + 70 + i * 210, left = i % 2 === 0, color = mix(p[(i + 3) % 4], paper, night ? 0.6 : 0.42);
+      wash(w * (left ? 0.08 : 0.92) + (unit() - 0.5) * 60, y, 190, 120, color, 0.022, { layers: 16, wet: true, squash: 0.7 });
+      wash(w * (left ? 0.85 : 0.15), y + 100, 130, 70, mix(p[i % 4], paper, night ? 0.65 : 0.5), 0.02, { layers: 12, wet: true, squash: 0.6 });
+    }
+  } else {
+    // the moon, in the cycle's phase
+    const lit = 0.5 - 0.5 * Math.cos(TAU * phase), mr = 40;
+    const mx = w * (0.26 + 0.48 * phase), my = horizon - 72;
+    if (night) wash(mx, my, mr * 2.6, mr * 2.4, GLOW, 0.012 + 0.02 * lit, { layers: 18, wet: true });
+    else wash(mx, my, mr * 2.2, mr * 2, mix(p[1], p[0], 0.3), 0.014, { layers: 18, wet: true });
+    wash(mx, my, mr * 3, mr * 2.6, mix(GLOW, p[3], 0.4), 0.025 * lit, { layers: 16, wet: true });
 
-  const disc = [];
-  for (let i = 0; i < 16; i++) {
-    const t = i / 16 * TAU;
-    disc.push(mx + Math.cos(t) * mr, my + Math.sin(t) * mr, 0.12);
-  }
-  for (let layer = 0; layer < 18; layer++) {
-    trace(deform(disc, 3, 0.12));
-    ctx.fillStyle = css(MOON, 0.16);
-    ctx.fill();
-    if (layer % 6 === 0) { ctx.strokeStyle = css([210, 170, 120], 0.18); ctx.lineWidth = 0.8; ctx.stroke(); }
-  }
-  const waxing = phase < 0.5, side = waxing ? 1 : -1;
-  const k = waxing ? Math.cos(TAU * phase) : -Math.cos(TAU * (phase - 0.5));
-  const shadow = [];
-  for (let i = 0; i <= 14; i++) {
-    const a = -Math.PI / 2 + Math.PI * i / 14;
-    shadow.push(mx - side * mr * Math.cos(a) * 1.02, my + mr * Math.sin(a) * 1.02, 0.1);
-  }
-  for (let i = 14; i >= 0; i--) {
-    const a = -Math.PI / 2 + Math.PI * i / 14;
-    shadow.push(mx + side * mr * Math.cos(a) * k, my + mr * Math.sin(a), 0.08);
-  }
-  const shade = night ? mix(NIGHT, p[0], 0.3) : mix(p[1], p[0], 0.4);
-  for (let i = 0; i < 14; i++) {
-    trace(deform(shadow, 3, 0.1));
-    ctx.fillStyle = css(shade, night ? 0.09 : 0.05);
-    ctx.fill();
-  }
-
-  // the sea
-  const order = [3, 2, 1, 2, 0, 1], rows = Math.max(Math.ceil((h - horizon) / 100) + 1, 1);
-  for (let i = 0; i < rows; i++) {
-    const f = rows > 1 ? i / (rows - 1) : 0;
-    const color = mix(mix(p[order[i % 6]], SEA, 0.2 + 0.45 * f), paper, 0.3);
-    wash(w * (0.5 + (unit() - 0.5) * 0.4), horizon + 30 + i * 100, 420, 34 + 26 * tide + 14 * f,
-      color, 0.03, { sides: 14, squash: 0.35 });
-    wash(w * (0.5 + (unit() - 0.5) * 0.8), horizon + 80 + i * 100, 260, 16 + 10 * tide,
-      mix(color, SEA, 0.3), 0.026, { wet: false, sides: 12, squash: 0.3 });
-  }
-
-  // moonlight on the water
-  for (let j = 0; j < 7; j++) {
-    const y = horizon + 14 + j * 14 + j * j * 2, half = (36 - j * 4) * (0.4 + lit) * mr / 24;
-    if (half < 4) break;
-    for (let n = 0; n < 6; n++) {
-      const stroke = [], dx = (unit() - 0.5) * 8;
-      for (let i = 0; i < 8; i++) {
-        const t = i / 8 * TAU;
-        stroke.push(mx + dx + Math.cos(t) * half, y + Math.sin(t) * 2.6, 0.3);
-      }
-      trace(deform(stroke, 2, 0.25));
-      ctx.fillStyle = css(GLOW, 0.12 * (1 - j / 8));
+    const disc = [];
+    for (let i = 0; i < 16; i++) {
+      const t = i / 16 * TAU;
+      disc.push(mx + Math.cos(t) * mr, my + Math.sin(t) * mr, 0.12);
+    }
+    for (let layer = 0; layer < 18; layer++) {
+      trace(deform(disc, 3, 0.12));
+      ctx.fillStyle = css(MOON, 0.16);
       ctx.fill();
+      if (layer % 6 === 0) { ctx.strokeStyle = css([210, 170, 120], 0.18); ctx.lineWidth = 0.8; ctx.stroke(); }
+    }
+    const waxing = phase < 0.5, side = waxing ? 1 : -1;
+    const k = waxing ? Math.cos(TAU * phase) : -Math.cos(TAU * (phase - 0.5));
+    const shadow = [];
+    for (let i = 0; i <= 14; i++) {
+      const a = -Math.PI / 2 + Math.PI * i / 14;
+      shadow.push(mx - side * mr * Math.cos(a) * 1.02, my + mr * Math.sin(a) * 1.02, 0.1);
+    }
+    for (let i = 14; i >= 0; i--) {
+      const a = -Math.PI / 2 + Math.PI * i / 14;
+      shadow.push(mx + side * mr * Math.cos(a) * k, my + mr * Math.sin(a), 0.08);
+    }
+    const shade = night ? mix(NIGHT, p[0], 0.3) : mix(p[1], p[0], 0.4);
+    for (let i = 0; i < 14; i++) {
+      trace(deform(shadow, 3, 0.1));
+      ctx.fillStyle = css(shade, night ? 0.09 : 0.05);
+      ctx.fill();
+    }
+
+    // the sea
+    const order = [3, 2, 1, 2, 0, 1], rows = Math.max(Math.ceil((h - horizon) / 100) + 1, 1);
+    for (let i = 0; i < rows; i++) {
+      const f = rows > 1 ? i / (rows - 1) : 0;
+      const color = mix(mix(p[order[i % 6]], SEA, 0.2 + 0.45 * f), paper, 0.3);
+      wash(w * (0.5 + (unit() - 0.5) * 0.4), horizon + 30 + i * 100, 420, 34 + 26 * tide + 14 * f,
+        color, 0.03, { sides: 14, squash: 0.35 });
+      wash(w * (0.5 + (unit() - 0.5) * 0.8), horizon + 80 + i * 100, 260, 16 + 10 * tide,
+        mix(color, SEA, 0.3), 0.026, { wet: false, sides: 12, squash: 0.3 });
+    }
+
+    // moonlight on the water
+    for (let j = 0; j < 7; j++) {
+      const y = horizon + 14 + j * 14 + j * j * 2, half = (36 - j * 4) * (0.4 + lit) * mr / 24;
+      if (half < 4) break;
+      for (let n = 0; n < 6; n++) {
+        const stroke = [], dx = (unit() - 0.5) * 8;
+        for (let i = 0; i < 8; i++) {
+          const t = i / 8 * TAU;
+          stroke.push(mx + dx + Math.cos(t) * half, y + Math.sin(t) * 2.6, 0.3);
+        }
+        trace(deform(stroke, 2, 0.25));
+        ctx.fillStyle = css(GLOW, 0.12 * (1 - j / 8));
+        ctx.fill();
+      }
     }
   }
 
   // a flick of the brush
-  const drops = Math.trunc(30 + 30 * state.weather);
+  const drops = Math.trunc((30 + 30 * state.weather) * (sheet ? h / 1800 : 1));
   for (let i = 0; i < drops; i++) {
     const x = unit() * w, y = unit() * h;
     const r = unit() < 0.85 ? unit() * 1.4 + 0.4 : unit() * 3 + 1.5;

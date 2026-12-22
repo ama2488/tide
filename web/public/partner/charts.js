@@ -1,12 +1,11 @@
-// The app's cycle wheel, hormone curves and painted meters. Touch any day on
-// the wheel or a curve and everything here moves to that day.
+// The app's cycle wheel, painted meters, and the curves that open when you tap
+// one. Touch any day on the wheel or a curve to see that day.
 import { makeBody, HORMONES } from './body.js';
 import { SeededRandom } from './paint-state.js';
 
 const PHASES = [['menstrual', 'period', 3], ['follicular', 'follicular', 17], ['ovulatory', 'ovulation', 29], ['luteal', 'luteal', 41]];
 const NAMES = { lh: 'LH', fsh: 'FSH', temperature: 'body temp' };
 const nameOf = id => NAMES[id] ?? id;
-const hormoneInk = h => `var(--${h})`;
 // in reading order: how they are, then what the body is doing
 const GRID = [['energy', 'ochre'], ['mood', 'ochre'], ['focus', 'ochre'], ['sleep', 'teal'], ['strength', 'sage'],
   ['recovery', 'sage'], ['digestion', 'teal'], ['temperature', 'clay'], ['metabolism', 'clay']];
@@ -40,10 +39,10 @@ export function meter(value, color) {
 }
 
 /**
- * Builds the three pictures. `name(day)` is what the day is called.
- * Returns the wheel, the hormones and the body, all showing the same day.
+ * The meters show today. `open(title, ...parts)` shows the closer view behind
+ * one, which starts on today and can move to any day.
  */
-export function makeCharts({ cycle, content, today, say }) {
+export function makeCharts({ cycle, content, today, say, open }) {
   const body = makeBody(cycle, content), length = body.length;
   const inCycle = Math.min(today, length);
   const listeners = [];
@@ -57,6 +56,13 @@ export function makeCharts({ cycle, content, today, say }) {
     for (const update of listeners) update(shown);
   }
   const onDay = update => { listeners.push(update); update(shown); };
+
+  /** Builds a closer view, letting go of the last one. */
+  function detail(title, build) {
+    listeners.length = 0;
+    shown = today;
+    open(title, ...build());
+  }
 
   /** Says which day is showing, with the way back once it isn't today. */
   function caption() {
@@ -129,8 +135,10 @@ export function makeCharts({ cycle, content, today, say }) {
       big.textContent = d;
       art.setAttribute('aria-label', `day ${d} of ${cycle.cycle}, ${nameDay(d)}`);
     });
+    const feel = make('p', 'about');
+    onDay(d => { feel.textContent = say(content.moments[cycle.moment(d)].canFeel); });
     el.append(art, caption(), keys);
-    return el;
+    return [el, make('p', 'label across', 'how it can feel'), feel];
   }
 
   // MARK: curves
@@ -189,85 +197,84 @@ export function makeCharts({ cycle, content, today, say }) {
   // MARK: hormones
 
   function hormones() {
-    const el = make('div'), p = plot(208, 'hormones across the cycle, by day'), rows = make('div', 'hormones');
-    const parts = HORMONES.map(h => {
-      const quiet = h === 'lh' || h === 'fsh';
-      const points = Array.from({ length: 121 }, (_, i) => [p.x(i / 120), p.y(body.at(h, i / 120))]);
-      const curve = svg('path', { d: line(points), fill: 'none', stroke: hormoneInk(h), 'stroke-width': quiet ? 1.3 : 2.2,
-        'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...(quiet && { 'stroke-dasharray': h === 'lh' ? '5 4' : '1.5 3.5' }) });
-      p.curves.append(curve);
-      const mark = p.spot(hormoneInk(h));
-
-      const row = make('button', 'hormone'), role = make('p', 'detail role', say(content.hormones[h]));
-      const bar = meter(0, hormoneInk(h)), arrow = make('span', 'arrow'), word = make('span', 'label');
+    const rows = make('div', 'hormones');
+    rows.append(...HORMONES.map(h => {
+      const row = make('button', 'hormone'), bar = meter(0, `var(--${h})`), arrow = make('span', 'arrow');
+      const word = make('span', 'label'), unseen = make('span', 'unseen');
       arrow.setAttribute('aria-hidden', 'true');
-      const unseen = make('span', 'unseen');
       row.append(make('span', 'name', nameOf(h)), bar, arrow, word, unseen);
-      role.hidden = true;
+      const [sign, way] = body.trend(h, today);
+      bar.set(body.level(h, today));
+      arrow.textContent = sign;
+      word.textContent = body.hormoneWord(h, today);
+      unseen.textContent = `, ${way}`;
+      row.addEventListener('click', () => detail('hormones', () => curves(h)));
+      return row;
+    }));
+    return rows;
+  }
+
+  /** All five across the cycle, with the one that was tapped standing out. */
+  function curves(first) {
+    const p = plot(210, 'hormones across the cycle, by day'), roles = make('div', 'roles');
+    const parts = HORMONES.map(h => {
+      const points = Array.from({ length: 121 }, (_, i) => [p.x(i / 120), p.y(body.at(h, i / 120))]);
+      const curve = svg('path', { d: line(points), fill: 'none', stroke: `var(--${h})`, 'stroke-width': 2.2,
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round' });
+      const mark = p.spot(`var(--${h})`), row = make('button', 'role'), spot = make('i', 'dot'), now = make('span', 'label');
+      spot.style.background = `var(--${h})`;
+      row.append(spot, make('b', '', nameOf(h)), now, make('span', 'detail', say(content.hormones[h])));
       onDay(d => {
-        const [sign, way] = body.trend(h, d);
-        bar.set(body.level(h, d));
         mark.to(d, body.level(h, d));
-        arrow.textContent = sign;
-        word.textContent = body.hormoneWord(h, d);
-        unseen.textContent = `, ${way}`;
+        now.textContent = `${body.hormoneWord(h, d)} · ${body.trend(h, d)[1]}`;
       });
-      rows.append(row, role);
-      return { h, curve, mark, row, role };
+      p.curves.append(curve);
+      roles.append(row);
+      return { h, curve, mark, row };
     });
     let alone = null;
     const pick = h => {
       alone = alone === h ? null : h;
       for (const part of parts) {
         const mine = part.h === alone;
-        part.curve.setAttribute('opacity', !alone || mine ? 1 : .16);
+        part.curve.setAttribute('opacity', !alone || mine ? 1 : .22);
+        part.curve.setAttribute('stroke-width', mine ? 3 : 2.2);
         part.mark.el.setAttribute('opacity', !alone || mine ? 1 : 0);
-        part.row.setAttribute('aria-expanded', String(mine));
-        part.role.hidden = !mine;
+        part.row.setAttribute('aria-pressed', String(mine));
       }
+      const top = parts.find(part => part.h === alone);
+      if (top) top.curve.parentNode.append(top.curve);
     };
-    for (const part of parts) { part.row.setAttribute('aria-expanded', 'false'); part.row.addEventListener('click', () => pick(part.h)); }
-    el.append(caption(), p.art, axis(), rows);
-    return el;
+    for (const part of parts) part.row.addEventListener('click', () => pick(part.h));
+    pick(first);
+    return [caption(), p.art, axis(), roles];
   }
 
   // MARK: the body
 
   function signals() {
-    const el = make('div'), grid = make('div', 'signals'), below = make('div', 'signal-now');
-    const p = plot(150, 'one signal across the cycle, by day');
-    const name = make('h4'), about = make('p', 'detail');
-    const mark = p.spot('var(--ink)'), wash = svg('path', { opacity: .28 }), curve = svg('path', { fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, opacity: .75, 'stroke-linejoin': 'round' });
-    p.curves.append(wash, curve);
-    let picked;
-    const place = d => mark.to(d, body.value(picked, d));
-    const title = d => { name.textContent = `${nameOf(picked)} · ${body.word(picked, d)}`; };
-    const buttons = GRID.map(([s, tint]) => {
-      const button = make('button', 'signal'), bar = meter(0, `var(--${tint})`), word = make('span', 'word');
+    const grid = make('div', 'signals');
+    grid.append(...GRID.map(([s, tint]) => {
+      const button = make('button', 'signal'), bar = meter(0, `var(--${tint})`), word = make('span', 'word', body.word(s, today));
       button.append(make('span', 'label', nameOf(s)), bar, word);
-      onDay(d => { bar.set(body.value(s, d)); word.textContent = body.word(s, d); });
-      button.addEventListener('click', () => pick(s));
-      grid.append(button);
-      return [s, tint, button];
-    });
-    function pick(s) {
-      picked = s;
-      const points = Array.from({ length }, (_, i) => [p.x((i + .5) / length), p.y(body.value(s, i + 1))]);
-      const [, tint] = GRID.find(g => g[0] === s);
-      curve.setAttribute('d', line(points));
-      wash.setAttribute('d', `${line(points)}L${f(points.at(-1)[0])} ${p.bottom}L${f(points[0][0])} ${p.bottom}Z`);
-      wash.setAttribute('fill', `var(--${tint})`);
-      about.textContent = say(content.signals[s]);
-      p.art.setAttribute('aria-label', `${nameOf(s)} across the cycle, by day`);
-      for (const [id, , button] of buttons) button.setAttribute('aria-pressed', String(id === s));
-      place(shown); title(shown);
-    }
-    pick('energy');
-    onDay(d => { place(d); title(d); });
-    below.append(name, p.art, axis(), about);
-    el.append(caption(), grid, below);
-    return el;
+      bar.set(body.value(s, today));
+      button.addEventListener('click', () => detail(nameOf(s), () => signal(s, tint)));
+      return button;
+    }));
+    return grid;
   }
 
-  return { wheel, hormones, signals };
+  /** One signal across the whole cycle. */
+  function signal(s, tint) {
+    const p = plot(170, `${nameOf(s)} across the cycle, by day`), word = make('p', 'now');
+    const points = Array.from({ length }, (_, i) => [p.x((i + .5) / length), p.y(body.value(s, i + 1))]);
+    p.curves.append(
+      svg('path', { d: `${line(points)}L${f(points.at(-1)[0])} ${p.bottom}L${f(points[0][0])} ${p.bottom}Z`, fill: `var(--${tint})`, opacity: .4 }),
+      svg('path', { d: line(points), fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.5, opacity: .75, 'stroke-linejoin': 'round' }));
+    const mark = p.spot('var(--ink)');
+    onDay(d => { word.textContent = body.word(s, d); mark.to(d, body.value(s, d)); });
+    return [word, caption(), p.art, axis(), make('p', 'label across', 'across the cycle'), make('p', 'about', say(content.signals[s]))];
+  }
+
+  return { hormones, signals, wheel: () => detail('the cycle at a glance', wheel) };
 }

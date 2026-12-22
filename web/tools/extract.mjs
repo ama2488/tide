@@ -46,11 +46,13 @@ export function build() {
     const next = library.indexOf('= MomentContent(', start + 40);
     const body = library.slice(start, next < 0 ? undefined : next);
     const energy = need(body.match(/energy: ([\d.]+), energyLabel: "([^"]+)"/), `${id} energy`);
+    const attention = need(body.match(/attention: ([\d.]+), attentionLabel: "([^"]+)"/), `${id} attention`);
     const art = need(body.match(/palette\((0x\w+), (0x\w+), (0x\w+), (0x\w+)\),\s*lightText: (true|false)/), `${id} palette`);
     const dinner = need(caseBody(mealsSwift, id).match(/dinner: \[([\s\S]*?)\],\n/), `${id} dinner`)[1];
     moments[id] = {
       name, phase: need(phases[id], `${id} phase`),
       energy: Number(energy[1]), energyLabel: energy[2],
+      attention: Number(attention[1]), attentionLabel: attention[2],
       palette: art.slice(1, 5).map(Number), dark: art[5] === 'true' ? 1 : 0,
       dinners: [...dinner.matchAll(/m\("([^"]+)", "([^"]+)"\)/g)].map(d => ({ title: curly(d[1]), text: theirs(d[2]) })),
       ...need(lines.moments[name], `${name} lines`),
@@ -93,7 +95,8 @@ function detail(body, id) {
 // BodySignal.allCases, in order. The ninth, libido, is private.
 const SIGNALS = ['strength', 'recovery', 'metabolism', 'temperature', 'sleep', 'digestion', 'mood', 'focus'];
 
-const depths = { 'The science': 'science', 'From the inside': 'inside', 'Why be there': 'whyBeThere',
+const depths = { 'The science': 'science', 'From the inside': 'inside', 'Energy': 'energyWhy',
+  'Attention': 'attentionWhy', 'Why be there': 'whyBeThere',
   'Why this food': 'whyCook', 'Why these plans': 'whyPlan' };
 
 function parseDepth(text) {

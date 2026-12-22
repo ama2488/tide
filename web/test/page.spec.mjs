@@ -176,47 +176,64 @@ test('any day of the cycle is a touch away', async () => {
     const n = start === onDay(21) ? 21 : 33, closer = t.page.locator('#closer');
     await t.page.locator('#hero').click();
     await closer.waitFor();
-    const says = () => closer.locator('.when .label').allTextContents();
-    assert.deepEqual(new Set(await says()), new Set([`today · day ${n} · ${n === 21 ? 'mid luteal' : 'before bleeding'}`]));
+    assert.equal(await t.text('closer-eyebrow'), n === 21 ? 'day 21 of 28 · inner autumn' : 'day 33 · inner autumn');
+    assert.equal(await closer.locator('.plot').count(), 0);   // curves only open on a tap
 
-    // slide along the hormones: all three pictures follow
-    const plot = closer.locator('.plot').first();
-    await plot.scrollIntoViewIfNeeded();
+    // tap a hormone for its curve, slide along it, and everything follows
+    const detail = t.page.locator('#detail');
+    await closer.locator('.hormone', { hasText: 'progesterone' }).click();
+    await detail.waitFor();
+    assert.equal(await detail.locator('.role[aria-pressed="true"] b').textContent(), 'progesterone');
+    assert.equal(await detail.evaluate(d => d.scrollWidth <= d.clientWidth), true);
+    if (shots) { await t.page.waitForTimeout(500); await t.page.screenshot({ path: `${shots}/detail${width}.png` }); }
+    const plot = detail.locator('.plot');
+    await t.page.waitForTimeout(400);
     const box = await plot.boundingBox(), x = d => box.x + ((d - .5) / 28 * 326 + 4) / 334 * box.width;
     await t.page.mouse.move(x(3), box.y + 60);
     await t.page.mouse.down();
     await t.page.mouse.move(x(9), box.y + 60);
     await t.page.mouse.move(x(14), box.y + 60);
     await t.page.mouse.up();
-    assert.deepEqual(new Set(await says()), new Set(['day 14 · ovulation']));
-    assert.equal(await closer.locator('.wheel .big').textContent(), '14');
-    assert.match(await closer.locator('.signal').first().textContent(), /energyhigh|energypeak/);
+    assert.equal(await detail.locator('.when .label').textContent(), 'day 14 · ovulation');
     await plot.press('ArrowLeft');
     assert.equal(await plot.getAttribute('aria-valuetext'), 'day 13, into ovulation');
+    await detail.locator('.close').click();
 
-    // the wheel, then home
-    await closer.locator('.phase', { hasText: 'follicular' }).click();
-    assert.equal(await closer.locator('.wheel .big').textContent(), '9');
-    await closer.locator('.when .link').first().click();
-    assert.equal((await says())[0].startsWith(`today · day ${n}`), true);
-
-    // one hormone at a time, and any signal's own curve
-    await closer.locator('.hormone', { hasText: 'progesterone' }).click();
-    assert.equal(await closer.locator('.role:visible').count(), 1);
+    // and any signal's own curve
     await closer.locator('.signal', { hasText: 'sleep' }).click();
-    assert.match(await closer.locator('.signal-now h4').textContent(), /^sleep · /);
+    assert.equal(await t.text('detail-title'), 'sleep');
+    assert.equal(await detail.locator('.now').textContent(), n === 21 ? 'steady' : 'lighter');
+    await detail.locator('.close').click();
+    await detail.waitFor({ state: 'hidden' });
+
+    // the day's colors run behind the whole page, however long it is
+    assert.equal(await closer.evaluate(d => {
+      const c = d.querySelector('.sky'), seen = new Set();
+      const strip = c.getContext('2d').getImageData(c.width >> 3, 0, 1, c.height).data;
+      for (let y = 20; y < c.height; y += 40) seen.add(strip.slice(y * 4, y * 4 + 3).join());
+      return Math.abs(c.offsetHeight - d.scrollHeight) < 2 && seen.size > 25;   // bare paper has only its grain
+    }), true);
+
     if (n === 21) {   // a short list shows in full, with nothing more to open
       const before = await closer.locator('.entry:visible').count();
       await closer.locator('.rest').first().click();
       assert.ok(await closer.locator('.entry:visible').count() > before);
     }
+
+    // the wheel, any phase, then home
+    await closer.getByText('the cycle at a glance').click();
+    assert.equal(await detail.locator('.wheel .big').textContent(), String(n));
+    await detail.locator('.phase', { hasText: 'follicular' }).click();
+    assert.equal(await detail.locator('.wheel .big').textContent(), '9');
+    await detail.getByText('back to today').click();
+    assert.ok((await detail.locator('.when .label').textContent()).startsWith(`today · day ${n}`));
+    await detail.locator('.phase', { hasText: 'follicular' }).click();
     // looking at another app and coming back keeps the place
-    await plot.press('Home');
     const again = t.page.waitForResponse('**/api/partner');
     await t.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
     await again;
     await t.page.waitForTimeout(200);
-    assert.equal(await closer.locator('.wheel .big').textContent(), '1');
+    assert.equal(await detail.locator('.wheel .big').textContent(), '9');
     assert.equal(await closer.evaluate(d => d.scrollWidth <= d.clientWidth), true);
     assert.deepEqual(t.problems, []);
     await t.context.close();
