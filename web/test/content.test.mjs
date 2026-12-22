@@ -8,7 +8,7 @@ const c = build();
 test('thirteen moments, every section filled', () => {
   assert.equal(Object.keys(c.moments).length, 13);
   for (const [id, m] of Object.entries(c.moments)) {
-    for (const k of ['happening', 'canFeel', 'mood', 'company', 'energyLabel', 'phase']) assert.ok(m[k], `${id} ${k}`);
+    for (const k of ['happening', 'canFeel', 'mood', 'company', 'energyLabel', 'attentionLabel', 'hormoneLabel', 'phase']) assert.ok(m[k], `${id} ${k}`);
     for (const k of ['lines', 'beThere', 'plan', 'goodToKnow']) assert.ok(m[k].length >= 3, `${id} ${k}`);
     for (const k of ['beThere', 'plan', 'goodToKnow']) for (const i of m[k]) assert.ok(i.title && i.text, `${id} ${k} ${i.title}`);
     assert.equal(m.dinners.length, 4, id);

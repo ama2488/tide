@@ -2,7 +2,8 @@ import { parseLink, open as unscramble, BadRecord } from './crypto.js';
 import { makeCycle, today } from './cycle.js';
 import { pageFor } from './words.js';
 import { weekList } from './groceries.js';
-import { paintState, SeededRandom } from './paint-state.js';
+import { svg, energyOrb, attentionOrb, hormoneWisp, tickCircle } from './art.js';
+import { paintState } from './paint-state.js';
 import { paint } from './painting.js';
 import { makeCharts } from './charts.js';
 import { mountHero } from './hero.js';
@@ -68,13 +69,6 @@ const ROWS = [
   ['beThere', 'be there', '#d98f86', '#e9b7a0'], ['cook', 'cook', '#e2ae52', '#c98a6b'],
   ['plan', 'plan', '#8fae98', '#b9c9a0'], ['goodToKnow', 'good to know', '#9a6b88', '#c7a3b8'],
 ];
-const SVG = 'http://www.w3.org/2000/svg';
-function svg(tag, attributes) {
-  const el = document.createElementNS(SVG, tag);
-  for (const [k, v] of Object.entries(attributes)) el.setAttribute(k, v);
-  return el;
-}
-
 function rowArt(id, deep, pale) {
   const art = svg('svg', { class: 'art', viewBox: '0 0 120 96', 'aria-hidden': 'true' });
   const wash = svg('g', { filter: 'url(#rough)' });
@@ -98,17 +92,21 @@ function dot(color) {
   return el;
 }
 
-// Today's colors, all the way down the page that's open.
+// A wash of today's sky at the top of the page that's open. It stays put while
+// the words move over it, as in the app.
 function paintSheet(dialog) {
   if (!record || !dialog.open) return;
-  const canvas = dialog.querySelector('.sky'), sheet = canvas.parentElement;
-  const width = sheet.clientWidth, height = sheet.clientHeight, cycle = makeCycle(record);
+  const canvas = dialog.querySelector('.sky'), cycle = makeCycle(record);
+  canvas.style.height = canvas.style.marginBottom = '0';   // the words alone decide how tall the page is
+  const width = dialog.clientWidth, height = dialog.clientHeight;
+  canvas.style.height = `${height}px`;
+  canvas.style.marginBottom = `${-height}px`;
   const state = paintState(cycle, cycle.cycleDay(shownDay), content);
-  const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(6e6 / (width * height)));
+  const scale = Math.min(devicePixelRatio || 1, 2);
   const key = JSON.stringify([state, width, height, night.matches, scale]);
   if (canvas.dataset.painted === key) return;
   canvas.dataset.painted = key;
-  paint(canvas, { state, width, height, skyHeight: 430, night: night.matches, scale, sheet: dialog.id === 'detail' ? 'low' : true });
+  paint(canvas, { state, width, height, skyHeight: 430, night: night.matches, scale, sheet: true });
 }
 const paintSheets = () => { for (const d of document.querySelectorAll('dialog[open]')) paintSheet(d); };
 
@@ -131,10 +129,6 @@ function show() {
   }
   put('happening', p.happening);
   put('can-feel', p.canFeel);
-  put('energy', p.energy);
-  $('energy-orb').style.opacity = .3 + .65 * p.energy.level;
-  put('mood', p.mood);
-  put('company', p.company);
   put('footer-name', record.name);
 
   $('rows').replaceChildren(...ROWS.map(([id, label, deep, pale]) => {
@@ -145,6 +139,7 @@ function show() {
   }));
 
   showCloser(p);
+  $('readings').replaceChildren(...readings(p));
   showGroceries();
   repaint();
 }
@@ -176,15 +171,20 @@ function entries(id, items, first, start = 0) {
   });
   el.append(...all);
   if (all.length > first + 1) {
-    for (const entry of all.slice(first)) entry.hidden = true;
-    const more = make('button', 'link rest', `${all.length - first} more`);
-    more.addEventListener('click', () => {
-      for (const entry of all) entry.hidden = false;
-      all[first].tabIndex = -1;
-      all[first].focus({ preventScroll: true });
-      more.remove();
+    const toggle = make('button', 'link rest');
+    const show = open => {
+      for (const entry of all.slice(first)) entry.hidden = !open;
+      toggle.textContent = open ? 'show less' : `${all.length - first} more`;
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    show(false);
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true', was = toggle.getBoundingClientRect().top;
+      show(open);
+      // folding up keeps the button under the thumb, instead of jumping down the page
+      if (!open) toggle.closest('dialog').scrollTop += toggle.getBoundingClientRect().top - was;
     });
-    el.append(more);
+    el.append(toggle);
   }
   return el;
 }
@@ -228,33 +228,44 @@ function movement(p) {
   return el;
 }
 
-const blob = (r, seed) => {
-  const rng = new SeededRandom(seed), a = rng.unit() * 6, b = rng.unit() * 6;
-  return Array.from({ length: 48 }, (_, i) => {
-    const t = i / 48 * 2 * Math.PI, k = r * (1 + .035 * Math.sin(2 * t + a) + .025 * Math.sin(3 * t + b));
-    return `${i ? 'L' : 'M'}${(40 + Math.cos(t) * k).toFixed(1)} ${(40 + Math.sin(t) * k).toFixed(1)}`;
-  }).join('') + 'Z';
+const art = {
+  energy: p => energyOrb(p.energy.level),
+  attention: p => attentionOrb(p.attention.level, accent()),
+  hormones: () => { const cycle = makeCycle(record); return hormoneWisp(cycle, content, cycle.cycleDay(shownDay)); },
 };
+/** The color the app picks out of today's painting. */
+function accent() {
+  const cycle = makeCycle(record), [, second] = paintState(cycle, cycle.cycleDay(shownDay), content).hexes;
+  return `#${second.toString(16).padStart(6, '0')}`;
+}
 
-/** How full they're feeling, as water, and whether attention points in or out. */
-function orbs(p, color) {
-  const el = make('div', 'orbs'), one = (art, name, { label, why }) => {
+/** Energy and attention, side by side with what's behind them. */
+function orbs(p) {
+  const el = make('div', 'orbs');
+  el.append(...['energy', 'attention'].map(id => {
     const box = make('div');
-    box.append(art, make('p', 'label', `${name} · ${label}`), make('p', 'detail', why));
+    box.append(art[id](p), make('p', 'label', `${id} · ${p[id].label}`), make('p', 'detail', p[id].why));
     return box;
-  };
-  const water = svg('svg', { viewBox: '0 0 80 80', 'aria-hidden': 'true' }), clip = svg('clipPath', { id: 'orb-edge' });
-  const top = 76 - p.energy.level * 70, wave = Array.from({ length: 41 }, (_, i) => `${i ? 'L' : 'M'}${i * 4} ${(top + 2.6 * Math.sin(i / 20 * 2 * Math.PI)).toFixed(1)}`).join('');
-  clip.append(svg('path', { d: blob(36, 12) }));
-  const pool = svg('g', { 'clip-path': 'url(#orb-edge)' });
-  pool.append(svg('path', { d: `${wave}V80H0Z`, class: 'water', fill: 'var(--water)', opacity: .72 }));
-  water.append(clip, svg('path', { d: blob(36, 12), fill: 'var(--water)', opacity: .18 }), pool,
-    svg('path', { d: blob(36, 13), fill: 'none', stroke: 'var(--water)', 'stroke-width': 1, opacity: .7 }));
-  const v = p.attention.level, eye = svg('svg', { viewBox: '0 0 80 80', 'aria-hidden': 'true' });
-  eye.append(svg('path', { d: blob(38 * (.62 + .38 * (1 - v)), 4), fill: color, opacity: .24 + .2 * (1 - v) }),
-    svg('path', { d: blob(38 * (.16 + .42 * v), 5), fill: color, opacity: .85 }));
-  el.append(one(water, 'energy', p.energy), one(eye, 'attention', p.attention));
+  }));
   return el;
+}
+
+/** The three readings under today's words. Each opens what's behind it. */
+const SCALES = { energy: 'low tide → high tide over the cycle', attention: 'a wide halo when outward · a dense core when inward' };
+function readings(p) {
+  return ['energy', 'attention', 'hormones'].map(id => {
+    const button = make('button', 'one');
+    button.append(art[id](p), make('span', 'label', id), make('span', 'reading', p[id].label));
+    button.addEventListener('click', () => {
+      if (id === 'hormones') return charts.curves();
+      const big = make('div', 'big-orb');
+      big.append(art[id](p));
+      openDetail(id, big, make('p', 'value', p[id].label), make('p', 'label', SCALES[id]),
+        make('p', 'label across', 'today'), make('p', 'about', p[id].why),
+        ...(id === 'attention' ? [make('p', 'label across', 'mood and company'), make('p', 'about', `${p.mood}. ${p.company}.`)] : []));
+    });
+    return button;
+  });
 }
 
 function openDetail(title, ...parts) {
@@ -265,14 +276,14 @@ function openDetail(title, ...parts) {
   paintSheet($('detail'));
 }
 
-let closerFor;
+let closerFor, charts;
 function showCloser(p) {
   // nothing new since last time: keep the day and the lists as they were left
   const key = JSON.stringify([shownDay, record]);
   if (key === closerFor) return;
   closerFor = key;
   const cycle = makeCycle(record);
-  const charts = makeCharts({ cycle, content, today: cycle.cycleDay(shownDay), say: s => s.replaceAll('{name}', () => record.name), open: openDetail });
+  charts = makeCharts({ cycle, content, today: cycle.cycleDay(shownDay), say: s => s.replaceAll('{name}', () => record.name), open: openDetail });
   const start = id => Math.max(p.all[id].findIndex(i => i.title === p[id].title), 0);
   const color = `var(--${p.phase})`, glance = make('button', 'link', 'the cycle at a glance →');
   glance.addEventListener('click', charts.wheel);
@@ -283,7 +294,7 @@ function showCloser(p) {
     chapter('what’s happening'), make('p', 'prose', p.happening), make('p', 'prose', p.science),
     chapter('hormones', 'where each one is today, and which way it’s heading'), charts.hormones(),
     chapter('the body today', 'tap one to see it across the cycle'), charts.signals(),
-    orbs(p, color),
+    orbs(p),
     chapter('what it can feel like'), make('p', 'prose', p.canFeel), make('p', 'prose', p.inside),
     chapter('what they might notice', 'common around this point in the cycle'), chips(p.expect, color),
     sectionHead('goodToKnow'), entries('goodToKnow', p.all.goodToKnow, 4, start('goodToKnow')),
@@ -325,23 +336,19 @@ function saveTicks(next) {
   try { localStorage.setItem(TICKS, JSON.stringify(next)); } catch { /* same */ }
 }
 
-function aisleHead(name, i) {
-  const head = make('div', 'aisle');
-  head.append(dot(ROWS[i % ROWS.length][2]), make('h3', '', name));
-  return head;
-}
-
 function showGroceries() {
-  put('groceries-lead', `good things to have around for ${record.name} over the next 7 days.`);
+  put('groceries-lead', `fresh things to have around for ${record.name} over the next 7 days.`);
   const ticked = ticks();
   $('clear').hidden = !Object.keys(ticked).length;
-  $('aisles').replaceChildren(...weekList(makeCycle(record), shownDay, content).flatMap((group, i) => [
-    aisleHead(group.aisle, i),
+  $('aisles').replaceChildren(...weekList(makeCycle(record), shownDay, content).flatMap(group => [
+    make('h3', 'label aisle', group.aisle),
     ...group.items.map(item => {
-      const button = make('button', 'item'), words = make('span');
+      // only the circle and the name tick it, so a brush while scrolling does nothing
+      const row = make('div', 'grocery'), button = make('button', 'item');
       button.setAttribute('aria-pressed', String(item.name in ticked));
-      words.append(make('b', '', item.name), make('small', '', item.why));
-      button.append(make('i'), words);
+      button.setAttribute('aria-label', `${item.name}, ${item.why}`);
+      button.append(tickCircle(item.name), make('b', '', item.name));
+      row.append(button, make('p', 'detail', item.why));
       button.addEventListener('click', () => {
         const now = ticks(), on = !(item.name in now);
         if (on) now[item.name] = Date.now(); else delete now[item.name];
@@ -349,7 +356,7 @@ function showGroceries() {
         button.setAttribute('aria-pressed', String(on));
         $('clear').hidden = !Object.keys(now).length;
       });
-      return button;
+      return row;
     })]));
 }
 

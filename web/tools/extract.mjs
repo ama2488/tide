@@ -47,12 +47,13 @@ export function build() {
     const body = library.slice(start, next < 0 ? undefined : next);
     const energy = need(body.match(/energy: ([\d.]+), energyLabel: "([^"]+)"/), `${id} energy`);
     const attention = need(body.match(/attention: ([\d.]+), attentionLabel: "([^"]+)"/), `${id} attention`);
+    const hormones = need(body.match(/hormoneLabel: "([^"]+)"/), `${id} hormones`)[1];
     const art = need(body.match(/palette\((0x\w+), (0x\w+), (0x\w+), (0x\w+)\),\s*lightText: (true|false)/), `${id} palette`);
     const dinner = need(caseBody(mealsSwift, id).match(/dinner: \[([\s\S]*?)\],\n/), `${id} dinner`)[1];
     moments[id] = {
       name, phase: need(phases[id], `${id} phase`),
       energy: Number(energy[1]), energyLabel: energy[2],
-      attention: Number(attention[1]), attentionLabel: attention[2],
+      attention: Number(attention[1]), attentionLabel: attention[2], hormoneLabel: hormones,
       palette: art.slice(1, 5).map(Number), dark: art[5] === 'true' ? 1 : 0,
       dinners: [...dinner.matchAll(/m\("([^"]+)", "([^"]+)"\)/g)].map(d => ({ title: curly(d[1]), text: theirs(d[2]) })),
       ...need(lines.moments[name], `${name} lines`),

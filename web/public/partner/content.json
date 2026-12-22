@@ -7,6 +7,7 @@
    "energyLabel": "turning",
    "attention": 0.92,
    "attentionLabel": "inward",
+   "hormoneLabel": "both at their lowest",
    "palette": [
     4074303,
     8275024,
@@ -190,6 +191,7 @@
    "energyLabel": "low tide",
    "attention": 0.85,
    "attentionLabel": "inward",
+   "hormoneLabel": "low and steady",
    "palette": [
     4862790,
     9063512,
@@ -406,6 +408,7 @@
    "energyLabel": "turning",
    "attention": 0.7,
    "attentionLabel": "mostly inward",
+   "hormoneLabel": "estrogen starting to rise",
    "palette": [
     7031394,
     11559503,
@@ -574,6 +577,7 @@
    "energyLabel": "rising",
    "attention": 0.55,
    "attentionLabel": "balanced",
+   "hormoneLabel": "estrogen rising",
    "palette": [
     15186336,
     15781800,
@@ -743,6 +747,7 @@
    "energyLabel": "rising",
    "attention": 0.4,
    "attentionLabel": "mostly outward",
+   "hormoneLabel": "estrogen rising",
    "palette": [
     12176280,
     15911334,
@@ -955,6 +960,7 @@
    "energyLabel": "high tide",
    "attention": 0.25,
    "attentionLabel": "outward",
+   "hormoneLabel": "estrogen near peak",
    "palette": [
     10466693,
     15776135,
@@ -1165,6 +1171,7 @@
    "energyLabel": "high tide",
    "attention": 0.15,
    "attentionLabel": "outward",
+   "hormoneLabel": "LH surge",
    "palette": [
     15705690,
     15909498,
@@ -1324,6 +1331,7 @@
    "energyLabel": "high tide",
    "attention": 0.05,
    "attentionLabel": "outward",
+   "hormoneLabel": "estrogen peak · ovulation",
    "palette": [
     15239007,
     15906410,
@@ -1521,6 +1529,7 @@
    "energyLabel": "turning",
    "attention": 0.45,
    "attentionLabel": "balanced",
+   "hormoneLabel": "progesterone rising",
    "palette": [
     14263130,
     15188110,
@@ -1680,6 +1689,7 @@
    "energyLabel": "steady",
    "attention": 0.55,
    "attentionLabel": "balanced",
+   "hormoneLabel": "progesterone climbing",
    "palette": [
     13208171,
     14855762,
@@ -1888,6 +1898,7 @@
    "energyLabel": "ebbing",
    "attention": 0.7,
    "attentionLabel": "mostly inward",
+   "hormoneLabel": "progesterone peak · estrogen's second rise",
    "palette": [
     10120072,
     13208171,
@@ -2123,6 +2134,7 @@
    "energyLabel": "ebbing",
    "attention": 0.85,
    "attentionLabel": "inward",
+   "hormoneLabel": "both falling",
    "palette": [
     6179438,
     10120072,
@@ -2366,6 +2378,7 @@
    "energyLabel": "low tide",
    "attention": 0.95,
    "attentionLabel": "inward",
+   "hormoneLabel": "nearly bottomed out",
    "palette": [
     4142160,
     7228002,

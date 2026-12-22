@@ -56,6 +56,7 @@ export function pageFor(record, day, content) {
     canFeel: say(m.canFeel),
     energy: { level: m.energy, label: m.energyLabel, why: say(m.energyWhy) },
     attention: { level: m.attention, label: m.attentionLabel, why: say(m.attentionWhy) },
+    hormones: { label: m.hormoneLabel },
     mood: m.mood,
     company: m.company,
     beThere: item(pick(m.beThere)),

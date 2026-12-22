@@ -1,6 +1,7 @@
 // The app's cycle wheel, painted meters, and the curves that open when you tap
 // one. Touch any day on the wheel or a curve to see that day.
 import { makeBody, HORMONES } from './body.js';
+import { svg } from './art.js';
 import { SeededRandom } from './paint-state.js';
 
 const PHASES = [['menstrual', 'period', 3], ['follicular', 'follicular', 17], ['ovulatory', 'ovulation', 29], ['luteal', 'luteal', 41]];
@@ -11,13 +12,6 @@ const GRID = [['energy', 'ochre'], ['mood', 'ochre'], ['focus', 'ochre'], ['slee
   ['recovery', 'sage'], ['digestion', 'teal'], ['temperature', 'clay'], ['metabolism', 'clay']];
 const W = 334;
 
-const SVG = 'http://www.w3.org/2000/svg';
-function svg(tag, attributes = {}, text) {
-  const el = document.createElementNS(SVG, tag);
-  for (const [k, v] of Object.entries(attributes)) el.setAttribute(k, v);
-  if (text !== undefined) el.textContent = text;
-  return el;
-}
 function make(tag, className, text) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -214,7 +208,7 @@ export function makeCharts({ cycle, content, today, say, open }) {
     return rows;
   }
 
-  /** All five across the cycle, with the one that was tapped standing out. */
+  /** All five across the cycle, with the one that was tapped, if any, standing out. */
   function curves(first) {
     const p = plot(210, 'hormones across the cycle, by day'), roles = make('div', 'roles');
     const parts = HORMONES.map(h => {
@@ -276,5 +270,5 @@ export function makeCharts({ cycle, content, today, say, open }) {
     return [word, caption(), p.art, axis(), make('p', 'label across', 'across the cycle'), make('p', 'about', say(content.signals[s]))];
   }
 
-  return { hormones, signals, wheel: () => detail('the cycle at a glance', wheel) };
+  return { hormones, signals, curves: () => detail('hormones', () => curves(null)), wheel: () => detail('the cycle at a glance', wheel) };
 }

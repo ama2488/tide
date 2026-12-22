@@ -148,6 +148,25 @@ test('the key never leaves the page', async () => {
   await t.context.close();
 });
 
+test('today’s three readings, painted like the app, each open', async () => {
+  const t = await openPage(record({ start: onDay(10) }));
+  await t.ready();
+  const one = t.page.locator('.one'), detail = t.page.locator('#detail');
+  assert.deepEqual(await one.locator('.label').allTextContents(), ['energy', 'attention', 'hormones']);
+  assert.ok(!(await t.page.locator('body').textContent()).includes('[object'));
+  for (const [i, title] of ['energy', 'attention', 'hormones'].entries()) {
+    const label = await one.nth(i).locator('.reading').textContent();
+    assert.ok(label);
+    await one.nth(i).click();
+    assert.equal(await t.text('detail-title'), title);
+    if (title === 'hormones') assert.equal(await detail.locator('.role[aria-pressed="true"]').count(), 0);
+    else assert.equal(await detail.locator('.value').textContent(), label);
+    await detail.locator('.close').click();
+  }
+  assert.deepEqual(t.problems, []);
+  await t.context.close();
+});
+
 test('the hero flies, then opens everything for the moment', async () => {
   for (const motion of ['reduce', 'no-preference']) {
     const t = await openPage(record(), { motion });
@@ -206,18 +225,26 @@ test('any day of the cycle is a touch away', async () => {
     await detail.locator('.close').click();
     await detail.waitFor({ state: 'hidden' });
 
-    // the day's colors run behind the whole page, however long it is
-    assert.equal(await closer.evaluate(d => {
-      const c = d.querySelector('.sky'), seen = new Set();
-      const strip = c.getContext('2d').getImageData(c.width >> 3, 0, 1, c.height).data;
-      for (let y = 20; y < c.height; y += 40) seen.add(strip.slice(y * 4, y * 4 + 3).join());
-      return Math.abs(c.offsetHeight - d.scrollHeight) < 2 && seen.size > 25;   // bare paper has only its grain
-    }), true);
+    // today's sky stays put at the top of the page, and melts into bare paper
+    assert.deepEqual(await closer.evaluate(d => {
+      const c = d.querySelector('.sky'), box = c.getBoundingClientRect();
+      const all = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, average = y => {
+        const p = all.subarray(y * c.width * 4, (y + 60) * c.width * 4), sum = [0, 0, 0];
+        for (let i = 0; i < p.length; i++) if (i % 4 < 3) sum[i % 4] += p[i] / (p.length / 4);
+        return sum;
+      };
+      const top = average(40), bottom = average(c.height - 60);
+      return [d.scrollTop > 0, Math.round(box.top), Math.round(box.height) === d.clientHeight, Math.hypot(...top.map((v, i) => v - bottom[i])) > 12];
+    }), [true, 0, true, true]);
 
     if (n === 21) {   // a short list shows in full, with nothing more to open
-      const before = await closer.locator('.entry:visible').count();
-      await closer.locator('.rest').first().click();
-      assert.ok(await closer.locator('.entry:visible').count() > before);
+      const count = () => closer.locator('.entry:visible').count(), before = await count(), more = closer.locator('.rest').first();
+      await more.click();
+      assert.ok(await count() > before);
+      assert.equal(await more.textContent(), 'show less');
+      await more.click();
+      assert.equal(await count(), before);
+      assert.ok(await more.evaluate(el => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));
     }
 
     // the wheel, any phase, then home
