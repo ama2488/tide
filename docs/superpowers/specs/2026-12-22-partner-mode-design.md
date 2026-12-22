@@ -3,7 +3,7 @@
 ## Intent
 
 Let someone who loves you see where you are in your cycle and how to be there for you:
-your mood, your energy, what to cook, what to plan, what not to say. A tester asked
+what is happening in your body, how it can feel, what to cook, what to plan. A tester asked
 for it. The approved mock-up shows the partner's home page, their groceries, your
 sharing settings and their first screen.
 
@@ -24,6 +24,11 @@ sharing settings and their first screen.
 - No live shared grocery ticks in this version. Each phone keeps its own.
 - It must never feel like being watched. Nothing about partners shows unless the
   sharer turns it on.
+
+- No jokes at the sharer's expense, no "free pass", no hint that they are fragile,
+  difficult or in need of rescue. The writing explains what is happening in the body and
+  treats every phase as having its own strengths. Experiences vary, so it says "can" and
+  "some people".
 
 ## Approaches
 
@@ -56,11 +61,11 @@ sharing screen says so when Health is connected.
 - **First screen:** "who's this for?" with "me. this is my cycle" and "someone i love".
   Choosing the second explains that they need an invite. Tapping an invite skips it.
 - **Partner home:** painting, "name · day 21 of 28", the moment, days to the period, the
-  line; the check-in note if there is one today; what's going on; energy, mood and
-  company; be there, cook, plan, skip; the hero; groceries.
+  line; the check-in note if there is one today; what's happening and how it can feel; energy, mood and
+  company; be there, cook, plan, good to know; the hero; groceries.
 - **The hero:** the mermaid's equivalent. Bobs, cape flutters, colored from the day's
   painting. Tapping: crouch, puff of cloud, up and away with gold stars, then more
-  about the phase opens. Labelled "swoop in". With Reduce Motion on, it only fades.
+  about the phase opens. Label to be settled: "swoop in" suggests a rescue; "look closer" is proposed. With Reduce Motion on, it only fades.
 - **Your settings:** a "partner" row, off by default. Name, "how you feel" on or off, send
   the invite, stop sharing.
 
