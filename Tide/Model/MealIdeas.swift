@@ -2,7 +2,7 @@ import Foundation
 
 // Meal ideas for every moment of the cycle: four per meal, chosen for what
 // your hormones need right then (iron while you bleed, fiber and cruciferous
-// veg as estrogen peaks, protein and B6 as progesterone rises, magnesium,
+// veg as estrogen peaks, protein and slow carbs as progesterone rises, magnesium,
 // calcium and steady blood sugar before your period). Each day shows its own
 // pair, rotating through the moment, so neighboring days differ.
 
@@ -198,40 +198,40 @@ extension Moment {
         case .intoLuteal:
             MealPlan(
                 breakfast: [m("eggs, sweet potato & greens", "protein and slow carbs"),
-                            m("oats with banana & walnuts", "b6 from the banana, slow carbs"),
+                            m("oats with banana & walnuts", "slow carbs"),
                             m("greek yogurt, granola & pear", "protein and fiber"),
-                            m("turkey & veggie breakfast wrap", "b6 and protein")],
-                lunch: [m("chickpea & roasted squash salad", "b6 and slow carbs"),
-                        m("turkey & avocado on whole grain", "b6 and protein"),
+                            m("turkey & veggie breakfast wrap", "protein")],
+                lunch: [m("chickpea & roasted squash salad", "slow carbs"),
+                        m("turkey & avocado on whole grain", "protein"),
                         m("brown rice bowl with salmon", "protein and steady carbs"),
                         m("lentil & sweet potato soup", "fiber and slow carbs")],
                 dinner: [m("roast chicken with squash & brown rice", "protein and slow carbs as progesterone rises"),
-                         m("turkey meatballs with whole-wheat pasta", "b6 and protein"),
-                         m("salmon, roasted potatoes & green beans", "protein, b6 and carbs"),
-                         m("chickpea & spinach stew", "b6 and fiber")],
-                snack: [m("banana & peanut butter", "b6 and protein"),
-                        m("hummus & whole-grain crackers", "b6 and slow carbs"),
-                        m("trail mix with sunflower seeds", "b6 and vitamin e"),
+                         m("turkey meatballs with whole-wheat pasta", "protein"),
+                         m("salmon, roasted potatoes & green beans", "protein and carbs"),
+                         m("chickpea & spinach stew", "fiber and slow carbs")],
+                snack: [m("banana & peanut butter", "protein"),
+                        m("hummus & whole-grain crackers", "slow carbs"),
+                        m("trail mix with sunflower seeds", "healthy fats and slow energy"),
                         m("cottage cheese & fruit", "protein")]
             )
         case .earlyLuteal:
             MealPlan(
                 breakfast: [m("eggs, avocado & whole-grain toast", "protein to start, steady energy"),
-                            m("greek yogurt with sunflower seeds", "protein, b6 and vitamin e"),
+                            m("greek yogurt with sunflower seeds", "protein and healthy fats"),
                             m("turkey & veggie breakfast hash", "protein and fiber"),
                             m("cottage cheese with berries & oats", "protein and fiber")],
                 lunch: [m("chicken, quinoa & roasted squash bowl", "protein and fiber"),
-                        m("tuna & chickpea salad", "protein and b6"),
-                        m("turkey & hummus wrap", "b6 and protein"),
+                        m("tuna & chickpea salad", "protein and fiber"),
+                        m("turkey & hummus wrap", "protein"),
                         m("lentil salad with feta", "fiber and protein")],
                 dinner: [m("baked cod with squash & greens", "lean protein, easy on a slower gut"),
-                         m("turkey chili", "protein, b6 and fiber"),
+                         m("turkey chili", "protein and fiber"),
                          m("tofu & vegetable curry with brown rice", "protein and fiber"),
                          m("chicken thighs with lentils & greens", "protein and fiber")],
                 snack: [m("a protein shake after training", "20–25 g protein within half an hour"),
-                        m("roasted chickpeas", "fiber and b6"),
+                        m("roasted chickpeas", "fiber and protein"),
                         m("greek yogurt with honey", "protein"),
-                        m("sunflower seeds & an apple", "b6, vitamin e and fiber")]
+                        m("sunflower seeds & an apple", "fiber and healthy fats")]
             )
         case .midLuteal:
             MealPlan(

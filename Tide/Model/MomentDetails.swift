@@ -140,7 +140,7 @@ enum MomentDetails {
                 fuelNote: "start leaning on protein and slow carbs as progesterone rises.",
                 nutrients: [
                     N(name: "complex carbs", foods: ["sweet potato", "squash", "brown rice"]),
-                    N(name: "b6", foods: ["chickpeas", "bananas", "turkey"])
+                    N(name: "protein", foods: ["turkey", "eggs", "chickpeas"])
                 ],
                 easeOff: ["max-intensity sessions"],
                 intensity: 0.65,
@@ -154,7 +154,6 @@ enum MomentDetails {
                 fuelNote: "protein at every meal, and 20–25 g within half an hour of training.",
                 nutrients: [
                     N(name: "protein", foods: ["eggs", "greek yogurt", "cottage cheese", "fish"]),
-                    N(name: "b6", foods: ["chickpeas", "turkey", "bananas"]),
                     N(name: "fiber", foods: ["squash", "oats", "lentils"])
                 ],
                 easeOff: ["training in the heat", "skipping protein after workouts"],

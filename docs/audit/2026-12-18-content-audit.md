@@ -297,4 +297,6 @@ bigger feature for later.
 - 2.9: grocery tea wording aligned; valerian tea and tart cherry juice added.
 
 **Still open:** seed cycling (2.2), BCAAs/whey before luteal training, the
-"b6" nutrient chips, and all of section 3.
+and all of section 3. The "b6" chips and meal captions were dropped
+(2026-12-22): the books don't back B6 for the luteal phase, so those foods now
+read as protein, slow carbs and fiber.
