@@ -8,6 +8,7 @@ struct PartnerView: View {
     @State private var name = ""
     @State private var asking: Question?
     @State private var failed = false
+    @State private var copied = false
     @FocusState private var naming: Bool
 
     private enum Question: String, Identifiable {
@@ -142,6 +143,19 @@ struct PartnerView: View {
                     InkButtonLabel(title: "send the invite", filled: true, seed: 53)
                 }
                 .buttonStyle(PressStyle())
+                // plain text, so it pastes anywhere. the share sheet's own copy
+                // only pastes where a link is expected
+                InkLink(title: copied ? "copied" : "copy the link") {
+                    UIPasteboard.general.string = link.absoluteString
+                    copied = true
+                }
+                .frame(maxWidth: .infinity)
+                .sensoryFeedback(.success, trigger: copied) { _, now in now }
+                .task(id: copied) {
+                    guard copied else { return }
+                    try? await Task.sleep(for: .seconds(2))
+                    copied = false
+                }
                 PartnerNote()
             } else if !partner.hasName {
                 quiet("add what they call you, and your invite will be ready.")
