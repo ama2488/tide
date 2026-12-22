@@ -156,8 +156,10 @@ test('the hero flies, then opens everything for the moment', async () => {
     await t.page.locator('#hero').click();
     await t.page.locator('#closer').waitFor({ state: 'visible', timeout: 6000 });
     assert.equal(await t.page.locator('#closer .entry').count(), 28);
+    assert.equal(await t.page.evaluate(() => document.activeElement.classList.contains('close')), false);
+    assert.equal(await t.page.evaluate(() => { const d = document.querySelector('#closer'); return d.scrollWidth <= d.clientWidth; }), true);
     if (shots && motion === 'reduce') await t.page.screenshot({ path: `${shots}/closer.png` });
-    await t.page.locator('#closer .close').click();
+    await t.page.locator('#closer .close').first().click();
     await t.page.locator('#closer').waitFor({ state: 'hidden' });
     await t.page.waitForTimeout(1700);
     await t.page.locator('#hero').click();

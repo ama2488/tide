@@ -30,7 +30,7 @@ h1, h2 { font-weight: 400; font-style: italic; letter-spacing: -.01em; }
 #page { position: relative; max-width: 480px; margin: 0 auto; overflow: hidden; text-align: center; }
 #painting { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 header { position: relative; min-height: 430px; padding: calc(64px + env(safe-area-inset-top)) 28px 0; color: var(--title); }
-#page.light-title header { color: #fbf4ea; }
+.light-title header { color: #fbf4ea; }
 header .label { color: inherit; opacity: .88; }
 h1 { font-size: 47px; line-height: 1.15; margin: 4px 0; }
 .line { font-style: italic; font-size: 19px; line-height: 1.4; margin-top: 14px; text-wrap: balance; }
@@ -45,7 +45,6 @@ h1 { font-size: 47px; line-height: 1.15; margin: 4px 0; }
 .glow { background: radial-gradient(closest-side, var(--paper), transparent); padding: 6px 4px; }
 .prose { font-size: 18.5px; line-height: 1.5; text-wrap: pretty; }
 .feel { font-style: italic; margin-top: 14px; }
-.left { text-align: left; }
 
 .readings { display: flex; margin: 32px 0 0; }
 .readings > div { flex: 1 1 0; min-width: 0; padding: 0 4px; }
@@ -73,11 +72,24 @@ dialog { width: 100%; max-width: 480px; height: 100dvh; max-height: none; margin
 dialog::backdrop { background: var(--paper); }
 dialog[open] { animation: rise .35s ease-out; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-.sheet { padding: calc(36px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom)); }
-.sheet-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
-.sheet-head h2 { font-size: 34px; line-height: 1.2; }
-.sheet h3.label { margin: 38px 0 12px; }
-.entry { margin-bottom: 18px; }
+.sheet { position: relative; padding: calc(74px + env(safe-area-inset-top)) 28px calc(48px + env(safe-area-inset-bottom)); }
+.sheet > * { position: relative; }
+/* the top of the day's painting, fading into the paper */
+.sheet > .sky { position: absolute; top: 0; left: 0; width: 100%; height: 300px; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+.sheet > .label.close { position: absolute; top: calc(14px + env(safe-area-inset-top)); right: 16px; padding: 12px; color: var(--title); }
+.sheet > h2 { font-size: 42px; line-height: 1.15; text-align: center; color: var(--title); outline: none; }
+.light-title .sheet > h2, .light-title .sheet > .label.close { color: #fbf4ea; }
+.sheet .prose { text-align: center; }
+#closer-body > .prose:first-child, .lead { margin-top: 104px; }
+.section { display: flex; flex-direction: column; align-items: center; margin: 58px 0 26px; }
+.section h3 { font: italic 400 26px/1.2 var(--serif); margin-top: 2px; }
+.aisle { display: flex; align-items: center; gap: 12px; margin: 40px 0 10px; }
+.aisle h3 { font: italic 400 23px/1.2 var(--serif); }
+.dot { flex: none; width: 13px; height: 12px; border-radius: 52% 48% 57% 43% / 46% 58% 42% 54%; opacity: .75; }
+.aisle .dot { width: 21px; height: 19px; }
+.entry { display: flex; gap: 14px; margin-bottom: 22px; }
+.entry .dot { margin-top: 8px; }
+.end { text-align: center; margin-top: 44px; }
 .entry h4 { font: 400 19px/1.3 var(--serif); }
 .clear { text-align: right; min-height: 48px; }
 .item { display: flex; gap: 14px; width: 100%; text-align: left; padding: 9px 0; }

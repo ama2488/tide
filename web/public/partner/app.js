@@ -85,6 +85,26 @@ function rowArt(id, deep, pale) {
   return art;
 }
 
+function sectionHead(id) {
+  const [, label, deep, pale] = ROWS.find(r => r[0] === id), head = make('div', 'section');
+  head.append(rowArt(id, deep, pale), make('h3', '', label));
+  return head;
+}
+
+function dot(color) {
+  const el = make('i', 'dot');
+  el.style.background = color;
+  return el;
+}
+
+// The top of today's painting, borrowed for the page that's opening.
+function paintSky(canvas) {
+  const from = $('painting'), page = $('page'), ratio = from.width / page.clientWidth;
+  canvas.width = from.width;
+  canvas.height = Math.round(300 * ratio);
+  canvas.getContext('2d').drawImage(from, 0, 0, canvas.width, canvas.height, 0, 0, canvas.width, canvas.height);
+}
+
 function show() {
   shownDay = today();
   const p = pageFor(record, shownDay, content);
@@ -121,10 +141,11 @@ function show() {
   $('closer-body').replaceChildren(
     make('p', 'prose', p.happening), make('p', 'prose feel', p.canFeel),
     ...['goodToKnow', 'beThere', 'plan'].flatMap(id => [
-      make('h3', 'label', ROWS.find(r => r[0] === id)[1]),
+      sectionHead(id),
       ...p.all[id].map(i => {
-        const entry = make('div', 'entry');
-        entry.append(make('h4', '', i.title), make('p', 'detail', i.text));
+        const entry = make('div', 'entry'), words = make('div');
+        words.append(make('h4', '', i.title), make('p', 'detail', i.text));
+        entry.append(dot(ROWS.find(r => r[0] === id)[2]), words);
         return entry;
       })]));
 
@@ -137,7 +158,7 @@ function repaint() {
   if (!record || $('page').hidden) return;
   const page = $('page'), width = page.clientWidth, height = page.scrollHeight;
   const cycle = makeCycle(record), state = paintState(cycle, cycle.cycleDay(shownDay), content);
-  page.classList.toggle('light-title', state.darkness > .5);
+  document.body.classList.toggle('light-title', state.darkness > .5);
   const hex = n => `#${n.toString(16).padStart(6, '0')}`;
   hero.paint(hex(state.hexes[1]), '#7fa3a8');
 
@@ -162,12 +183,18 @@ function saveTicks(next) {
   try { localStorage.setItem(TICKS, JSON.stringify(next)); } catch { /* same */ }
 }
 
+function aisleHead(name, i) {
+  const head = make('div', 'aisle');
+  head.append(dot(ROWS[i % ROWS.length][2]), make('h3', '', name));
+  return head;
+}
+
 function showGroceries() {
   put('groceries-lead', `good things to have around for ${record.name} over the next 7 days.`);
   const ticked = ticks();
   $('clear').hidden = !Object.keys(ticked).length;
-  $('aisles').replaceChildren(...weekList(makeCycle(record), shownDay, content).flatMap(group => [
-    make('h3', 'label', group.aisle),
+  $('aisles').replaceChildren(...weekList(makeCycle(record), shownDay, content).flatMap((group, i) => [
+    aisleHead(group.aisle, i),
     ...group.items.map(item => {
       const button = make('button', 'item'), words = make('span');
       button.setAttribute('aria-pressed', String(item.name in ticked));
@@ -189,6 +216,7 @@ function showGroceries() {
 const hero = mountHero($('hero'), $('hero-art'), () => { if (record) openSheet('closer'); else hero.back(); });
 function openSheet(id) {
   $(id).showModal();
+  paintSky($(id).querySelector('.sky'));
   $(id).scrollTop = 0;
 }
 $('closer').addEventListener('close', () => hero.back());

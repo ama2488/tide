@@ -76,17 +76,23 @@
 
 <dialog id="closer" aria-labelledby="closer-title">
   <div class="sheet">
-    <div class="sheet-head"><h2 id="closer-title"></h2><button class="link close">close</button></div>
+    <canvas class="sky" aria-hidden="true"></canvas>
+    <button class="label close">close</button>
+    <h2 id="closer-title" tabindex="-1" autofocus></h2>
     <div id="closer-body"></div>
+    <p class="end"><button class="link close">close</button></p>
   </div>
 </dialog>
 
 <dialog id="groceries" aria-labelledby="groceries-title">
   <div class="sheet">
-    <div class="sheet-head"><h2 id="groceries-title">groceries</h2><button class="link close">close</button></div>
-    <p class="prose left" id="groceries-lead"></p>
+    <canvas class="sky" aria-hidden="true"></canvas>
+    <button class="label close">close</button>
+    <h2 id="groceries-title" tabindex="-1" autofocus>groceries</h2>
+    <p class="prose lead" id="groceries-lead"></p>
     <p class="clear"><button class="link" id="clear" hidden>clear all ticks</button></p>
     <div id="aisles"></div>
+    <p class="end"><button class="link close">close</button></p>
   </div>
 </dialog>
 
