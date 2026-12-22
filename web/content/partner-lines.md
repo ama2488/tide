@@ -404,7 +404,6 @@ Run `npm run content` after changing anything here.
 **Good to know**
 - **this can be the most emotionally open day of the cycle.** feelings may come through with very little filter.
 - **mood can shift before the period arrives.** a wave of sadness or irritation is sometimes the first sign.
-- **a few days early or late is normal.** the app’s date is an estimate.
 - **emotions can ease once bleeding starts.** hormones settle at a low, steady level.
 ## When you’ve checked in
 If you share how you feel, your partner sees your words from today (“tired and irritable”) with one of these underneath. When you pick a few feelings, it uses the first one on this list that fits.
