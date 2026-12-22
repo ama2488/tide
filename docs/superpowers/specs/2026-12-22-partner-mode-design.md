@@ -29,7 +29,7 @@ sharing settings and their first screen.
   difficult or in need of rescue. The writing explains what is happening in the body and
   treats every phase as having its own strengths. Experiences vary, so it says "can" and
   "some people".
-- Playful is welcome: treats, date nights, teasing the partner or the pair of them. The
+- Playful is welcome: treats and date nights mixed into be there and plan, teasing the partner or the pair of them. The
   joke is never the cycle, the symptoms or the person having them.
 
 ## Approaches
@@ -64,7 +64,7 @@ sharing screen says so when Health is connected.
   Choosing the second explains that they need an invite. Tapping an invite skips it.
 - **Partner home:** painting, "name · day 21 of 28", the moment, days to the period, the
   line; the check-in note if there is one today; what's happening and how it can feel; energy, mood and
-  company; be there, cook, plan, little treat, date night, good to know; the hero; groceries.
+  company; be there, cook, plan, good to know; the hero; groceries.
 - **The hero:** the mermaid's equivalent. Bobs, cape flutters, colored from the day's
   painting. Tapping: crouch, puff of cloud, up and away with gold stars, then more
   about the phase opens. Label to be settled: "swoop in" suggests a rescue; "look closer" is proposed. With Reduce Motion on, it only fades.
