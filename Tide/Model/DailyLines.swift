@@ -51,7 +51,6 @@ enum DailyLines {
         ]
         case .earlyFollicular: [
             "choose who you want to be.",
-            "try the new thing. your body is on your side right now.",
             "curiosity is a kind of courage.",
             "do one small thing that excites you today.",
             "plant something this week: an idea, a habit, a hope, a seed.",
@@ -82,11 +81,9 @@ enum DailyLines {
             "commit.",
         ]
         case .ovulation: [
-            "let yourself be seen today.",
             "say the thing. your words land well right now.",
             "what you love is chasing you.",
             "you're magnetic when you're fully yourself.",
-            "take up all the space you need.",
             "pleasure isn't a reward. it's part of being fully alive.",
             "say it out loud.",
             "be seen.",
@@ -113,9 +110,7 @@ enum DailyLines {
             "steady wins.",
         ]
         case .midLuteal: [
-            "finish what you start. that's its own kind of magic.",
             "slow and steady is a real speed.",
-            "say no to one thing today. say yes to yourself.",
             "protect your energy.",
             "steady is beautiful.",
             "close loops, clear space, keep it simple.",

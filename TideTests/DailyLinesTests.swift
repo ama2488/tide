@@ -18,9 +18,9 @@ final class DailyLinesTests: XCTestCase {
 
     func testCountsAreTheApprovedOnes() {
         let counts = Moment.allCases.map { DailyLines.lines(for: $0).count }
-        XCTAssertEqual(counts, [7, 11, 5, 7, 10, 11, 5, 9, 6, 10, 14, 15, 5])
+        XCTAssertEqual(counts, [7, 11, 5, 7, 9, 11, 5, 7, 6, 10, 12, 15, 5])
         XCTAssertEqual(LineMood.allCases.map { DailyLines.lines(for: $0).count }, [5, 5, 5, 5, 4])
-        XCTAssertEqual(counts.reduce(0, +) + 24, 139)
+        XCTAssertEqual(counts.reduce(0, +) + 24, 134)
     }
 
     func testNoDuplicatesAndAllLowercase() {
