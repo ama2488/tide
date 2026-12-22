@@ -1,5 +1,6 @@
 import SwiftUI
 import UIKit
+import UserNotifications
 
 /// The home-screen shortcut: long-press the app icon → "groceries" opens the
 /// grocery list straight away, handy when you're already at the store.
@@ -22,11 +23,19 @@ final class QuickActions: ObservableObject {
     }
 }
 
-final class AppDelegate: NSObject, UIApplicationDelegate {
+final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         QuickActions.install()
+        UNUserNotificationCenter.current().delegate = self
         return true
+    }
+
+    /// Without this, iOS hides a notification while the app is open.
+    func userNotificationCenter(_ center: UNUserNotificationCenter,
+                                willPresent notification: UNNotification,
+                                withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void) {
+        completionHandler([.banner, .list, .sound])
     }
 
     func application(_ application: UIApplication,
