@@ -64,6 +64,10 @@ struct PartnerView: View {
         }
     }
 
+    /// Filled in next to the link when it's shared, ready to edit. Opened from the
+    /// home screen, their page fills the screen like an app.
+    private static let note = "here's my tidaily page, just for you. to keep it like an app: open it, tap share (it might be under the ••• button), then \"add to home screen\"."
+
     // MARK: sections
 
     private var intro: some View {
@@ -194,7 +198,7 @@ struct PartnerView: View {
     private var invite: some View {
         VStack(alignment: .leading, spacing: 16) {
             if let link = partner.link {
-                ShareLink(item: link) {
+                ShareLink(item: link, message: Text(Self.note)) {
                     InkButtonLabel(title: "send the invite", filled: true, seed: 53)
                 }
                 .buttonStyle(PressStyle())
@@ -220,6 +224,7 @@ struct PartnerView: View {
             } else {
                 quiet("getting your invite ready…")
             }
+            if partner.link != nil { quiet("the invite tells them how to add their page to their home screen, so it opens like an app.") }
             quiet("you send it once. after that their page keeps up when you log a period or check in. it's scrambled before it leaves your phone, and only their link can open it. anyone with the link can see the page.")
         }
     }
