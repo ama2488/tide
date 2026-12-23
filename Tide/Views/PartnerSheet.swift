@@ -156,7 +156,7 @@ struct PartnerView: View {
                     try? await Task.sleep(for: .seconds(2))
                     copied = false
                 }
-                PartnerNote()
+                if partner.isBehind { PartnerNote() }
             } else if !partner.hasName {
                 quiet("add what they call you, and your invite will be ready.")
             } else if partner.status == .waiting {
@@ -200,18 +200,15 @@ struct PartnerView: View {
     }
 }
 
-/// "shared with your partner", wherever something you do changes their page.
+/// What a partner sees of the period log, or that they'll see it later.
 /// Shows nothing when sharing is off.
 struct PartnerNote: View {
+    static let behind = "will share when you're back online"
     @EnvironmentObject private var partner: PartnerSync
 
     var body: some View {
         if partner.link != nil {
-            switch partner.status {
-            case .sent: Eyebrow("shared with your partner")
-            case .waiting: Eyebrow("will share when you're back online")
-            case .idle, .sending: Eyebrow("sharing…")
-            }
+            Eyebrow(partner.isBehind ? Self.behind : "your partner only sees the latest start")
         }
     }
 }

@@ -126,6 +126,20 @@ final class PartnerSyncTests: XCTestCase {
         XCTAssertEqual(sync.status, .sent(now))
     }
 
+    func testTheOfflineNoteHoldsStillWhileTryingAgain() async throws {
+        let sync = try await beginSharing()
+        XCTAssertFalse(sync.isBehind)
+        relay.offline = true
+        store.saveAsk(.hold, on: now)
+        await sync.sync(store: store, now: now)
+        XCTAssertTrue(sync.isBehind)
+        relay.offline = false
+        relay.during = { XCTAssertTrue(sync.isBehind) }
+        await sync.sync(store: store, now: now)
+        XCTAssertFalse(sync.isBehind)
+        XCTAssertEqual(try seen()?.ask, "hold")
+    }
+
     func testStoppingOfflineStillDeletes() async throws {
         let first = try await beginSharing()
         relay.offline = true

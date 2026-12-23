@@ -52,6 +52,9 @@ final class PartnerSync: ObservableObject {
     @Published var name: String { didSet { defaults.set(name, forKey: Keys.name) } }
     @Published var sharesFeelings: Bool { didSet { defaults.set(sharesFeelings, forKey: Keys.feelings) } }
     @Published private(set) var status: Status = .idle
+    /// The last try didn't get through. Stays put while the next one is on its way,
+    /// so a note about it doesn't flicker with every tap.
+    @Published private(set) var isBehind = false
     @Published private var secrets: PartnerSecrets
     @Published private var sent: Sent? {
         didSet { defaults.set(sent.flatMap { try? JSONEncoder().encode($0) }, forKey: Keys.sent) }
@@ -133,6 +136,7 @@ final class PartnerSync: ObservableObject {
         secrets = next
         sent = nil
         status = .idle
+        isBehind = false
         defaults.set(next.share != nil, forKey: Keys.on)
     }
 
@@ -183,6 +187,7 @@ final class PartnerSync: ObservableObject {
         let record = store.partnerRecord(name: name, includeFeelings: sharesFeelings, on: now)
         if let sent, sent.record.sameContent(as: record), abs(now.timeIntervalSince(sent.at)) < Self.refreshEvery {
             status = .sent(sent.at)
+            isBehind = false
             return
         }
         status = .sending
@@ -192,8 +197,12 @@ final class PartnerSync: ObservableObject {
             guard secrets.share == share else { return }
             sent = Sent(record: record, at: now)
             status = .sent(now)
+            isBehind = false
         } catch {
-            if secrets.share == share { status = .waiting }
+            if secrets.share == share {
+                status = .waiting
+                isBehind = true
+            }
         }
     }
 }

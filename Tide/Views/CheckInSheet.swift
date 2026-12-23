@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// How are you today? A few words to tap, as many as are true. Each tap is
-/// saved at once, and a quiet line says what it changed.
+/// saved at once, and only ever changes the word you tapped.
 struct CheckInSheet: View {
     @EnvironmentObject private var store: CycleStore
     @EnvironmentObject private var partner: PartnerSync
@@ -46,7 +46,6 @@ struct CheckInSheet: View {
                 }
 
                 if partner.link != nil { help }
-                if sharing, !chosen.isEmpty, ask == nil { PartnerNote() }
             }
             .padding(28)
             }
@@ -93,7 +92,7 @@ struct CheckInSheet: View {
                     .italic()
                     .foregroundStyle(Palette.ink)
                     .fixedSize(horizontal: false, vertical: true)
-                if ask == nil { Eyebrow("pick one, and your partner sees it") } else { PartnerNote() }
+                Eyebrow(partner.isBehind ? PartnerNote.behind : "pick one, and your partner sees it")
             }
             FlowLayout(spacing: 12, lineSpacing: 14) {
                 ForEach(Ask.allCases) { a in
@@ -148,12 +147,7 @@ struct CheckInSheet: View {
         withAnimation(.easeInOut(duration: 0.2)) {
             if let i = chosen.firstIndex(of: f) {
                 chosen.remove(at: i)
-            } else if f == .good {
-                // "feeling good" doesn't sit with the hard words; the other good ones can
-                chosen.removeAll { !$0.isGood }
-                chosen.append(.good)
             } else {
-                if !f.isGood { chosen.removeAll { $0 == .good } }
                 chosen.append(f)
             }
         }
