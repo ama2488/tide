@@ -41,6 +41,7 @@ final class PartnerSync: ObservableObject {
     private enum Keys {
         static let on = "tide.partner.on"
         static let name = "tide.partner.name"
+        static let pronouns = "tide.partner.pronouns"
         static let feelings = "tide.partner.feelings"
         static let sent = "tide.partner.sent"
     }
@@ -50,6 +51,7 @@ final class PartnerSync: ObservableObject {
 
     /// What the partner calls you.
     @Published var name: String { didSet { defaults.set(name, forKey: Keys.name) } }
+    @Published var pronouns: Pronouns { didSet { defaults.set(pronouns.rawValue, forKey: Keys.pronouns) } }
     @Published var sharesFeelings: Bool { didSet { defaults.set(sharesFeelings, forKey: Keys.feelings) } }
     @Published private(set) var status: Status = .idle
     /// The last try didn't get through. Stays put while the next one is on its way,
@@ -71,6 +73,7 @@ final class PartnerSync: ObservableObject {
         self.transport = transport
         self.keychain = keychain
         name = defaults.string(forKey: Keys.name) ?? ""
+        pronouns = defaults.string(forKey: Keys.pronouns).flatMap(Pronouns.init) ?? .she
         sharesFeelings = defaults.object(forKey: Keys.feelings) as? Bool ?? true
         sent = defaults.data(forKey: Keys.sent).flatMap { try? JSONDecoder().decode(Sent.self, from: $0) }
         var loaded = keychain.load()
@@ -126,6 +129,7 @@ final class PartnerSync: ObservableObject {
     func reset() {
         stop()
         name = ""
+        pronouns = .she
         sharesFeelings = true
     }
 
@@ -151,7 +155,7 @@ final class PartnerSync: ObservableObject {
 
     func work(for store: CycleStore, now: Date) -> Work {
         var record = isSharing && hasName && store.hasOnboarded
-            ? store.partnerRecord(name: name, includeFeelings: sharesFeelings, on: now) : nil
+            ? store.partnerRecord(name: name, pronouns: pronouns, includeFeelings: sharesFeelings, on: now) : nil
         record?.updated = ""
         return Work(share: secrets.share, record: record, deletes: secrets.toDelete.count)
     }
@@ -184,7 +188,7 @@ final class PartnerSync: ObservableObject {
 
     private func send(from store: CycleStore, now: Date) async {
         guard let share = secrets.share, hasName, store.hasOnboarded else { return }
-        let record = store.partnerRecord(name: name, includeFeelings: sharesFeelings, on: now)
+        let record = store.partnerRecord(name: name, pronouns: pronouns, includeFeelings: sharesFeelings, on: now)
         if let sent, sent.record.sameContent(as: record), abs(now.timeIntervalSince(sent.at)) < Self.refreshEvery {
             status = .sent(sent.at)
             isBehind = false

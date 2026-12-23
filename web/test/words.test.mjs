@@ -16,8 +16,8 @@ test('the day at the top', () => {
   assert.equal(p.eyebrow, 'june · mid luteal · day 21');
   assert.equal(p.depthEyebrow, 'mid luteal · day 21 of 28');
   assert.equal(p.headline, 'turning inward');
-  assert.deepEqual(p.coming, { title: 'her period is about 8 days away',
-    text: 'some women feel the days before it strongly, and some barely notice them.' });
+  assert.deepEqual(p.coming, { title: 'her period is about 8 days away', list: true,
+    text: 'some women feel the days before it strongly, and some barely notice them. a good time to stock the house.' });
   assert.equal(p.checkIn, null);
   assert.equal(p.ask, null);
 });
@@ -72,6 +72,23 @@ test('the days ahead read right in any cycle, even a late one', () => {
       if (count) assert.ok(Number(count[1]) >= 2, `${what}: ${p.coming.title}`);
     }
   }
+});
+
+test('a late period is her own timing, for as long as it takes', () => {
+  const on = (n, over) => pageFor(record(over), plus('2026-12-01', n - 1), content);
+  for (const grace of [0, 10]) {
+    if (grace) assert.equal(on(29, { grace }).headline, 'winding down');   // due today isn't late
+    for (const n of [30, 33, 38, 39, 45, 57, 200]) {
+      const p = on(n, { grace });
+      assert.equal(p.headline, 'her own timing', `day ${n}`);
+      assert.doesNotMatch(JSON.stringify({ ...p, late: 0, say: p.say.map(s => s.say) }).replace("\"late\":0", ""), /\d|luteal|follicular|hormone|\blate\b/, `day ${n}`);
+    }
+  }
+  assert.equal(on(33, { ask: 'space', askedOn: '2027-01-02' }).move.title, 'give her the evening');
+  assert.equal(on(33, { feelings: ['low'], feltOn: '2027-01-02' }).checkIn.words, 'low');
+  // the list doesn't start a new cycle by itself either
+  const names = n => weekList(makeCycle(record()), plus('2026-12-01', n - 1), content).flatMap(a => a.items.map(i => i.name));
+  assert.deepEqual(names(45), names(31));
 });
 
 test('works for dates before the start and names with odd characters', () => {

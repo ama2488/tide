@@ -98,8 +98,8 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **What’s happening:** progesterone is climbing. it raises body temperature slightly, slows digestion a little and changes how the body uses energy.
 **How it can feel:** steady and grounded. warmer than usual, and hungrier.
 **Mood:** steady
-**Company:** your closest people
-**The science:** progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen is rising again too, more gently this time.
+**Company:** you, not a crowd
+**The science:** progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen dips after ovulation, then starts to climb again, more gently this time.
 **From the inside:** she may be warm when you’re comfortable, hungry again soon after eating, or full and heavy for no obvious reason. underneath, many women feel calm and focused. small unfinished things can take up more space in the mind than they did last week.
 **Energy:** steady rather than surging. it suits long, focused work.
 **Attention:** settling toward detail and completion. finishing comes easier than starting.

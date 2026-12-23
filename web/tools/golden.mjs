@@ -5,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 import { build } from './extract.mjs';
 import { makeCycle, dayNumber, dayString } from '../public/partner/cycle.js';
 import { makeBody, HORMONES, SIGNALS } from '../public/partner/body.js';
-import { pageFor } from '../public/partner/words.js';
 import { paintState, SeededRandom } from '../public/partner/paint-state.js';
 import { seal } from '../public/partner/crypto.js';
 
@@ -20,10 +19,9 @@ export async function golden() {
       const c = makeCycle(record), body = makeBody(c, content), round = v => Math.round(v * 1e6) / 1e6;
       for (let i = 0; i < cycle + 14; i++) {
         const day = dayString(dayNumber(record.start) + i), n = c.cycleDay(day);
-        const page = pageFor(record, day, content);
         days.push({ cycle, period, grace, day, cycleDay: n, moment: c.moment(n), window: c.window(n),
           until: c.daysUntilPeriod(day), dayInMoment: c.dayInMoment(day), line: c.periodLine(day),
-          energy: page.energy.label,
+          energy: content.moments[c.moment(n)].energyLabel,
           hexes: paintState(c, n, content).hexes,
           hormones: HORMONES.map(h => round(body.level(h, n))), trends: HORMONES.map(h => body.trend(h, n)[1]),
           hormoneWords: HORMONES.map(h => body.hormoneWord(h, n)),

@@ -117,12 +117,12 @@ test('a name is only ever text', async () => {
 
 test('calm words when it can’t open', async () => {
   for (const [options, words, retry] of [
-    [{ hash: '' }, 'this link looks incomplete. ask her to send it again.', false],
-    [{ hash: '#abc.def' }, 'this link looks incomplete. ask her to send it again.', false],
+    [{ hash: '' }, 'this link looks incomplete. ask for it to be sent again.', false],
+    [{ hash: '#abc.def' }, 'this link looks incomplete. ask for it to be sent again.', false],
     [{ answer: 404 }, 'this page isn’t being shared right now.', false],
     [{ answer: 'offline' }, 'can’t reach tidaily. check your connection and try again.', true],
     [{ answer: 500 }, 'can’t reach tidaily. check your connection and try again.', true],
-    [{ hash: `#${random(16)}.${random(32)}` }, 'this link can’t open the page. ask her to send it again.', false],
+    [{ hash: `#${random(16)}.${random(32)}` }, 'this link can’t open the page. ask for it to be sent again.', false],
   ]) {
     const t = await openPage(record(), options);
     await t.page.getByText(words).waitFor();
@@ -140,6 +140,47 @@ test('says when it may be out of date', async () => {
   const t = await openPage(record({ start: onDay(39) }));
   await t.ready();
   assert.equal(await t.page.locator('#stale').isVisible(), true);
+  await t.context.close();
+});
+
+test('a late period: her own timing, and nothing that guesses', async () => {
+  for (const day of [30, 33, 39, 60]) {
+    const t = await openPage(record({ start: onDay(day), pronouns: 'they' }), { width: 320 });
+    await t.ready();
+    assert.equal(await t.text('headline'), 'their own timing');
+    assert.equal(await t.text('eyebrow'), 'june');
+    assert.equal(await t.page.locator('#doing-part').isVisible(), false);
+    await t.page.locator('#other').click();
+    await t.page.getByText('three ways to show up').waitFor();
+    const words = await t.page.evaluate(() => document.body.innerText);
+    assert.doesNotMatch(words, /\bday \d|days away|\bher\b|\bshe\b|luteal|follicular/);
+    assert.equal(await t.page.locator('.more').count(), 0);
+    assert.deepEqual(t.problems, []);
+    await t.context.close();
+  }
+});
+
+test('the page uses the pronouns that were picked', async () => {
+  for (const [pronouns, title, tells] of [[undefined, 'how she may be doing', 'what she tells you'], ['he', 'how he may be doing', 'what he tells you'],
+    ['they', 'how they may be doing', 'what they tell you'], ['toString', 'how she may be doing', 'what she tells you']]) {
+    const t = await openPage(record({ pronouns, start: onDay(21) }));
+    await t.ready();
+    assert.equal(await t.text('doing-title'), title);
+    assert.ok((await t.text('footer-tells')).startsWith(tells));
+    if (['he', 'they'].includes(pronouns)) {
+      await t.page.locator('#other').click();
+      await t.page.locator('.more').click();
+      assert.doesNotMatch(await t.page.locator('body').textContent(), /\b(she|her|hers|herself|wom[ae]n)\b/);
+    }
+    await t.context.close();
+  }
+});
+
+test('a stock the house nudge opens the list', async () => {
+  const t = await openPage(record({ start: onDay(21) }));
+  await t.ready();
+  await t.page.locator('#coming-list').click();
+  await t.page.locator('#groceries').waitFor({ state: 'visible' });
   await t.context.close();
 });
 
@@ -192,13 +233,13 @@ test('the hero flies, then opens everything for the moment', async () => {
 });
 
 test('any day of the cycle is a touch away', async () => {
-  for (const [width, dark, start] of [[320, false, onDay(21)], [390, true, onDay(33)]]) {
+  for (const [width, dark, start] of [[320, false, onDay(21)], [390, true, onDay(29)]]) {
     const t = await openPage(record({ start }), { width, dark });
     await t.ready();
-    const n = start === onDay(21) ? 21 : 33, closer = t.page.locator('#closer');
+    const n = start === onDay(21) ? 21 : 29, closer = t.page.locator('#closer');
     await t.page.locator('#hero').click();
     await closer.waitFor();
-    assert.equal(await t.text('closer-eyebrow'), n === 21 ? 'mid luteal · day 21 of 28' : 'before bleeding · day 33');
+    assert.equal(await t.text('closer-eyebrow'), n === 21 ? 'mid luteal · day 21 of 28' : 'before bleeding · day 29');
     await closer.locator('.more').click();
     assert.equal(await closer.locator('.plot').count(), 0);   // curves only open on a tap
 

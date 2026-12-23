@@ -53,15 +53,22 @@ test('the committed file is current (run npm run content)', () => {
   assert.equal(readFileSync(outFile, 'utf8'), render());
 });
 
-test('nothing iced or frozen, and no grocery run, is ever suggested', () => {
+test('nothing iced or frozen is ever suggested', () => {
   for (const [id, m] of Object.entries(c.moments)) {
-    assert.doesNotMatch(JSON.stringify([m.moves, m.notice, m.ways, m.coming]), /\biced?\b|frozen|freezer|gelato|smoothie|cocoa|grocer/i, id);
+    assert.doesNotMatch(JSON.stringify([m.moves, m.notice, m.ways, m.coming]), /\biced?\b|frozen|freezer|gelato|smoothie|cocoa/i, id);
   }
 });
 
-test('it’s always about her', () => {
-  const lines = Object.values(c.moments).map(({ headline, under, moves, ways, say }) => [headline, under, moves, ways, say]);
+test('it’s written about her', () => {
+  const lines = [...Object.values(c.moments), c.late].map(({ headline, under, moves, ways, say }) => [headline, under, moves, ways, say]);
   assert.doesNotMatch(JSON.stringify([lines, c.checkIns, c.asks]), /\b(them|their|themselves)\b/i);
+});
+
+test('some phases have a nudge to stock the house, with the list a tap away', () => {
+  const nudged = Object.values(c.moments).filter(m => m.moves.some(i => i.list)).map(m => m.name);
+  assert.deepEqual(nudged, ['menstrual', 'into follicular', 'early luteal', 'mid luteal', 'late luteal']);
+  assert.equal(c.moments.midLuteal.comingList, true);
+  assert.ok(!JSON.stringify(c).includes('[list]'));
 });
 
 test('every moment has its paint', async () => {

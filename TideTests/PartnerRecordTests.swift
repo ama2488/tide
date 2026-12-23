@@ -22,7 +22,16 @@ final class PartnerRecordTests: XCTestCase {
         XCTAssertEqual(r.feelings, ["tired", "irritable"])
         XCTAssertEqual(r.feltOn, day)
         let json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(r)) as? [String: Any])
-        XCTAssertEqual(Set(json.keys), ["v", "name", "start", "cycle", "period", "grace", "feelings", "feltOn", "updated"])
+        XCTAssertEqual(Set(json.keys), ["v", "name", "pronouns", "start", "cycle", "period", "grace", "feelings", "feltOn", "updated"])
+    }
+
+    func testPronounsGoAlongAndOldRecordsStillRead() throws {
+        let r = makeStore().partnerRecord(name: "june", pronouns: .they, includeFeelings: true, on: now)
+        XCTAssertEqual(r.pronouns, "they")
+        var json = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder().encode(r)) as? [String: Any])
+        json["pronouns"] = nil
+        let old = try JSONDecoder().decode(PartnerRecord.self, from: JSONSerialization.data(withJSONObject: json))
+        XCTAssertNil(old.pronouns)
     }
 
     func testAnAskGoesWithoutTheFeelingsAndOnlyThatDay() throws {

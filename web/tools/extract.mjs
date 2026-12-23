@@ -73,7 +73,8 @@ export function build() {
     groceries[w] = [...caseBody(groceriesSwift.slice(0, groceriesSwift.indexOf('static func seeds')), w)
       .matchAll(/g\(\.(\w+), "([^"]+)", "([^"]+)"\)/g)].map(m => ({ aisle: m[1], name: curly(m[2]), why: theirs(m[3]) }));
   }
-  return { moments, asks: lines.asks, checkIns: lines.checkIns, feelings, aisles, groceries,
+  const late = need(lines.moments['her own timing'], 'her own timing lines');
+  return { moments, late, asks: lines.asks, checkIns: lines.checkIns, feelings, aisles, groceries,
     hormones: depth.hormones, signals: depth.signals };
 }
 
@@ -111,23 +112,31 @@ const groups = {
   'Achy': 'achy', 'Foggy': 'foggy', 'Feeling good': 'good',
 };
 
+/** A line, and whether it links to the groceries. */
+const listed = s => s.endsWith(' [list]') ? { text: s.slice(0, -7), list: true } : { text: s };
+
 function parseLines(text) {
   const moments = {}, checkIns = {}, asks = {};
   let part = null, moment = null, list = null, columns = null;
   for (const raw of text.split('\n')) {
     const line = raw.trim();
     let m;
+    if (moment && /\[list\]/.test(line) && !/ \[list\]$/.test(line)) throw new Error(`[list] goes at the end: ${line}`);
     if ((m = line.match(/^## (.+)/))) {
       part = m[1];
       list = columns = moment = null;
       if (!/^When she/.test(part)) moment = moments[part.toLowerCase()] = {};
-    } else if ((m = line.match(/^\*\*([^*]+?):\*\* (.+)/))) moment[need(said[m[1]], `line ${m[1]}`)] = m[2];
+    } else if ((m = line.match(/^\*\*([^*]+?):\*\* (.+)/))) {
+      const { text, list: links } = listed(m[2]);
+      moment[need(said[m[1]], `line ${m[1]}`)] = text;
+      if (links) moment[`${said[m[1]]}List`] = true;
+    }
     else if (moment && (m = line.match(/^\*\*([^*]+)\*\*$/))) {
       const [key, ...names] = need(sections[m[1]], `section ${m[1]}`);
       list = moment[key] = [];
       columns = names;
     } else if (part?.includes('checked in') && (m = line.match(/^\*\*([^*]+)\*\*/))) list = checkIns[need(groups[m[1]], `check-in ${m[1]}`)] = [];
-    else if ((m = line.match(/^- \*\*(.+?)\*\* ?(.*)/))) list.push({ title: m[1].replace(/\.$/, ''), text: m[2] });
+    else if ((m = line.match(/^- \*\*(.+?)\*\* ?(.*)/))) list.push({ title: m[1].replace(/\.$/, ''), ...listed(m[2]) });
     else if (line.startsWith('- ')) list.push(line.slice(2));
     else if (line.startsWith('| ')) {
       const cells = line.slice(1, -1).split('|').map(c => c.trim());

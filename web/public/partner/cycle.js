@@ -83,6 +83,8 @@ export function makeCycle({ start, cycle, period, grace = 0 }) {
     cycle, period, ovulationDay, cycleDay, phase, window, moment, days, daysUntilPeriod, periodLine,
     /** A whole cycle and its grace days have gone by with no new period. */
     isStale: day => since(day) >= length + grace,
+    /** The day it was due has come and gone. Its own check, since cycleDay starts over after the grace days. */
+    isLate: day => since(day) > length,
     /** Which day of its moment this is, 0 for the first. */
     dayInMoment: day => {
       const n = cycleDay(day), range = days(moment(n));

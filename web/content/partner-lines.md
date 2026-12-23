@@ -2,7 +2,8 @@
 
 The approved lines for the partner page. {name} is what the sharer asks to be called.
 {days} and {ovulation} are filled in by the page. The first sentence of "coming up" is its
-headline. Run `npm run content` after changing anything here.
+headline. A line that ends in [list] gets a link to the groceries. Everything is written as
+"she"; public/partner/pronouns.js says it as "he" or "they". Run `npm run content` after changing anything here.
 
 ## When she asks for something
 
@@ -71,6 +72,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 **Your one move**
 
 - **cook something with iron in it.** beef, lentils or dark greens. a squeeze of lemon helps her absorb it.
+- **do the grocery run.** soup things, something with iron, and whatever she’s been craving. [list]
 - **take care of the kitchen tonight.** all of it, including the pan that’s “soaking.”
 - **give her a slow morning.** sleep helps her body rebuild.
 - **offer a foot or back rub.** ten minutes can ease a lot of tension.
@@ -165,6 +167,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 **Your one move**
 
 - **ask what she’s looking forward to.** then ask what would help it happen.
+- **restock the kitchen.** the fridge is probably looking a little sad after last week. [list]
 - **start the day together.** breakfast, a walk, or just coffee and time.
 
 **How she may be doing**
@@ -446,6 +449,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 - **handle dinner tonight, start to finish.** turkey chili suits today, and leaves extra for tomorrow. cleaning up counts too.
 - **take one errand off her hands.** planning it is part of the work.
+- **stock the house.** she may be hungrier this week. good food should already be there. [list]
 - **go for a walk after dinner.** it helps digestion, and talking is easier side by side.
 - **do the thing you said you’d do.** few things are more attractive.
 
@@ -494,6 +498,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 - **take something off the shared list.** choose it yourself and see it through.
 - **help her sleep well tonight.** a cool, dark room and an early night for both of you.
+- **stock the house.** next week goes easier with a full kitchen. [list]
 - **run her a bath.** then guard the door.
 - **tell her something she’s doing well.** make it specific. she’ll know if it isn’t.
 
@@ -528,7 +533,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | i took care of it. | you should have asked me. |
 | that makes sense. | you’re overthinking it. |
 
-**Coming up:** her period is about {days} days away. some women feel the days before it strongly, and some barely notice them.
+**Coming up:** her period is about {days} days away. some women feel the days before it strongly, and some barely notice them. a good time to stock the house. [list]
 
 **Why this happens:** progesterone is at its highest point of the month. it keeps her warmer, makes sleep lighter, and can bring feelings closer to the surface.
 
@@ -543,6 +548,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 - **ask “company or quiet?”** both are good answers.
 - **keep the evening simple.** warm food, low lights, nowhere to be.
 - **bring home her favorite treat.** dark chocolate has the most magnesium, but go with what she loves.
+- **do the grocery run.** get the things she’ll want before she has to ask. [list]
 - **change the sheets.** a small comfort when sleep is lighter.
 - **handle tonight.** dinner, dishes, the lot. she can clock out early.
 
@@ -625,6 +631,38 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 **Coming up:** her period could start any day now. the first day is a good one to keep flexible.
 
 **Why this happens:** progesterone has been holding the lining of the uterus in place. as the last of it goes, the lining begins to shed and a new cycle starts.
+
+## Her own timing
+
+When her period is later than expected. No day count, and no guessing why.
+
+**Headline:** her own timing
+
+**Under it:** cycles vary. just be kind and check in.
+
+**Your one move**
+
+- **ask how she’s doing.** then listen to the whole answer.
+- **take care of one thing without being asked.** pick something she’d normally end up doing.
+- **make dinner and sit down together.** something warm, phones away.
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | take one chore from start to finish | one less thing to think about. |
+| feed her well | a warm dinner you know she likes | familiar is good right now. |
+| be close | an evening with no plans | good company, no questions. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| how are you doing today? | has it started yet? |
+| want company, or some quiet? | aren’t you late? |
+| what would make tonight easier? | is that why you’re quiet? |
+
+**Coming up:** a new cycle, whenever it starts. this page picks up again from there.
 
 ## When she’s checked in
 If she shares how she feels, he sees her words from today (“tired and irritable”) with one of these underneath. When she picks a few feelings, it uses the first one on this list that fits.

@@ -40,8 +40,20 @@ function split(text) {
   return { title, text: rest };
 }
 
+/** Her period is later than expected: no day count, no phase, and nothing that guesses at her body. */
+function latePage(record, day, content, cycle) {
+  const m = content.late, note = checkIn(record, day, content), ask = askFor(record, day, content);
+  return {
+    late: true, eyebrow: record.name, depthEyebrow: record.name, headline: m.headline, under: m.under,
+    checkIn: note, ask: ask && ask.words,
+    move: ask ? { title: ask.title, text: ask.text } : m.moves[wrap(dayNumber(day), m.moves.length)],
+    coming: split(m.coming), ways: m.ways, say: m.say, stale: cycle.isStale(day),
+  };
+}
+
 export function pageFor(record, day, content) {
   const cycle = makeCycle(record);
+  if (cycle.isLate(day)) return latePage(record, day, content, cycle);
   const n = cycle.cycleDay(day);
   const id = cycle.moment(n);
   const m = content.moments[id];
@@ -50,7 +62,7 @@ export function pageFor(record, day, content) {
 
   const say = s => s.replaceAll('{days}', cycle.daysUntilPeriod(day)).replaceAll('{ovulation}', cycle.ovulationDay - n)
     .replaceAll('{name}', () => record.name);
-  const item = i => ({ title: say(i.title), text: say(i.text) });
+  const item = i => ({ ...i, title: say(i.title), text: say(i.text) });
   const note = checkIn(record, day, content), ask = askFor(record, day, content);
   const [energy, attention, hormones] = m.doing;
 
@@ -68,7 +80,7 @@ export function pageFor(record, day, content) {
     energy: { level: m.energy, label: m.energyLabel, why: say(m.energyWhy), ...energy },
     attention: { level: m.attention, label: m.attentionLabel, why: say(m.attentionWhy), ...attention },
     hormones,
-    coming: split(say(m.coming)),
+    coming: { ...split(say(m.coming)), list: m.comingList },
     notice: m.notice,
     ways: m.ways,
     say: m.say,

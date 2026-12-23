@@ -18,6 +18,21 @@ enum Ask: String, Codable, CaseIterable, Identifiable {
     }
 }
 
+/// How your partner's page talks about you. The words for each are in web/public/partner/pronouns.js.
+enum Pronouns: String, CaseIterable, Identifiable {
+    case she, he, they
+
+    var id: String { rawValue }
+
+    var word: String {
+        switch self {
+        case .she: "she/her"
+        case .he: "he/him"
+        case .they: "they/them"
+        }
+    }
+}
+
 /// The latest ask. Kept apart from the check-ins, so it's never part of your
 /// patterns, your daily line or a backup.
 struct DayAsk: Codable, Equatable {
@@ -32,6 +47,8 @@ struct PartnerRecord: Codable, Equatable {
     var v = 1
     /// What the partner calls you.
     var name: String
+    /// Optional so a record saved before this existed still reads. The page takes a missing one as "she".
+    var pronouns: String?
     /// Days are "yyyy-MM-dd", so a partner in another time zone sees the same one.
     var start: String
     var cycle: Int
@@ -67,12 +84,13 @@ struct PartnerRecord: Codable, Equatable {
 
 extension CycleStore {
     /// What a partner would see right now.
-    func partnerRecord(name: String, includeFeelings: Bool, on now: Date) -> PartnerRecord {
+    func partnerRecord(name: String, pronouns: Pronouns = .she, includeFeelings: Bool, on now: Date) -> PartnerRecord {
         let c = cycle
         let felt = includeFeelings ? (checkIn(on: now)?.feelings ?? []) : []
         let asked = ask(on: now)
         return PartnerRecord(
             name: PartnerRecord.clean(name),
+            pronouns: pronouns.rawValue,
             start: Self.dayKey(c.lastPeriodStart),
             cycle: c.cycleLength,
             period: c.periodLength,

@@ -1,6 +1,7 @@
 import { parseLink, open as unscramble, BadRecord } from './crypto.js';
 import { makeCycle, today } from './cycle.js';
 import { pageFor } from './words.js';
+import { speak, speakAll } from './pronouns.js';
 import { weekList } from './groceries.js';
 import { svg, energyOrb, attentionOrb, hormoneWisp, tickCircle } from './art.js';
 import { paintState } from './paint-state.js';
@@ -11,7 +12,7 @@ import { mountHero } from './hero.js';
 
 const $ = id => document.getElementById(id);
 const night = matchMedia('(prefers-color-scheme: dark)');
-let content, record, shownDay;
+let written, content, record, shownDay;   // the words as written, and as said about this person
 
 // Every word goes in as plain text, so nothing in a record can become markup.
 const put = (id, text) => { $(id).textContent = text; };
@@ -47,18 +48,19 @@ function say(text, canRetry = false) {
 let latest = 0;
 async function refresh() {
   const mine = ++latest, link = parseLink(location.hash);
-  if (!link) { record = null; return say('this link looks incomplete. ask her to send it again.'); }
+  if (!link) { record = null; return say('this link looks incomplete. ask for it to be sent again.'); }
   try {
-    content ??= await fetch('content.json').then(r => { if (!r.ok) throw new Error('content'); return r.json(); });
-    for (const [id, moment] of Object.entries(content.moments)) moment.palette = PAINT[id];
+    written ??= await fetch('content.json').then(r => { if (!r.ok) throw new Error('content'); return r.json(); });
+    for (const [id, moment] of Object.entries(written.moments)) moment.palette = PAINT[id];
     const next = await fetchRecord(link);
     if (mine !== latest) return;
     record = next;
+    content = speakAll(written, record.pronouns);
     show();
   } catch (error) {
     if (mine !== latest) return;
     if (error instanceof NotShared) { record = null; say('this page isn’t being shared right now.'); }
-    else if (error instanceof BadRecord) { record = null; say('this link can’t open the page. ask her to send it again.'); }
+    else if (error instanceof BadRecord) { record = null; say('this link can’t open the page. ask for it to be sent again.'); }
     // no signal: keep what's already on screen, for whichever day it is now
     else if (record) show();
     else say('can’t reach tidaily. check your connection and try again.', true);
@@ -73,7 +75,7 @@ async function refresh() {
 let washed, wash;
 function paintSheets() {
   if (!record || $('page').hidden) return;
-  const cycle = makeCycle(record), state = paintState(cycle, cycle.cycleDay(shownDay), content);
+  const cycle = makeCycle(record), state = paintState(cycle, paintDay(cycle), content);
   const width = $('page').clientWidth, height = Math.max(screen.height, innerHeight), scale = Math.min(devicePixelRatio || 1, 2);
   const key = JSON.stringify([state, width, height, night.matches, scale]);
   if (key === washed) return;
@@ -91,6 +93,9 @@ function paintSheets() {
     if (old) setTimeout(() => URL.revokeObjectURL(old), 5000);
   }, 'image/jpeg', .92);
 }
+
+/** The day the pictures show. A late period keeps the last day's, instead of starting a new cycle. */
+const paintDay = cycle => cycle.isLate(shownDay) ? cycle.cycle : cycle.cycleDay(shownDay);
 
 function show() {
   shownDay = today();
@@ -115,13 +120,18 @@ function show() {
   }
   put('move', p.move.title);
   put('move-text', p.move.text);
+  $('move-list').hidden = !p.move.list;
   showGot(p);
   put('coming', p.coming.title);
   put('coming-text', p.coming.text);
+  $('coming-list').hidden = !p.coming.list;
+  put('doing-title', speak('how she may be doing', record.pronouns));
+  put('footer-tells', speak('what she tells you always wins.', record.pronouns));
   put('footer-name', record.name);
 
   showCloser(p);
-  $('doing').replaceChildren(...doing(p));
+  $('doing-part').hidden = Boolean(p.late);
+  $('doing').replaceChildren(...(p.late ? [] : doing(p)));
   showGroceries();
   repaintAll();
 }
@@ -154,11 +164,11 @@ function chapter(title, note) {
 const art = {
   energy: p => energyOrb(p.energy.level),
   attention: p => attentionOrb(p.attention.level, accent()),
-  hormones: () => { const cycle = makeCycle(record); return hormoneWisp(cycle, content, cycle.cycleDay(shownDay)); },
+  hormones: () => { const cycle = makeCycle(record); return hormoneWisp(cycle, content, paintDay(cycle)); },
 };
 /** The color the app picks out of today's painting. */
 function accent() {
-  const cycle = makeCycle(record), [, second] = paintState(cycle, cycle.cycleDay(shownDay), content).hexes;
+  const cycle = makeCycle(record), [, second] = paintState(cycle, paintDay(cycle), content).hexes;
   return `#${second.toString(16).padStart(6, '0')}`;
 }
 
@@ -217,11 +227,11 @@ function showCloser(p) {
   if (key === closerFor) return;
   closerFor = key;
   const cycle = makeCycle(record);
-  charts = makeCharts({ cycle, content, today: cycle.cycleDay(shownDay), say: s => s.replaceAll('{name}', () => record.name), open: openDetail });
+  charts = makeCharts({ cycle, content, today: paintDay(cycle), say: s => s.replaceAll('{name}', () => record.name), open: openDetail });
   put('closer-eyebrow', p.depthEyebrow);
   $('closer-body').replaceChildren(
-    make('h3', '', 'what you might notice'),
-    ...p.notice.map(n => group('see', ['h4', '', n.see], ['p', 'detail', n.why], ['p', 'help', n.help])),
+    ...(p.late ? [] : [make('h3', '', 'what you might notice'),
+      ...p.notice.map(n => group('see', ['h4', '', n.see], ['p', 'detail', n.why], ['p', 'help', n.help]))]),
     make('h3', '', 'three ways to show up'),
     ...p.ways.map((w, i) => {
       const card = group('slab', ['p', 'label', w.way], ['h4', '', w.title], ['p', 'detail', w.text]);
@@ -230,11 +240,11 @@ function showCloser(p) {
     }),
     make('h3', '', 'say this, not that'),
     ...p.say.map(s => group('say', ['p', 'label', 'say'], ['p', '', `“${s.say}”`], ['p', 'label', 'not'], ['p', 'not', `“${s.not}”`])),
-    group('slab never', ['p', '', 'this page is for understanding her, not for winning arguments. if she’s upset, there’s a reason. ask about it.']),
+    group('slab never', ['p', '', speak('this page is for understanding her, not for winning arguments. if she’s upset, there’s a reason. ask about it.', record.pronouns)]),
     make('h3', '', 'coming up'),
     make('p', 'prose', `${p.coming.title}.`), ...(p.coming.text ? [make('p', 'help', p.coming.text)] : []),
-    make('h3', '', 'why this happens'),
-    make('p', 'prose', p.why), charts.pair(), ...science(p));
+    // nothing about today's hormones while a period is late: nobody knows
+    ...(p.late ? [] : [make('h3', '', 'why this happens'), make('p', 'prose', p.why), charts.pair(), ...science(p)]));
 }
 
 /** Everything behind today, folded away until it's asked for. */
@@ -267,7 +277,7 @@ let painted;
 function repaint() {
   if (!record || $('page').hidden) return;
   const page = $('page'), width = page.clientWidth, height = page.scrollHeight;
-  const cycle = makeCycle(record), state = paintState(cycle, cycle.cycleDay(shownDay), content);
+  const cycle = makeCycle(record), state = paintState(cycle, paintDay(cycle), content);
   document.body.classList.toggle('light-title', state.darkness > .5);
   const hex = n => `#${n.toString(16).padStart(6, '0')}`;
   hero.paint(hex(state.hexes[1]), '#4e7079');
@@ -328,7 +338,7 @@ function openSheet(id) {
 }
 $('closer').addEventListener('close', () => hero.back());
 $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('detail').close(); });
-$('groceries-link').addEventListener('click', () => openSheet('groceries'));
+for (const id of ['groceries-link', 'move-list', 'coming-list']) $(id).addEventListener('click', () => openSheet('groceries'));
 for (const b of document.querySelectorAll('.close')) b.addEventListener('click', () => b.closest('dialog').close());
 $('clear').addEventListener('click', () => { saveTicks({}); showGroceries(); });
 $('retry').addEventListener('click', () => { say('one moment…'); refresh(); });

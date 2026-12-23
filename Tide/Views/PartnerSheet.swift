@@ -25,6 +25,7 @@ struct PartnerView: View {
                     toggle
                     if partner.isSharing {
                         nameField
+                        pronouns
                         feelings
                         invite
                         if partner.link != nil { newLink }
@@ -121,6 +122,37 @@ struct PartnerView: View {
                         .frame(height: 4)
                 }
         }
+    }
+
+    private var pronouns: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Eyebrow("how their page talks about you")
+            FlowLayout(spacing: 12, lineSpacing: 14) {
+                ForEach(Pronouns.allCases) { p in
+                    let on = partner.pronouns == p
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.2)) { partner.pronouns = p }
+                    } label: {
+                        Text(p.word)
+                            .font(TideFont.body(18))
+                            .foregroundStyle(Palette.ink)
+                            .padding(.vertical, 9)
+                            .padding(.horizontal, 17)
+                            .background {
+                                ZStack {
+                                    WobblyCapsule(seed: 31, amount: 1, cornerRadius: 12)
+                                        .fill(on ? Color(hex: 0xE2AE52).opacity(0.6) : Palette.paper.opacity(0.35))
+                                    WobblyCapsule(seed: 31, amount: 1, cornerRadius: 12)
+                                        .stroke(Palette.ink.opacity(on ? 0.8 : 0.5), lineWidth: 1.1)
+                                }
+                            }
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityAddTraits(on ? .isSelected : [])
+                }
+            }
+        }
+        .sensoryFeedback(.selection, trigger: partner.pronouns)
     }
 
     private var feelings: some View {

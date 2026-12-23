@@ -46,6 +46,7 @@
       <p class="label">your one move</p>
       <h2 id="move"></h2>
       <p class="detail" id="move-text"></p>
+      <button id="move-list" class="link list" hidden>see the list →</button>
       <button id="got" aria-pressed="false">
         <svg viewBox="-20 -36 360 136" aria-hidden="true"><path d="M8 -20v16M0 -12h16M92 -30v12M86 -24h12M214 -32v16M206 -24h16M318 -18v14M311 -11h14M-10 40v12M-16 46h12M334 44v14M327 51h14M58 80v14M51 87h14M176 84v12M170 90h12M272 78v16M264 86h16"/></svg>
         <span id="got-words">i’ve got it</span>
@@ -53,8 +54,8 @@
       <button id="other" class="link">show me other ways to help</button>
     </section>
 
-    <section>
-      <h2>how she may be doing</h2>
+    <section id="doing-part">
+      <h2 id="doing-title"></h2>
       <div id="doing"></div>
     </section>
 
@@ -62,6 +63,7 @@
       <p class="label">coming up</p>
       <h2 id="coming"></h2>
       <p class="detail" id="coming-text"></p>
+      <button id="coming-list" class="link list" hidden>see the list →</button>
     </section>
 
     <button id="groceries-link" class="basket">
@@ -75,7 +77,7 @@
     </button>
 
     <footer>
-      <p>these are common patterns, not facts about <span id="footer-name"></span>. what she tells you always wins. none of it is meant to diagnose or treat anything.</p>
+      <p>these are common patterns, not facts about <span id="footer-name"></span>. <span id="footer-tells"></span> none of it is meant to diagnose or treat anything.</p>
       <p>anyone with this link can see this page, so keep it to yourself.</p>
     </footer>
   </div>

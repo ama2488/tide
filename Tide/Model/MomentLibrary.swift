@@ -454,7 +454,7 @@ enum MomentLibrary {
             attention: 0.55, attentionLabel: "balanced",
             attentionWhy: "attention settles toward detail and completion. finishing comes easier than starting.",
             hormoneLabel: "progesterone climbing",
-            hormoneWhy: "estrogen dipped right after ovulation and is now rising again, more gently, while progesterone climbs. progesterone raises body temperature, speeds muscle breakdown and slows digestion."
+            hormoneWhy: "estrogen dips right after ovulation, then starts to climb again, more gently, while progesterone climbs too. progesterone raises body temperature, speeds muscle breakdown and slows digestion."
         ),
         nourish: [
             n("protein after training", "20–25 g within half an hour",

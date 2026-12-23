@@ -72,6 +72,7 @@ One small record, replaced each time, never added to:
 | field | notes |
 |---|---|
 | name | what the partner calls them, typed by the sharer |
+| pronouns | she, he or they; picked by the sharer, "she" if missing |
 | period start | the latest one only |
 | cycle length, period length | the effective ones, so app and page show the same day |
 | late grace | so a late period reads the same in both |
@@ -84,10 +85,12 @@ sharing screen says so when Health is connected.
 
 ## Screens
 
-- **Partner home** (redesigned 2026-12-23, always "she"): angled painting with a headline for the
+- **Partner home** (redesigned 2026-12-23): angled painting with a headline for the
   moment; her check-in or ask if there is one today; "your one move" with an "i've got it" button
   that stays on his phone; how she may be doing (energy, attention, hormones); coming up;
-  groceries as a small link only; the hero.
+  groceries as a small link, plus a "stock the house" nudge once in some phases; the hero.
+- **Later than expected:** from the day after the period was due, the page says "her own timing" until a
+  new start arrives: no day count, no phase, no body readings, and the painting stays on the last day.
 - **How to show up this week:** opened by "show me other ways to help" or the hero. What you might
   notice, three ways to show up, say this not that, coming up, why this happens. "tell me more"
   unfolds the science and the charts in place.

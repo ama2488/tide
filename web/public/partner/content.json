@@ -139,6 +139,11 @@
      "text": "beef, lentils or dark greens. a squeeze of lemon helps her absorb it."
     },
     {
+     "title": "do the grocery run",
+     "text": "soup things, something with iron, and whatever she’s been craving.",
+     "list": true
+    },
+    {
      "title": "take care of the kitchen tonight",
      "text": "all of it, including the pan that’s “soaking.”"
     },
@@ -376,6 +381,11 @@
     {
      "title": "ask what she’s looking forward to",
      "text": "then ask what would help it happen."
+    },
+    {
+     "title": "restock the kitchen",
+     "text": "the fridge is probably looking a little sad after last week.",
+     "list": true
     },
     {
      "title": "start the day together",
@@ -1092,6 +1102,11 @@
      "text": "planning it is part of the work."
     },
     {
+     "title": "stock the house",
+     "text": "she may be hungrier this week. good food should already be there.",
+     "list": true
+    },
+    {
      "title": "go for a walk after dinner",
      "text": "it helps digestion, and talking is easier side by side."
     },
@@ -1172,8 +1187,8 @@
    "happening": "progesterone is climbing. it raises body temperature slightly, slows digestion a little and changes how the body uses energy.",
    "canFeel": "steady and grounded. warmer than usual, and hungrier.",
    "mood": "steady",
-   "company": "your closest people",
-   "science": "progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen is rising again too, more gently this time.",
+   "company": "you, not a crowd",
+   "science": "progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen dips after ovulation, then starts to climb again, more gently this time.",
    "inside": "she may be warm when you’re comfortable, hungry again soon after eating, or full and heavy for no obvious reason. underneath, many women feel calm and focused. small unfinished things can take up more space in the mind than they did last week.",
    "energyWhy": "steady rather than surging. it suits long, focused work.",
    "attentionWhy": "settling toward detail and completion. finishing comes easier than starting.",
@@ -1214,6 +1229,11 @@
     {
      "title": "help her sleep well tonight",
      "text": "a cool, dark room and an early night for both of you."
+    },
+    {
+     "title": "stock the house",
+     "text": "next week goes easier with a full kitchen.",
+     "list": true
     },
     {
      "title": "run her a bath",
@@ -1291,7 +1311,8 @@
      "not": "you’re overthinking it."
     }
    ],
-   "coming": "her period is about {days} days away. some women feel the days before it strongly, and some barely notice them.",
+   "coming": "her period is about {days} days away. some women feel the days before it strongly, and some barely notice them. a good time to stock the house.",
+   "comingList": true,
    "why": "progesterone is at its highest point of the month. it keeps her warmer, makes sleep lighter, and can bring feelings closer to the surface.",
    "happening": "progesterone reaches its peak, and estrogen has a second, smaller rise. in a few days both will start to fall.",
    "canFeel": "energy easing, lighter sleep, and attention turned inward. some women feel more sensitive, and more perceptive too.",
@@ -1342,6 +1363,11 @@
     {
      "title": "bring home her favorite treat",
      "text": "dark chocolate has the most magnesium, but go with what she loves."
+    },
+    {
+     "title": "do the grocery run",
+     "text": "get the things she’ll want before she has to ask.",
+     "list": true
     },
     {
      "title": "change the sheets",
@@ -1552,6 +1578,56 @@
     "libido": 0.3
    }
   }
+ },
+ "late": {
+  "headline": "her own timing",
+  "under": "cycles vary. just be kind and check in.",
+  "moves": [
+   {
+    "title": "ask how she’s doing",
+    "text": "then listen to the whole answer."
+   },
+   {
+    "title": "take care of one thing without being asked",
+    "text": "pick something she’d normally end up doing."
+   },
+   {
+    "title": "make dinner and sit down together",
+    "text": "something warm, phones away."
+   }
+  ],
+  "ways": [
+   {
+    "way": "lighten her load",
+    "title": "take one chore from start to finish",
+    "text": "one less thing to think about."
+   },
+   {
+    "way": "feed her well",
+    "title": "a warm dinner you know she likes",
+    "text": "familiar is good right now."
+   },
+   {
+    "way": "be close",
+    "title": "an evening with no plans",
+    "text": "good company, no questions."
+   }
+  ],
+  "say": [
+   {
+    "say": "how are you doing today?",
+    "not": "has it started yet?"
+   },
+   {
+    "say": "want company, or some quiet?",
+    "not": "aren’t you late?"
+   },
+   {
+    "say": "what would make tonight easier?",
+    "not": "is that why you’re quiet?"
+   }
+  ],
+  "coming": "a new cycle, whenever it starts. this page picks up again from there."
  },
  "asks": {
   "hold": {

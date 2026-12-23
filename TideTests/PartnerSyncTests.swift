@@ -140,6 +140,17 @@ final class PartnerSyncTests: XCTestCase {
         XCTAssertEqual(try seen()?.ask, "hold")
     }
 
+    func testPronounsAreSentKeptAndForgotten() async throws {
+        let sync = try await beginSharing()
+        XCTAssertEqual(try seen()?.pronouns, "she")
+        sync.pronouns = .he
+        await sync.sync(store: store, now: now)
+        XCTAssertEqual(try seen()?.pronouns, "he")
+        XCTAssertEqual(reopen().pronouns, .he)
+        sync.reset()
+        XCTAssertEqual(reopen().pronouns, .she)
+    }
+
     func testStoppingOfflineStillDeletes() async throws {
         let first = try await beginSharing()
         relay.offline = true
