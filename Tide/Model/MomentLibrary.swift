@@ -491,8 +491,8 @@ enum MomentLibrary {
         tend: [
             t("finish one lingering task", "completion comes easier now",
               "detail-oriented focus is strong. close loops instead of opening new ones."),
-            t("morning light, ten minutes", "steadier sleep while your body runs warm",
-              "bright light early in the day steadies your body clock, which helps now that progesterone raises your body temperature and makes sleep lighter."),
+            t("morning light, ten minutes", "for steadier sleep",
+              "progesterone can make sleep lighter now. early light steadies your body clock."),
             t("batch cook", "freeze half for your period",
               "make a double batch of soup or stew. you'll be glad of it in a week."),
             t("keep the bedroom cool", "progesterone runs you warm",
