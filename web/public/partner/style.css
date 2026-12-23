@@ -5,7 +5,7 @@
 
 :root {
   color-scheme: light dark;
-  --paper: #f3ece0; --ink: #1f1b17; --soft: #5a5148; --quiet: #675d53; --title: #2a2420;
+  --paper: #e9e5da; --ink: #1b1d1c; --soft: #3f4643; --quiet: #464d49; --title: #1b2224;
   --menstrual: #b4523a; --follicular: #7e9466; --ovulatory: #d99a2b; --luteal: #8a5a78;
   --estrogen: #e2ae52; --progesterone: #9a6b88; --testosterone: #c2654c; --lh: #8fa37a; --fsh: #7fa3a8;
   --ochre: #e2ae52; --sage: #8fa37a; --teal: #7fa3a8; --clay: #c98a5a; --rust: #c2654c; --plum: #9a6b88; --water: #5e8c95; --rose: #d97f7f;
@@ -13,8 +13,9 @@
   --mono: ui-monospace, 'SF Mono', Plex, Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #141210; --ink: #eee6d8; --soft: #c3b9aa; --quiet: #b0a698; --title: #fbf4ea;
+  :root { --paper: #101415; --ink: #e6e4da; --soft: #b4b9b2; --quiet: #a2a8a2; --title: #f3f0e6;
     --menstrual: #d9785e; --follicular: #a9c08e; --ovulatory: #edb851; --luteal: #b88aa6; }
+  header { text-shadow: 0 0 16px rgb(12 18 20 / .7); }
 }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
@@ -34,7 +35,7 @@ h1, h2 { font-weight: 400; font-style: italic; }
 #page { position: relative; max-width: 480px; margin: 0 auto; overflow: hidden; text-align: center; }
 #painting { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
 header { position: relative; min-height: 430px; padding: calc(64px + env(safe-area-inset-top)) 28px 0; color: var(--title); }
-.light-title header { color: #fbf4ea; }
+.light-title header { color: #fbf4ea; text-shadow: 0 0 16px rgb(20 28 32 / .6); }
 header .label { color: inherit; opacity: .88; }
 h1 { font-size: 46px; line-height: 1.15; margin: 4px 0; }
 .line { font-style: italic; font-size: 17px; line-height: 1.4; margin-top: 14px; text-wrap: balance; }
@@ -42,7 +43,7 @@ h1 { font-size: 46px; line-height: 1.15; margin: 4px 0; }
 .body { position: relative; padding: 0 24px calc(48px + env(safe-area-inset-bottom)); }
 .stale { font-style: italic; font-size: 16px; color: var(--soft); margin-bottom: 20px; }
 .felt { position: relative; isolation: isolate; padding: 24px 22px 26px; margin-bottom: 34px; }
-.felt::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 42% 58% 47% 53% / 58% 44% 56% 42%; background: #e89682; opacity: .3; filter: blur(5px); }
+.felt::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: 42% 58% 47% 53% / 58% 44% 56% 42%; background: #b8744f; opacity: .3; filter: blur(5px); }
 .felt-words { font-style: italic; font-size: 26px; line-height: 1.25; margin: 6px 0; text-wrap: balance; }
 .detail { font-size: 16px; line-height: 1.42; color: var(--soft); }
 .felt .detail { color: var(--ink); text-wrap: balance; }
@@ -150,7 +151,7 @@ dialog[open] { display: flex; flex-direction: column; animation: rise .35s ease-
 .signal .label { letter-spacing: .04em; }
 .signal .word { font-style: italic; font-size: 15px; line-height: 1.2; }
 #detail { height: fit-content; min-height: 460px; max-height: 92dvh; margin: auto auto 0; border-radius: 28px 28px 0 0; }
-#detail::backdrop { background: rgb(20 16 12 / .35); }
+#detail::backdrop { background: rgb(14 18 18 / .35); }
 #detail .sheet { padding: 28px 28px calc(36px + env(safe-area-inset-bottom)); }
 #detail .sheet > h2, #groceries .sheet > h2 { font: 500 12px/1.5 var(--mono); letter-spacing: .145em; text-align: left; color: var(--quiet); }
 #groceries .sheet > h2 { margin-top: calc(env(safe-area-inset-top) - 0px); }

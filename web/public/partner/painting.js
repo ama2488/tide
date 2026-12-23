@@ -1,13 +1,14 @@
 // The day's watercolor, stroke for stroke as the app paints it
-// (WatercolorPainter in WatercolorPage.swift).
+// (WatercolorPainter in WatercolorPage.swift), on cooler paper over a deeper
+// sea. Skies that carry a light title are laid on thicker, so it's easy to read.
 import { SeededRandom } from './paint-state.js';
 
 const rgb = hex => [(hex >> 16) & 0xFF, (hex >> 8) & 0xFF, hex & 0xFF];
 const mix = (a, b, t) => a.map((c, i) => c + (b[i] - c) * t);
 const css = (c, alpha) => `rgba(${c.map(Math.round).join(',')},${alpha})`;
 
-const DAY = rgb(0xF6F1E7), NIGHT = rgb(0x141210), NIGHT_PIGMENT = rgb(0x24203A);
-const SEA = rgb(0x86A2B4), MOON = [252, 247, 238], GLOW = rgb(0xF8EBD2);
+const DAY = rgb(0xE9E5DA), NIGHT = rgb(0x101415), NIGHT_PIGMENT = rgb(0x16282E);
+const SEA = rgb(0x4E7079), MOON = [252, 247, 238], GLOW = rgb(0xF8EBD2);
 const TAU = 2 * Math.PI;
 
 export function paint(canvas, { state, width: w, height: h, skyHeight, night, scale, sheet = false }) {
@@ -57,19 +58,21 @@ export function paint(canvas, { state, width: w, height: h, skyHeight, night, sc
 
   const wash = (cx, cy, rx, ry, pigment, alpha, { layers = 22, wet, sides = 10, squash = 1 } = {}) => {
     const coin = unit() < 0.5, isWet = wet ?? coin;
-    const color = night ? mix(pigment, NIGHT_PIGMENT, 0.28) : pigment;
+    const color = night ? mix(pigment, NIGHT_PIGMENT, 0.45) : pigment;
     let base = [];
     for (let i = 0; i < sides; i++) {
       const t = i / sides * TAU + unit() * 0.3;
       base.push(cx + Math.cos(t) * rx, cy + Math.sin(t) * ry, 0.4 + unit() * 0.6);
     }
     base = deform(base, 3, 0.4, squash);
-    const fill = css(color, alpha), edge = css(mix(color, [40, 30, 30], 0.15), 0.06);
-    for (let layer = 0; layer < layers; layer++) {
+    // half the app's layers at twice the strength: very thin ones round off
+    // toward pink and green, which these quieter colors can't hide
+    const fill = css(color, 1 - (1 - alpha) ** 2), edge = css(mix(color, [40, 30, 30], 0.15), 0.06);
+    for (let layer = 0; layer < layers / 2; layer++) {
       trace(deform(base, isWet ? 3 : 2, isWet ? 0.5 : 0.3, squash));
       ctx.fillStyle = fill;
       ctx.fill();
-      if (!isWet && layer % 8 === 0) { ctx.strokeStyle = edge; ctx.lineWidth = 0.7; ctx.stroke(); }
+      if (!isWet && layer % 4 === 0) { ctx.strokeStyle = edge; ctx.lineWidth = 0.7; ctx.stroke(); }
     }
   };
 
@@ -118,9 +121,16 @@ export function paint(canvas, { state, width: w, height: h, skyHeight, night, sc
   }
 
   // the sky
-  wash(w * 0.3, 40, 300, 150, mix(p[0], paper, 0.15), 0.05);
-  wash(w * 0.8, 90, 260, 140, mix(p[1], paper, 0.15), 0.05);
-  wash(w * 0.5, horizon * 0.55, 320, 120, mix(p[2], paper, 0.1), 0.05);
+  const deep = !night && state.darkness > .5 ? 1 : 0, thick = 0.05 + 0.07 * deep;
+  // a thin undercoat, so no bare paper shows between the strokes
+  const under = ctx.createLinearGradient(0, 0, 0, horizon);
+  under.addColorStop(0, css(mix(p[0], p[1], 0.5), night ? 0.2 : 0.45 + 0.45 * deep));
+  under.addColorStop(1, css(p[3], 0));
+  ctx.fillStyle = under;
+  ctx.fillRect(0, 0, w, horizon);
+  wash(w * 0.3, 40, 300, 150, mix(p[0], paper, 0.15 * (1 - deep)), thick);
+  wash(w * 0.8, 90, 260, 140, mix(p[1], paper, 0.15 * (1 - deep)), thick);
+  wash(w * 0.5, horizon * 0.55, 320, 120 + 30 * deep, mix(p[2], mix(p[1], p[0], 0.5), 0.45 * deep), thick);
   wash(w * 0.2, horizon - 60, 260, 90, mix(p[3], paper, 0.05), 0.06);
   wash(w * 0.8, horizon - 40, 240, 70, mix(p[3], paper, 0.05), 0.05);
   if (night) stars(horizon, 70);
@@ -165,7 +175,7 @@ export function paint(canvas, { state, width: w, height: h, skyHeight, night, sc
   const order = [3, 2, 1, 2, 0, 1], rows = Math.max(Math.ceil((h - horizon) / 100) + 1, 1);
   for (let i = 0; i < rows; i++) {
     const f = rows > 1 ? i / (rows - 1) : 0;
-    const color = mix(mix(p[order[i % 6]], SEA, 0.2 + 0.45 * f), paper, 0.3);
+    const color = mix(mix(p[order[i % 6]], SEA, 0.2 + 0.45 * f), paper, night ? 0.3 : 0.48);
     wash(w * (0.5 + (unit() - 0.5) * 0.4), horizon + 30 + i * 100, 420, 34 + 26 * tide + 14 * f,
       color, 0.03, { sides: 14, squash: 0.35 });
     wash(w * (0.5 + (unit() - 0.5) * 0.8), horizon + 80 + i * 100, 260, 16 + 10 * tide,

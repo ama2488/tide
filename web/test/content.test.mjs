@@ -56,3 +56,9 @@ test('nothing iced or frozen is ever suggested to a partner', () => {
     for (const i of [...m.beThere, ...m.plan, ...m.dinners]) assert.doesNotMatch(`${i.title} ${i.text}`, /\biced?\b|frozen|gelato|smoothie|cocoa/i, id);
   }
 });
+
+test('every moment has its paint', async () => {
+  const { PAINT } = await import('../public/partner/palette.js');
+  assert.deepEqual(Object.keys(PAINT).sort(), Object.keys(c.moments).sort());
+  for (const colors of Object.values(PAINT)) assert.equal(colors.length, 4);
+});

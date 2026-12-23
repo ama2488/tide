@@ -4,6 +4,7 @@ import { pageFor } from './words.js';
 import { weekList } from './groceries.js';
 import { svg, energyOrb, attentionOrb, hormoneWisp, tickCircle } from './art.js';
 import { paintState } from './paint-state.js';
+import { PAINT } from './palette.js';
 import { paint } from './painting.js';
 import { makeCharts } from './charts.js';
 import { mountHero } from './hero.js';
@@ -49,6 +50,7 @@ async function refresh() {
   if (!link) { record = null; return say('this link looks incomplete. ask them to send it again.'); }
   try {
     content ??= await fetch('content.json').then(r => { if (!r.ok) throw new Error('content'); return r.json(); });
+    for (const [id, moment] of Object.entries(content.moments)) moment.palette = PAINT[id];
     const next = await fetchRecord(link);
     if (mine !== latest) return;
     record = next;
@@ -66,8 +68,8 @@ async function refresh() {
 // MARK: showing the day
 
 const ROWS = [
-  ['beThere', 'be there', '#d98f86', '#e9b7a0'], ['cook', 'cook', '#e2ae52', '#c98a6b'],
-  ['plan', 'plan', '#8fae98', '#b9c9a0'], ['goodToKnow', 'good to know', '#9a6b88', '#c7a3b8'],
+  ['beThere', 'be there', '#b0623f', '#d0a27c'], ['cook', 'cook', '#c99a45', '#a8704a'],
+  ['plan', 'plan', '#7d9a86', '#a9b594'], ['goodToKnow', 'good to know', '#5b7f86', '#93aeb0'],
 ];
 function rowArt(id, deep, pale) {
   const art = svg('svg', { class: 'art', viewBox: '0 0 120 96', 'aria-hidden': 'true' });
@@ -321,7 +323,7 @@ function repaint() {
   const cycle = makeCycle(record), state = paintState(cycle, cycle.cycleDay(shownDay), content);
   document.body.classList.toggle('light-title', state.darkness > .5);
   const hex = n => `#${n.toString(16).padStart(6, '0')}`;
-  hero.paint(hex(state.hexes[1]), '#7fa3a8');
+  hero.paint(hex(state.hexes[1]), '#4e7079');
 
   // a long page at full sharpness is a lot of memory for an older phone
   const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(8e6 / (width * height)));

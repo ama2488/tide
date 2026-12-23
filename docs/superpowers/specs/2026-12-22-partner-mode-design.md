@@ -14,7 +14,8 @@ sharing settings and their first screen.
 - No accounts, and nothing to install for the partner. One scrambled record is stored per
   couple, and neither the server nor the developer can read it.
 - The sharer decides what is shared and can stop at any time.
-- The same tidaily look: painting, plain lowercase voice, one line a day.
+- The same tidaily look: painting, plain lowercase voice, one line a day. The paint is the partner page’s
+  own: earthier than the app’s. Phase and hormone colors match the app.
 
 ## Non-goals and anti-goals
 
