@@ -207,7 +207,7 @@ Run `npm run content` after changing anything here.
 - **timing shifts.** stress, travel or illness can move ovulation, so the app’s day is an estimate.
 ### Ovulation (days 14–15)
 **What’s happening:** the ovary releases an egg. estrogen dips just after its peak, and progesterone begins to rise.
-**How it can feel:** energy and connection often crest here. some people feel a brief twinge on one side as the egg is released.
+**How it can feel:** energy and connection often crest here.
 **Mood:** open · **Company:** connected
 **The line**
 - energy and connection often peak here.
