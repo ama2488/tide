@@ -18,6 +18,26 @@ function list(words) {
   return `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
 }
 
+/** Her own answer from the playbook, or null. It's plain text like the name, and may come from any app version. */
+export function says(record, id) {
+  const all = record.playbook;
+  if (!all || typeof all !== 'object' || !Object.hasOwn(all, id) || typeof all[id] !== 'string') return null;
+  const words = all[id].replace(/\s+/g, ' ').trim().replace(/^"([^"]*)"$/, '$1').slice(0, 200).trim()
+    .replace(/'/g, '’').replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”');
+  // someone who already quoted their own words doesn't need it twice
+  return words ? (/[“”]/.test(words) ? words : `“${words}”`) : null;
+}
+
+/** Which answer goes with a check-in. */
+const ANSWERS = [['upset', ['low', 'anxious', 'irritable']], ['energy', ['tired', 'sleptBadly']]];
+function answerFor(record, felt) {
+  for (const [id, when] of ANSWERS) {
+    const words = when.some(f => felt.includes(f)) && says(record, id);
+    if (words) return `${record.name} says: ${words}`;
+  }
+  return null;
+}
+
 function checkIn(record, day, content) {
   if (record.feltOn !== day) return null;
   // in the app's own order; anything a newer app sends that we don't know is left out
@@ -25,7 +45,8 @@ function checkIn(record, day, content) {
   const group = GROUPS.find(([, ids]) => ids.some(id => felt.includes(id)));
   if (!group) return null;
   const notes = content.checkIns[group[0]];
-  return { words: list(felt.map(f => content.feelings[f])), note: notes[wrap(dayNumber(day), notes.length)] };
+  return { words: list(felt.map(f => content.feelings[f])), 
+    note: answerFor(record, felt) ?? notes[wrap(dayNumber(day), notes.length)].replaceAll('{name}', () => record.name) };
 }
 
 /** What she's asking for today, if the app sent one this page knows. */
@@ -45,7 +66,7 @@ function latePage(record, day, content, cycle) {
   const m = content.late, note = checkIn(record, day, content), ask = askFor(record, day, content);
   return {
     late: true, eyebrow: record.name, depthEyebrow: record.name, headline: m.headline, under: m.under,
-    checkIn: note, ask: ask && ask.words,
+    checkIn: note, dont: says(record, 'dont'), ask: ask && ask.words,
     move: ask ? { title: ask.title, text: ask.text } : m.moves[wrap(dayNumber(day), m.moves.length)],
     coming: split(m.coming), ways: m.ways, say: m.say, stale: cycle.isStale(day),
   };
@@ -62,7 +83,8 @@ export function pageFor(record, day, content) {
 
   const say = s => s.replaceAll('{days}', cycle.daysUntilPeriod(day)).replaceAll('{ovulation}', cycle.ovulationDay - n)
     .replaceAll('{name}', () => record.name);
-  const item = i => ({ ...i, title: say(i.title), text: say(i.text) });
+  const food = says(record, 'food');
+  const item = i => ({ ...i, title: say(i.title), text: say(i.text) + (i.food && food ? ` ${record.name} says: ${food}` : '') });
   const note = checkIn(record, day, content), ask = askFor(record, day, content);
   const [energy, attention, hormones] = m.doing;
 
@@ -74,7 +96,8 @@ export function pageFor(record, day, content) {
     momentName: m.name,
     headline: m.headline,
     under: say(m.under),
-    checkIn: note && { words: note.words, note: say(note.note) },
+    checkIn: note,
+    dont: says(record, 'dont'),
     ask: ask && ask.words,
     move: ask ? { title: ask.title, text: ask.text } : item(m.moves[wrap(index, m.moves.length)]),
     energy: { level: m.energy, label: m.energyLabel, why: say(m.energyWhy), ...energy },

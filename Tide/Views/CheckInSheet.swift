@@ -11,6 +11,8 @@ struct CheckInSheet: View {
     @State private var chosen: [Feeling] = []
     @State private var flow: Flow?
     @State private var ask: Ask?
+    @State private var question: PlaybookQuestion?
+    @State private var answering: PlaybookQuestion?
 
     var body: some View {
         ZStack {
@@ -46,6 +48,7 @@ struct CheckInSheet: View {
                 }
 
                 if partner.link != nil { help }
+                if let question, partner.playbook.isOpen(question) { nudge(question) }
             }
             .padding(28)
             }
@@ -55,7 +58,9 @@ struct CheckInSheet: View {
             chosen = entry?.feelings ?? []
             flow = entry?.flow
             ask = store.ask(on: page.date)
+            question = partner.link == nil ? nil : partner.playbook.question(on: page.date)
         }
+        .sheet(item: $answering) { q in PlaybookQuestionView(question: q, asked: true) }
         .sensoryFeedback(.selection, trigger: chosen)
         .sensoryFeedback(.selection, trigger: flow)
         .sensoryFeedback(.selection, trigger: ask)
@@ -103,6 +108,33 @@ struct CheckInSheet: View {
                 }
             }
         }
+        .padding(.top, 8)
+    }
+
+    /// One playbook question every few days, easy to scroll past.
+    private func nudge(_ q: PlaybookQuestion) -> some View {
+        Button { answering = q } label: {
+            VStack(alignment: .leading, spacing: 8) {
+                Eyebrow("for your playbook")
+                Text(q.words)
+                    .font(TideFont.display(22))
+                    .italic()
+                    .foregroundStyle(Palette.ink)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("answer it once →")
+                    .font(TideFont.body(17))
+                    .italic()
+                    .foregroundStyle(Palette.soft)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 22)
+            .overlay(alignment: .top) {
+                Rectangle().fill(Palette.ink.opacity(0.15)).frame(height: 1)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
         .padding(.top, 8)
     }
 

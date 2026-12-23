@@ -68,7 +68,7 @@ test('some phases have a nudge to stock the house, with the list a tap away', ()
   const nudged = Object.values(c.moments).filter(m => m.moves.some(i => i.list)).map(m => m.name);
   assert.deepEqual(nudged, ['menstrual', 'into follicular', 'early luteal', 'mid luteal', 'late luteal']);
   assert.equal(c.moments.midLuteal.comingList, true);
-  assert.ok(!JSON.stringify(c).includes('[list]'));
+  assert.doesNotMatch(JSON.stringify(c), /\[(list|food)\]/);
 });
 
 test('every moment has its paint', async () => {

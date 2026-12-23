@@ -112,8 +112,8 @@ const groups = {
   'Achy': 'achy', 'Foggy': 'foggy', 'Feeling good': 'good',
 };
 
-/** A line, and whether it links to the groceries. */
-const listed = s => s.endsWith(' [list]') ? { text: s.slice(0, -7), list: true } : { text: s };
+/** A line, and whether it links to the groceries or brings up her comfort foods. */
+const listed = s => { const m = / \[(list|food)\]$/.exec(s); return m ? { text: s.slice(0, m.index), [m[1]]: true } : { text: s }; };
 
 function parseLines(text) {
   const moments = {}, checkIns = {}, asks = {};
@@ -121,7 +121,7 @@ function parseLines(text) {
   for (const raw of text.split('\n')) {
     const line = raw.trim();
     let m;
-    if (moment && /\[list\]/.test(line) && !/ \[list\]$/.test(line)) throw new Error(`[list] goes at the end: ${line}`);
+    if (moment && /\[(list|food)\]/.test(line) && !/ \[(list|food)\]$/.test(line)) throw new Error(`a [mark] goes at the end: ${line}`);
     if ((m = line.match(/^## (.+)/))) {
       part = m[1];
       list = columns = moment = null;

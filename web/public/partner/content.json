@@ -1362,7 +1362,8 @@
     },
     {
      "title": "bring home her favorite treat",
-     "text": "dark chocolate has the most magnesium, but go with what she loves."
+     "text": "dark chocolate has the most magnesium, but go with what she loves.",
+     "food": true
     },
     {
      "title": "do the grocery run",

@@ -60,6 +60,8 @@ struct PartnerRecord: Codable, Equatable {
     /// What would help, if you asked for something today.
     var ask: String?
     var askedOn: String?
+    /// Your answers, by question (Playbook.swift).
+    var playbook: [String: String]?
     var updated: String
 
     func sameContent(as other: PartnerRecord) -> Bool {
@@ -73,18 +75,18 @@ struct PartnerRecord: Codable, Equatable {
 
     static let longestName = 24
 
-    /// One line, no longer than fits. The byte limit is for names made of emoji.
+    /// One line, no longer than fits next to a full playbook. The byte limit is for names made of emoji.
     static func clean(_ name: String) -> String {
         let visible = String(name.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) || $0 == "\u{200D}" })
         var short = String(visible.trimmingCharacters(in: .whitespacesAndNewlines).prefix(longestName))
-        while short.utf8.count > 300 { short.removeLast() }
+        while short.utf8.count > 96 { short.removeLast() }
         return short.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }
 
 extension CycleStore {
     /// What a partner would see right now.
-    func partnerRecord(name: String, pronouns: Pronouns = .she, includeFeelings: Bool, on now: Date) -> PartnerRecord {
+    func partnerRecord(name: String, pronouns: Pronouns = .she, playbook: Playbook = Playbook(), includeFeelings: Bool, on now: Date) -> PartnerRecord {
         let c = cycle
         let felt = includeFeelings ? (checkIn(on: now)?.feelings ?? []) : []
         let asked = ask(on: now)
@@ -99,6 +101,7 @@ extension CycleStore {
             feltOn: felt.isEmpty ? nil : Self.dayKey(now),
             ask: asked?.rawValue,
             askedOn: asked == nil ? nil : Self.dayKey(now),
+            playbook: playbook.shared(includeFeelings: includeFeelings),
             updated: ISO8601DateFormatter().string(from: now)
         )
     }

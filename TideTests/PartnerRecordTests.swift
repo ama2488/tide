@@ -76,8 +76,10 @@ final class PartnerRecordTests: XCTestCase {
         let small = store.partnerRecord(name: "j", includeFeelings: true, on: now)
         store.saveCheckIn(Feeling.allCases, on: now, cycleDay: 21)
         store.saveAsk(.nothing, on: now)
+        var playbook = Playbook()
+        for (q, c) in zip(PlaybookQuestion.allCases, ["\"", "/", "👩‍❤️‍👩", "m"]) { playbook.set(String(repeating: c, count: 500), for: q) }
         for name in [String(repeating: "👩‍❤️‍👩", count: 24), String(repeating: "\"", count: 24), String(repeating: "\\/", count: 12)] {
-            let big = store.partnerRecord(name: name, includeFeelings: true, on: now)
+            let big = store.partnerRecord(name: name, pronouns: .they, playbook: playbook, includeFeelings: true, on: now)
             XCTAssertEqual(try PartnerCipher.seal(small, with: share).count, try PartnerCipher.seal(big, with: share).count)
             // the relay takes exactly this length
             XCTAssertEqual(try PartnerCipher.seal(big, with: share).count, 1403)

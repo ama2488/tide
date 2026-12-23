@@ -2,7 +2,7 @@
 
 The approved lines for the partner page. {name} is what the sharer asks to be called.
 {days} and {ovulation} are filled in by the page. The first sentence of "coming up" is its
-headline. A line that ends in [list] gets a link to the groceries. Everything is written as
+headline. A line that ends in [list] gets a link to the groceries, and [food] adds her comfort foods from the playbook. Everything is written as
 "she"; public/partner/pronouns.js says it as "he" or "they". Run `npm run content` after changing anything here.
 
 ## When she asks for something
@@ -547,7 +547,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 - **ask “company or quiet?”** both are good answers.
 - **keep the evening simple.** warm food, low lights, nowhere to be.
-- **bring home her favorite treat.** dark chocolate has the most magnesium, but go with what she loves.
+- **bring home her favorite treat.** dark chocolate has the most magnesium, but go with what she loves. [food]
 - **do the grocery run.** get the things she’ll want before she has to ask. [list]
 - **change the sheets.** a small comfort when sleep is lighter.
 - **handle tonight.** dinner, dishes, the lot. she can clock out early.

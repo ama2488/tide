@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { build } from '../tools/extract.mjs';
-import { pageFor } from '../public/partner/words.js';
+import { pageFor, says } from '../public/partner/words.js';
 import { weekList } from '../public/partner/groceries.js';
 import { makeCycle, dayNumber, dayString } from '../public/partner/cycle.js';
 
@@ -89,6 +89,40 @@ test('a late period is her own timing, for as long as it takes', () => {
   // the list doesn't start a new cycle by itself either
   const names = n => weekList(makeCycle(record()), plus('2026-12-01', n - 1), content).flatMap(a => a.items.map(i => i.name));
   assert.deepEqual(names(45), names(31));
+});
+
+test('her playbook comes up when it fits', () => {
+  const playbook = { upset: "a hug first. don't fix it.", energy: 'just start dinner', dont: '"you\'re just tired."', food: 'soup' };
+  const on = (feelings, over, day = '2026-12-21') => pageFor(record({ playbook, feelings, feltOn: day, ...over }), day, content);
+  assert.equal(on(['tired', 'low']).checkIn.note, 'june says: “a hug first. don’t fix it.”');
+  assert.equal(on(['irritable']).checkIn.note, 'june says: “a hug first. don’t fix it.”');
+  assert.equal(on(['sleptBadly']).checkIn.note, 'june says: “just start dinner”');
+  assert.equal(on(['tired', 'low'], { playbook: { energy: 'just start dinner' } }).checkIn.note, 'june says: “just start dinner”');
+  assert.ok(content.checkIns.good.includes(on(['happy']).checkIn.note.replace('june', '{name}')));
+  assert.ok(content.checkIns.low.includes(on(['low'], { playbook: undefined }).checkIn.note));
+  assert.equal(on([]).dont, '“you’re just tired.”');
+  // an ask still picks the move, and a late period still has her words
+  assert.equal(on(['low'], { ask: 'space', askedOn: '2026-12-21' }).move.title, 'give her the evening');
+  const late = on(['low'], {}, '2027-01-02');
+  assert.equal(late.headline, 'her own timing');
+  assert.equal(late.checkIn.note, 'june says: “a hug first. don’t fix it.”');
+  assert.equal(late.dont, '“you’re just tired.”');
+  // every tip is finished, on a late day too
+  for (let i = 0; i < 8; i++) for (const start of ['2026-12-01', '2026-11-01']) {
+    const day = plus('2026-12-10', i);
+    assert.doesNotMatch(on(['happy'], { start }, day).checkIn.note, /[{}]/);
+  }
+  const treats = Array.from({ length: 28 * 6 }, (_, i) => on([], { start: plus('2026-12-01', Math.floor(i / 28) * 28) }, plus('2026-12-01', i)).move)
+    .filter(m => m.title === 'bring home her favorite treat');
+  assert.ok(treats.length && treats.every(m => m.text.endsWith('go with what she loves. june says: “soup”')));
+});
+
+test('a playbook answer is only ever text, whatever it is', () => {
+  assert.equal(says({ playbook: { dont: '"calm down" or "relax"' } }, 'dont'), '“calm down” or “relax”');
+  assert.equal(says({ playbook: { food: '$& {days} <b>' } }, 'food'), '“$& {days} <b>”');
+  assert.equal(says({ playbook: { food: 'x'.repeat(999) } }, 'food').length, 202);
+  for (const playbook of [null, 'x', 7, [], {}, { food: 7 }, { food: '  ' }, { food: '""' }]) assert.equal(says({ playbook }, 'food'), null);
+  assert.equal(says({ playbook: {} }, 'toString'), null);
 });
 
 test('works for dates before the start and names with odd characters', () => {

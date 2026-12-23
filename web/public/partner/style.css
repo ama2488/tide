@@ -48,6 +48,10 @@ h1 { font-size: 44px; line-height: 1.12; margin: 6px 0; text-wrap: balance; }
 header + .body > .felt:not([hidden]) { margin-top: -34px; }
 .felt::before, .slab::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--tint, #5b7f86) 38%, var(--paper)); clip-path: polygon(0 9%, 36% 0, 98% 6%, 100% 82%, 66% 100%, 3% 94%); }
 .felt .label, .slab .label { color: var(--ink); opacity: .85; }
+.felt, .slab, .move { overflow-wrap: anywhere; }
+#comfort { margin: 26px 0 10px; }
+#comfort .felt-words { font-size: 22px; }
+.say + .slab, h3 + .slab { margin-bottom: 26px; }
 .felt-words { font-style: italic; font-size: 26px; line-height: 1.25; margin-top: 6px; text-wrap: balance; }
 .detail { font-size: 16px; line-height: 1.42; color: var(--soft); }
 .felt .detail:empty { display: none; }

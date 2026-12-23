@@ -9,6 +9,7 @@ struct PartnerView: View {
     @State private var asking: Question?
     @State private var failed = false
     @State private var copied = false
+    @State private var showsPlaybook = false
     @FocusState private var naming: Bool
 
     private enum Question: String, Identifiable {
@@ -27,6 +28,7 @@ struct PartnerView: View {
                         nameField
                         pronouns
                         feelings
+                        playbook
                         invite
                         if partner.link != nil { newLink }
                     }
@@ -98,7 +100,7 @@ struct PartnerView: View {
             }
             .tint(Phase.menstrual.color)
             if failed { quiet("that didn't work. try again in a moment.") }
-            quiet("shared: your latest period's first day, your cycle and period lengths, and what would help today, if you pick something in the check-in.")
+            quiet("shared: your latest period's first day, your cycle and period lengths, what would help today, if you pick something in the check-in, and your playbook, if you write one.")
             quiet("never shared: flow, past periods, your patterns, your rituals.")
             if store.healthConnected {
                 quiet("this includes a period start that came from apple health.")
@@ -165,6 +167,27 @@ struct PartnerView: View {
             }
         }
         .tint(Phase.menstrual.color)
+    }
+
+    private var playbook: some View {
+        Button { showsPlaybook = true } label: {
+            HStack(alignment: .firstTextBaseline) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("your playbook")
+                        .font(TideFont.body(17))
+                        .foregroundStyle(Palette.ink)
+                    Eyebrow("things worth knowing about you")
+                }
+                Spacer()
+                Text("→")
+                    .font(TideFont.body(17))
+                    .foregroundStyle(Palette.soft)
+                    .accessibilityHidden(true)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .sheet(isPresented: $showsPlaybook) { PlaybookView() }
     }
 
     @ViewBuilder

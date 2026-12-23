@@ -151,6 +151,22 @@ final class PartnerSyncTests: XCTestCase {
         XCTAssertEqual(reopen().pronouns, .she)
     }
 
+    func testThePlaybookIsSentKeptAndForgotten() async throws {
+        let sync = try await beginSharing()
+        XCTAssertNil(try seen()?.playbook)
+        sync.playbook.set("a hug first. don\u{2019}t fix it.", for: .upset)
+        sync.playbook.set("soup", for: .food)
+        await sync.sync(store: store, now: now)
+        XCTAssertEqual(try seen()?.playbook, ["upset": "a hug first. don't fix it.", "food": "soup"])
+        XCTAssertEqual(reopen().playbook, sync.playbook)
+        // the one that goes with a check-in stays home when feelings do
+        sync.sharesFeelings = false
+        await sync.sync(store: store, now: now)
+        XCTAssertEqual(try seen()?.playbook, ["food": "soup"])
+        sync.reset()
+        XCTAssertEqual(reopen().playbook, Playbook())
+    }
+
     func testStoppingOfflineStillDeletes() async throws {
         let first = try await beginSharing()
         relay.offline = true

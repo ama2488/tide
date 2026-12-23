@@ -77,6 +77,7 @@ One small record, replaced each time, never added to:
 | cycle length, period length | the effective ones, so app and page show the same day |
 | late grace | so a late period reads the same in both |
 | today's feelings and their day | only while "how you feel" is on; shown only on that day |
+| playbook | up to four short answers in the sharer's own words; the two that go with a check-in are left out when "how you feel" is off |
 | updated at | so an old record can say so |
 
 Never shared: flow, past periods, patterns, rituals, groceries, Apple Health data as such.
@@ -97,6 +98,11 @@ sharing screen says so when Health is connected.
 - **Asks:** the page understands `ask` (hold, space, load, listen, nothing) with `askedOn` in the
   record, and lets it pick the day's move. Picked at the end of the check-in, one at a time, with or
   without feelings. Kept apart from check-ins on the phone, and never backed up.
+- **Playbook:** upset, energy, please don't say, comfort foods. One is asked at the end of the check-in
+  every three days until it's answered or turned down; all four live in the partner settings. On the page,
+  upset or energy takes the tip's place in the check-in card (an ask still wins), "please don't say" sits
+  on top of say this, not that, and comfort foods top the grocery list. Answers are at most 100 characters
+  so every record stays the same size.
 - **The hero:** the mermaid's equivalent. Bobs, cape flutters, colored from the day's
   painting. Tapping: crouch, puff of cloud, up and away with gold stars, then more
   about the phase opens. Label: "look closer" (Claude's call; "swoop in" suggests a rescue). With Reduce Motion on, it only fades.

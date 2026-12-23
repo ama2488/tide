@@ -1,6 +1,6 @@
 import { parseLink, open as unscramble, BadRecord } from './crypto.js';
 import { makeCycle, today } from './cycle.js';
-import { pageFor } from './words.js';
+import { pageFor, says } from './words.js';
 import { speak, speakAll } from './pronouns.js';
 import { weekList } from './groceries.js';
 import { svg, energyOrb, attentionOrb, hormoneWisp, tickCircle } from './art.js';
@@ -239,6 +239,7 @@ function showCloser(p) {
       return card;
     }),
     make('h3', '', 'say this, not that'),
+    ...(p.dont ? [group('slab', ['p', 'label', `${record.name} says, please don’t say`], ['h4', '', p.dont])] : []),
     ...p.say.map(s => group('say', ['p', 'label', 'say'], ['p', '', `“${s.say}”`], ['p', 'label', 'not'], ['p', 'not', `“${s.not}”`])),
     group('slab never', ['p', '', speak('this page is for understanding her, not for winning arguments. if she’s upset, there’s a reason. ask about it.', record.pronouns)]),
     make('h3', '', 'coming up'),
@@ -305,6 +306,10 @@ function saveTicks(next) {
 
 function showGroceries() {
   put('groceries-lead', `fresh things to have around for ${record.name} over the next 7 days.`);
+  const food = says(record, 'food');
+  $('comfort').hidden = !food;
+  put('comfort-who', `${record.name}’s comfort foods`);
+  put('comfort-words', food ?? '');
   const ticked = ticks();
   $('clear').hidden = !Object.keys(ticked).length;
   $('aisles').replaceChildren(...weekList(makeCycle(record), shownDay, content).flatMap(group => [

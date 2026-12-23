@@ -184,6 +184,26 @@ test('a stock the house nudge opens the list', async () => {
   await t.context.close();
 });
 
+test('her playbook, on the card, in what not to say and on the list', async () => {
+  const long = 'mac'.repeat(33), playbook = { upset: '<b>a hug</b> first', dont: "you're just tired", food: long };
+  const t = await openPage(record({ playbook, feelings: ['low'], feltOn: NOW }), { width: 320 });
+  await t.ready();
+  assert.equal(await t.text('felt-note'), 'june says: “<b>a hug</b> first”');
+  assert.equal(await t.page.locator('.felt:visible').count(), 1);
+  await t.page.locator('#other').click();
+  await t.page.locator('#closer .slab', { hasText: 'june says, please don’t say' }).getByText('“you’re just tired”').waitFor();
+  if (shots) { await t.page.getByText('say this, not that').scrollIntoViewIfNeeded(); await t.page.screenshot({ path: `${shots}/playbook-say.png` }); }
+  await t.page.locator('#closer .close').first().click();
+  await t.page.locator('#groceries-link').click();
+  await t.page.locator('#comfort').waitFor({ state: 'visible' });
+  assert.equal(await t.text('comfort-words'), `“${long}”`);
+  assert.equal(await t.page.evaluate(() => { const d = document.querySelector('#groceries .sheet'); return d.scrollWidth <= d.clientWidth; }), true);
+  if (shots) { await t.page.waitForTimeout(500); await t.page.screenshot({ path: `${shots}/playbook-list.png` }); }
+  assert.deepEqual(t.problems, []);
+  t.state.rec = record();
+  await t.context.close();
+});
+
 test('the key never leaves the page', async () => {
   const t = await openPage(record());
   await t.ready();
