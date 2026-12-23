@@ -18,6 +18,7 @@ final class CycleStore: ObservableObject {
         static let seeds = "tide.seedCycling"
         static let rituals = "tide.rituals"
         static let checkIns = "tide.checkIns"
+        static let ask = "tide.ask"
         static let lineNotify = "tide.lineNotify"
         static let lineMinutes = "tide.lineMinutes"
     }
@@ -64,6 +65,11 @@ final class CycleStore: ObservableObject {
         }
     }
 
+    /// What you last asked a partner for. Only counts on its own day.
+    @Published private var dayAsk: DayAsk? {
+        didSet { defaults.set(dayAsk.flatMap { try? JSONEncoder().encode($0) }, forKey: Keys.ask) }
+    }
+
     init(defaults: UserDefaults = .standard) {
         let cal = Calendar.current
         self.defaults = defaults
@@ -87,6 +93,8 @@ final class CycleStore: ObservableObject {
         periods = saved.sorted { $0.start < $1.start }
         checkIns = defaults.data(forKey: Keys.checkIns)
             .flatMap { try? JSONDecoder().decode([CheckIn].self, from: $0) } ?? []
+        dayAsk = defaults.data(forKey: Keys.ask)
+            .flatMap { try? JSONDecoder().decode(DayAsk.self, from: $0) }
 
         rituals = defaults.data(forKey: Keys.rituals)
             .flatMap { try? JSONDecoder().decode([Ritual].self, from: $0) } ?? []
@@ -158,6 +166,15 @@ final class CycleStore: ObservableObject {
             list.append(CheckIn(day: cal.startOfDay(for: date), feelings: ordered, cycleDay: cycleDay, flow: flow))
         }
         checkIns = list.sorted { $0.day < $1.day }
+    }
+
+    func ask(on date: Date) -> Ask? {
+        dayAsk?.day == Self.dayKey(date) ? dayAsk?.ask : nil
+    }
+
+    /// Nil takes it back.
+    func saveAsk(_ ask: Ask?, on date: Date) {
+        dayAsk = ask.map { DayAsk(ask: $0, day: Self.dayKey(date)) }
     }
 
     // MARK: - Rituals
@@ -327,6 +344,7 @@ final class CycleStore: ObservableObject {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
         rituals = []
         checkIns = []
+        dayAsk = nil
         healthConnected = false
         lastHealthSync = nil
         dismissedPrompt = ""

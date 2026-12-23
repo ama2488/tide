@@ -92,7 +92,8 @@ sharing screen says so when Health is connected.
   notice, three ways to show up, say this not that, coming up, why this happens. "tell me more"
   unfolds the science and the charts in place.
 - **Asks:** the page understands `ask` (hold, space, load, listen, nothing) with `askedOn` in the
-  record, and lets it pick the day's move. The app doesn't send it yet.
+  record, and lets it pick the day's move. Picked at the end of the check-in, one at a time, with or
+  without feelings. Kept apart from check-ins on the phone, and never backed up.
 - **The hero:** the mermaid's equivalent. Bobs, cape flutters, colored from the day's
   painting. Tapping: crouch, puff of cloud, up and away with gold stars, then more
   about the phase opens. Label: "look closer" (Claude's call; "swoop in" suggests a rescue). With Reduce Motion on, it only fades.

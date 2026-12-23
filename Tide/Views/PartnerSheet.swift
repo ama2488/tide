@@ -97,7 +97,7 @@ struct PartnerView: View {
             }
             .tint(Phase.menstrual.color)
             if failed { quiet("that didn't work. try again in a moment.") }
-            quiet("shared: your latest period's first day, and your cycle and period lengths.")
+            quiet("shared: your latest period's first day, your cycle and period lengths, and what would help today, if you pick something in the check-in.")
             quiet("never shared: flow, past periods, your patterns, your rituals.")
             if store.healthConnected {
                 quiet("this includes a period start that came from apple health.")

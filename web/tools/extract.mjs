@@ -7,6 +7,10 @@ const root = new URL('../../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 export const outFile = new URL('web/public/partner/content.json', root);
 
+// What the app sends for each ask, by the words on its button.
+const ASKS = Object.fromEntries([...read('Tide/Model/PartnerRecord.swift').split('enum Ask')[1].split('/// The latest ask')[0]
+  .matchAll(/case \.(\w+): "([^"]+)"/g)].map(m => [m[2], m[1]]));
+
 const curly = s => s.replace(/'/g, '’');
 // The app talks to the person whose cycle it is. Here it's about them.
 const THEIRS = [['what you lose', 'what’s lost'], ['before you start to lose it', 'before the bleeding starts'],
@@ -129,14 +133,12 @@ function parseLines(text) {
       const cells = line.slice(1, -1).split('|').map(c => c.trim());
       // the row of names at the top, and the rule under it
       if (/^(---|She asks|You might notice|Way|Say)$/.test(cells[0])) continue;
-      if (part.includes('asks')) asks[need(ASKS[cells[0]], `ask ${cells[0]}`)] = { words: cells[0], title: cells[1], text: cells[2] };
+      if (part.includes('asks')) asks[need(ASKS[cells[0]], `ask ${cells[0]} in PartnerRecord.swift`)] = { words: cells[0], title: cells[1], text: cells[2] };
       else list.push(Object.fromEntries(columns.map((name, i) => [name, need(cells[i], `${part} ${name}`)])));
     }
   }
   return { moments, checkIns, asks };
 }
-// What the app will send for each ask.
-const ASKS = { 'hold me': 'hold', 'give me space': 'space', 'take something off my plate': 'load', 'just listen': 'listen', 'nothing today': 'nothing' };
 
 export const render = () => JSON.stringify(build(), null, 1) + '\n';
 if (process.argv[1] === fileURLToPath(import.meta.url)) writeFileSync(outFile, render());

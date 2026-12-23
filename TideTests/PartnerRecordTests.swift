@@ -25,6 +25,31 @@ final class PartnerRecordTests: XCTestCase {
         XCTAssertEqual(Set(json.keys), ["v", "name", "start", "cycle", "period", "grace", "feelings", "feltOn", "updated"])
     }
 
+    func testAnAskGoesWithoutTheFeelingsAndOnlyThatDay() throws {
+        let store = makeStore()
+        store.saveCheckIn([.low], on: now, cycleDay: 21)
+        store.saveAsk(.hold, on: now)
+        let r = store.partnerRecord(name: "june", includeFeelings: false, on: now)
+        XCTAssertEqual([r.ask, r.askedOn], ["hold", day])
+        XCTAssertEqual(r.feelings, [])
+        let tomorrow = Calendar.current.date(byAdding: .day, value: 1, to: now)!
+        XCTAssertNil(store.ask(on: tomorrow))
+        XCTAssertNil(store.partnerRecord(name: "june", includeFeelings: true, on: tomorrow).ask)
+        store.saveAsk(nil, on: now)
+        XCTAssertNil(store.partnerRecord(name: "june", includeFeelings: true, on: now).askedOn)
+    }
+
+    func testAnAskIsKeptButNeverACheckInOrInABackup() throws {
+        let defaults = UserDefaults(suiteName: "partner.\(UUID().uuidString)")!
+        let store = CycleStore(defaults: defaults)
+        store.saveAsk(.load, on: now)
+        XCTAssertEqual(CycleStore(defaults: defaults).ask(on: now), .load)
+        XCTAssertTrue(store.checkIns.isEmpty)
+        XCTAssertFalse(String(decoding: try store.makeBackup().encoded(), as: UTF8.self).contains("load"))
+        store.reset()
+        XCTAssertNil(CycleStore(defaults: defaults).ask(on: now))
+    }
+
     func testFeelingsStayHomeWhenOffOrFromAnotherDay() {
         let store = makeStore()
         store.saveCheckIn([.low], on: now, cycleDay: 21)
@@ -41,6 +66,7 @@ final class PartnerRecordTests: XCTestCase {
         let share = PartnerShare.make(), store = makeStore()
         let small = store.partnerRecord(name: "j", includeFeelings: true, on: now)
         store.saveCheckIn(Feeling.allCases, on: now, cycleDay: 21)
+        store.saveAsk(.nothing, on: now)
         for name in [String(repeating: "👩‍❤️‍👩", count: 24), String(repeating: "\"", count: 24), String(repeating: "\\/", count: 12)] {
             let big = store.partnerRecord(name: name, includeFeelings: true, on: now)
             XCTAssertEqual(try PartnerCipher.seal(small, with: share).count, try PartnerCipher.seal(big, with: share).count)

@@ -33,7 +33,7 @@ export async function golden() {
   }
   const share = { id: 'AAECAwQFBgcICQoLDA0ODw', key: 'AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8' };
   const record = { v: 1, name: 'june 🌙', start: '2026-12-01', cycle: 28, period: 5, grace: 10,
-    feelings: ['tired', 'irritable'], feltOn: '2026-12-21', updated: '2026-12-21T09:00:00Z' };
+    feelings: ['tired', 'irritable'], feltOn: '2026-12-21', ask: 'load', askedOn: '2026-12-21', updated: '2026-12-21T09:00:00Z' };
   const rng = new SeededRandom(13);
   return {
     start: '2026-10-20', days,

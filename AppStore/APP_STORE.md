@@ -152,7 +152,7 @@ Paste into *App Review Information → Notes*:
 > read-only (menstrual flow days only). It can be tested in Settings → connect apple
 > health. Settings →
 > share with a partner is optional and off by default. It sends one record (a name, the first
-> day of the latest period, cycle and period lengths, and today's check-in if allowed) to our
+> day of the latest period, cycle and period lengths, what would help today if picked, and today's check-in if allowed) to our
 > server, encrypted on the device. The key is only in the link the user sends, so we can't
 > read it. The app offers general wellness information with a
 > clear "not medical advice" disclaimer in settings and on herb details.

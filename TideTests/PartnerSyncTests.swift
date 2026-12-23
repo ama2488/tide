@@ -223,6 +223,9 @@ final class PartnerSyncTests: XCTestCase {
         XCTAssertEqual(before, sync.work(for: store, now: now.addingTimeInterval(1)))
         store.saveCheckIn([.happy], on: now, cycleDay: 11)
         XCTAssertNotEqual(before, sync.work(for: store, now: now))
+        let felt = sync.work(for: store, now: now)
+        store.saveAsk(.listen, on: now)
+        XCTAssertNotEqual(felt, sync.work(for: store, now: now))
         sync.stop()
         XCTAssertNil(sync.work(for: store, now: now).record)
     }
