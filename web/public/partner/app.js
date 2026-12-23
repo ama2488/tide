@@ -102,16 +102,16 @@ function show() {
   put('headline', p.headline);
   put('under', p.under);
   $('stale').hidden = !p.stale;
-  $('felt').hidden = !p.checkIn;
+  // one card for whatever she sent today. an ask already picks his move, so it needs no note
+  $('felt').hidden = !p.checkIn && !p.ask;
   if (p.checkIn) {
     put('felt-who', `${record.name} checked in today`);
     put('felt-words', p.checkIn.words);
-    put('felt-note', p.checkIn.note);
-  }
-  $('asked').hidden = !p.ask;
-  if (p.ask) {
-    put('asked-who', `from ${record.name}, today`);
-    put('asked-words', `“${p.ask}”`);
+    put('felt-note', p.ask ? `what would help: “${p.ask}”` : p.checkIn.note);
+  } else if (p.ask) {
+    put('felt-who', `from ${record.name}, today`);
+    put('felt-words', `“${p.ask}”`);
+    put('felt-note', '');
   }
   put('move', p.move.title);
   put('move-text', p.move.text);

@@ -316,11 +316,22 @@ test('i’ve got it stays on his phone, for today only', async () => {
 test('what she asks for comes first', async () => {
   const t = await openPage(record({ ask: 'hold', askedOn: NOW, feelings: ['tired'], feltOn: NOW }), { width: 320 });
   await t.ready();
-  assert.equal(await t.text('asked-who'), 'from june, today');
-  assert.equal(await t.text('asked-words'), '“hold me”');
+  assert.equal(await t.page.locator('.felt:visible').count(), 1);   // one card, whatever she sent
+  assert.equal(await t.text('felt-words'), 'tired');
+  assert.equal(await t.text('felt-note'), 'what would help: “hold me”');
   assert.equal(await t.text('move'), 'sit close and stay a while');
   assert.equal(await t.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   if (shots) await t.page.screenshot({ path: `${shots}/asked.png`, fullPage: true });
+  await t.context.close();
+});
+
+test('an ask can come on its own', async () => {
+  const t = await openPage(record({ ask: 'load', askedOn: NOW }));
+  await t.ready();
+  assert.equal(await t.text('felt-who'), 'from june, today');
+  assert.equal(await t.text('felt-words'), '“take something off my plate”');
+  assert.equal(await t.page.locator('#felt-note').isVisible(), false);
+  assert.equal(await t.text('move'), 'handle dinner tonight, start to finish');
   await t.context.close();
 });
 

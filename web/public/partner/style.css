@@ -46,11 +46,11 @@ h1 { font-size: 44px; line-height: 1.12; margin: 6px 0; text-wrap: balance; }
 .felt, .slab { position: relative; isolation: isolate; padding: 26px 24px 30px; }
 .felt { text-align: left; margin-bottom: 34px; }
 header + .body > .felt:not([hidden]) { margin-top: -34px; }
-.felt:not([hidden]) ~ .felt { margin-top: -14px !important; }
 .felt::before, .slab::before { content: ''; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--tint, #5b7f86) 38%, var(--paper)); clip-path: polygon(0 9%, 36% 0, 98% 6%, 100% 82%, 66% 100%, 3% 94%); }
 .felt .label, .slab .label { color: var(--ink); opacity: .85; }
 .felt-words { font-style: italic; font-size: 26px; line-height: 1.25; margin-top: 6px; text-wrap: balance; }
 .detail { font-size: 16px; line-height: 1.42; color: var(--soft); }
+.felt .detail:empty { display: none; }
 .felt .detail { color: var(--ink); margin-top: 6px; text-wrap: pretty; }
 .prose { font-size: 18px; line-height: 1.5; text-wrap: pretty; }
 .sheet .prose { font-size: 17px; }
@@ -60,7 +60,6 @@ header + .body > .felt:not([hidden]) { margin-top: -34px; }
 
 .body h2 { font-size: 27px; line-height: 1.2; text-wrap: balance; }
 .body .label { color: var(--ink); }
-#asked { --tint: #b0623f; }
 .move, .doing, .coming, .body h2 { text-align: left; }
 .move h2 { font-size: 34px; margin: 6px 0 10px; text-wrap: balance; }
 .move .detail, .coming .detail { font-size: 17px; line-height: 1.45; color: var(--ink); opacity: .88; text-wrap: pretty; }
