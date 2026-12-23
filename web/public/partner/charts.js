@@ -246,6 +246,30 @@ export function makeCharts({ cycle, content, today, say, open }) {
     return [caption(), p.art, axis(), roles];
   }
 
+  /** Only the two that shape the month, with their names on them. Tap for all five. */
+  function pair() {
+    const H = 170, top = 26, bottom = H - 26, x = t => 4 + t * (W - 8), y = v => bottom - v * (bottom - top - 8);
+    const art = svg('svg', { viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }), button = make('button', 'pair');
+    const peak = h => { let best = 0; for (let i = 0; i <= 120; i++) if (body.at(h, i / 120) > body.at(h, best)) best = i / 120; return x(best); };
+    const now = x((inCycle - .5) / length);
+    art.append(svg('path', { d: `M4 ${bottom + 6}H${W - 4}`, stroke: 'var(--soft)', 'stroke-width': 1, opacity: .35 }),
+      svg('path', { d: `M${f(now)} ${top}V${bottom + 6}`, stroke: 'var(--ink)', 'stroke-width': 1, 'stroke-dasharray': '2 3', opacity: .6 }));
+    for (const h of ['estrogen', 'progesterone']) {
+      const points = Array.from({ length: 121 }, (_, i) => [x(i / 120), y(body.at(h, i / 120))]);
+      art.append(svg('path', { d: line(points), fill: 'none', stroke: `var(--${h})`, 'stroke-width': 2.4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }),
+        svg('circle', { cx: f(now), cy: f(y(body.level(h, today))), r: 4.5, fill: `var(--${h})`, stroke: 'var(--paper)', 'stroke-width': 2 }));
+    }
+    // side by side above the lines, however close the two peaks are
+    const e = Math.max(peak('estrogen') + 14, 70), p = Math.min(Math.max(peak('progesterone') - 44, e + 12), W - 100);
+    art.append(svg('text', { x: f(e), y: 14, 'text-anchor': 'end' }, 'estrogen'), svg('text', { x: f(p), y: 14 }, 'progesterone'),
+      svg('text', { x: f(Math.min(Math.max(now, 22), W - 22)), y: H - 4, 'text-anchor': 'middle' }, 'today'));
+    if (now > 90) art.append(svg('text', { x: 4, y: H - 4 }, 'period'));
+    button.setAttribute('aria-label', 'estrogen and progesterone across the cycle. see all five hormones');
+    button.append(art);
+    button.addEventListener('click', () => detail('hormones', () => curves(null)));
+    return button;
+  }
+
   // MARK: the body
 
   function signals() {
@@ -275,5 +299,5 @@ export function makeCharts({ cycle, content, today, say, open }) {
   /** Energy's own page: the art it's given, its curve, then anything else. */
   const energy = (art, ...after) => detail('energy', () => [art, ...signal('energy', 'water'), ...after]);
 
-  return { hormones, signals, energy, curves: () => detail('hormones', () => curves(null)), wheel: () => detail('the cycle at a glance', wheel) };
+  return { hormones, pair, signals, energy, curves: () => detail('hormones', () => curves(null)), wheel: () => detail('the cycle at a glance', wheel) };
 }

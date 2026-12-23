@@ -47,7 +47,7 @@ function say(text, canRetry = false) {
 let latest = 0;
 async function refresh() {
   const mine = ++latest, link = parseLink(location.hash);
-  if (!link) { record = null; return say('this link looks incomplete. ask them to send it again.'); }
+  if (!link) { record = null; return say('this link looks incomplete. ask her to send it again.'); }
   try {
     content ??= await fetch('content.json').then(r => { if (!r.ok) throw new Error('content'); return r.json(); });
     for (const [id, moment] of Object.entries(content.moments)) moment.palette = PAINT[id];
@@ -58,7 +58,7 @@ async function refresh() {
   } catch (error) {
     if (mine !== latest) return;
     if (error instanceof NotShared) { record = null; say('this page isn’t being shared right now.'); }
-    else if (error instanceof BadRecord) { record = null; say('this link can’t open the page. ask them to send it again.'); }
+    else if (error instanceof BadRecord) { record = null; say('this link can’t open the page. ask her to send it again.'); }
     // no signal: keep what's already on screen, for whichever day it is now
     else if (record) show();
     else say('can’t reach tidaily. check your connection and try again.', true);
@@ -66,33 +66,6 @@ async function refresh() {
 }
 
 // MARK: showing the day
-
-const ROWS = [
-  ['beThere', 'be there', '#b0623f', '#d0a27c'], ['cook', 'cook', '#c99a45', '#a8704a'],
-  ['plan', 'plan', '#7d9a86', '#a9b594'], ['goodToKnow', 'good to know', '#5b7f86', '#93aeb0'],
-];
-function rowArt(id, deep, pale) {
-  const art = svg('svg', { class: 'art', viewBox: '0 0 120 96', 'aria-hidden': 'true' });
-  const wash = svg('g', { filter: 'url(#rough)' });
-  wash.append(
-    svg('ellipse', { cx: 62, cy: 50, rx: 44, ry: 31, fill: deep, opacity: .5 }),
-    svg('ellipse', { cx: 50, cy: 44, rx: 30, ry: 23, fill: pale, opacity: .5 }),
-    svg('ellipse', { cx: 74, cy: 58, rx: 20, ry: 14, fill: deep, opacity: .45 }));
-  art.append(wash, svg('use', { href: `#art-${id}` }));
-  return art;
-}
-
-function sectionHead(id) {
-  const [, label, deep, pale] = ROWS.find(r => r[0] === id), head = make('div', 'section');
-  head.append(rowArt(id, deep, pale), make('h3', '', label));
-  return head;
-}
-
-function dot(color) {
-  const el = make('i', 'dot');
-  el.style.background = color;
-  return el;
-}
 
 // A wash of today's sky for the pages that open over this one. It's painted
 // once, ahead of time and as tall as the screen, so opening one only has to
@@ -126,9 +99,8 @@ function show() {
   $('page').hidden = false;
 
   put('eyebrow', p.eyebrow);
-  put('moment', p.momentName);
-  put('period', p.periodLine);
-  put('line', p.line);
+  put('headline', p.headline);
+  put('under', p.under);
   $('stale').hidden = !p.stale;
   $('felt').hidden = !p.checkIn;
   if (p.checkIn) {
@@ -136,105 +108,47 @@ function show() {
     put('felt-words', p.checkIn.words);
     put('felt-note', p.checkIn.note);
   }
-  put('happening', p.happening);
-  put('can-feel', p.canFeel);
+  $('asked').hidden = !p.ask;
+  if (p.ask) {
+    put('asked-who', `from ${record.name}, today`);
+    put('asked-words', `“${p.ask}”`);
+  }
+  put('move', p.move.title);
+  put('move-text', p.move.text);
+  showGot(p);
+  put('coming', p.coming.title);
+  put('coming-text', p.coming.text);
   put('footer-name', record.name);
 
-  $('rows').replaceChildren(...ROWS.map(([id, label, deep, pale]) => {
-    const row = make('div', 'row'), words = make('div');
-    words.append(make('p', 'label', label), make('h3', '', p[id].title), make('p', 'detail', p[id].text));
-    row.append(rowArt(id, deep, pale), words);
-    return row;
-  }));
-
   showCloser(p);
-  $('readings').replaceChildren(...readings(p));
+  $('doing').replaceChildren(...doing(p));
   showGroceries();
   repaintAll();
 }
 
-// MARK: look closer. What's going on first, the ideas after.
+// MARK: i've got it. Stays on this phone, and only for today's move.
+
+const GOT = 'tidaily.got';
+let gotIt = null;
+const saved = () => { try { return localStorage.getItem(GOT); } catch { return gotIt; } };
+function showGot(p) {
+  const key = `${shownDay} ${p.move.title}`, on = saved() === key;
+  $('got').setAttribute('aria-pressed', String(on));
+  put('got-words', on ? 'it’s yours ✓' : 'i’ve got it');
+  hero.cheer(on);
+  $('got').onclick = () => {
+    gotIt = on ? null : key;
+    try { if (gotIt) localStorage.setItem(GOT, gotIt); else localStorage.removeItem(GOT); } catch { /* private window: this visit only */ }
+    $('got').classList.toggle('burst', !on);
+    showGot(p);
+  };
+}
 
 function chapter(title, note) {
   const head = make('div', 'chapter');
-  head.append(make('h3', 'label', title));
+  head.append(make('h4', 'label', title));
   if (note) head.append(make('p', 'note', note));
   return head;
-}
-
-function chips(words, color) {
-  const el = make('ul', 'chips');
-  el.style.setProperty('--tint', color);
-  el.append(...words.map(w => make('li', '', w)));
-  return el;
-}
-
-/** The first few things, today's first, and the rest when asked for. */
-function entries(id, items, first, start = 0) {
-  const color = ROWS.find(r => r[0] === id)[2], el = make('div', 'entries');
-  const all = [...items.slice(start), ...items.slice(0, start)].map(i => {
-    const entry = make('div', 'entry'), words = make('div');
-    words.append(make('h4', '', i.title), make('p', 'detail', i.text));
-    entry.append(dot(color), words);
-    return entry;
-  });
-  el.append(...all);
-  if (all.length > first + 1) {
-    const toggle = make('button', 'link rest');
-    const show = open => {
-      for (const entry of all.slice(first)) entry.hidden = !open;
-      toggle.textContent = open ? 'show less' : `${all.length - first} more`;
-      toggle.setAttribute('aria-expanded', String(open));
-    };
-    show(false);
-    toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') !== 'true', was = toggle.getBoundingClientRect().top;
-      show(open);
-      // folding up keeps the button under the thumb, instead of jumping down the page
-      if (!open) toggle.closest('.sheet').scrollTop += toggle.getBoundingClientRect().top - was;
-    });
-    el.append(toggle);
-  }
-  return el;
-}
-
-const WAYS = { more: '↑', usual: '→', less: '↓' };
-const FOODS = { protein: 'var(--rust)', carbs: 'var(--ochre)', fats: 'var(--sage)', calories: 'var(--plum)' };
-function plate(p) {
-  const el = make('div', 'plate'), needs = make('div', 'needs');
-  for (const [need, way] of p.plate) {
-    // a painted dot that swells for more and shrinks for less
-    const one = make('div', `need ${way}`), blot = make('span', 'blot'), paint = make('i'), arrow = make('span', '', WAYS[way]);
-    arrow.setAttribute('aria-hidden', 'true');
-    paint.style.background = FOODS[need];
-    blot.append(paint, arrow);
-    one.append(blot, make('span', 'word', need), make('span', 'label', way));
-    needs.append(one);
-  }
-  const nutrients = make('div', 'nutrients');
-  nutrients.append(...p.nutrients.map(n => {
-    const row = make('div', 'nutrient');
-    row.append(chips([n.name], FOODS.protein), make('p', '', n.foods.join(' · ')));
-    return row;
-  }));
-  el.append(make('p', 'label', 'compared to usual'), needs, make('p', 'label', 'what helps most now'), nutrients);
-  return el;
-}
-
-const EFFORT = ['rest', 'gentle', 'moderate', 'strong', 'all out'];
-function movement(p) {
-  const v = p.movement.level, el = make('div', 'movement'), steps = make('div', 'steps'), ends = make('div', 'ends label');
-  steps.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 5; i++) {
-    const step = make('i', v >= i / 5 + .1 ? 'on' : '');
-    step.style.height = `${12 + i * 5}px`;
-    if (step.className) step.style.opacity = .45 + .12 * i;
-    steps.append(step);
-  }
-  ends.append(make('span', '', 'rest'), make('span', '', 'all out'));
-  const word = EFFORT[v >= .85 ? 4 : v >= .65 ? 3 : v >= .45 ? 2 : v >= .25 ? 1 : 0];
-  el.append(make('p', 'label', 'movement that suits today'), make('p', 'effort', word), steps, ends, chips(p.movement.bestFor, 'var(--sage)'));
-  return el;
 }
 
 const art = {
@@ -269,11 +183,12 @@ function openReading(id, p) {
     ...today, make('p', 'label across', 'mood and company'), make('p', 'about', `${p.mood}. ${p.company}.`));
 }
 
-/** The three readings under today's words. Each opens what's behind it. */
-function readings(p) {
+/** Energy, attention and hormones, in words. Each opens what's behind it. */
+function doing(p) {
   return ['energy', 'attention', 'hormones'].map(id => {
-    const button = make('button', 'one');
-    button.append(art[id](p), make('span', 'label', id), make('span', 'reading', p[id].label));
+    const button = make('button', 'do'), words = make('span');
+    words.append(make('b', '', p[id].title), make('span', 'detail', p[id].text));
+    button.append(art[id](p), words);
     button.addEventListener('click', () => openReading(id, p));
     return button;
   });
@@ -286,34 +201,66 @@ function openDetail(title, ...parts) {
   $('detail').querySelector('.sheet').scrollTop = 0;
 }
 
+// MARK: how to show up this week. What to do first, the science after.
+
+const WAYS = ['var(--rust)', 'var(--ochre)', 'var(--sage)'];
+function group(name, ...lines) {
+  const el = make('div', name);
+  el.append(...lines.map(([tag, className, text]) => make(tag, className, text)));
+  return el;
+}
+
 let closerFor, charts;
 function showCloser(p) {
-  // nothing new since last time: keep the day and the lists as they were left
+  // nothing new since last time: leave the page as it was
   const key = JSON.stringify([shownDay, record]);
   if (key === closerFor) return;
   closerFor = key;
   const cycle = makeCycle(record);
   charts = makeCharts({ cycle, content, today: cycle.cycleDay(shownDay), say: s => s.replaceAll('{name}', () => record.name), open: openDetail });
-  const start = id => Math.max(p.all[id].findIndex(i => i.title === p[id].title), 0);
-  const color = `var(--${p.phase})`, glance = make('button', 'link', 'the cycle at a glance →');
-  glance.addEventListener('click', charts.wheel);
-  put('closer-title', p.momentName);
   put('closer-eyebrow', p.depthEyebrow);
-  // the app's own order, then what a partner can do with it
   $('closer-body').replaceChildren(
+    make('h3', '', 'what you might notice'),
+    ...p.notice.map(n => group('see', ['h4', '', n.see], ['p', 'detail', n.why], ['p', 'help', n.help])),
+    make('h3', '', 'three ways to show up'),
+    ...p.ways.map((w, i) => {
+      const card = group('slab', ['p', 'label', w.way], ['h4', '', w.title], ['p', 'detail', w.text]);
+      card.style.setProperty('--tint', WAYS[i]);
+      return card;
+    }),
+    make('h3', '', 'say this, not that'),
+    ...p.say.map(s => group('say', ['p', 'label', 'say'], ['p', '', `“${s.say}”`], ['p', 'label', 'not'], ['p', 'not', `“${s.not}”`])),
+    group('slab never', ['p', '', 'this page is for understanding her, not for winning arguments. if she’s upset, there’s a reason. ask about it.']),
+    make('h3', '', 'coming up'),
+    make('p', 'prose', `${p.coming.title}.`), ...(p.coming.text ? [make('p', 'help', p.coming.text)] : []),
+    make('h3', '', 'why this happens'),
+    make('p', 'prose', p.why), charts.pair(), ...science(p));
+}
+
+/** Everything behind today, folded away until it's asked for. */
+function science(p) {
+  const more = make('div', 'science'), toggle = make('button', 'more'), glance = make('button', 'link', 'the cycle at a glance →');
+  glance.addEventListener('click', charts.wheel);
+  more.append(
     chapter('what’s happening'), make('p', 'prose', p.happening), make('p', 'prose', p.science),
+    chapter('what it can feel like'), make('p', 'prose', p.canFeel), make('p', 'prose', p.inside),
     chapter('hormones', 'where each one is today, and which way it’s heading'), charts.hormones(),
     chapter('the body today', 'tap one to see it across the cycle'), charts.signals(),
-    orbs(p),
-    chapter('what it can feel like'), make('p', 'prose', p.canFeel), make('p', 'prose', p.inside),
-    chapter('what they might notice', 'common around this point in the cycle'), chips(p.expect, color),
-    sectionHead('goodToKnow'), entries('goodToKnow', p.all.goodToKnow, 4, start('goodToKnow')),
-    ...['beThere', 'cook', 'plan'].flatMap(id => [
-      sectionHead(id), make('p', 'label', 'why it helps'), make('p', 'prose why', p.why[id]),
-      ...(id === 'cook' ? [plate(p)] : id === 'plan' ? [movement(p)] : []),
-      make('p', 'label ideas', 'a few ideas'), entries(id, p.all[id], 3, start(id))]),
-    chapter(`this phase · ${p.phase}`, 'where today sits in the whole month'), glance,
-    make('p', 'note low', `all of this is drawn from typical patterns. ${record.name} may feel different.`));
+    orbs(p), glance);
+  const show = open => {
+    more.hidden = !open;
+    toggle.textContent = open ? 'show less' : 'tell me more';
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  show(false);
+  toggle.addEventListener('click', () => {
+    const open = more.hidden, was = toggle.getBoundingClientRect().top;
+    show(open);
+    // folding up keeps the button under the thumb, instead of jumping down the page
+    if (!open) toggle.closest('.sheet').scrollTop += toggle.getBoundingClientRect().top - was;
+  });
+  // it opens above its own button, so closing it again is at the end of the reading
+  return [more, toggle];
 }
 
 let painted;
@@ -373,7 +320,9 @@ function showGroceries() {
 // MARK: wiring
 
 const hero = mountHero($('hero'), $('hero-art'), () => { if (record) openSheet('closer'); else hero.back(); });
+$('other').addEventListener('click', () => openSheet('closer'));
 function openSheet(id) {
+  if ($(id).open) return;
   $(id).showModal();
   $(id).querySelector('.sheet').scrollTop = 0;
 }

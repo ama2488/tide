@@ -10,7 +10,7 @@ export const outFile = new URL('web/public/partner/content.json', root);
 const curly = s => s.replace(/'/g, '’');
 // The app talks to the person whose cycle it is. Here it's about them.
 const THEIRS = [['what you lose', 'what’s lost'], ['before you start to lose it', 'before the bleeding starts'],
-  ['if you feel good', 'if they feel good'], ['ready when you bleed', 'ready for the first day'], ['help your body absorb', 'help the body absorb'],
+  ['if you feel good', 'if she feels good'], ['ready when you bleed', 'ready for the first day'], ['help your body absorb', 'help the body absorb'],
   ['on your gut', 'on the gut'], ['settles your gut', 'settles the gut'], ['your liver', 'the liver']];
 const theirs = s => THEIRS.reduce((t, [yours, ours]) => t.replace(yours, ours), curly(s));
 const need = (value, what) => {
@@ -27,7 +27,6 @@ function caseBody(source, name) {
 export function build() {
   const momentSwift = read('Tide/Model/Moment.swift');
   const library = read('Tide/Model/MomentLibrary.swift');
-  const mealsSwift = read('Tide/Model/MealIdeas.swift');
   const groceriesSwift = read('Tide/Model/Groceries.swift');
   const checkInSwift = read('Tide/Model/CheckIn.swift');
 
@@ -49,16 +48,14 @@ export function build() {
     const attention = need(body.match(/attention: ([\d.]+), attentionLabel: "([^"]+)"/), `${id} attention`);
     const hormones = need(body.match(/hormoneLabel: "([^"]+)"/), `${id} hormones`)[1];
     const art = need(body.match(/palette\((0x\w+), (0x\w+), (0x\w+), (0x\w+)\),\s*lightText: (true|false)/), `${id} palette`);
-    const dinner = need(caseBody(mealsSwift, id).match(/dinner: \[([\s\S]*?)\],\n/), `${id} dinner`)[1];
     moments[id] = {
       name, phase: need(phases[id], `${id} phase`),
       energy: Number(energy[1]), energyLabel: energy[2],
       attention: Number(attention[1]), attentionLabel: attention[2], hormoneLabel: hormones,
       palette: art.slice(1, 5).map(Number), dark: art[5] === 'true' ? 1 : 0,
-      dinners: [...dinner.matchAll(/m\("([^"]+)", "([^"]+)"\)/g)].map(d => ({ title: curly(d[1]), text: theirs(d[2]) })),
       ...need(lines.moments[name], `${name} lines`),
       ...need(depth.moments[name], `${name} depth`),
-      ...detail(caseBody(details, id), id),
+      forecast: forecast(caseBody(details, id), id),
     };
   }
 
@@ -72,33 +69,20 @@ export function build() {
     groceries[w] = [...caseBody(groceriesSwift.slice(0, groceriesSwift.indexOf('static func seeds')), w)
       .matchAll(/g\(\.(\w+), "([^"]+)", "([^"]+)"\)/g)].map(m => ({ aisle: m[1], name: curly(m[2]), why: theirs(m[3]) }));
   }
-  return { moments, checkIns: lines.checkIns, feelings, aisles, groceries,
+  return { moments, asks: lines.asks, checkIns: lines.checkIns, feelings, aisles, groceries,
     hormones: depth.hormones, signals: depth.signals };
 }
 
-// Things the app says to the person themselves, which stay between them and it.
-const PRIVATE = /cervical|twinge/;
-
-/** The numbers and short words from the app's own dive deeper page. */
-function detail(body, id) {
-  const strings = s => [...s.matchAll(/"([^"]+)"/g)].map(m => theirs(m[1]));
-  const words = key => strings(need(body.match(new RegExp(`${key}: \\[([^\\]]*)\\]`)), `${id} ${key}`)[1]);
-  const forecast = need(body.match(/forecast: \[([^\]]+)\]/), `${id} forecast`)[1].split(',').map(Number);
-  return {
-    forecast: Object.fromEntries(SIGNALS.map((s, i) => [s, forecast[i]])),
-    plate: ['protein', 'carbs', 'fats', 'calories'].map(k => [k, need(body.match(new RegExp(`${k}: \\.(\\w+)`)), `${id} ${k}`)[1]]),
-    nutrients: [...body.matchAll(/N\(name: "([^"]+)", foods: \[([^\]]+)\]\)/g)].map(m => ({ name: m[1], foods: strings(m[2]) })),
-    intensity: Number(need(body.match(/intensity: ([\d.]+)/), `${id} intensity`)[1]),
-    bestFor: words('bestFor'),
-    expect: words('expect').filter(w => !PRIVATE.test(w)),
-  };
+/** How the app rates each signal of the body at this moment. */
+function forecast(body, id) {
+  const values = need(body.match(/forecast: \[([^\]]+)\]/), `${id} forecast`)[1].split(',').map(Number);
+  return Object.fromEntries(SIGNALS.map((s, i) => [s, values[i]]));
 }
 // BodySignal.allCases, in order.
 const SIGNALS = ['strength', 'recovery', 'metabolism', 'temperature', 'sleep', 'digestion', 'mood', 'focus', 'libido'];
 
-const depths = { 'The science': 'science', 'From the inside': 'inside', 'Energy': 'energyWhy',
-  'Attention': 'attentionWhy', 'Why be there': 'whyBeThere',
-  'Why this food': 'whyCook', 'Why these plans': 'whyPlan' };
+const depths = { 'What’s happening': 'happening', 'How it can feel': 'canFeel', 'Mood': 'mood', 'Company': 'company',
+  'The science': 'science', 'From the inside': 'inside', 'Energy': 'energyWhy', 'Attention': 'attentionWhy' };
 
 function parseDepth(text) {
   const out = { moments: {}, hormones: {}, signals: {} };
@@ -113,31 +97,46 @@ function parseDepth(text) {
   return out;
 }
 
-const sections = { 'The line': 'lines', 'Be there': 'beThere', 'Plan': 'plan', 'Good to know': 'goodToKnow' };
+// what each part of a phase is called on the page, and the columns of its table
+const said = { 'Headline': 'headline', 'Under it': 'under', 'Coming up': 'coming', 'Why this happens': 'why' };
+const sections = { 'Your one move': ['moves'], 'How she may be doing': ['doing'],
+  'What you might notice': ['notice', 'see', 'why', 'help'], 'Three ways to show up': ['ways', 'way', 'title', 'text'],
+  'Say this, not that': ['say', 'say', 'not'] };
 const groups = {
   'Low': 'low', 'Anxious or irritable': 'anxious', 'Tired or slept badly': 'tired',
   'Achy': 'achy', 'Foggy': 'foggy', 'Feeling good': 'good',
 };
 
 function parseLines(text) {
-  const moments = {}, checkIns = {};
-  let current = null, list = null;
+  const moments = {}, checkIns = {}, asks = {};
+  let part = null, moment = null, list = null, columns = null;
   for (const raw of text.split('\n')) {
     const line = raw.trim();
     let m;
-    if ((m = line.match(/^### (.+?) \(day/))) current = moments[m[1].toLowerCase()] = {};
-    else if (line.startsWith('## ')) current = null;
-    else if ((m = line.match(/^\*\*What’s happening:\*\* (.+)/))) current.happening = m[1];
-    else if ((m = line.match(/^\*\*How it can feel:\*\* (.+)/))) current.canFeel = m[1];
-    else if ((m = line.match(/^\*\*Mood:\*\* (.+?) · \*\*Company:\*\* (.+)/))) { current.mood = m[1]; current.company = m[2]; }
-    else if ((m = line.match(/^\*\*([^*]+)\*\*/)) && !line.startsWith('- ')) {
-      if (current) list = current[need(sections[m[1]], `section ${m[1]}`)] = [];
-      else list = checkIns[need(groups[m[1]], `check-in ${m[1]}`)] = [];
-    } else if ((m = line.match(/^- \*\*(.+?)\*\* ?(.*)/))) list.push({ title: m[1].replace(/\.$/, ''), text: m[2] });
+    if ((m = line.match(/^## (.+)/))) {
+      part = m[1];
+      list = columns = moment = null;
+      if (!/^When she/.test(part)) moment = moments[part.toLowerCase()] = {};
+    } else if ((m = line.match(/^\*\*([^*]+?):\*\* (.+)/))) moment[need(said[m[1]], `line ${m[1]}`)] = m[2];
+    else if (moment && (m = line.match(/^\*\*([^*]+)\*\*$/))) {
+      const [key, ...names] = need(sections[m[1]], `section ${m[1]}`);
+      list = moment[key] = [];
+      columns = names;
+    } else if (part?.includes('checked in') && (m = line.match(/^\*\*([^*]+)\*\*/))) list = checkIns[need(groups[m[1]], `check-in ${m[1]}`)] = [];
+    else if ((m = line.match(/^- \*\*(.+?)\*\* ?(.*)/))) list.push({ title: m[1].replace(/\.$/, ''), text: m[2] });
     else if (line.startsWith('- ')) list.push(line.slice(2));
+    else if (line.startsWith('| ')) {
+      const cells = line.slice(1, -1).split('|').map(c => c.trim());
+      // the row of names at the top, and the rule under it
+      if (/^(---|She asks|You might notice|Way|Say)$/.test(cells[0])) continue;
+      if (part.includes('asks')) asks[need(ASKS[cells[0]], `ask ${cells[0]}`)] = { words: cells[0], title: cells[1], text: cells[2] };
+      else list.push(Object.fromEntries(columns.map((name, i) => [name, need(cells[i], `${part} ${name}`)])));
+    }
   }
-  return { moments, checkIns };
+  return { moments, checkIns, asks };
 }
+// What the app will send for each ask.
+const ASKS = { 'hold me': 'hold', 'give me space': 'space', 'take something off my plate': 'load', 'just listen': 'listen', 'nothing today': 'nothing' };
 
 export const render = () => JSON.stringify(build(), null, 1) + '\n';
 if (process.argv[1] === fileURLToPath(import.meta.url)) writeFileSync(outFile, render());

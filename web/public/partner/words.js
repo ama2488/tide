@@ -1,7 +1,6 @@
 // Everything the page says on a given day.
 import { makeCycle, dayNumber } from './cycle.js';
 
-const SEASONS = { menstrual: 'inner winter', follicular: 'inner spring', ovulatory: 'inner summer', luteal: 'inner autumn' };
 const wrap = (i, n) => ((i % n) + n) % n;
 
 /** Which check-in note fits, first match first. */
@@ -29,49 +28,57 @@ function checkIn(record, day, content) {
   return { words: list(felt.map(f => content.feelings[f])), note: notes[wrap(dayNumber(day), notes.length)] };
 }
 
+/** What she's asking for today, if the app sent one this page knows. */
+function askFor(record, day, content) {
+  if (record.askedOn !== day || !Object.hasOwn(content.asks, record.ask)) return null;
+  return content.asks[record.ask];
+}
+
+/** The first sentence is the headline, and the rest goes under it. */
+function split(text) {
+  const [, title, rest = ''] = /^(.+?)\.(?: (.+))?$/.exec(text);
+  return { title, text: rest };
+}
+
 export function pageFor(record, day, content) {
   const cycle = makeCycle(record);
   const n = cycle.cycleDay(day);
   const id = cycle.moment(n);
   const m = content.moments[id];
   const range = cycle.days(id);
-  const inMoment = cycle.dayInMoment(day);
-  const index = cycle.cycleIndex(day) * (range ? range[1] - range[0] + 1 : 1) + inMoment;
+  const index = cycle.cycleIndex(day) * (range ? range[1] - range[0] + 1 : 1) + cycle.dayInMoment(day);
 
-  const say = s => s.replaceAll('{name}', () => record.name);
+  const say = s => s.replaceAll('{days}', cycle.daysUntilPeriod(day)).replaceAll('{ovulation}', cycle.ovulationDay - n)
+    .replaceAll('{name}', () => record.name);
   const item = i => ({ title: say(i.title), text: say(i.text) });
-  const pick = items => items[wrap(index, items.length)];
-  const note = checkIn(record, day, content);
+  const note = checkIn(record, day, content), ask = askFor(record, day, content);
+  const [energy, attention, hormones] = m.doing;
 
   return {
     moment: id,
-    eyebrow: n > cycle.cycle ? `${record.name} · day ${n}` : `${record.name} · day ${n} of ${cycle.cycle}`,
-    depthEyebrow: `day ${n}${n > cycle.cycle ? '' : ` of ${cycle.cycle}`} · ${SEASONS[m.phase]}`,
+    eyebrow: `${record.name} · ${m.name} · day ${n}`,
+    depthEyebrow: `${m.name} · day ${n}${n > cycle.cycle ? '' : ` of ${cycle.cycle}`}`,
     phase: m.phase,
     momentName: m.name,
-    periodLine: cycle.periodLine(day),
-    line: say(pick(m.lines)),
+    headline: m.headline,
+    under: say(m.under),
     checkIn: note && { words: note.words, note: say(note.note) },
-    happening: say(m.happening),
-    canFeel: say(m.canFeel),
-    energy: { level: m.energy, label: m.energyLabel, why: say(m.energyWhy) },
-    attention: { level: m.attention, label: m.attentionLabel, why: say(m.attentionWhy) },
-    hormones: { label: m.hormoneLabel },
+    ask: ask && ask.words,
+    move: ask ? { title: ask.title, text: ask.text } : item(m.moves[wrap(index, m.moves.length)]),
+    energy: { level: m.energy, label: m.energyLabel, why: say(m.energyWhy), ...energy },
+    attention: { level: m.attention, label: m.attentionLabel, why: say(m.attentionWhy), ...attention },
+    hormones,
+    coming: split(say(m.coming)),
+    notice: m.notice,
+    ways: m.ways,
+    say: m.say,
+    why: say(m.why),
     mood: m.mood,
     company: m.company,
-    beThere: item(pick(m.beThere)),
-    // the first of the two dinners the app shows that day
-    cook: m.dinners[(inMoment * 2) % m.dinners.length],
-    plan: item(pick(m.plan)),
-    goodToKnow: item(pick(m.goodToKnow)),
+    happening: say(m.happening),
     science: say(m.science),
+    canFeel: say(m.canFeel),
     inside: say(m.inside),
-    expect: m.expect,
-    why: { beThere: say(m.whyBeThere), cook: say(m.whyCook), plan: say(m.whyPlan) },
-    plate: m.plate,
-    nutrients: m.nutrients,
-    movement: { level: m.intensity, bestFor: m.bestFor },
-    all: { cook: m.dinners, beThere: m.beThere.map(item), plan: m.plan.map(item), goodToKnow: m.goodToKnow.map(item) },
     stale: cycle.isStale(day),
   };
 }

@@ -15,7 +15,7 @@ sharing settings and their first screen.
   couple, and neither the server nor the developer can read it.
 - The sharer decides what is shared and can stop at any time.
 - The same tidaily look: painting, plain lowercase voice, one line a day. The paint is the partner page’s
-  own: earthier than the app’s. Phase and hormone colors match the app.
+  own: earthier than the app’s, with angled edges. Phase and hormone colors match the app.
 
 ## Non-goals and anti-goals
 
@@ -84,9 +84,15 @@ sharing screen says so when Health is connected.
 
 ## Screens
 
-- **Partner home:** painting, "name · day 21 of 28", the moment, days to the period, the
-  line; the check-in note if there is one today; what's happening and how it can feel; energy, mood and
-  company; be there, cook, plan, good to know; the hero; groceries.
+- **Partner home** (redesigned 2026-12-23, always "she"): angled painting with a headline for the
+  moment; her check-in or ask if there is one today; "your one move" with an "i've got it" button
+  that stays on his phone; how she may be doing (energy, attention, hormones); coming up;
+  groceries as a small link only; the hero.
+- **How to show up this week:** opened by "show me other ways to help" or the hero. What you might
+  notice, three ways to show up, say this not that, coming up, why this happens. "tell me more"
+  unfolds the science and the charts in place.
+- **Asks:** the page understands `ask` (hold, space, load, listen, nothing) with `askedOn` in the
+  record, and lets it pick the day's move. The app doesn't send it yet.
 - **The hero:** the mermaid's equivalent. Bobs, cape flutters, colored from the day's
   painting. Tapping: crouch, puff of cloud, up and away with gold stars, then more
   about the phase opens. Label: "look closer" (Claude's call; "swoop in" suggests a rescue). With Reduce Motion on, it only fades.

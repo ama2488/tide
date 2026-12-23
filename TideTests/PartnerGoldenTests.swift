@@ -12,7 +12,7 @@ final class PartnerGoldenTests: XCTestCase {
             let cycleDay: Int
             let moment, window: String
             let until, dayInMoment: Int
-            let line, dinner, energy: String
+            let line, energy: String
             let hexes: [UInt32]
             let hormones, signals: [Double]
             let trends, hormoneWords, signalWords: [String]
@@ -55,7 +55,6 @@ final class PartnerGoldenTests: XCTestCase {
             XCTAssertEqual(page.daysUntilPeriod, d.until, what)
             XCTAssertEqual(page.dayInMoment, d.dayInMoment, what)
             XCTAssertEqual(page.periodLine, d.line, what)
-            XCTAssertEqual(page.meals[2].meals[0].name, d.dinner, what)
             XCTAssertEqual(page.content.readings.energyLabel, d.energy, what)
             XCTAssertEqual(page.painting.hexes, d.hexes, what)
 

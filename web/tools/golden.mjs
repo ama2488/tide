@@ -22,8 +22,8 @@ export async function golden() {
         const day = dayString(dayNumber(record.start) + i), n = c.cycleDay(day);
         const page = pageFor(record, day, content);
         days.push({ cycle, period, grace, day, cycleDay: n, moment: c.moment(n), window: c.window(n),
-          until: c.daysUntilPeriod(day), dayInMoment: c.dayInMoment(day), line: page.periodLine,
-          dinner: page.cook.title.replace(/’/g, "'"), energy: page.energy.label,
+          until: c.daysUntilPeriod(day), dayInMoment: c.dayInMoment(day), line: c.periodLine(day),
+          energy: page.energy.label,
           hexes: paintState(c, n, content).hexes,
           hormones: HORMONES.map(h => round(body.level(h, n))), trends: HORMONES.map(h => body.trend(h, n)[1]),
           hormoneWords: HORMONES.map(h => body.hormoneWord(h, n)),

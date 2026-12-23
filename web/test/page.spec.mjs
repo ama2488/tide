@@ -53,16 +53,20 @@ async function openPage(rec, { width = 390, dark = false, motion = 'reduce', ans
     text: id => page.locator(`#${id}`).textContent(), ready: () => page.locator('#page').waitFor({ state: 'visible' }) };
 }
 
+const DAYS = { 1: 'first day', 3: 'menstrual', 5: 'end of bleed', 6: 'into follicular', 8: 'early follicular', 11: 'late follicular',
+  13: 'into ovulation', 14: 'ovulation', 16: 'into luteal', 18: 'early luteal', 21: 'mid luteal', 25: 'late luteal', 28: 'before bleeding' };
+
 describe('the partner page', { concurrency: 4 }, () => {
 
 for (const [dark, width] of [[false, 390], [true, 390], [false, 360], [true, 320]]) {
   test(`every moment fits, ${dark ? 'dark' : 'light'} at ${width}`, async () => {
-    for (const n of [1, 3, 5, 6, 8, 11, 13, 14, 16, 18, 21, 25, 28]) {
+    for (const n of Object.keys(DAYS).map(Number)) {
       const t = await openPage(record({ start: onDay(n) }), { dark, width });
       await t.ready();
       assert.equal(await t.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `day ${n} at ${width}`);
-      assert.equal(await t.text('eyebrow'), `june · day ${n} of 28`);
-      assert.equal(await t.page.locator('.row').count(), 4);
+      assert.equal(await t.text('eyebrow'), `june · ${DAYS[n]} · day ${n}`);
+      assert.equal(await t.page.locator('.do').count(), 3);
+      assert.ok(await t.text('move') && await t.text('coming') && await t.text('headline'));
       if (shots && width === 390 && [3, 11, 14, 21, 28].includes(n)) await t.page.screenshot({ path: `${shots}/day${n}${dark ? '-dark' : ''}.png`, fullPage: true });
       assert.deepEqual(t.problems, [], `day ${n}`);
       await t.context.close();
@@ -78,7 +82,7 @@ test('a check-in shows today and is gone tomorrow, without a reload', async () =
   await t.page.clock.setSystemTime(new Date('2026-12-22T00:01:00'));
   await t.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   await t.page.locator('#felt').waitFor({ state: 'hidden' });
-  assert.equal(await t.text('eyebrow'), 'june · day 22 of 28');
+  assert.equal(await t.text('eyebrow'), 'june · mid luteal · day 22');
   await t.context.close();
 });
 
@@ -88,7 +92,7 @@ test('coming back picks up what changed, and that sharing stopped', async () => 
   const back = () => t.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
   t.state.rec = record({ start: NOW });
   await back();
-  await t.page.getByText('june · day 1 of 28').waitFor();
+  await t.page.getByText('june · first day · day 1').waitFor();
   t.state.answer = 'offline';
   await back();
   await t.page.waitForTimeout(200);
@@ -113,12 +117,12 @@ test('a name is only ever text', async () => {
 
 test('calm words when it can’t open', async () => {
   for (const [options, words, retry] of [
-    [{ hash: '' }, 'this link looks incomplete. ask them to send it again.', false],
-    [{ hash: '#abc.def' }, 'this link looks incomplete. ask them to send it again.', false],
+    [{ hash: '' }, 'this link looks incomplete. ask her to send it again.', false],
+    [{ hash: '#abc.def' }, 'this link looks incomplete. ask her to send it again.', false],
     [{ answer: 404 }, 'this page isn’t being shared right now.', false],
     [{ answer: 'offline' }, 'can’t reach tidaily. check your connection and try again.', true],
     [{ answer: 500 }, 'can’t reach tidaily. check your connection and try again.', true],
-    [{ hash: `#${random(16)}.${random(32)}` }, 'this link can’t open the page. ask them to send it again.', false],
+    [{ hash: `#${random(16)}.${random(32)}` }, 'this link can’t open the page. ask her to send it again.', false],
   ]) {
     const t = await openPage(record(), options);
     await t.page.getByText(words).waitFor();
@@ -151,16 +155,14 @@ test('the key never leaves the page', async () => {
 test('today’s three readings, painted like the app, each open', async () => {
   const t = await openPage(record({ start: onDay(10) }));
   await t.ready();
-  const one = t.page.locator('.one'), detail = t.page.locator('#detail');
-  assert.deepEqual(await one.locator('.label').allTextContents(), ['energy', 'attention', 'hormones']);
+  const one = t.page.locator('.do'), detail = t.page.locator('#detail');
   assert.ok(!(await t.page.locator('body').textContent()).includes('[object'));
   for (const [i, title] of ['energy', 'attention', 'hormones'].entries()) {
-    const label = await one.nth(i).locator('.reading').textContent();
-    assert.ok(label);
+    assert.ok((await one.nth(i).locator('.detail').textContent()).length > 5);
     await one.nth(i).click();
     assert.equal(await t.text('detail-title'), title);
     if (title === 'hormones') assert.equal(await detail.locator('.role[aria-pressed="true"]').count(), 0);
-    else assert.equal(await detail.locator('.value, .now').textContent(), label);
+    else assert.ok(await detail.locator('.value, .now').textContent());
     await detail.locator('.close').click();
   }
   assert.deepEqual(t.problems, []);
@@ -174,9 +176,10 @@ test('the hero flies, then opens everything for the moment', async () => {
     await t.page.locator('#hero').scrollIntoViewIfNeeded();
     await t.page.locator('#hero').click();
     await t.page.locator('#closer').waitFor({ state: 'visible', timeout: 6000 });
-    assert.equal(await t.page.locator('#closer .entry').count(), 32);
+    assert.equal(await t.page.locator('#closer .slab').count(), 4);
     assert.equal(await t.page.evaluate(() => document.activeElement.classList.contains('close')), false);
     assert.equal(await t.page.evaluate(() => { const d = document.querySelector('#closer .sheet'); return d.scrollWidth <= d.clientWidth; }), true);
+    assert.equal(await t.page.locator('#closer .science').isVisible(), false);
     if (shots && motion === 'reduce') await t.page.screenshot({ path: `${shots}/closer.png` });
     await t.page.locator('#closer .close').first().click();
     await t.page.locator('#closer').waitFor({ state: 'hidden' });
@@ -195,7 +198,8 @@ test('any day of the cycle is a touch away', async () => {
     const n = start === onDay(21) ? 21 : 33, closer = t.page.locator('#closer');
     await t.page.locator('#hero').click();
     await closer.waitFor();
-    assert.equal(await t.text('closer-eyebrow'), n === 21 ? 'day 21 of 28 · inner autumn' : 'day 33 · inner autumn');
+    assert.equal(await t.text('closer-eyebrow'), n === 21 ? 'mid luteal · day 21 of 28' : 'before bleeding · day 33');
+    await closer.locator('.more').click();
     assert.equal(await closer.locator('.plot').count(), 0);   // curves only open on a tap
 
     // tap a hormone for its curve, slide along it, and everything follows
@@ -246,16 +250,6 @@ test('any day of the cycle is a touch away', async () => {
     });
     assert.ok(scrolled > 0 && tall >= 0 && wide === 0 && far > 12, JSON.stringify([scrolled, tall, wide, far]));
 
-    if (n === 21) {   // a short list shows in full, with nothing more to open
-      const count = () => closer.locator('.entry:visible').count(), before = await count(), more = closer.locator('.rest').first();
-      await more.click();
-      assert.ok(await count() > before);
-      assert.equal(await more.textContent(), 'show less');
-      await more.click();
-      assert.equal(await count(), before);
-      assert.ok(await more.evaluate(el => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));
-    }
-
     // the wheel, any phase, then home
     await closer.getByText('the cycle at a glance').click();
     // the words are really there to see, from the top, over the painting
@@ -276,9 +270,58 @@ test('any day of the cycle is a touch away', async () => {
     await t.page.waitForTimeout(200);
     assert.equal(await detail.locator('.wheel .big').textContent(), '9');
     assert.equal(await closer.locator('.sheet').evaluate(d => d.scrollWidth <= d.clientWidth), true);
+    // and it all folds away again, with the button still in reach
+    await detail.locator('.close').click();
+    const more = closer.locator('.more');
+    assert.equal(await more.textContent(), 'show less');
+    await more.click();
+    assert.equal(await more.textContent(), 'tell me more');
+    assert.equal(await closer.locator('.science').isVisible(), false);
+    assert.ok(await more.evaluate(el => { const r = el.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }));
     assert.deepEqual(t.problems, []);
     await t.context.close();
   }
+});
+
+test('i’ve got it stays on his phone, for today only', async () => {
+  for (const motion of ['reduce', 'no-preference']) {
+    const t = await openPage(record(), { motion }), got = t.page.locator('#got'), pressed = () => got.getAttribute('aria-pressed');
+    await t.ready();
+    assert.equal(await t.text('got-words'), 'i’ve got it');
+    const before = t.sent.length;
+    await got.click();
+    assert.equal(await t.text('got-words'), 'it’s yours ✓');
+    assert.equal(await pressed(), 'true');
+    assert.equal(t.sent.length, before);   // she never hears about it
+    if (shots) { await t.page.waitForTimeout(700); await t.page.screenshot({ path: `${shots}/got.png`, fullPage: true }); }
+    await t.page.reload();
+    await t.ready();
+    assert.equal(await pressed(), 'true');
+    await got.click();                     // a slip of the thumb can be undone
+    assert.equal(await pressed(), 'false');
+    await got.click();
+    await t.page.clock.setSystemTime(new Date('2026-12-22T09:00:00'));
+    await t.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+    await t.page.getByText('june · mid luteal · day 22').waitFor();
+    assert.equal(await pressed(), 'false');
+    await t.page.locator('#other').click();
+    await t.page.locator('#closer').waitFor();
+    await t.page.locator('#closer .back').click();
+    await t.page.locator('#closer').waitFor({ state: 'hidden' });
+    assert.deepEqual(t.problems, []);
+    await t.context.close();
+  }
+});
+
+test('what she asks for comes first', async () => {
+  const t = await openPage(record({ ask: 'hold', askedOn: NOW, feelings: ['tired'], feltOn: NOW }), { width: 320 });
+  await t.ready();
+  assert.equal(await t.text('asked-who'), 'from june, today');
+  assert.equal(await t.text('asked-words'), '“hold me”');
+  assert.equal(await t.text('move'), 'sit close and stay a while');
+  assert.equal(await t.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  if (shots) await t.page.screenshot({ path: `${shots}/asked.png`, fullPage: true });
+  await t.context.close();
 });
 
 test('grocery ticks stay, clear, and run out after three days', async () => {

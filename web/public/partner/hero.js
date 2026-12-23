@@ -26,9 +26,10 @@ function figure(t, d, cape, suit) {
 <path d="M42.6 27.4q.8 1 1.9.8M56 28.2q1.1.2 1.9-.8" stroke="#d97f7f" stroke-opacity=".7" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
 }
 
+const RING = [[20, 40, 6], [6, 88, 4], [32, 152, 5], [142, 26, 5], [162, 74, 7], [150, 130, 4], [66, 8, 4], [120, 170, 5]];
 const star = (x, y, r, o) => `<path d="M${x} ${y - r}V${y + r}M${x - r} ${y}H${x + r}" stroke="#e2ae52" stroke-width="1.3" stroke-linecap="round" opacity="${Math.max(0, o)}"/>`;
 
-function scene(t, d, leaving, cape, suit) {
+function scene(t, d, leaving, cape, suit, cheer) {
   const bob = Math.sin(t * 2 * Math.PI / 3.6) * 4, sway = Math.sin(t * 2 * Math.PI / 3.6 + .8) * 4;
   // a small crouch, then up and away in a soft arc; back down the same way
   const crouch = leaving ? 9 * Math.sin(Math.PI * clamp(d / .18)) : 0;
@@ -38,6 +39,8 @@ function scene(t, d, leaving, cape, suit) {
     const ph = (t / 3.6 + i / 4) % 1, o = (ph < .2 ? ph / .2 : 1 - ph) * .8;
     out += star(22 + i * 36 + Math.sin(i * 9) * 10, 120 - ph * 70 + (i % 2) * 16, 2.2 + (i % 2), o * (1 - d));
   }
+  // a job taken on: a ring of stars, brighter and dimmer in turn
+  if (cheer) for (const [i, [x, y, r]] of RING.entries()) out += star(x, y, r, (.75 + .25 * Math.sin(t * 2 + i)) * (1 - d));
   if (leaving) {
     for (let i = 1; i < 7; i++) {
       const q = clamp(d * 1.35 - i * .09);
@@ -53,9 +56,9 @@ function scene(t, d, leaving, cape, suit) {
 
 /** Draws into `svg` inside `button`. Resolves nothing: call `back()` when the page they opened closes. */
 export function mountHero(button, svg, onLanding) {
-  let colors = ['#c9705a', '#7fa3a8'], mode = 'idle', since = 0, visible = true, last = 0;
+  let colors = ['#c9705a', '#7fa3a8'], mode = 'idle', cheer = false, since = 0, visible = true, last = 0;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const draw = (t, d = 0, leaving = false) => { svg.innerHTML = scene(t, d, leaving, ...colors); };
+  const draw = (t, d = 0, leaving = false) => { svg.innerHTML = scene(t, d, leaving, ...colors, cheer); };
 
   const frame = now => {
     requestAnimationFrame(frame);
@@ -86,7 +89,9 @@ export function mountHero(button, svg, onLanding) {
 
   return {
     paint(cape, suit) { colors = [cape, suit]; if (calm.matches) draw(.6); },
+    cheer(on) { cheer = on; if (calm.matches) draw(.6); },
     back() {
+      if (mode !== 'away') return;
       button.classList.remove('faded');
       mode = calm.matches ? 'idle' : 'returning';
       since = performance.now();

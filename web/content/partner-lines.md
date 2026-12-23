@@ -1,428 +1,650 @@
 # tidaily partner lines
 
-Exported from the approved doc. {name} is what the sharer asks to be called.
-Run `npm run content` after changing anything here.
+The approved lines for the partner page. {name} is what the sharer asks to be called.
+{days} and {ovulation} are filled in by the page. The first sentence of "coming up" is its
+headline. Run `npm run content` after changing anything here.
 
-## Your period
-### First day (day 1)
-**What’s happening:** estrogen and progesterone have both dropped to their lowest, and that drop is what starts a period. the uterus tightens and releases to shed its lining, which is what cramps are.
-**How it can feel:** for some, a relief, with energy starting to return today. for others, cramps, a sore back or an unsettled stomach. it can change from month to month.
-**Mood:** inward · **Company:** close and quiet
-**The line**
-- a new cycle starts today.
-- {name}’s body is letting go of one cycle and beginning the next.
-- a slower day, if they want one.
-**Be there**
-- **ask how today feels.** day 1 is different for everyone, and it can be different every time.
-- **offer warmth.** heat helps the muscles of the uterus relax, so a hot water bottle really does ease cramps.
-- **bring dark chocolate.** it’s a good source of magnesium, which helps muscles relax.
-- **make ginger tea with honey.** ginger has been shown to ease period pain.
-**Plan**
-- **keep today flexible.** leave room for rest, or for more if {name} feels up to it.
-- **cook something warm.** soup or stew is easy to eat and easy to digest.
-- **a movie at home.** let them choose, and have a blanket and a heating pad ready.
-- **an easy dinner in.** soup, a good show, and nobody has to wear real pants.
-**Good to know**
-- **emotions can sit close to the surface.** some people cry more easily on the first day, often as a release.
-- **relief is common too.** if the days before were tense, mood can ease once bleeding starts.
-- **wanting to withdraw is normal.** it’s usually about needing less input, not about you.
-- **cramps come from muscle contractions.** the uterus is a strong muscle, and today it’s working.
-- **rest and movement can both help.** {name} will know which one today calls for.
-### Menstrual (days 2–4)
-**What’s happening:** hormones are low and steady. the heaviest bleeding is usually over after the first two days, and the body is already preparing the next egg.
-**How it can feel:** quieter and more reflective, with energy building a little each day. heavier bleeding can mean more tiredness, because iron leaves with the blood.
-**Mood:** reflective · **Company:** easy and unhurried
-**The line**
-- a quieter stretch, and a clear one.
-- energy is building underneath the quiet.
-- {name} may be thinking something through. there’s no rush.
-- warmth, rest and good food go a long way.
-- good company doesn’t need a big plan.
-**Be there**
-- **cook with iron in mind.** beef, lentils or dark greens, with lemon to help it absorb.
-- **share the load at home.** pick up something that needs doing and see it through.
-- **make room for quiet.** time alone can be restoring right now.
+## When she asks for something
+
+If she sends an ask, it picks his move for the day, whatever the phase.
+
+| She asks | His move | Under it |
+| --- | --- | --- |
+| hold me | sit close and stay a while | nothing to fix. just be there. |
+| give me space | give her the evening | take care of what needs doing, and let her come find you. |
+| take something off my plate | handle dinner tonight, start to finish | cleaning up counts too. |
+| just listen | hear the whole thing | save the advice unless she asks for it. |
+| nothing today | take her at her word | that’s a real answer. a good night can be an ordinary one. |
+
+## First day
+
+**Headline:** a day to go easy
+
+**Under it:** her period started. today can feel like relief, or like work.
+
+**Your one move**
+
+- **ask how today feels.** the first day can be different every month, so last month’s answer may not fit.
+- **bring her something warm.** heat relaxes the muscle that’s cramping. it really does help.
+
+**How she may be doing**
+
+- **energy is at a turning point.** for some it starts coming back today. for others, cramps take most of it.
+- **room for quiet company.** fewer plans, softer lights.
+- **hormones are at their lowest.** that drop is what starts a period.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s curled up, or holding her stomach | the uterus is a strong muscle, and it’s working today. | a heating pad and ginger tea both ease cramps. |
+| she’s carrying on like nothing’s happening | many women work right through the ache without mentioning it. | ask anyway. it’s nice to be asked. |
+| she wants to be left alone | she may need less noise. it’s rarely about you. | keep the house calm and stay nearby. |
+| she seems lighter than yesterday | mood can lift once bleeding starts. | enjoy it with her. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | take over one thing she had planned today | rest is easier when the list is shorter. |
+| feed her well | make soup or stew | warm, filling and easy to digest. |
+| be close | a movie at home, her pick | blanket included. real pants optional. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| how’s today feeling? | is it that time again? |
+| do you want the heating pad? | did you take something for it? |
+| stay there, i’ve got it. | let me know if you need anything. |
+
+**Coming up:** energy usually starts to build over the next few days. keep tomorrow easy too.
+
+**Why this happens:** estrogen and progesterone have both dropped, so the uterus is shedding the lining it built last month. it does that by tightening, which is what cramps are.
+
+## Menstrual
+
+**Headline:** a quieter few days
+
+**Under it:** she may be tired, and thinking clearly.
+
+**Your one move**
+
+- **cook something with iron in it.** beef, lentils or dark greens. a squeeze of lemon helps her absorb it.
+- **take care of the kitchen tonight.** all of it, including the pan that’s “soaking.”
+- **give her a slow morning.** sleep helps her body rebuild.
 - **offer a foot or back rub.** ten minutes can ease a lot of tension.
-- **send a kind message midday.** a small check-in helps them feel thought of.
-- **strawberries dipped in dark chocolate.** sweet, simple and a good source of vitamin c.
-- **make hot cacao.** warm, comforting and easy with real cacao and milk.
-- **bring home something from their favorite bakery.** a croissant has never made a day worse.
-- **dates with nut butter.** sweet, filling and steadying.
-**Plan**
-- **a walk together.** gentle movement can ease cramps and lift energy.
-- **a slow morning.** sleep helps the body rebuild.
-- **a real conversation.** many people see things clearly in this part of the cycle. ask what’s on their mind.
-- **breakfast for dinner.** eggs and greens are quick, and both have iron.
-- **watch something you both like.** an easy way to spend the evening close.
-- **a picnic in the living room.** good bread, cheese and fruit, without going out.
-- **an evening bath.** run it for them, and take care of the kitchen while they soak.
-- **cook a stew together.** slow cooking leaves time to talk.
-- **a low-key coffee date.** somewhere quiet and close to home.
-**Good to know**
-- **feelings may be quieter, and deeper.** this can be a time of taking stock. they may not have words for it yet.
-- **sensitivity can run high.** noise, demands and criticism may land harder while energy is low.
-- **resting can bring up guilt.** many people feel they should be doing more. “it can wait” helps when you mean it.
-- **low hormones aren’t low ability.** strength and recovery can be very good during a period.
-- **iron takes time to rebuild.** meals this week and next both count.
-### End of bleed (day 5)
-**What’s happening:** bleeding is finishing. one egg has started to take the lead, and the follicle around it is making more estrogen each day.
-**How it can feel:** lighter and clearer, with motivation picking up.
-**Mood:** lifting · **Company:** opening up
-**The line**
-- estrogen is rising, and energy with it.
-- one phase is ending and another is beginning.
-- a good day to get outside together.
-**Be there**
-- **ask what {name} wants more of this week.** it’s a natural time to look ahead.
-- **notice the shift.** “you seem lighter today” opens a conversation.
-- **bring flowers.** a simple bunch is plenty.
-- **oranges or berries.** vitamin c helps the body absorb iron from food.
-**Plan**
+
+**How she may be doing**
+
+- **energy is low, and climbing.** a little more comes back each day.
+- **room for easy company.** unhurried, without much noise.
+- **hormones are low and steady.** her body is already getting the next cycle started.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s tired after a full night’s sleep | iron leaves with the blood, and iron carries energy. | an iron-rich dinner and an early night. |
+| she’s quieter than usual | she may have a little less to spare right now. | sit with her. quiet is fine. |
+| noise and requests land harder | there’s less energy to filter them. | one question at a time. |
+| she feels bad about resting | a lot of women feel they should be doing more. | “it can wait” helps, when you mean it. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | see one chore all the way through | noticing it needs doing is half the job. |
+| feed her well | beef and broccoli, or turkey chili | both help replace the iron she’s losing. |
+| be close | a slow walk together | gentle movement can ease cramps and lift energy. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| that can wait. sit with me. | are you still tired? |
+| i’ll do the dishes. | want me to help you with the dishes? |
+| what’s been on your mind? | you’re quiet. what’s wrong? |
+
+**Coming up:** she’ll likely feel lighter in a few days. it’s a good time to plan something small to look forward to.
+
+**Why this happens:** hormones are at their lowest and the body is finishing one cycle while starting the next. that takes energy, and so does losing iron.
+
+## End of bleed
+
+**Headline:** coming back up
+
+**Under it:** she may feel lighter and clearer, with motivation on its way back.
+
+**Your one move**
+
+- **ask what she wants more of this week.** then help make room for it.
 - **get outside together.** fresh air suits the change in energy.
-- **look at the week ahead.** see what you’d both like to make room for.
-- **a sunset walk and dinner out.** relaxed, and home before it’s late.
-- **a bookstore date.** choose something for each other. judging by the cover is fine.
-**Good to know**
-- **mood often lifts before stamina does.** they may feel ready for more than their body is.
-- **coming back to full speed can feel tender.** optimism and uncertainty can show up together.
-- **the shift can be quick or gradual.** some people feel it in a day, others over several.
-- **the lining starts rebuilding now.** good food and sleep still matter after the bleeding ends.
-## After your period
-### Into follicular (day 6)
-**What’s happening:** estrogen is climbing steadily. it supports serotonin and dopamine, two brain chemicals tied to mood and motivation.
-**How it can feel:** energy returning, sometimes in a rush. new ideas may show up.
-**Mood:** hopeful · **Company:** open to it
-**The line**
-- something new is starting in {name}.
-- energy is on its way up.
-- a fresh start, at whatever pace suits.
-**Be there**
-- **ask what they’re looking forward to.** then ask what would help it happen.
-- **make time for a new idea.** early ideas grow when someone listens.
-- **bring them their usual coffee.** knowing the order by heart is underrated.
-- **berries with yogurt or cream.** fresh and light as energy returns.
-**Plan**
-- **plan something for later this week.** there’s more energy coming.
+- **bring her flowers.** no reason needed. that’s the best kind.
+
+**How she may be doing**
+
+- **energy is turning the corner.** it comes back over a few days, not all at once.
+- **room for a little more.** she may be opening up to people and plans again.
+- **estrogen is starting to rise.** that’s part of why her mood can lift.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| her mood is lighter | rising estrogen acts on the brain as well as the body. | tell her it’s nice to see. |
+| she wants to catch up on everything | motivation often returns before stamina does. | take two things off the list with her. |
+| she runs out of steam early | she’s still rebuilding after her period. | a good dinner and no late plans. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | clear one thing that piled up | catching up is easier with two. |
+| feed her well | salmon with asparagus, or lamb meatballs and greens | iron and protein help her rebuild. |
+| be close | a sunset walk and dinner out | relaxed, and home before it’s late. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| what do you want this week to have in it? | so you’re back to normal? |
+| you seem lighter today. | you were in a mood last week. |
+| what can i take off that list? | you don’t have to do it all today. |
+
+**Coming up:** her energy usually keeps building from here. a good week to make plans together.
+
+**Why this happens:** one egg has taken the lead, and the follicle around it makes more estrogen each day. estrogen supports mood and motivation.
+
+## Into follicular
+
+**Headline:** energy on the way
+
+**Under it:** new ideas and new energy, sometimes in a rush.
+
+**Your one move**
+
+- **ask what she’s looking forward to.** then ask what would help it happen.
 - **start the day together.** breakfast, a walk, or just coffee and time.
-- **try a restaurant you’ve both been curious about.** new things often appeal more now.
-- **plan a weekend away.** it’s a good time to have something to look forward to.
-**Good to know**
-- **hope and nerves can arrive together.** new ideas feel exciting, and easy to bruise.
-- **confidence is still building.** encouragement goes further than critique right now.
-- **this is chemistry as well as mood.** rising estrogen changes how the brain responds to reward and effort.
-- **new energy builds over days.** it doesn’t have to be spent all at once.
-### Early follicular (days 7–9)
-**What’s happening:** estrogen rises each day as the egg matures. progesterone stays low, and the uterus is rebuilding its lining.
-**How it can feel:** curious, focused and more social. learning something new can feel easier.
-**Mood:** curious · **Company:** up for things
-**The line**
-- curiosity runs high this week.
-- {name} is building momentum.
-- a good week to try something together.
-- a good time to say yes to something different.
-- you’re both allowed to be a little ridiculous.
-**Be there**
-- **join something they’re excited about.** interest is a kind of support.
-- **protect time for their project.** take on something else so the hour is really theirs.
-- **talk about ideas.** ask what they’d love to learn, make or change.
-- **leave them a note.** one honest sentence is enough.
-- **learn about something they love.** ask them to show you.
-- **bring home something new to taste.** a fruit or a chocolate neither of you has tried.
-- **make them a playlist.** songs that remind you of them.
-- **go out for warm cookies.** an easy treat on a weeknight.
-**Plan**
-- **do something new to you both.** a class, a trail, a different neighborhood.
-- **begin a shared project.** this is a good stretch for starting things.
-- **move together.** the body handles hard exercise and recovery well now.
-- **a farmers market.** choose a few things and cook them that night.
-- **take a class together.** pottery, dance or cooking.
-- **bowling, mini golf or an arcade.** nobody looks cool bowling. go anyway.
-- **cook a dish from somewhere you’d like to visit.** talk about the trip while you do.
-- **a museum or a few vintage shops.** wander without a schedule.
-**Good to know**
-- **optimism often comes more easily.** estrogen supports serotonin, which helps steady mood.
-- **restlessness can be part of it.** there may be more ideas than time. asking what matters most can help.
-- **new confidence can still be shaken.** curious questions land better than doubts.
-- **carbs are good fuel here.** the body uses them well in this phase, especially around exercise.
-- **sleep can feel better here.** body temperature is lower before ovulation.
-- **this phase varies the most in length.** it’s the main reason cycles differ from month to month.
-### Late follicular (days 10–12)
-**What’s happening:** estrogen is nearing its peak and testosterone is rising too. ovulation is getting closer.
-**How it can feel:** strong, confident and quick to recover. talking and connecting may come easily.
-**Mood:** confident · **Company:** social
-**The line**
-- strength and confidence are near their best.
-- {name} has a lot to give this week, to work, to people and to themselves.
-- a good time to talk about what’s next.
-- a good week to be out in the world together.
-- celebrate what’s going well.
-**Be there**
-- **back what they’re working toward.** ask what would make it easier.
-- **tell them what you admire.** be specific about what you’ve seen them do.
-- **take care of a few basics.** meals and errands covered means more room for what matters to them.
-- **let them hear you speak well of them.** praise in front of others means a lot.
-- **walk to a bakery.** get something warm to share on the way home.
-- **get tickets to something they’d love.** a concert, a game or a show.
-- **make a protein shake after a workout.** protein helps muscles recover.
-- **send flowers to their work.** no occasion needed.
-**Plan**
-- **something active.** a hike, a swim, a long ride.
-- **time with friends.** connecting often takes less effort now.
-- **the bigger conversation.** plans, money, dreams. there’s energy for it.
-- **a day trip.** somewhere with a trail, a beach or a good lunch.
-- **work out together.** strength often runs high now. you may get outlifted.
-- **live music or comedy.** a night out suits this energy.
-- **dress up for dinner.** book somewhere special.
-- **dinner with close friends.** conversation tends to flow.
-**Good to know**
-- **confidence often runs high.** they may feel more sure of themselves and of what they want.
-- **small things tend to bother people less here.** it can be an easier time for a hard conversation.
-- **feeling good can hide doing too much.** the strain may not show until later in the cycle.
-- **strength training suits this phase.** many people feel strong now, though research is mixed on how much timing matters.
-- **energy still needs fuel.** good meals and sleep are what hold it up.
-- **full weeks are easy to fill.** leaving one evening open helps later.
-## Mid-cycle
-### Into ovulation (day 13)
-**What’s happening:** estrogen is at or near its peak. that peak signals the brain to release a surge of another hormone, which tells the ovary to let the egg go.
-**How it can feel:** bright, expressive and warm toward people.
-**Mood:** bright · **Company:** enjoying people
-**The line**
-- the high point of the cycle is close.
-- {name} may feel especially expressive today.
-- a lovely night to go out.
-**Be there**
-- **give your full attention.** phone away, eyes up. connection matters a lot here.
-- **say what you appreciate.** who they are, and what they bring to your life.
-- **raspberries and dark chocolate.** a simple dessert to share.
-- **write them a note.** tell them something you noticed this week.
-**Plan**
-- **a date with real conversation.** choose somewhere you can hear each other.
-- **see people you both love.** help with the hosting and the cleaning up.
-- **go back to where you had your first date.** talk about what’s changed since.
-- **a restaurant you’ve been saving.** you’ve been saying “we should go there” long enough.
-**Good to know**
-- **wanting to be seen is part of this phase.** being noticed and appreciated can mean a lot.
-- **not everyone feels great here.** a high-energy phase can still hold an ordinary day, or a hard one.
-- **the brain and ovaries are in conversation.** hormones travel both ways, all month long.
-- **timing shifts.** stress, travel or illness can move ovulation, so the app’s day is an estimate.
-### Ovulation (days 14–15)
-**What’s happening:** the ovary releases an egg. estrogen dips just after its peak, and progesterone begins to rise.
-**How it can feel:** energy and connection often crest here.
-**Mood:** open · **Company:** connected
-**The line**
-- energy and connection often peak here.
-- a good day to be fully present with each other.
-- the cycle is at its turning point.
-- say the kind thing out loud.
-**Be there**
-- **listen all the way through.** ask a question you don’t know the answer to.
-- **celebrate something they’ve done.** say it to them, and say it in front of others.
-- **share something true about yourself.** openness goes both ways.
-- **bring up a good memory.** one that belongs to both of you.
-- **get a treat and eat it outside.** a short outing with time to talk.
-- **flowers or fruit in season.** whatever looks best at the market.
-- **good chocolate to share.** choose a few and try them together.
-**Plan**
-- **something with other people.** dinner, dancing, a gathering.
-- **time outdoors.** bring water and something good to eat.
-- **talk about what you want next, together.** words often come easily now.
-- **accept an invitation.** being around people often feels good now.
-- **go dancing.** or put music on at home, where there are no witnesses.
-- **dinner outside.** a patio, a rooftop or a picnic.
-- **an evening of questions.** ask about things you’ve never asked before.
-**Good to know**
-- **warmth and openness often come easily.** it can be a good time to feel close and say so.
-- **being overlooked can sting more here.** the wish to be seen is strong, so attention matters.
-- **mood can dip just after.** estrogen drops after its peak. some people notice a short dip, and many don’t.
-- **ovulation is the main event of the cycle.** a period is what follows it about two weeks later.
-- **temperature rises slightly afterward.** it stays a little higher until the next period.
-## After ovulation
-### Into luteal (day 16)
-**What’s happening:** the follicle that released the egg now makes progesterone, which prepares the uterus and can have a calming effect.
-**How it can feel:** settling. attention starts turning from the outside world toward home and what needs finishing.
-**Mood:** settling · **Company:** a little quieter
-**The line**
-- the pace is changing, and that’s part of the rhythm.
-- {name}’s attention is starting to turn inward.
-- a comfortable evening is plenty.
-**Be there**
-- **check in after a busy week.** “how are you, really?” and time to hear the answer.
+
+**How she may be doing**
+
+- **energy is rising.** after a quiet week, it can feel like a surge.
+- **room for something new.** she may be up for plans that sounded like too much last week.
+- **estrogen is climbing.** it supports the brain chemicals behind mood and drive.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she has a new idea, or five | rising estrogen makes effort feel more worth it. | hear it out before finding the flaw. |
+| she’s restless | the energy can arrive before there’s somewhere to put it. | suggest getting out of the house. |
+| she’s hopeful and nervous at once | confidence is still building. | encouragement goes further than advice here. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | cover something so she has an hour to herself | new ideas need a little room. |
+| feed her well | lemon herb chicken, or fish tacos | fresh and light suits the change. |
+| be close | try a place you’ve both been curious about | new things often appeal more now. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| tell me more about that. | how would that even work? |
+| what would help you start? | didn’t you say that last time? |
+| i’m in. when? | maybe. we’ll see. |
+
+**Coming up:** the next week or so is often her most energetic. good timing for that thing you keep meaning to do.
+
+**Why this happens:** estrogen helps the brain make and use serotonin and dopamine. one steadies mood, and the other makes effort feel worthwhile.
+
+## Early follicular
+
+**Headline:** curious and up for things
+
+**Under it:** she may be more focused, more social, and ready to try something.
+
+**Your one move**
+
+- **plan something new to you both.** a class, a trail, a different neighborhood.
+- **protect an hour for her project.** take on something else so it’s really hers.
+- **ask her to show you something she loves.** then pay attention like there’s a quiz.
+- **leave her a note.** one honest sentence is enough.
+
+**How she may be doing**
+
+- **energy is building.** starting things takes less effort than it did last week.
+- **room for people and plans.** she may be happy to go out more.
+- **estrogen rises every day.** it reaches the brain, muscles and skin, so the change can show up all over.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s starting things | focus and motivation both come more easily now. | ask what she’s excited about. |
+| she wants to see people | being social can feel like less work. | say yes to a plan. |
+| she’s more playful, or more interested in you | libido often starts to climb as estrogen does. | flirt back. |
+| doubts still sting | confidence is new, and easy to bruise. | ask questions instead of poking holes. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | own a chore for the whole week | she doesn’t have to think about it once. |
+| feed her well | chicken, rice and roasted vegetables | her body uses carbs well right now. |
+| be close | bowling, mini golf or an arcade | nobody looks cool bowling. go anyway. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| show me what you’re working on. | another project? |
+| let’s try it. | we always just go to the usual place. |
+| what would you love to learn? | when would you have time for that? |
+
+**Coming up:** her energy usually peaks in the next week or so. it’s a good time to put a real date on the calendar.
+
+**Why this happens:** the follicle around the leading egg makes more estrogen every day. it rebuilds the lining of the uterus, and it lifts mood, focus and strength along the way.
+
+## Late follicular
+
+**Headline:** strong and confident
+
+**Under it:** she may feel ready for anything, and a little overbooked.
+
+**Your one move**
+
+- **do something active together.** a hike, a swim, a long ride. you may get outpaced.
+- **tell her what you admire.** be specific about something you’ve seen her do.
+- **cover the basics today.** meals and errands handled means more room for what she’s working on.
+- **plan a proper night out.** dress up. book the place.
+
+**How she may be doing**
+
+- **energy is near its high point.** she may recover faster and want to do more.
+- **room for everyone.** talking and connecting can come easily.
+- **estrogen is almost at its peak.** testosterone is rising too, and together they support drive and confidence.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s sure of what she wants | confidence tends to run high as estrogen peaks. | back her. |
+| she’s saying yes to everything | it all feels possible this week. | keep one evening open for the two of you. |
+| desire is up | libido often rises along with these hormones. | make time, and put the phone down. |
+| small things don’t bother her | mood is often steadier here. | a good time for the bigger conversation. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | handle meals and errands for a day | she can put that energy where she wants it. |
+| feed her well | steak and roasted potatoes, or salmon and rice | big days need real fuel. |
+| be close | live music, comedy or dinner with friends | a night out suits this energy. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| you were great at that. | you’re full of energy. must be that week. |
+| what would make it easier? | you’re taking on too much. |
+| let’s talk about the big stuff. | can we do this later? |
+
+**Coming up:** ovulation is about {ovulation} days away. feeling close and being noticed often matter a lot around then.
+
+**Why this happens:** estrogen is climbing to its highest point of the month and testosterone rises with it. together they support strength, drive and confidence.
+
+## Into ovulation
+
+**Headline:** bright and easy to read
+
+**Under it:** she may be warm, talkative and glad to have your attention.
+
+**Your one move**
+
+- **give her your full attention tonight.** phone away, eyes up.
+- **take her somewhere you can hear each other.** the conversation is the point.
+
+**How she may be doing**
+
+- **energy is high.** close to its best for the month.
+- **room for people she loves.** you’re on that list.
+- **estrogen is at its peak.** that tells the brain it’s time to release the egg.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s talkative and expressive | words can come easily when estrogen is high. | listen all the way to the end. |
+| she wants to be close | desire and connection often run high together. | make the first move. |
+| a distracted answer bothers her | she may be more tuned in to you right now. | put it down and look up. |
+| she has an off day anyway | hormones shift quickly here, and not everyone feels great. | ask, and believe the answer. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | do the hosting, and the cleaning up after | she gets to enjoy the people. |
+| feed her well | grilled fish, or chicken with tzatziki | light, fresh and good to share. |
+| be close | that restaurant you keep saving | you’ve said “we should go there” long enough. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| tell me everything. | what’s the short version? |
+| you look beautiful. | are you going out like that? |
+| i’m really glad i’m with you. | you know how i feel. |
+
+**Coming up:** ovulation is about a day away. after that, things usually start to settle.
+
+**Why this happens:** once estrogen has been high for about two days, the brain releases a surge of a hormone called LH. the egg follows about a day and a half later.
+
+## Ovulation
+
+**Headline:** the high point
+
+**Under it:** energy and closeness often peak around now.
+
+**Your one move**
+
+- **get out of the house together.** a treat, a walk, somewhere outside to sit and talk.
+- **ask her something you don’t know the answer to.** you’d be surprised what’s left.
+- **celebrate something she’s done.** say it to her, and say it in front of people.
+
+**How she may be doing**
+
+- **energy is often at its highest.** a good day for something you’ll both remember.
+- **room for connection.** she may be open, warm and sure of herself.
+- **estrogen peaks, then dips.** progesterone starts rising and shapes the next two weeks.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s affectionate | warmth and desire often crest here. | be affectionate back. |
+| she wants to go out | being around people can feel good now. | accept the invitation. |
+| her mood dips a day or so later | estrogen drops right after its peak. | no explanation needed. stay close. |
+| being overlooked stings | the wish to be seen is strong. | notice something, and say it out loud. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | plan the whole evening yourself | she only has to show up. |
+| feed her well | baked salmon and asparagus, or ginger chicken | protein and greens for a full day. |
+| be close | go dancing | or put music on at home, where there are no witnesses. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| let’s go out. i’ll plan it. | what do you want to do? |
+| i love how you did that. | did you change something? |
+| what do you want next, for us? | can we not get into this now? |
+
+**Coming up:** the pace usually eases over the next few days. leave some space after a busy week.
+
+**Why this happens:** the ovary has released an egg. what’s left behind starts making progesterone, and that one change shapes the next two weeks.
+
+## Into luteal
+
+**Headline:** settling in
+
+**Under it:** she may be turning toward home, and toward what needs finishing.
+
+**Your one move**
+
 - **make a filling dinner.** protein and slow carbs suit this change well.
-- **bake cookies.** or buy some and put them on a plate.
-- **bring home a candle.** soft light suits a slower evening.
-**Plan**
-- **a calmer evening.** good company, less noise.
-- **finish something you started together.** completing things can feel satisfying now.
-- **make pasta at home.** light a candle and take your time.
-- **a puzzle or a podcast together.** easy company without much talking.
-**Good to know**
-- **a small letdown can follow the high.** some people notice a day or so of lower energy.
-- **social energy can drop quickly.** plans that sounded good on tuesday may not by friday.
-- **quieter doesn’t mean unhappy.** it’s often focus moving inward.
-- **progesterone is made fresh every cycle.** it only rises after ovulation.
-### Early luteal (days 17–19)
-**What’s happening:** progesterone is climbing. it raises body temperature slightly, slows digestion a little and changes how the body uses energy.
-**How it can feel:** steady and grounded. warmer than usual, and hungrier.
-**Mood:** steady · **Company:** your closest people
-**The line**
-- steady, warm and focused.
-- good days for finishing what was started.
-- {name}’s body is working a little harder behind the scenes.
-- home feels good this week.
-- small, reliable things matter most.
-**Be there**
-- **keep good food in the house.** regular meals with protein help energy stay even.
-- **follow through.** dependability is its own kind of closeness.
-- **take an errand from start to finish.** planning it is part of the work.
-- **pack them a snack.** nuts, fruit or cheese for the afternoon.
-- **make a cheese and fruit plate.** protein and something sweet, ready when they are.
-- **dark chocolate with almonds.** both are good sources of magnesium.
-- **make ginger tea.** digestion slows down around now, and ginger can help with bloating.
-- **popcorn with olive oil and parmesan.** a good snack for a night in.
-**Plan**
-- **cook together.** make extra for later in the week.
-- **settle something at home.** sorting and finishing suit this phase.
-- **a walk after dinner.** steady movement feels good and helps digestion.
-- **strength training or a swim.** go together, then go eat.
-- **reset the house together.** groceries and laundry done makes the week feel lighter.
-- **make pizza at home.** choose the toppings together.
-- **a movie night.** one choice each, no commentary during theirs.
-- **an early dinner out.** a quiet table where you can talk.
-- **cook a favorite restaurant dish at home.** comfort food without the noise.
-**Good to know**
-- **calm is common here.** progesterone can be soothing for many people.
-- **loose ends can start to bother them.** wanting things settled is part of how this phase can feel.
-- **some feel flat or foggy instead.** progesterone affects everyone differently.
-- **more hunger is real.** the body may burn slightly more energy at rest in this half of the cycle.
-- **a cooler room helps.** body temperature is up, so sleep may be better with lighter covers.
-- **heat and hard exercise feel harder.** there’s less fluid in the blood, so water matters more.
-### Mid luteal (days 20–23)
-**What’s happening:** progesterone reaches its peak, and estrogen has a second, smaller rise. in a few days both will start to fall.
-**How it can feel:** energy easing, lighter sleep, and attention turned inward. some people feel more sensitive, and more perceptive too.
-**Mood:** perceptive · **Company:** quiet nights in
-**The line**
-- {name} is turning inward. make room for it.
-- a good time to get ahead of the week to come.
-- what matters gets clearer in this phase.
-- slower evenings support what the body is doing.
-- good food, soft light and time together.
-- keep things simple this week.
-**Be there**
-- **ask what kind of support would help.** listening, ideas or hands are three different things.
+- **choose the calmer plan tonight.** good company, less noise.
+- **finish something you started together.** done feels especially good right now.
+
+**How she may be doing**
+
+- **energy is still good.** just past its peak.
+- **room for smaller plans.** a full house may sound like a lot.
+- **progesterone is rising.** it can have a calming effect.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s cooler on a plan she liked last week | social energy can drop quickly after ovulation. | make it easy to change the plan. |
+| she’s quieter | her focus is often moving inward. it doesn’t mean unhappy. | enjoy the quiet with her. |
+| she’s tidying or finishing things | wanting things done comes with this part of the cycle. | pick something up and join in. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | finish one job around the house | one less open tab. |
+| feed her well | roast chicken with squash and rice | steady food for steadier energy. |
+| be close | make pasta at home and light a candle | a date with no parking. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| we can stay in. i’d like that. | but you said you wanted to go. |
+| how are you, really? | you’ve gone quiet on me. |
+| i finished that thing. | i was going to get to it. |
+
+**Coming up:** about a week of steadier days usually comes next.
+
+**Why this happens:** the follicle that released the egg now makes progesterone. her body turns some of it into something that acts on the brain’s own calming system.
+
+## Early luteal
+
+**Headline:** a steadier stretch
+
+**Under it:** she may be warmer and hungrier than usual.
+
+**Your one move**
+
+- **handle dinner tonight, start to finish.** turkey chili suits today, and leaves extra for tomorrow. cleaning up counts too.
+- **take one errand off her hands.** planning it is part of the work.
+- **go for a walk after dinner.** it helps digestion, and talking is easier side by side.
+- **do the thing you said you’d do.** few things are more attractive.
+
+**How she may be doing**
+
+- **energy is steady.** good for long, quiet things. it usually eases off next week.
+- **room for her closest people.** that’s you. a crowd can wait.
+- **progesterone is climbing.** it can raise her temperature and her appetite a little.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s hungry again soon after eating | her body may be using a little more energy. | keep something good in the house. |
+| she kicks off the covers | body temperature runs higher after ovulation. | a cooler bedroom helps you both sleep. |
+| something half-done is bugging her | loose ends can take up more space right now. | pick one and finish it. |
+| she’s quiet or flat | could be hormones. could be a long day. | ask, “company, or some space?” |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | take one errand from start to finish | planning it is part of the work. |
+| feed her well | turkey chili, with extra for tomorrow | protein and fiber keep her full for longer. |
+| be close | a walk after dinner | talking is easier side by side. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| i’ve got dinner. | what do you want me to do? |
+| that sounds frustrating. tell me more. | is this a hormone thing? |
+| do you want help, or an ear? | here’s what you should do. |
+
+**Coming up:** her period is about {days} days away. the week before can be harder for some women. keep plans light, and take a chore or two off her list.
+
+**Why this happens:** after ovulation, progesterone rises. that’s why she may be warmer and hungrier this week.
+
+## Mid luteal
+
+**Headline:** turning inward
+
+**Under it:** she may be sleeping lighter and feeling more.
+
+**Your one move**
+
 - **take something off the shared list.** choose it yourself and see it through.
-- **protect sleep for both of you.** a cool, dark room and an earlier night.
-- **ask what they’ve been noticing.** then take the answer seriously.
-- **warm a towel while they shower.** a few minutes in the dryer is enough.
-- **bring good dark chocolate.** a source of magnesium, and a comfort.
-- **make baked apples with cinnamon.** warm, sweet and simple.
-- **soft socks or new pajamas.** comfort counts as the body slows down.
-- **run them a bath.** and give them time to enjoy it alone.
-- **tell them something they’re doing well.** be specific.
-**Plan**
-- **a long walk and an early night.** steady movement suits this phase better than intensity.
-- **lighten next week.** look at the calendar together and move one thing.
-- **shop for the week.** the grocery list below is matched to this phase.
-- **a comfort meal at home.** slow carbs in the evening can support mood and sleep.
-- **stretch together before bed.** ten minutes can help the body settle.
-- **cook extra.** it makes next week easier.
-- **a slow dinner at home.** finish with chocolate or baked fruit.
-- **read or listen to a book together.** a calm way to end the day.
-- **drive somewhere with a view.** bring something warm to drink.
-- **trade massages.** shoulders and lower back are good places to start.
-**Good to know**
-- **feelings get closer to the surface.** joy, tenderness and irritation can all feel stronger than they did last week.
-- **self-criticism can get louder.** sincere, specific appreciation helps.
-- **overwhelm can come faster.** the same list can feel heavier than it did two weeks ago.
-- **irritation often points to a need.** it may be rest, help or space.
-- **sleep can feel lighter.** body temperature stays up after ovulation, and some people wake more.
-- **magnesium-rich foods may help.** greens, pumpkin seeds and dark chocolate are good sources.
-- **discernment is a strength of this phase.** seeing what isn’t working is useful.
-- **the body holds fluid differently now.** bloating is common, whatever they’ve been eating.
-## The days before your period
-### Late luteal (days 24–27)
-**What’s happening:** estrogen and progesterone are both falling. as they drop, serotonin can shift too, and so can sleep, fluid and temperature.
-**How it can feel:** it varies a lot. some people notice very little. others have bloating, sore breasts, headaches, less energy or stronger emotions.
-**Mood:** honest · **Company:** close and calm
-**The line**
-- hormones are shifting quickly right now.
-- a time for honesty, rest and less on the calendar.
-- {name} may need more space, or more closeness. ask which.
-- slowing down is what this phase is for.
-- the couch is a perfectly good plan.
-- patience and warmth matter more than solutions.
-**Be there**
-- **take what they say at face value.** a feeling can be stronger this week and still be right.
+- **help her sleep well tonight.** a cool, dark room and an early night for both of you.
+- **run her a bath.** then guard the door.
+- **tell her something she’s doing well.** make it specific. she’ll know if it isn’t.
+
+**How she may be doing**
+
+- **energy is easing off.** hard efforts start to feel harder.
+- **room for quiet nights in.** the couch is a plan.
+- **progesterone is at its peak.** a warmer body makes sleep easier to break.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she notices everything | it can feel like one less layer between her and the world. | ask what she’s seeing. she’s often right. |
+| she’s up in the night | her body temperature is higher, so sleep is lighter. | lighter covers and a cooler room. |
+| she’s uncomfortable in her clothes | hormones change how the body holds water. bloating is common. | tell her she looks good, and mean it. |
+| the usual to-do list feels heavier | overwhelm can come faster this week. | take one thing off it without being asked. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | move one thing off next week’s calendar | a little space now helps later. |
+| feed her well | salmon, brown rice and spinach | slow carbs in the evening can support mood and sleep. |
+| be close | a long walk and an early night | steady movement suits this week better than hard effort. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| do you want ideas, or just an ear? | have you tried not worrying about it? |
+| i took care of it. | you should have asked me. |
+| that makes sense. | you’re overthinking it. |
+
+**Coming up:** her period is about {days} days away. some women feel the days before it strongly, and some barely notice them.
+
+**Why this happens:** progesterone is at its highest point of the month. it keeps her warmer, makes sleep lighter, and can bring feelings closer to the surface.
+
+## Late luteal
+
+**Headline:** everything a little louder
+
+**Under it:** her hormones are falling, and ordinary days can take more out of her.
+
+**Your one move**
+
 - **ask “company or quiet?”** both are good answers.
-- **keep things steady at home.** meals, sleep and a calm evening all help.
-- **offer touch, and let them choose.** a back rub or a hug can help, if it’s wanted.
-- **tell them something they handled well this month.** be specific.
-- **bring their favorite chocolate.** dark has the most magnesium, but go with what they love.
-- **something salty and sweet.** chocolate-covered pretzels or salted nuts.
-- **roast sweet potatoes.** slow carbs can help keep energy and mood steady.
-- **make a warm drink for bed.** chamomile, cacao or golden milk.
+- **keep the evening simple.** warm food, low lights, nowhere to be.
+- **bring home her favorite treat.** dark chocolate has the most magnesium, but go with what she loves.
 - **change the sheets.** a small comfort when sleep is lighter.
-**Plan**
-- **a lighter few days.** leave open space where you can.
-- **warm, simple meals.** steady blood sugar helps energy and mood stay even.
-- **gentle movement.** a walk or stretching together can ease tension.
-- **stock what’s needed for next week.** period supplies, and food that’s easy to make.
-- **an evening with nothing planned.** put it on the calendar and keep it free.
-- **make soup for the freezer.** it’ll be ready for the first day.
-- **rewatch a favorite movie.** familiar can be soothing.
-- **takeout at home.** order their favorite and light a candle.
-- **a spa night in.** a bath, a face mask and quiet music.
-- **look at the stars.** from the yard, or from the car if it’s cold.
-- **a comedy special and dessert.** something light, if they’re in the mood for it.
-**Good to know**
-- **sadness, anger or worry can come on quickly.** hormones can turn up the volume. the feeling is still real.
-- **the inner critic is often loudest here.** they may be harder on themselves than anyone else is.
-- **small criticism can land hard.** if it can wait a few days, let it wait.
-- **wanting space isn’t rejection.** some people need closeness, some need time alone, and it can change within a day.
-- **this openness can bring you closer.** being heard without being fixed builds a lot of trust.
-- **it isn’t about having too much hormone.** research points to some brains being more sensitive to the normal change.
-- **what comes up now is often worth hearing.** it may have been there all month.
-- **exercise can feel harder.** that’s the hormones, not a loss of fitness.
-### Before bleeding (day 28)
-**What’s happening:** progesterone has almost finished falling. when it reaches its lowest, the lining begins to shed and a new cycle starts.
-**How it can feel:** a sense of winding down. some feel early cramps or tiredness, and some feel a release as the period arrives.
-**Mood:** winding down · **Company:** close and quiet
-**The line**
-- one cycle is closing and the next is about to begin.
-- a good time for rest.
-- close, quiet and warm is enough.
-**Be there**
-- **get a few things ready together.** something warm to eat, a heating pad within reach.
-- **ask what would feel good tonight.** then help make it happen.
-- **put together a small basket for tomorrow.** chocolate, tea and a snack.
-- **make a warm dessert.** a crumble or brownies.
-**Plan**
-- **leave tomorrow a little open.** the first day can go either way.
-- **an early night.** sleep helps with whatever tomorrow brings.
-- **an early dinner at home.** unhurried, with time to rest after.
-- **look through old photos.** an easy way to feel close.
-**Good to know**
-- **this can be the most emotionally open day of the cycle.** feelings may come through with very little filter.
-- **mood can shift before the period arrives.** a wave of sadness or irritation is sometimes the first sign.
-- **emotions can ease once bleeding starts.** hormones settle at a low, steady level.
-## When you’ve checked in
-If you share how you feel, your partner sees your words from today (“tired and irritable”) with one of these underneath. When you pick a few feelings, it uses the first one on this list that fits.
+- **handle tonight.** dinner, dishes, the lot. she can clock out early.
+
+**How she may be doing**
+
+- **energy is low.** it keeps dropping a little until her period.
+- **room for closeness and calm.** which one can change within a day.
+- **estrogen and progesterone are both falling.** her brain is adjusting within a few days.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| a feeling comes on fast | falling hormones can turn up the volume. the feeling is still real. | listen first. solving can wait. |
+| she’s hard on herself | the inner critic is often loudest this week. | remind her of something she handled well. |
+| she’s sore, bloated or has a headache | the drop affects fluid, sleep and pain too. | offer warmth, water and an easy night. |
+| she wants you close, then wants space | both are normal, and it isn’t rejection. | follow her lead. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | clear one evening and keep it clear | nothing planned is a gift this week. |
+| feed her well | roast chicken and sweet potatoes | slow carbs help keep energy and mood even. |
+| be close | rewatch a favorite movie | familiar is soothing. you both know how it ends. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| that sounds really hard. | it’s just hormones. |
+| i’m not going anywhere. | what did i do now? |
+| want a hug, or some space? | you need to relax. |
+
+**Coming up:** her period is about {days} days away. for many women, mood lifts once it starts.
+
+**Why this happens:** estrogen and progesterone are dropping together, and serotonin can shift with them. how strongly she feels it depends on how sensitive her brain is to the change.
+
+## Before bleeding
+
+**Headline:** winding down
+
+**Under it:** her period is close. she may feel heavy, tired or tender.
+
+**Your one move**
+
+- **set up a soft landing.** heating pad, tea and a snack, all within reach.
+- **make tonight an early one.** sleep helps with whatever tomorrow brings.
+
+**How she may be doing**
+
+- **energy is at its lowest.** the reset is close.
+- **room for close and quiet.** just the two of you is plenty.
+- **progesterone has nearly finished falling.** when it does, her period starts.
+
+**What you might notice**
+
+| You might notice | Why | What helps |
+| --- | --- | --- |
+| she’s sad, and nothing happened | hormones are close to their lowest. it often lifts once bleeding starts. | sit with her. it doesn’t need a reason. |
+| she has cramps already | they can start before any bleeding does. | warmth helps. so does ginger tea. |
+| she says exactly what she means | feelings can come through with less filter. | take it seriously. it may have been there all month. |
+
+**Three ways to show up**
+
+| Way | Do this | Why |
+| --- | --- | --- |
+| lighten her load | keep tomorrow a little open | the first day can go either way. |
+| feed her well | a big pot of soup | dinner tonight, and one less thing tomorrow. |
+| be close | look through old photos together | an easy way to feel close without going anywhere. |
+
+**Say this, not that**
+
+| Say | Not |
+| --- | --- |
+| what would feel good tonight? | you were fine this morning. |
+| you don’t have to explain it. | why are you crying? |
+| i’ll take care of tomorrow morning. | are you about to start? |
+
+**Coming up:** her period could start any day now. the first day is a good one to keep flexible.
+
+**Why this happens:** progesterone has been holding the lining of the uterus in place. as the last of it goes, the lining begins to shed and a new cycle starts.
+
+## When she’s checked in
+If she shares how she feels, he sees her words from today (“tired and irritable”) with one of these underneath. When she picks a few feelings, it uses the first one on this list that fits.
 **Low**
 - being with someone in a low mood helps more than trying to lift it.
 - ask “company or quiet?” and go with the answer.
-- bring a blanket and something they like to eat.
+- bring a blanket and something she likes to eat.
 **Anxious or irritable**
 - the nervous system may be on high alert today. calm, unhurried company helps.
 - ask “what would make today easier?” then do that one thing.
-- if something’s bothering them, hear it out before offering an answer.
-- offer a walk, and let them talk or not talk.
+- if something’s bothering her, hear it out before offering an answer.
+- offer a walk, and let her talk or not talk.
 **Tired or slept badly**
 - the body is asking for rest. look at what can wait, and what you can take on.
 - a good dinner and an earlier night will help tomorrow too.
-- offer to cover part of the day so there’s time to rest.
+- offer to cover part of the day so she has time to rest.
 - keep the evening simple: dinner, a warm shower, lights out early.
 **Achy** (cramps, aches, headache, bloating)
 - warmth, water and rest all help. ask which one sounds good.
-- gentle touch or a slow walk can ease tension, if it’s wanted.
+- gentle touch or a slow walk can ease tension, if she’d like that.
 - bring a hot water bottle and a cup of ginger tea.
 **Foggy**
 - focus comes and goes with sleep and hormones. one thing at a time helps.
@@ -432,4 +654,4 @@ If you share how you feel, your partner sees your words from today (“tired and
 - {name} feels good today. ask what’s been going well.
 - a good day to do something you both enjoy.
 - notice what helped today feel good. it’s worth remembering.
-- a good night for a date, if they’d like one.
+- a good night for a date, if she’d like one.

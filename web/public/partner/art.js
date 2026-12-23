@@ -15,15 +15,16 @@ const D = 84;   // the size the app draws them at
 const canvas = () => svg('svg', { viewBox: `0 0 ${D} ${D}`, class: 'orb', 'aria-hidden': 'true' });
 const f = n => n.toFixed(2);
 
-/** The app's wobbly circle, the same one for the same seed. */
+/** The app's wobbly circle, cut with a few straight edges instead of a smooth one. */
+const SIDES = 11;
 function wobbly(radius, seed, wobble, closed = true, middle = D / 2) {
   const rng = new SeededRandom(seed), turn = 2 * Math.PI, r = radius * (1 - wobble);
   const a1 = wobble * (.5 + rng.unit() * .5), p1 = rng.unit() * turn;
   const a2 = wobble * .5 * rng.unit(), p2 = rng.unit() * turn;
   const a3 = wobble * .25 * rng.unit(), p3 = rng.unit() * turn;
   const start = rng.unit() * turn, total = turn + (closed ? 0 : .12);
-  return Array.from({ length: 97 }, (_, i) => {
-    const t = i / 96, a = start + t * total, drift = closed ? 0 : (t - .5) * wobble * .6;
+  return Array.from({ length: SIDES + 1 }, (_, i) => {
+    const t = i / SIDES, a = start + t * total, drift = closed ? 0 : (t - .5) * wobble * .6;
     const k = r * (1 + a1 * Math.sin(2 * a + p1) + a2 * Math.sin(3 * a + p2) + a3 * Math.sin(5 * a + p3) + drift);
     return `${i ? 'L' : 'M'}${f(middle + Math.cos(a) * k)} ${f(middle + Math.sin(a) * k)}`;
   }).join('') + (closed ? 'Z' : '');
@@ -50,8 +51,8 @@ export function energyOrb(level) {
 export function attentionOrb(value, color) {
   const el = canvas();
   el.append(
-    svg('path', { d: wobbly(D / 2 * (.62 + .38 * (1 - value)), 4, .12), fill: color, opacity: .22 + .2 * (1 - value), filter: 'url(#soft)' }),
-    svg('path', { d: wobbly(D / 2 * (.16 + .42 * value), 5, .14), fill: color, opacity: .85, filter: 'url(#softer)' }));
+    svg('path', { d: wobbly(D / 2 * (.62 + .38 * (1 - value)), 4, .12), fill: color, opacity: .22 + .2 * (1 - value) }),
+    svg('path', { d: wobbly(D / 2 * (.16 + .42 * value), 5, .14), fill: color, opacity: .85 }));
   return el;
 }
 

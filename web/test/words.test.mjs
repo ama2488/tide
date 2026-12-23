@@ -13,10 +13,13 @@ const note = feelings => pageFor(record({ feelings, feltOn: '2026-12-21' }), '20
 
 test('the day at the top', () => {
   const p = pageFor(record(), '2026-12-21', content);
-  assert.equal(p.eyebrow, 'june · day 21 of 28');
-  assert.equal(p.momentName, 'mid luteal');
-  assert.equal(p.periodLine, 'period in ~8 days');
+  assert.equal(p.eyebrow, 'june · mid luteal · day 21');
+  assert.equal(p.depthEyebrow, 'mid luteal · day 21 of 28');
+  assert.equal(p.headline, 'turning inward');
+  assert.deepEqual(p.coming, { title: 'her period is about 8 days away',
+    text: 'some women feel the days before it strongly, and some barely notice them.' });
   assert.equal(p.checkIn, null);
+  assert.equal(p.ask, null);
 });
 
 test('a check-in shows only on its own day', () => {
@@ -37,22 +40,43 @@ test('the note follows the first feeling on the list', () => {
   assert.equal(note([]), null);
 });
 
-test('no line comes back before its list has run out', () => {
+test('an ask picks the move, on its own day only', () => {
+  const on = (over, day = '2026-12-21') => pageFor(record(over), day, content);
+  const asked = on({ ask: 'load', askedOn: '2026-12-21' });
+  assert.equal(asked.ask, 'take something off my plate');
+  assert.equal(asked.move.title, 'handle dinner tonight, start to finish');
+  assert.equal(on({ ask: 'load', askedOn: '2026-12-20' }).ask, null);
+  // something a newer app might send
+  for (const ask of ['dance', 'toString', '__proto__', 7, null]) {
+    assert.equal(on({ ask, askedOn: '2026-12-21' }).ask, null);
+    assert.deepEqual(on({ ask, askedOn: '2026-12-21' }).move, on({}).move);
+  }
+});
+
+test('no move comes back before its list has run out', () => {
   const seen = {};
   for (let i = 0; i < 28 * 12; i++) {
     const p = pageFor(record({ start: plus('2026-12-01', Math.floor(i / 28) * 28) }), plus('2026-12-01', i), content);
-    for (const [k, list] of [['line', 'lines'], ['beThere', 'beThere'], ['plan', 'plan'], ['goodToKnow', 'goodToKnow']]) {
-      const key = `${p.moment} ${k}`, value = JSON.stringify(p[k]), size = content.moments[p.moment][list].length;
-      const past = seen[key] ??= [];
-      assert.ok(!past.slice(-(size - 1)).includes(value), `${key} repeats on day ${i}`);
-      past.push(value);
+    const past = seen[p.moment] ??= [], size = content.moments[p.moment].moves.length;
+    assert.ok(!past.slice(-(size - 1)).includes(p.move.title), `${p.moment} repeats on day ${i}`);
+    past.push(p.move.title);
+  }
+});
+
+test('the days ahead read right in any cycle, even a late one', () => {
+  for (const [cycle, period] of [[28, 5], [21, 3], [21, 8], [24, 6], [35, 7], [45, 10], [10, 5]]) {
+    for (let i = 0; i < cycle + 14; i++) {
+      const p = pageFor(record({ cycle, period }), plus('2026-12-01', i), content), what = `${cycle}/${period} day ${i + 1}`;
+      assert.doesNotMatch(JSON.stringify(p), /[{}]\w+[}]|undefined|NaN/, what);
+      const count = /about (-?\d+) days away/.exec(p.coming.title);
+      if (count) assert.ok(Number(count[1]) >= 2, `${what}: ${p.coming.title}`);
     }
   }
 });
 
 test('works for dates before the start and names with odd characters', () => {
   const p = pageFor(record({ name: '$& <b>' }), '2024-01-05', content);
-  assert.ok(p.line && p.beThere && p.cook);
+  assert.ok(p.headline && p.move.title && p.coming.title);
   const first = pageFor(record({ name: '$&' }), '2026-12-01', content);
   assert.ok(!JSON.stringify(first).includes('{name}'));
   assert.match(first.eyebrow, /^\$& ·/);

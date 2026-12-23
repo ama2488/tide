@@ -15,98 +15,95 @@
     14260870
    ],
    "dark": 1,
-   "dinners": [
+   "headline": "a day to go easy",
+   "under": "her period started. today can feel like relief, or like work.",
+   "moves": [
     {
-     "title": "beef & vegetable stew",
-     "text": "iron to replace what’s lost"
+     "title": "ask how today feels",
+     "text": "the first day can be different every month, so last month’s answer may not fit."
     },
     {
-     "title": "salmon, sweet potato & wilted kale",
-     "text": "omega-3, magnesium and iron together"
-    },
-    {
-     "title": "dal with spinach & rice",
-     "text": "iron and protein, warm and soothing"
-    },
-    {
-     "title": "bone broth noodle soup with greens",
-     "text": "minerals, protein and warmth"
+     "title": "bring her something warm",
+     "text": "heat relaxes the muscle that’s cramping. it really does help."
     }
    ],
+   "doing": [
+    {
+     "title": "energy is at a turning point",
+     "text": "for some it starts coming back today. for others, cramps take most of it."
+    },
+    {
+     "title": "room for quiet company",
+     "text": "fewer plans, softer lights."
+    },
+    {
+     "title": "hormones are at their lowest",
+     "text": "that drop is what starts a period."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she’s curled up, or holding her stomach",
+     "why": "the uterus is a strong muscle, and it’s working today.",
+     "help": "a heating pad and ginger tea both ease cramps."
+    },
+    {
+     "see": "she’s carrying on like nothing’s happening",
+     "why": "many women work right through the ache without mentioning it.",
+     "help": "ask anyway. it’s nice to be asked."
+    },
+    {
+     "see": "she wants to be left alone",
+     "why": "she may need less noise. it’s rarely about you.",
+     "help": "keep the house calm and stay nearby."
+    },
+    {
+     "see": "she seems lighter than yesterday",
+     "why": "mood can lift once bleeding starts.",
+     "help": "enjoy it with her."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "take over one thing she had planned today",
+     "text": "rest is easier when the list is shorter."
+    },
+    {
+     "way": "feed her well",
+     "title": "make soup or stew",
+     "text": "warm, filling and easy to digest."
+    },
+    {
+     "way": "be close",
+     "title": "a movie at home, her pick",
+     "text": "blanket included. real pants optional."
+    }
+   ],
+   "say": [
+    {
+     "say": "how’s today feeling?",
+     "not": "is it that time again?"
+    },
+    {
+     "say": "do you want the heating pad?",
+     "not": "did you take something for it?"
+    },
+    {
+     "say": "stay there, i’ve got it.",
+     "not": "let me know if you need anything."
+    }
+   ],
+   "coming": "energy usually starts to build over the next few days. keep tomorrow easy too.",
+   "why": "estrogen and progesterone have both dropped, so the uterus is shedding the lining it built last month. it does that by tightening, which is what cramps are.",
    "happening": "estrogen and progesterone have both dropped to their lowest, and that drop is what starts a period. the uterus tightens and releases to shed its lining, which is what cramps are.",
    "canFeel": "for some, a relief, with energy starting to return today. for others, cramps, a sore back or an unsettled stomach. it can change from month to month.",
    "mood": "inward",
    "company": "close and quiet",
-   "lines": [
-    "a new cycle starts today.",
-    "{name}’s body is letting go of one cycle and beginning the next.",
-    "a slower day, if they want one."
-   ],
-   "beThere": [
-    {
-     "title": "ask how today feels",
-     "text": "day 1 is different for everyone, and it can be different every time."
-    },
-    {
-     "title": "offer warmth",
-     "text": "heat helps the muscles of the uterus relax, so a hot water bottle really does ease cramps."
-    },
-    {
-     "title": "bring dark chocolate",
-     "text": "it’s a good source of magnesium, which helps muscles relax."
-    },
-    {
-     "title": "make ginger tea with honey",
-     "text": "ginger has been shown to ease period pain."
-    }
-   ],
-   "plan": [
-    {
-     "title": "keep today flexible",
-     "text": "leave room for rest, or for more if {name} feels up to it."
-    },
-    {
-     "title": "cook something warm",
-     "text": "soup or stew is easy to eat and easy to digest."
-    },
-    {
-     "title": "a movie at home",
-     "text": "let them choose, and have a blanket and a heating pad ready."
-    },
-    {
-     "title": "an easy dinner in",
-     "text": "soup, a good show, and nobody has to wear real pants."
-    }
-   ],
-   "goodToKnow": [
-    {
-     "title": "emotions can sit close to the surface",
-     "text": "some people cry more easily on the first day, often as a release."
-    },
-    {
-     "title": "relief is common too",
-     "text": "if the days before were tense, mood can ease once bleeding starts."
-    },
-    {
-     "title": "wanting to withdraw is normal",
-     "text": "it’s usually about needing less input, not about you."
-    },
-    {
-     "title": "cramps come from muscle contractions",
-     "text": "the uterus is a strong muscle, and today it’s working."
-    },
-    {
-     "title": "rest and movement can both help",
-     "text": "{name} will know which one today calls for."
-    }
-   ],
    "science": "the uterus is releasing the lining it built last month. it does that with prostaglandins, chemicals that make the muscle tighten. more of them usually means stronger cramps. they can reach the gut too, which is why digestion can be off today.",
-   "inside": "picture a deep ache that comes in waves while the day carries on as usual. many people work, parent and answer emails through it without mentioning it. others feel lighter today than they have all week. it’s hard to tell from the outside, so asking matters.",
+   "inside": "picture a deep ache that comes in waves while the day carries on as usual. many women work, parent and answer emails through it without mentioning it. others feel lighter today than they have all week. it’s hard to tell from the outside, so asking matters.",
    "energyWhy": "hormones are at their lowest point. for some that’s a relief, and energy starts coming back today. for others, cramps or heavy bleeding take most of it.",
    "attentionWhy": "the first day of bleeding pulls attention toward the body. there’s often less left over for everything else.",
-   "whyBeThere": "heat and ginger both work on the cramping itself. and when so much attention is on the body, being asked and believed takes some of the effort away.",
-   "whyCook": "bleeding uses up iron, and cramping can make a heavy meal unappealing. warm, soft food gives the body what it needs without asking much of it.",
-   "whyPlan": "how today goes is hard to know in advance, even for {name}. a flexible plan means not having to choose between their body and letting someone down.",
    "forecast": {
     "strength": 0.45,
     "recovery": 0.6,
@@ -117,73 +114,7 @@
     "mood": 0.35,
     "focus": 0.35,
     "libido": 0.25
-   },
-   "plate": [
-    [
-     "protein",
-     "usual"
-    ],
-    [
-     "carbs",
-     "usual"
-    ],
-    [
-     "fats",
-     "more"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "iron",
-     "foods": [
-      "red meat",
-      "lentils",
-      "spinach"
-     ]
-    },
-    {
-     "name": "magnesium",
-     "foods": [
-      "dark chocolate",
-      "pumpkin seeds",
-      "leafy greens"
-     ]
-    },
-    {
-     "name": "omega-3",
-     "foods": [
-      "salmon",
-      "sardines",
-      "walnuts"
-     ]
-    },
-    {
-     "name": "warmth",
-     "foods": [
-      "bone broth",
-      "chicken & ginger soup",
-      "red date tea"
-     ]
-    }
-   ],
-   "intensity": 0.15,
-   "bestFor": [
-    "rest",
-    "walking",
-    "gentle yoga",
-    "deep squats"
-   ],
-   "expect": [
-    "cramps",
-    "low back ache",
-    "fatigue",
-    "looser digestion",
-    "wanting to withdraw"
-   ]
+   }
   },
   "menstrual": {
    "name": "menstrual",
@@ -200,140 +131,103 @@
     14855832
    ],
    "dark": 1,
-   "dinners": [
+   "headline": "a quieter few days",
+   "under": "she may be tired, and thinking clearly.",
+   "moves": [
     {
-     "title": "beef & broccoli stir-fry",
-     "text": "iron plus vitamin c from the broccoli"
+     "title": "cook something with iron in it",
+     "text": "beef, lentils or dark greens. a squeeze of lemon helps her absorb it."
     },
     {
-     "title": "turkey chili with beans",
-     "text": "iron, zinc and protein"
+     "title": "take care of the kitchen tonight",
+     "text": "all of it, including the pan that’s “soaking.”"
     },
     {
-     "title": "mussels with tomato & crusty bread",
-     "text": "rich in iron and b12"
-    },
-    {
-     "title": "tofu, bok choy & red pepper stir-fry",
-     "text": "plant iron with vitamin c"
-    }
-   ],
-   "happening": "hormones are low and steady. the heaviest bleeding is usually over after the first two days, and the body is already preparing the next egg.",
-   "canFeel": "quieter and more reflective, with energy building a little each day. heavier bleeding can mean more tiredness, because iron leaves with the blood.",
-   "mood": "reflective",
-   "company": "easy and unhurried",
-   "lines": [
-    "a quieter stretch, and a clear one.",
-    "energy is building underneath the quiet.",
-    "{name} may be thinking something through. there’s no rush.",
-    "warmth, rest and good food go a long way.",
-    "good company doesn’t need a big plan."
-   ],
-   "beThere": [
-    {
-     "title": "cook with iron in mind",
-     "text": "beef, lentils or dark greens, with lemon to help it absorb."
-    },
-    {
-     "title": "share the load at home",
-     "text": "pick up something that needs doing and see it through."
-    },
-    {
-     "title": "make room for quiet",
-     "text": "time alone can be restoring right now."
+     "title": "give her a slow morning",
+     "text": "sleep helps her body rebuild."
     },
     {
      "title": "offer a foot or back rub",
      "text": "ten minutes can ease a lot of tension."
-    },
-    {
-     "title": "send a kind message midday",
-     "text": "a small check-in helps them feel thought of."
-    },
-    {
-     "title": "strawberries dipped in dark chocolate",
-     "text": "sweet, simple and a good source of vitamin c."
-    },
-    {
-     "title": "make hot cacao",
-     "text": "warm, comforting and easy with real cacao and milk."
-    },
-    {
-     "title": "bring home something from their favorite bakery",
-     "text": "a croissant has never made a day worse."
-    },
-    {
-     "title": "dates with nut butter",
-     "text": "sweet, filling and steadying."
     }
    ],
-   "plan": [
+   "doing": [
     {
-     "title": "a walk together",
+     "title": "energy is low, and climbing",
+     "text": "a little more comes back each day."
+    },
+    {
+     "title": "room for easy company",
+     "text": "unhurried, without much noise."
+    },
+    {
+     "title": "hormones are low and steady",
+     "text": "her body is already getting the next cycle started."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she’s tired after a full night’s sleep",
+     "why": "iron leaves with the blood, and iron carries energy.",
+     "help": "an iron-rich dinner and an early night."
+    },
+    {
+     "see": "she’s quieter than usual",
+     "why": "she may have a little less to spare right now.",
+     "help": "sit with her. quiet is fine."
+    },
+    {
+     "see": "noise and requests land harder",
+     "why": "there’s less energy to filter them.",
+     "help": "one question at a time."
+    },
+    {
+     "see": "she feels bad about resting",
+     "why": "a lot of women feel they should be doing more.",
+     "help": "“it can wait” helps, when you mean it."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "see one chore all the way through",
+     "text": "noticing it needs doing is half the job."
+    },
+    {
+     "way": "feed her well",
+     "title": "beef and broccoli, or turkey chili",
+     "text": "both help replace the iron she’s losing."
+    },
+    {
+     "way": "be close",
+     "title": "a slow walk together",
      "text": "gentle movement can ease cramps and lift energy."
-    },
-    {
-     "title": "a slow morning",
-     "text": "sleep helps the body rebuild."
-    },
-    {
-     "title": "a real conversation",
-     "text": "many people see things clearly in this part of the cycle. ask what’s on their mind."
-    },
-    {
-     "title": "breakfast for dinner",
-     "text": "eggs and greens are quick, and both have iron."
-    },
-    {
-     "title": "watch something you both like",
-     "text": "an easy way to spend the evening close."
-    },
-    {
-     "title": "a picnic in the living room",
-     "text": "good bread, cheese and fruit, without going out."
-    },
-    {
-     "title": "an evening bath",
-     "text": "run it for them, and take care of the kitchen while they soak."
-    },
-    {
-     "title": "cook a stew together",
-     "text": "slow cooking leaves time to talk."
-    },
-    {
-     "title": "a low-key coffee date",
-     "text": "somewhere quiet and close to home."
     }
    ],
-   "goodToKnow": [
+   "say": [
     {
-     "title": "feelings may be quieter, and deeper",
-     "text": "this can be a time of taking stock. they may not have words for it yet."
+     "say": "that can wait. sit with me.",
+     "not": "are you still tired?"
     },
     {
-     "title": "sensitivity can run high",
-     "text": "noise, demands and criticism may land harder while energy is low."
+     "say": "i’ll do the dishes.",
+     "not": "want me to help you with the dishes?"
     },
     {
-     "title": "resting can bring up guilt",
-     "text": "many people feel they should be doing more. “it can wait” helps when you mean it."
-    },
-    {
-     "title": "low hormones aren’t low ability",
-     "text": "strength and recovery can be very good during a period."
-    },
-    {
-     "title": "iron takes time to rebuild",
-     "text": "meals this week and next both count."
+     "say": "what’s been on your mind?",
+     "not": "you’re quiet. what’s wrong?"
     }
    ],
+   "coming": "she’ll likely feel lighter in a few days. it’s a good time to plan something small to look forward to.",
+   "why": "hormones are at their lowest and the body is finishing one cycle while starting the next. that takes energy, and so does losing iron.",
+   "happening": "hormones are low and steady. the heaviest bleeding is usually over after the first two days, and the body is already preparing the next egg.",
+   "canFeel": "quieter and more reflective, with energy building a little each day. heavier bleeding can mean more tiredness, because iron leaves with the blood.",
+   "mood": "reflective",
+   "company": "easy and unhurried",
    "science": "with estrogen and progesterone both low, the brain sends out follicle-stimulating hormone, which wakes a new group of eggs in the ovaries. so while one cycle is still finishing, the next has already started.",
-   "inside": "the body is doing two jobs at once, sometimes on less sleep than usual. quiet here is often just someone with a little less to spare. it can also be a clear-headed time, when it’s easier to see what matters.",
+   "inside": "the body is doing two jobs at once, sometimes on less sleep than usual. when she’s quiet, she may just have a little less to spare. it can also be a clear-headed time, when it’s easier to see what matters.",
    "energyWhy": "still low, and climbing a little each day. the heaviest bleeding is usually over after the first two days.",
    "attentionWhy": "turned inward. it’s a reflective stretch, when ideas and clarity can surface if there’s room.",
-   "whyBeThere": "energy is coming back, but not all at once. when something is handled at home, that energy can go to recovering instead of catching up.",
-   "whyCook": "blood needs iron to carry oxygen, and each period uses some up. when iron runs low, everything takes more effort. vitamin c in the same meal helps the body absorb more of it from plants.",
-   "whyPlan": "gentle movement can ease cramps and lift mood. slow plans leave room for a day that turns out better, or harder, than expected.",
    "forecast": {
     "strength": 0.6,
     "recovery": 0.7,
@@ -344,64 +238,7 @@
     "mood": 0.45,
     "focus": 0.45,
     "libido": 0.3
-   },
-   "plate": [
-    [
-     "protein",
-     "more"
-    ],
-    [
-     "carbs",
-     "usual"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "iron + vitamin c",
-     "foods": [
-      "lentils with lemon",
-      "sardines",
-      "spinach",
-      "citrus"
-     ]
-    },
-    {
-     "name": "zinc",
-     "foods": [
-      "pumpkin seeds",
-      "beef",
-      "chickpeas"
-     ]
-    },
-    {
-     "name": "b12",
-     "foods": [
-      "eggs",
-      "fish",
-      "yogurt"
-     ]
-    }
-   ],
-   "intensity": 0.45,
-   "bestFor": [
-    "strength, if they feel good",
-    "walking",
-    "yoga"
-   ],
-   "expect": [
-    "tapering flow",
-    "lingering cramps",
-    "tiredness lifting",
-    "a clearer head"
-   ]
+   }
   },
   "endOfBleed": {
    "name": "end of bleed",
@@ -418,94 +255,94 @@
     15781311
    ],
    "dark": 1,
-   "dinners": [
+   "headline": "coming back up",
+   "under": "she may feel lighter and clearer, with motivation on its way back.",
+   "moves": [
     {
-     "title": "lamb meatballs with greens",
-     "text": "iron and zinc to rebuild"
+     "title": "ask what she wants more of this week",
+     "text": "then help make room for it."
     },
-    {
-     "title": "salmon with asparagus & quinoa",
-     "text": "folate, omega-3 and protein"
-    },
-    {
-     "title": "chickpea & spinach shakshuka",
-     "text": "folate, iron and protein"
-    },
-    {
-     "title": "shrimp & broccoli stir-fry",
-     "text": "zinc and vitamin c"
-    }
-   ],
-   "happening": "bleeding is finishing. one egg has started to take the lead, and the follicle around it is making more estrogen each day.",
-   "canFeel": "lighter and clearer, with motivation picking up.",
-   "mood": "lifting",
-   "company": "opening up",
-   "lines": [
-    "estrogen is rising, and energy with it.",
-    "one phase is ending and another is beginning.",
-    "a good day to get outside together."
-   ],
-   "beThere": [
-    {
-     "title": "ask what {name} wants more of this week",
-     "text": "it’s a natural time to look ahead."
-    },
-    {
-     "title": "notice the shift",
-     "text": "“you seem lighter today” opens a conversation."
-    },
-    {
-     "title": "bring flowers",
-     "text": "a simple bunch is plenty."
-    },
-    {
-     "title": "oranges or berries",
-     "text": "vitamin c helps the body absorb iron from food."
-    }
-   ],
-   "plan": [
     {
      "title": "get outside together",
      "text": "fresh air suits the change in energy."
     },
     {
-     "title": "look at the week ahead",
-     "text": "see what you’d both like to make room for."
+     "title": "bring her flowers",
+     "text": "no reason needed. that’s the best kind."
+    }
+   ],
+   "doing": [
+    {
+     "title": "energy is turning the corner",
+     "text": "it comes back over a few days, not all at once."
     },
     {
+     "title": "room for a little more",
+     "text": "she may be opening up to people and plans again."
+    },
+    {
+     "title": "estrogen is starting to rise",
+     "text": "that’s part of why her mood can lift."
+    }
+   ],
+   "notice": [
+    {
+     "see": "her mood is lighter",
+     "why": "rising estrogen acts on the brain as well as the body.",
+     "help": "tell her it’s nice to see."
+    },
+    {
+     "see": "she wants to catch up on everything",
+     "why": "motivation often returns before stamina does.",
+     "help": "take two things off the list with her."
+    },
+    {
+     "see": "she runs out of steam early",
+     "why": "she’s still rebuilding after her period.",
+     "help": "a good dinner and no late plans."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "clear one thing that piled up",
+     "text": "catching up is easier with two."
+    },
+    {
+     "way": "feed her well",
+     "title": "salmon with asparagus, or lamb meatballs and greens",
+     "text": "iron and protein help her rebuild."
+    },
+    {
+     "way": "be close",
      "title": "a sunset walk and dinner out",
      "text": "relaxed, and home before it’s late."
-    },
-    {
-     "title": "a bookstore date",
-     "text": "choose something for each other. judging by the cover is fine."
     }
    ],
-   "goodToKnow": [
+   "say": [
     {
-     "title": "mood often lifts before stamina does",
-     "text": "they may feel ready for more than their body is."
+     "say": "what do you want this week to have in it?",
+     "not": "so you’re back to normal?"
     },
     {
-     "title": "coming back to full speed can feel tender",
-     "text": "optimism and uncertainty can show up together."
+     "say": "you seem lighter today.",
+     "not": "you were in a mood last week."
     },
     {
-     "title": "the shift can be quick or gradual",
-     "text": "some people feel it in a day, others over several."
-    },
-    {
-     "title": "the lining starts rebuilding now",
-     "text": "good food and sleep still matter after the bleeding ends."
+     "say": "what can i take off that list?",
+     "not": "you don’t have to do it all today."
     }
    ],
+   "coming": "her energy usually keeps building from here. a good week to make plans together.",
+   "why": "one egg has taken the lead, and the follicle around it makes more estrogen each day. estrogen supports mood and motivation.",
+   "happening": "bleeding is finishing. one egg has started to take the lead, and the follicle around it is making more estrogen each day.",
+   "canFeel": "lighter and clearer, with motivation picking up.",
+   "mood": "lifting",
+   "company": "opening up",
    "science": "the estrogen from that follicle tells the uterus to start rebuilding its lining. it also acts on the brain, which is part of why mood and motivation begin to lift.",
    "inside": "it can feel like coming back into the room after a few days somewhere quieter. there may be a pile of things waiting, and a wish to get to all of them. some days the wanting arrives before the energy does.",
    "energyWhy": "turning the corner. rising estrogen starts lifting mood and motivation over the next few days.",
    "attentionWhy": "still half in the quiet of the period. easing out of it feels better than jumping back into a full schedule.",
-   "whyBeThere": "a change like this is easy to miss from the outside. noticing it shows you’ve been paying attention to all of it, not only the hard days.",
-   "whyCook": "the body is making new blood cells, which takes iron, folate and b12. that goes on for weeks, so it doesn’t end when the bleeding does.",
-   "whyPlan": "daylight and fresh air help set the body clock, and moving again can feel good after a slower week. looking ahead together also means the planning isn’t all theirs.",
    "forecast": {
     "strength": 0.7,
     "recovery": 0.8,
@@ -516,62 +353,7 @@
     "mood": 0.6,
     "focus": 0.6,
     "libido": 0.4
-   },
-   "plate": [
-    [
-     "protein",
-     "usual"
-    ],
-    [
-     "carbs",
-     "usual"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "iron",
-     "foods": [
-      "beets",
-      "dark greens",
-      "beef"
-     ]
-    },
-    {
-     "name": "folate",
-     "foods": [
-      "lentils",
-      "beets",
-      "asparagus"
-     ]
-    },
-    {
-     "name": "zinc",
-     "foods": [
-      "pumpkin seeds",
-      "oysters",
-      "chickpeas"
-     ]
-    }
-   ],
-   "intensity": 0.55,
-   "bestFor": [
-    "brisk walks",
-    "strength",
-    "cycling"
-   ],
-   "expect": [
-    "energy returning",
-    "lighter mood",
-    "bleeding ending"
-   ]
+   }
   },
   "intoFollicular": {
    "name": "into follicular",
@@ -588,94 +370,90 @@
     16246479
    ],
    "dark": 0,
-   "dinners": [
+   "headline": "energy on the way",
+   "under": "new ideas and new energy, sometimes in a rush.",
+   "moves": [
     {
-     "title": "lemon herb chicken & roasted vegetables",
-     "text": "lean protein, fresh flavors"
-    },
-    {
-     "title": "fish tacos with crunchy slaw",
-     "text": "light protein and fiber"
-    },
-    {
-     "title": "spring vegetable pasta with peas",
-     "text": "fiber and b vitamins"
-    },
-    {
-     "title": "tofu & veggie stir-fry with brown rice",
-     "text": "fiber and plant protein"
-    }
-   ],
-   "happening": "estrogen is climbing steadily. it supports serotonin and dopamine, two brain chemicals tied to mood and motivation.",
-   "canFeel": "energy returning, sometimes in a rush. new ideas may show up.",
-   "mood": "hopeful",
-   "company": "open to it",
-   "lines": [
-    "something new is starting in {name}.",
-    "energy is on its way up.",
-    "a fresh start, at whatever pace suits."
-   ],
-   "beThere": [
-    {
-     "title": "ask what they’re looking forward to",
+     "title": "ask what she’s looking forward to",
      "text": "then ask what would help it happen."
-    },
-    {
-     "title": "make time for a new idea",
-     "text": "early ideas grow when someone listens."
-    },
-    {
-     "title": "bring them their usual coffee",
-     "text": "knowing the order by heart is underrated."
-    },
-    {
-     "title": "berries with yogurt or cream",
-     "text": "fresh and light as energy returns."
-    }
-   ],
-   "plan": [
-    {
-     "title": "plan something for later this week",
-     "text": "there’s more energy coming."
     },
     {
      "title": "start the day together",
      "text": "breakfast, a walk, or just coffee and time."
+    }
+   ],
+   "doing": [
+    {
+     "title": "energy is rising",
+     "text": "after a quiet week, it can feel like a surge."
     },
     {
-     "title": "try a restaurant you’ve both been curious about",
+     "title": "room for something new",
+     "text": "she may be up for plans that sounded like too much last week."
+    },
+    {
+     "title": "estrogen is climbing",
+     "text": "it supports the brain chemicals behind mood and drive."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she has a new idea, or five",
+     "why": "rising estrogen makes effort feel more worth it.",
+     "help": "hear it out before finding the flaw."
+    },
+    {
+     "see": "she’s restless",
+     "why": "the energy can arrive before there’s somewhere to put it.",
+     "help": "suggest getting out of the house."
+    },
+    {
+     "see": "she’s hopeful and nervous at once",
+     "why": "confidence is still building.",
+     "help": "encouragement goes further than advice here."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "cover something so she has an hour to herself",
+     "text": "new ideas need a little room."
+    },
+    {
+     "way": "feed her well",
+     "title": "lemon herb chicken, or fish tacos",
+     "text": "fresh and light suits the change."
+    },
+    {
+     "way": "be close",
+     "title": "try a place you’ve both been curious about",
      "text": "new things often appeal more now."
-    },
-    {
-     "title": "plan a weekend away",
-     "text": "it’s a good time to have something to look forward to."
     }
    ],
-   "goodToKnow": [
+   "say": [
     {
-     "title": "hope and nerves can arrive together",
-     "text": "new ideas feel exciting, and easy to bruise."
+     "say": "tell me more about that.",
+     "not": "how would that even work?"
     },
     {
-     "title": "confidence is still building",
-     "text": "encouragement goes further than critique right now."
+     "say": "what would help you start?",
+     "not": "didn’t you say that last time?"
     },
     {
-     "title": "this is chemistry as well as mood",
-     "text": "rising estrogen changes how the brain responds to reward and effort."
-    },
-    {
-     "title": "new energy builds over days",
-     "text": "it doesn’t have to be spent all at once."
+     "say": "i’m in. when?",
+     "not": "maybe. we’ll see."
     }
    ],
+   "coming": "the next week or so is often her most energetic. good timing for that thing you keep meaning to do.",
+   "why": "estrogen helps the brain make and use serotonin and dopamine. one steadies mood, and the other makes effort feel worthwhile.",
+   "happening": "estrogen is climbing steadily. it supports serotonin and dopamine, two brain chemicals tied to mood and motivation.",
+   "canFeel": "energy returning, sometimes in a rush. new ideas may show up.",
+   "mood": "hopeful",
+   "company": "open to it",
    "science": "estrogen affects how the brain makes and uses serotonin and dopamine. serotonin helps steady mood, and dopamine helps effort feel worth it. that’s why interest in things can come back before anything around them has changed.",
    "inside": "things that felt like too much last week may look possible again. that can be exciting and a little disorienting, because it’s the same life seen with more energy. it can also bring pressure to make up for lost time.",
    "energyWhy": "rising with estrogen. after the quiet of the period, it can arrive as a surge.",
    "attentionWhy": "crossing from inward to outward. the world gets interesting again, sometimes all at once.",
-   "whyBeThere": "a new idea is fragile at first. curiosity gives it room to grow. the practical questions can wait a day or two.",
-   "whyCook": "appetite often eases as estrogen rises, so lighter, fresher meals may sound better. protein and fiber help the new energy last through the afternoon.",
-   "whyPlan": "new things and something to look forward to can feel especially rewarding now. the looking forward is part of the enjoyment.",
    "forecast": {
     "strength": 0.75,
     "recovery": 0.8,
@@ -686,63 +464,7 @@
     "mood": 0.7,
     "focus": 0.7,
     "libido": 0.5
-   },
-   "plate": [
-    [
-     "protein",
-     "usual"
-    ],
-    [
-     "carbs",
-     "usual"
-    ],
-    [
-     "fats",
-     "less"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "fiber",
-     "foods": [
-      "big salads",
-      "sprouts",
-      "whole grains"
-     ]
-    },
-    {
-     "name": "vitamin c",
-     "foods": [
-      "citrus",
-      "berries",
-      "peppers"
-     ]
-    },
-    {
-     "name": "b vitamins",
-     "foods": [
-      "eggs",
-      "oats",
-      "leafy greens"
-     ]
-    }
-   ],
-   "intensity": 0.6,
-   "bestFor": [
-    "dance",
-    "a new class",
-    "strength",
-    "cardio"
-   ],
-   "expect": [
-    "a surge of energy",
-    "restlessness",
-    "optimism"
-   ]
+   }
   },
   "earlyFollicular": {
    "name": "early follicular",
@@ -759,136 +481,103 @@
     16314076
    ],
    "dark": 0,
-   "dinners": [
+   "headline": "curious and up for things",
+   "under": "she may be more focused, more social, and ready to try something.",
+   "moves": [
     {
-     "title": "chicken, rice & roasted veggies",
-     "text": "refuel after training"
+     "title": "plan something new to you both",
+     "text": "a class, a trail, a different neighborhood."
     },
     {
-     "title": "shrimp fried rice with peas",
-     "text": "carbs and protein"
+     "title": "protect an hour for her project",
+     "text": "take on something else so it’s really hers."
     },
     {
-     "title": "black bean & sweet potato tacos",
-     "text": "fiber and slow carbs"
+     "title": "ask her to show you something she loves",
+     "text": "then pay attention like there’s a quiz."
     },
     {
-     "title": "miso-glazed salmon with brown rice",
-     "text": "protein, carbs and fermented flavor"
+     "title": "leave her a note",
+     "text": "one honest sentence is enough."
     }
    ],
+   "doing": [
+    {
+     "title": "energy is building",
+     "text": "starting things takes less effort than it did last week."
+    },
+    {
+     "title": "room for people and plans",
+     "text": "she may be happy to go out more."
+    },
+    {
+     "title": "estrogen rises every day",
+     "text": "it reaches the brain, muscles and skin, so the change can show up all over."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she’s starting things",
+     "why": "focus and motivation both come more easily now.",
+     "help": "ask what she’s excited about."
+    },
+    {
+     "see": "she wants to see people",
+     "why": "being social can feel like less work.",
+     "help": "say yes to a plan."
+    },
+    {
+     "see": "she’s more playful, or more interested in you",
+     "why": "libido often starts to climb as estrogen does.",
+     "help": "flirt back."
+    },
+    {
+     "see": "doubts still sting",
+     "why": "confidence is new, and easy to bruise.",
+     "help": "ask questions instead of poking holes."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "own a chore for the whole week",
+     "text": "she doesn’t have to think about it once."
+    },
+    {
+     "way": "feed her well",
+     "title": "chicken, rice and roasted vegetables",
+     "text": "her body uses carbs well right now."
+    },
+    {
+     "way": "be close",
+     "title": "bowling, mini golf or an arcade",
+     "text": "nobody looks cool bowling. go anyway."
+    }
+   ],
+   "say": [
+    {
+     "say": "show me what you’re working on.",
+     "not": "another project?"
+    },
+    {
+     "say": "let’s try it.",
+     "not": "we always just go to the usual place."
+    },
+    {
+     "say": "what would you love to learn?",
+     "not": "when would you have time for that?"
+    }
+   ],
+   "coming": "her energy usually peaks in the next week or so. it’s a good time to put a real date on the calendar.",
+   "why": "the follicle around the leading egg makes more estrogen every day. it rebuilds the lining of the uterus, and it lifts mood, focus and strength along the way.",
    "happening": "estrogen rises each day as the egg matures. progesterone stays low, and the uterus is rebuilding its lining.",
    "canFeel": "curious, focused and more social. learning something new can feel easier.",
    "mood": "curious",
    "company": "up for things",
-   "lines": [
-    "curiosity runs high this week.",
-    "{name} is building momentum.",
-    "a good week to try something together.",
-    "a good time to say yes to something different.",
-    "you’re both allowed to be a little ridiculous."
-   ],
-   "beThere": [
-    {
-     "title": "join something they’re excited about",
-     "text": "interest is a kind of support."
-    },
-    {
-     "title": "protect time for their project",
-     "text": "take on something else so the hour is really theirs."
-    },
-    {
-     "title": "talk about ideas",
-     "text": "ask what they’d love to learn, make or change."
-    },
-    {
-     "title": "leave them a note",
-     "text": "one honest sentence is enough."
-    },
-    {
-     "title": "learn about something they love",
-     "text": "ask them to show you."
-    },
-    {
-     "title": "bring home something new to taste",
-     "text": "a fruit or a chocolate neither of you has tried."
-    },
-    {
-     "title": "make them a playlist",
-     "text": "songs that remind you of them."
-    },
-    {
-     "title": "go out for warm cookies",
-     "text": "an easy treat on a weeknight."
-    }
-   ],
-   "plan": [
-    {
-     "title": "do something new to you both",
-     "text": "a class, a trail, a different neighborhood."
-    },
-    {
-     "title": "begin a shared project",
-     "text": "this is a good stretch for starting things."
-    },
-    {
-     "title": "move together",
-     "text": "the body handles hard exercise and recovery well now."
-    },
-    {
-     "title": "a farmers market",
-     "text": "choose a few things and cook them that night."
-    },
-    {
-     "title": "take a class together",
-     "text": "pottery, dance or cooking."
-    },
-    {
-     "title": "bowling, mini golf or an arcade",
-     "text": "nobody looks cool bowling. go anyway."
-    },
-    {
-     "title": "cook a dish from somewhere you’d like to visit",
-     "text": "talk about the trip while you do."
-    },
-    {
-     "title": "a museum or a few vintage shops",
-     "text": "wander without a schedule."
-    }
-   ],
-   "goodToKnow": [
-    {
-     "title": "optimism often comes more easily",
-     "text": "estrogen supports serotonin, which helps steady mood."
-    },
-    {
-     "title": "restlessness can be part of it",
-     "text": "there may be more ideas than time. asking what matters most can help."
-    },
-    {
-     "title": "new confidence can still be shaken",
-     "text": "curious questions land better than doubts."
-    },
-    {
-     "title": "carbs are good fuel here",
-     "text": "the body uses them well in this phase, especially around exercise."
-    },
-    {
-     "title": "sleep can feel better here",
-     "text": "body temperature is lower before ovulation."
-    },
-    {
-     "title": "this phase varies the most in length",
-     "text": "it’s the main reason cycles differ from month to month."
-    }
-   ],
    "science": "the leading egg’s follicle makes more estrogen every day. that thickens the lining of the uterus, and it also reaches the brain, muscles and skin, so the change can show up all over.",
    "inside": "concentration can come more easily, and people can feel like less work. some describe feeling most like themselves here. that can make the other weeks seem like falling short, when they’re only a different part of the same rhythm.",
    "energyWhy": "building day by day. starting things takes less effort than it did last week.",
    "attentionWhy": "turning outward: more social, more curious, more willing to try.",
-   "whyBeThere": "confidence grows when someone takes an interest. time matters too, because this energy is easily spent on everyone else first.",
-   "whyCook": "the body handles carbs well now, and uses them for movement, focus and recovery. fiber feeds the gut, which helps the body clear estrogen it has finished with.",
-   "whyPlan": "trying things can feel more rewarding as estrogen rises, and sleep and recovery tend to be good. it also gives you both something that isn’t work or chores.",
    "forecast": {
     "strength": 0.85,
     "recovery": 0.85,
@@ -899,64 +588,7 @@
     "mood": 0.8,
     "focus": 0.8,
     "libido": 0.6
-   },
-   "plate": [
-    [
-     "protein",
-     "usual"
-    ],
-    [
-     "carbs",
-     "more"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "probiotics",
-     "foods": [
-      "kimchi",
-      "sauerkraut",
-      "yogurt"
-     ]
-    },
-    {
-     "name": "fiber",
-     "foods": [
-      "ground flax",
-      "oats",
-      "berries"
-     ]
-    },
-    {
-     "name": "protein",
-     "foods": [
-      "eggs",
-      "fish",
-      "beans"
-     ]
-    }
-   ],
-   "intensity": 0.8,
-   "bestFor": [
-    "heavy lifting",
-    "intervals",
-    "new skills",
-    "running"
-   ],
-   "expect": [
-    "rising energy",
-    "better mood",
-    "curiosity",
-    "clearer skin"
-   ]
+   }
   },
   "lateFollicular": {
    "name": "late follicular",
@@ -973,136 +605,103 @@
     16509907
    ],
    "dark": 0,
-   "dinners": [
+   "headline": "strong and confident",
+   "under": "she may feel ready for anything, and a little overbooked.",
+   "moves": [
     {
-     "title": "steak, roasted cauliflower & potatoes",
-     "text": "protein, carbs and cruciferous veg"
+     "title": "do something active together",
+     "text": "a hike, a swim, a long ride. you may get outpaced."
     },
     {
-     "title": "salmon, broccoli & brown rice",
-     "text": "the classic, for good reason"
+     "title": "tell her what you admire",
+     "text": "be specific about something you’ve seen her do."
     },
     {
-     "title": "pasta with sausage & broccoli rabe",
-     "text": "carbs plus bitter greens"
+     "title": "cover the basics today",
+     "text": "meals and errands handled means more room for what she’s working on."
     },
     {
-     "title": "chicken & bok choy stir-fry with noodles",
-     "text": "cruciferous veg and carbs"
+     "title": "plan a proper night out",
+     "text": "dress up. book the place."
     }
    ],
+   "doing": [
+    {
+     "title": "energy is near its high point",
+     "text": "she may recover faster and want to do more."
+    },
+    {
+     "title": "room for everyone",
+     "text": "talking and connecting can come easily."
+    },
+    {
+     "title": "estrogen is almost at its peak",
+     "text": "testosterone is rising too, and together they support drive and confidence."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she’s sure of what she wants",
+     "why": "confidence tends to run high as estrogen peaks.",
+     "help": "back her."
+    },
+    {
+     "see": "she’s saying yes to everything",
+     "why": "it all feels possible this week.",
+     "help": "keep one evening open for the two of you."
+    },
+    {
+     "see": "desire is up",
+     "why": "libido often rises along with these hormones.",
+     "help": "make time, and put the phone down."
+    },
+    {
+     "see": "small things don’t bother her",
+     "why": "mood is often steadier here.",
+     "help": "a good time for the bigger conversation."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "handle meals and errands for a day",
+     "text": "she can put that energy where she wants it."
+    },
+    {
+     "way": "feed her well",
+     "title": "steak and roasted potatoes, or salmon and rice",
+     "text": "big days need real fuel."
+    },
+    {
+     "way": "be close",
+     "title": "live music, comedy or dinner with friends",
+     "text": "a night out suits this energy."
+    }
+   ],
+   "say": [
+    {
+     "say": "you were great at that.",
+     "not": "you’re full of energy. must be that week."
+    },
+    {
+     "say": "what would make it easier?",
+     "not": "you’re taking on too much."
+    },
+    {
+     "say": "let’s talk about the big stuff.",
+     "not": "can we do this later?"
+    }
+   ],
+   "coming": "ovulation is about {ovulation} days away. feeling close and being noticed often matter a lot around then.",
+   "why": "estrogen is climbing to its highest point of the month and testosterone rises with it. together they support strength, drive and confidence.",
    "happening": "estrogen is nearing its peak and testosterone is rising too. ovulation is getting closer.",
    "canFeel": "strong, confident and quick to recover. talking and connecting may come easily.",
    "mood": "confident",
    "company": "social",
-   "lines": [
-    "strength and confidence are near their best.",
-    "{name} has a lot to give this week, to work, to people and to themselves.",
-    "a good time to talk about what’s next.",
-    "a good week to be out in the world together.",
-    "celebrate what’s going well."
-   ],
-   "beThere": [
-    {
-     "title": "back what they’re working toward",
-     "text": "ask what would make it easier."
-    },
-    {
-     "title": "tell them what you admire",
-     "text": "be specific about what you’ve seen them do."
-    },
-    {
-     "title": "take care of a few basics",
-     "text": "meals and errands covered means more room for what matters to them."
-    },
-    {
-     "title": "let them hear you speak well of them",
-     "text": "praise in front of others means a lot."
-    },
-    {
-     "title": "walk to a bakery",
-     "text": "get something warm to share on the way home."
-    },
-    {
-     "title": "get tickets to something they’d love",
-     "text": "a concert, a game or a show."
-    },
-    {
-     "title": "make a protein shake after a workout",
-     "text": "protein helps muscles recover."
-    },
-    {
-     "title": "send flowers to their work",
-     "text": "no occasion needed."
-    }
-   ],
-   "plan": [
-    {
-     "title": "something active",
-     "text": "a hike, a swim, a long ride."
-    },
-    {
-     "title": "time with friends",
-     "text": "connecting often takes less effort now."
-    },
-    {
-     "title": "the bigger conversation",
-     "text": "plans, money, dreams. there’s energy for it."
-    },
-    {
-     "title": "a day trip",
-     "text": "somewhere with a trail, a beach or a good lunch."
-    },
-    {
-     "title": "work out together",
-     "text": "strength often runs high now. you may get outlifted."
-    },
-    {
-     "title": "live music or comedy",
-     "text": "a night out suits this energy."
-    },
-    {
-     "title": "dress up for dinner",
-     "text": "book somewhere special."
-    },
-    {
-     "title": "dinner with close friends",
-     "text": "conversation tends to flow."
-    }
-   ],
-   "goodToKnow": [
-    {
-     "title": "confidence often runs high",
-     "text": "they may feel more sure of themselves and of what they want."
-    },
-    {
-     "title": "small things tend to bother people less here",
-     "text": "it can be an easier time for a hard conversation."
-    },
-    {
-     "title": "feeling good can hide doing too much",
-     "text": "the strain may not show until later in the cycle."
-    },
-    {
-     "title": "strength training suits this phase",
-     "text": "many people feel strong now, though research is mixed on how much timing matters."
-    },
-    {
-     "title": "energy still needs fuel",
-     "text": "good meals and sleep are what hold it up."
-    },
-    {
-     "title": "full weeks are easy to fill",
-     "text": "leaving one evening open helps later."
-    }
-   ],
    "science": "estrogen is climbing to its highest point of the cycle, and testosterone, which the ovaries also make, rises alongside it. together they support drive, strength and confidence.",
-   "inside": "there may be a sense of being able to do anything, and of being wanted everywhere. it feels good, and it’s easy to promise this energy to a week when the body may not have it. some people also feel wired or overstretched.",
+   "inside": "there may be a sense of being able to do anything, and of being wanted everywhere. it feels good, and it’s easy to promise this energy to a week when the body may not have it. some women also feel wired or overstretched.",
    "energyWhy": "near its highest point of the cycle. the body is ready for big efforts.",
    "attentionWhy": "pointed outward. confidence and drive make it easier to ask, pitch and start.",
-   "whyBeThere": "when someone is doing well, support can quietly stop because they don’t seem to need it. being backed at their best matters as much as being looked after on a hard day.",
-   "whyCook": "busier days and harder workouts use more fuel, and it’s easy to skip meals when energy is high. carbs and protein keep that strength available.",
-   "whyPlan": "the body often recovers quickly now, and being around people can take less out of them. plans that would be tiring in two weeks can give energy today.",
    "forecast": {
     "strength": 0.95,
     "recovery": 0.9,
@@ -1113,63 +712,7 @@
     "mood": 0.9,
     "focus": 0.9,
     "libido": 0.8
-   },
-   "plate": [
-    [
-     "protein",
-     "usual"
-    ],
-    [
-     "carbs",
-     "more"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "cruciferous veg",
-     "foods": [
-      "broccoli",
-      "cauliflower",
-      "brussels sprouts"
-     ]
-    },
-    {
-     "name": "complex carbs",
-     "foods": [
-      "quinoa",
-      "oats",
-      "rice"
-     ]
-    },
-    {
-     "name": "bitter greens",
-     "foods": [
-      "arugula",
-      "dandelion greens",
-      "radicchio"
-     ]
-    }
-   ],
-   "intensity": 0.95,
-   "bestFor": [
-    "personal bests",
-    "intervals",
-    "heavy lifts",
-    "team sports"
-   ],
-   "expect": [
-    "peak confidence",
-    "rising libido",
-    "strong workouts"
-   ]
+   }
   },
   "intoOvulation": {
    "name": "into ovulation",
@@ -1186,94 +729,95 @@
     16310214
    ],
    "dark": 0,
-   "dinners": [
+   "headline": "bright and easy to read",
+   "under": "she may be warm, talkative and glad to have your attention.",
+   "moves": [
     {
-     "title": "grilled fish, quinoa & charred peppers",
-     "text": "light and colorful, fuels training"
+     "title": "give her your full attention tonight",
+     "text": "phone away, eyes up."
     },
     {
-     "title": "chicken souvlaki with tzatziki & cucumber",
-     "text": "protein and hydrating veg"
-    },
-    {
-     "title": "pasta primavera",
-     "text": "carbs and antioxidants"
-    },
-    {
-     "title": "shrimp & mango rice bowl",
-     "text": "carbs, protein and vitamin c"
+     "title": "take her somewhere you can hear each other",
+     "text": "the conversation is the point."
     }
    ],
+   "doing": [
+    {
+     "title": "energy is high",
+     "text": "close to its best for the month."
+    },
+    {
+     "title": "room for people she loves",
+     "text": "you’re on that list."
+    },
+    {
+     "title": "estrogen is at its peak",
+     "text": "that tells the brain it’s time to release the egg."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she’s talkative and expressive",
+     "why": "words can come easily when estrogen is high.",
+     "help": "listen all the way to the end."
+    },
+    {
+     "see": "she wants to be close",
+     "why": "desire and connection often run high together.",
+     "help": "make the first move."
+    },
+    {
+     "see": "a distracted answer bothers her",
+     "why": "she may be more tuned in to you right now.",
+     "help": "put it down and look up."
+    },
+    {
+     "see": "she has an off day anyway",
+     "why": "hormones shift quickly here, and not everyone feels great.",
+     "help": "ask, and believe the answer."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "do the hosting, and the cleaning up after",
+     "text": "she gets to enjoy the people."
+    },
+    {
+     "way": "feed her well",
+     "title": "grilled fish, or chicken with tzatziki",
+     "text": "light, fresh and good to share."
+    },
+    {
+     "way": "be close",
+     "title": "that restaurant you keep saving",
+     "text": "you’ve said “we should go there” long enough."
+    }
+   ],
+   "say": [
+    {
+     "say": "tell me everything.",
+     "not": "what’s the short version?"
+    },
+    {
+     "say": "you look beautiful.",
+     "not": "are you going out like that?"
+    },
+    {
+     "say": "i’m really glad i’m with you.",
+     "not": "you know how i feel."
+    }
+   ],
+   "coming": "ovulation is about a day away. after that, things usually start to settle.",
+   "why": "once estrogen has been high for about two days, the brain releases a surge of a hormone called LH. the egg follows about a day and a half later.",
    "happening": "estrogen is at or near its peak. that peak signals the brain to release a surge of another hormone, which tells the ovary to let the egg go.",
    "canFeel": "bright, expressive and warm toward people.",
    "mood": "bright",
    "company": "enjoying people",
-   "lines": [
-    "the high point of the cycle is close.",
-    "{name} may feel especially expressive today.",
-    "a lovely night to go out."
-   ],
-   "beThere": [
-    {
-     "title": "give your full attention",
-     "text": "phone away, eyes up. connection matters a lot here."
-    },
-    {
-     "title": "say what you appreciate",
-     "text": "who they are, and what they bring to your life."
-    },
-    {
-     "title": "raspberries and dark chocolate",
-     "text": "a simple dessert to share."
-    },
-    {
-     "title": "write them a note",
-     "text": "tell them something you noticed this week."
-    }
-   ],
-   "plan": [
-    {
-     "title": "a date with real conversation",
-     "text": "choose somewhere you can hear each other."
-    },
-    {
-     "title": "see people you both love",
-     "text": "help with the hosting and the cleaning up."
-    },
-    {
-     "title": "go back to where you had your first date",
-     "text": "talk about what’s changed since."
-    },
-    {
-     "title": "a restaurant you’ve been saving",
-     "text": "you’ve been saying “we should go there” long enough."
-    }
-   ],
-   "goodToKnow": [
-    {
-     "title": "wanting to be seen is part of this phase",
-     "text": "being noticed and appreciated can mean a lot."
-    },
-    {
-     "title": "not everyone feels great here",
-     "text": "a high-energy phase can still hold an ordinary day, or a hard one."
-    },
-    {
-     "title": "the brain and ovaries are in conversation",
-     "text": "hormones travel both ways, all month long."
-    },
-    {
-     "title": "timing shifts",
-     "text": "stress, travel or illness can move ovulation, so the app’s day is an estimate."
-    }
-   ],
    "science": "for most of the month, estrogen holds back a hormone called LH. once estrogen has been high for about two days it does the opposite, and LH surges. the egg is released roughly a day and a half after the surge begins.",
    "inside": "words may come quickly, and feelings may be easy to read. wanting to be close and listened to can be strong. if that meets a distracted answer, the distance can feel bigger than it looks from your side.",
    "energyWhy": "close to its peak for the cycle.",
    "attentionWhy": "about as outward as it gets. there’s a lot to give, and a lot asking for it.",
-   "whyBeThere": "full attention is rare, and it’s what matters most here. putting the phone away is a small thing that says they’re worth your time.",
-   "whyCook": "full days make it easy to forget water. berries and greens bring fluid along with vitamins, and a proper meal keeps the energy steady.",
-   "whyPlan": "talking and connecting often feel natural now, so time together can go deeper with less effort.",
    "forecast": {
     "strength": 0.95,
     "recovery": 0.85,
@@ -1284,54 +828,7 @@
     "mood": 0.9,
     "focus": 0.85,
     "libido": 0.95
-   },
-   "plate": [
-    [
-     "protein",
-     "usual"
-    ],
-    [
-     "carbs",
-     "more"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "antioxidants",
-     "foods": [
-      "berries",
-      "citrus",
-      "leafy greens"
-     ]
-    },
-    {
-     "name": "fluids",
-     "foods": [
-      "water",
-      "coconut water",
-      "hibiscus tea"
-     ]
-    }
-   ],
-   "intensity": 0.9,
-   "bestFor": [
-    "group classes",
-    "high intensity",
-    "sport"
-   ],
-   "expect": [
-    "high libido",
-    "confidence",
-    "a brief wobble for some"
-   ]
+   }
   },
   "ovulation": {
    "name": "ovulation",
@@ -1348,123 +845,99 @@
     16374985
    ],
    "dark": 0,
-   "dinners": [
+   "headline": "the high point",
+   "under": "energy and closeness often peak around now.",
+   "moves": [
     {
-     "title": "baked salmon, asparagus & quinoa",
-     "text": "omega-3s and fiber"
+     "title": "get out of the house together",
+     "text": "a treat, a walk, somewhere outside to sit and talk."
     },
     {
-     "title": "ginger chicken with broccoli & rice",
-     "text": "anti-inflammatory and cruciferous"
+     "title": "ask her something you don’t know the answer to",
+     "text": "you’d be surprised what’s left."
     },
     {
-     "title": "trout or mackerel with roasted veg",
-     "text": "rich in omega-3s"
-    },
-    {
-     "title": "chickpea & vegetable curry",
-     "text": "fiber and anti-inflammatory spices"
+     "title": "celebrate something she’s done",
+     "text": "say it to her, and say it in front of people."
     }
    ],
+   "doing": [
+    {
+     "title": "energy is often at its highest",
+     "text": "a good day for something you’ll both remember."
+    },
+    {
+     "title": "room for connection",
+     "text": "she may be open, warm and sure of herself."
+    },
+    {
+     "title": "estrogen peaks, then dips",
+     "text": "progesterone starts rising and shapes the next two weeks."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she’s affectionate",
+     "why": "warmth and desire often crest here.",
+     "help": "be affectionate back."
+    },
+    {
+     "see": "she wants to go out",
+     "why": "being around people can feel good now.",
+     "help": "accept the invitation."
+    },
+    {
+     "see": "her mood dips a day or so later",
+     "why": "estrogen drops right after its peak.",
+     "help": "no explanation needed. stay close."
+    },
+    {
+     "see": "being overlooked stings",
+     "why": "the wish to be seen is strong.",
+     "help": "notice something, and say it out loud."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "plan the whole evening yourself",
+     "text": "she only has to show up."
+    },
+    {
+     "way": "feed her well",
+     "title": "baked salmon and asparagus, or ginger chicken",
+     "text": "protein and greens for a full day."
+    },
+    {
+     "way": "be close",
+     "title": "go dancing",
+     "text": "or put music on at home, where there are no witnesses."
+    }
+   ],
+   "say": [
+    {
+     "say": "let’s go out. i’ll plan it.",
+     "not": "what do you want to do?"
+    },
+    {
+     "say": "i love how you did that.",
+     "not": "did you change something?"
+    },
+    {
+     "say": "what do you want next, for us?",
+     "not": "can we not get into this now?"
+    }
+   ],
+   "coming": "the pace usually eases over the next few days. leave some space after a busy week.",
+   "why": "the ovary has released an egg. what’s left behind starts making progesterone, and that one change shapes the next two weeks.",
    "happening": "the ovary releases an egg. estrogen dips just after its peak, and progesterone begins to rise.",
    "canFeel": "energy and connection often crest here.",
    "mood": "open",
    "company": "connected",
-   "lines": [
-    "energy and connection often peak here.",
-    "a good day to be fully present with each other.",
-    "the cycle is at its turning point.",
-    "say the kind thing out loud."
-   ],
-   "beThere": [
-    {
-     "title": "listen all the way through",
-     "text": "ask a question you don’t know the answer to."
-    },
-    {
-     "title": "celebrate something they’ve done",
-     "text": "say it to them, and say it in front of others."
-    },
-    {
-     "title": "share something true about yourself",
-     "text": "openness goes both ways."
-    },
-    {
-     "title": "bring up a good memory",
-     "text": "one that belongs to both of you."
-    },
-    {
-     "title": "get a treat and eat it outside",
-     "text": "a short outing with time to talk."
-    },
-    {
-     "title": "flowers or fruit in season",
-     "text": "whatever looks best at the market."
-    },
-    {
-     "title": "good chocolate to share",
-     "text": "choose a few and try them together."
-    }
-   ],
-   "plan": [
-    {
-     "title": "something with other people",
-     "text": "dinner, dancing, a gathering."
-    },
-    {
-     "title": "time outdoors",
-     "text": "bring water and something good to eat."
-    },
-    {
-     "title": "talk about what you want next, together",
-     "text": "words often come easily now."
-    },
-    {
-     "title": "accept an invitation",
-     "text": "being around people often feels good now."
-    },
-    {
-     "title": "go dancing",
-     "text": "or put music on at home, where there are no witnesses."
-    },
-    {
-     "title": "dinner outside",
-     "text": "a patio, a rooftop or a picnic."
-    },
-    {
-     "title": "an evening of questions",
-     "text": "ask about things you’ve never asked before."
-    }
-   ],
-   "goodToKnow": [
-    {
-     "title": "warmth and openness often come easily",
-     "text": "it can be a good time to feel close and say so."
-    },
-    {
-     "title": "being overlooked can sting more here",
-     "text": "the wish to be seen is strong, so attention matters."
-    },
-    {
-     "title": "mood can dip just after",
-     "text": "estrogen drops after its peak. some people notice a short dip, and many don’t."
-    },
-    {
-     "title": "ovulation is the main event of the cycle",
-     "text": "a period is what follows it about two weeks later."
-    },
-    {
-     "title": "temperature rises slightly afterward",
-     "text": "it stays a little higher until the next period."
-    }
-   ],
    "science": "the follicle opens and lets the egg go. estrogen drops for a few days, and what’s left of the follicle starts making progesterone. that one change shapes the next two weeks.",
-   "inside": "some people feel open, warm and sure of themselves. others notice a dip as estrogen falls, and may not know why their mood changed in the middle of a good week. it’s the same event, felt differently.",
-   "energyWhy": "the highest of the cycle for many people.",
-   "attentionWhy": "fully outward. this is often when they’re most expressive and connected.",
-   "whyBeThere": "closeness is easier when both people bring something. sharing a little of yourself lets {name} be with you, instead of only being looked after.",
-   "whyCook": "steady meals help while hormones change direction. fish, fiber and plenty of vegetables are a good base for the two weeks ahead.",
-   "whyPlan": "social energy is often at its highest, and it may start turning inward soon. it’s a good moment to be out together and to talk about what you both want.",
+   "inside": "some women feel open, warm and sure of themselves. others notice a dip as estrogen falls, and may not know why their mood changed in the middle of a good week. it’s the same event, felt differently.",
+   "energyWhy": "the highest of the cycle for many women.",
+   "attentionWhy": "fully outward. this is often when she’s most expressive and connected.",
    "forecast": {
     "strength": 1,
     "recovery": 0.8,
@@ -1475,63 +948,7 @@
     "mood": 0.95,
     "focus": 0.8,
     "libido": 1
-   },
-   "plate": [
-    [
-     "protein",
-     "usual"
-    ],
-    [
-     "carbs",
-     "more"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "omega-3",
-     "foods": [
-      "salmon",
-      "sardines",
-      "chia"
-     ]
-    },
-    {
-     "name": "fiber",
-     "foods": [
-      "quinoa",
-      "raw vegetables",
-      "beans"
-     ]
-    },
-    {
-     "name": "anti-inflammatory",
-     "foods": [
-      "turmeric",
-      "ginger",
-      "berries"
-     ]
-    }
-   ],
-   "intensity": 1,
-   "bestFor": [
-    "sprints",
-    "power lifts",
-    "dance",
-    "sport"
-   ],
-   "expect": [
-    "peak energy",
-    "high libido",
-    "slight bloating"
-   ]
+   }
   },
   "intoLuteal": {
    "name": "into luteal",
@@ -1548,94 +965,94 @@
     15917254
    ],
    "dark": 0,
-   "dinners": [
-    {
-     "title": "roast chicken with squash & brown rice",
-     "text": "protein and slow carbs as progesterone rises"
-    },
-    {
-     "title": "turkey meatballs with whole-wheat pasta",
-     "text": "protein"
-    },
-    {
-     "title": "salmon, roasted potatoes & green beans",
-     "text": "protein and carbs"
-    },
-    {
-     "title": "chickpea & spinach stew",
-     "text": "fiber and slow carbs"
-    }
-   ],
-   "happening": "the follicle that released the egg now makes progesterone, which prepares the uterus and can have a calming effect.",
-   "canFeel": "settling. attention starts turning from the outside world toward home and what needs finishing.",
-   "mood": "settling",
-   "company": "a little quieter",
-   "lines": [
-    "the pace is changing, and that’s part of the rhythm.",
-    "{name}’s attention is starting to turn inward.",
-    "a comfortable evening is plenty."
-   ],
-   "beThere": [
-    {
-     "title": "check in after a busy week",
-     "text": "“how are you, really?” and time to hear the answer."
-    },
+   "headline": "settling in",
+   "under": "she may be turning toward home, and toward what needs finishing.",
+   "moves": [
     {
      "title": "make a filling dinner",
      "text": "protein and slow carbs suit this change well."
     },
     {
-     "title": "bake cookies",
-     "text": "or buy some and put them on a plate."
-    },
-    {
-     "title": "bring home a candle",
-     "text": "soft light suits a slower evening."
-    }
-   ],
-   "plan": [
-    {
-     "title": "a calmer evening",
+     "title": "choose the calmer plan tonight",
      "text": "good company, less noise."
     },
     {
      "title": "finish something you started together",
-     "text": "completing things can feel satisfying now."
-    },
-    {
-     "title": "make pasta at home",
-     "text": "light a candle and take your time."
-    },
-    {
-     "title": "a puzzle or a podcast together",
-     "text": "easy company without much talking."
+     "text": "done feels especially good right now."
     }
    ],
-   "goodToKnow": [
+   "doing": [
     {
-     "title": "a small letdown can follow the high",
-     "text": "some people notice a day or so of lower energy."
+     "title": "energy is still good",
+     "text": "just past its peak."
     },
     {
-     "title": "social energy can drop quickly",
-     "text": "plans that sounded good on tuesday may not by friday."
+     "title": "room for smaller plans",
+     "text": "a full house may sound like a lot."
     },
     {
-     "title": "quieter doesn’t mean unhappy",
-     "text": "it’s often focus moving inward."
-    },
-    {
-     "title": "progesterone is made fresh every cycle",
-     "text": "it only rises after ovulation."
+     "title": "progesterone is rising",
+     "text": "it can have a calming effect."
     }
    ],
+   "notice": [
+    {
+     "see": "she’s cooler on a plan she liked last week",
+     "why": "social energy can drop quickly after ovulation.",
+     "help": "make it easy to change the plan."
+    },
+    {
+     "see": "she’s quieter",
+     "why": "her focus is often moving inward. it doesn’t mean unhappy.",
+     "help": "enjoy the quiet with her."
+    },
+    {
+     "see": "she’s tidying or finishing things",
+     "why": "wanting things done comes with this part of the cycle.",
+     "help": "pick something up and join in."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "finish one job around the house",
+     "text": "one less open tab."
+    },
+    {
+     "way": "feed her well",
+     "title": "roast chicken with squash and rice",
+     "text": "steady food for steadier energy."
+    },
+    {
+     "way": "be close",
+     "title": "make pasta at home and light a candle",
+     "text": "a date with no parking."
+    }
+   ],
+   "say": [
+    {
+     "say": "we can stay in. i’d like that.",
+     "not": "but you said you wanted to go."
+    },
+    {
+     "say": "how are you, really?",
+     "not": "you’ve gone quiet on me."
+    },
+    {
+     "say": "i finished that thing.",
+     "not": "i was going to get to it."
+    }
+   ],
+   "coming": "about a week of steadier days usually comes next.",
+   "why": "the follicle that released the egg now makes progesterone. her body turns some of it into something that acts on the brain’s own calming system.",
+   "happening": "the follicle that released the egg now makes progesterone, which prepares the uterus and can have a calming effect.",
+   "canFeel": "settling. attention starts turning from the outside world toward home and what needs finishing.",
+   "mood": "settling",
+   "company": "a little quieter",
    "science": "the empty follicle becomes a small temporary gland called the corpus luteum, and it makes progesterone for about two weeks. the body turns some of that into a compound that acts on the brain’s own calming system.",
-   "inside": "after a stretch of being switched on, the volume starts to come down. that can be a relief, or it can feel like losing something. they may say yes to plans out of habit, then realize they’d rather be home.",
+   "inside": "after a stretch of being switched on, the volume starts to come down. that can be a relief, or it can feel like losing something. she may say yes to plans out of habit, then realize she’d rather be home.",
    "energyWhy": "still good, and just past its peak.",
-   "attentionWhy": "starting to turn back inward. it’s a natural moment to look back at what they’ve done.",
-   "whyBeThere": "this change starts on the inside, so you may not see it yet. a real question gives them a chance to notice it too.",
-   "whyCook": "the body begins using a little more energy as progesterone rises. protein and slow carbs keep blood sugar steady, which helps energy and mood stay steady too.",
-   "whyPlan": "less noise suits a body that’s settling. finishing something together can feel better than starting something new.",
+   "attentionWhy": "starting to turn back inward. it’s a natural moment to look back at what she’s done.",
    "forecast": {
     "strength": 0.8,
     "recovery": 0.65,
@@ -1646,53 +1063,7 @@
     "mood": 0.75,
     "focus": 0.75,
     "libido": 0.7
-   },
-   "plate": [
-    [
-     "protein",
-     "more"
-    ],
-    [
-     "carbs",
-     "usual"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "complex carbs",
-     "foods": [
-      "sweet potato",
-      "squash",
-      "brown rice"
-     ]
-    },
-    {
-     "name": "protein",
-     "foods": [
-      "turkey",
-      "eggs",
-      "chickpeas"
-     ]
-    }
-   ],
-   "intensity": 0.65,
-   "bestFor": [
-    "moderate strength",
-    "steady cardio"
-   ],
-   "expect": [
-    "energy settling",
-    "feeling warmer",
-    "wanting to finish things"
-   ]
+   }
   },
   "earlyLuteal": {
    "name": "early luteal",
@@ -1709,140 +1080,103 @@
     15851208
    ],
    "dark": 0,
-   "dinners": [
+   "headline": "a steadier stretch",
+   "under": "she may be warmer and hungrier than usual.",
+   "moves": [
     {
-     "title": "baked cod with squash & greens",
-     "text": "lean protein, easy on a slower gut"
+     "title": "handle dinner tonight, start to finish",
+     "text": "turkey chili suits today, and leaves extra for tomorrow. cleaning up counts too."
     },
     {
-     "title": "turkey chili",
-     "text": "protein and fiber"
+     "title": "take one errand off her hands",
+     "text": "planning it is part of the work."
     },
     {
-     "title": "tofu & vegetable curry with brown rice",
-     "text": "protein and fiber"
+     "title": "go for a walk after dinner",
+     "text": "it helps digestion, and talking is easier side by side."
     },
     {
-     "title": "chicken thighs with lentils & greens",
-     "text": "protein and fiber"
+     "title": "do the thing you said you’d do",
+     "text": "few things are more attractive."
     }
    ],
+   "doing": [
+    {
+     "title": "energy is steady",
+     "text": "good for long, quiet things. it usually eases off next week."
+    },
+    {
+     "title": "room for her closest people",
+     "text": "that’s you. a crowd can wait."
+    },
+    {
+     "title": "progesterone is climbing",
+     "text": "it can raise her temperature and her appetite a little."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she’s hungry again soon after eating",
+     "why": "her body may be using a little more energy.",
+     "help": "keep something good in the house."
+    },
+    {
+     "see": "she kicks off the covers",
+     "why": "body temperature runs higher after ovulation.",
+     "help": "a cooler bedroom helps you both sleep."
+    },
+    {
+     "see": "something half-done is bugging her",
+     "why": "loose ends can take up more space right now.",
+     "help": "pick one and finish it."
+    },
+    {
+     "see": "she’s quiet or flat",
+     "why": "could be hormones. could be a long day.",
+     "help": "ask, “company, or some space?”"
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "take one errand from start to finish",
+     "text": "planning it is part of the work."
+    },
+    {
+     "way": "feed her well",
+     "title": "turkey chili, with extra for tomorrow",
+     "text": "protein and fiber keep her full for longer."
+    },
+    {
+     "way": "be close",
+     "title": "a walk after dinner",
+     "text": "talking is easier side by side."
+    }
+   ],
+   "say": [
+    {
+     "say": "i’ve got dinner.",
+     "not": "what do you want me to do?"
+    },
+    {
+     "say": "that sounds frustrating. tell me more.",
+     "not": "is this a hormone thing?"
+    },
+    {
+     "say": "do you want help, or an ear?",
+     "not": "here’s what you should do."
+    }
+   ],
+   "coming": "her period is about {days} days away. the week before can be harder for some women. keep plans light, and take a chore or two off her list.",
+   "why": "after ovulation, progesterone rises. that’s why she may be warmer and hungrier this week.",
    "happening": "progesterone is climbing. it raises body temperature slightly, slows digestion a little and changes how the body uses energy.",
    "canFeel": "steady and grounded. warmer than usual, and hungrier.",
    "mood": "steady",
    "company": "your closest people",
-   "lines": [
-    "steady, warm and focused.",
-    "good days for finishing what was started.",
-    "{name}’s body is working a little harder behind the scenes.",
-    "home feels good this week.",
-    "small, reliable things matter most."
-   ],
-   "beThere": [
-    {
-     "title": "keep good food in the house",
-     "text": "regular meals with protein help energy stay even."
-    },
-    {
-     "title": "follow through",
-     "text": "dependability is its own kind of closeness."
-    },
-    {
-     "title": "take an errand from start to finish",
-     "text": "planning it is part of the work."
-    },
-    {
-     "title": "pack them a snack",
-     "text": "nuts, fruit or cheese for the afternoon."
-    },
-    {
-     "title": "make a cheese and fruit plate",
-     "text": "protein and something sweet, ready when they are."
-    },
-    {
-     "title": "dark chocolate with almonds",
-     "text": "both are good sources of magnesium."
-    },
-    {
-     "title": "make ginger tea",
-     "text": "digestion slows down around now, and ginger can help with bloating."
-    },
-    {
-     "title": "popcorn with olive oil and parmesan",
-     "text": "a good snack for a night in."
-    }
-   ],
-   "plan": [
-    {
-     "title": "cook together",
-     "text": "make extra for later in the week."
-    },
-    {
-     "title": "settle something at home",
-     "text": "sorting and finishing suit this phase."
-    },
-    {
-     "title": "a walk after dinner",
-     "text": "steady movement feels good and helps digestion."
-    },
-    {
-     "title": "strength training or a swim",
-     "text": "go together, then go eat."
-    },
-    {
-     "title": "reset the house together",
-     "text": "groceries and laundry done makes the week feel lighter."
-    },
-    {
-     "title": "make pizza at home",
-     "text": "choose the toppings together."
-    },
-    {
-     "title": "a movie night",
-     "text": "one choice each, no commentary during theirs."
-    },
-    {
-     "title": "an early dinner out",
-     "text": "a quiet table where you can talk."
-    },
-    {
-     "title": "cook a favorite restaurant dish at home",
-     "text": "comfort food without the noise."
-    }
-   ],
-   "goodToKnow": [
-    {
-     "title": "calm is common here",
-     "text": "progesterone can be soothing for many people."
-    },
-    {
-     "title": "loose ends can start to bother them",
-     "text": "wanting things settled is part of how this phase can feel."
-    },
-    {
-     "title": "some feel flat or foggy instead",
-     "text": "progesterone affects everyone differently."
-    },
-    {
-     "title": "more hunger is real",
-     "text": "the body may burn slightly more energy at rest in this half of the cycle."
-    },
-    {
-     "title": "a cooler room helps",
-     "text": "body temperature is up, so sleep may be better with lighter covers."
-    },
-    {
-     "title": "heat and hard exercise feel harder",
-     "text": "there’s less fluid in the blood, so water matters more."
-    }
-   ],
    "science": "progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen is rising again too, more gently this time.",
-   "inside": "they may be warm when you’re comfortable, hungry again soon after eating, or full and heavy for no obvious reason. underneath, many people feel calm and focused. small unfinished things can take up more space in the mind than they did last week.",
+   "inside": "she may be warm when you’re comfortable, hungry again soon after eating, or full and heavy for no obvious reason. underneath, many women feel calm and focused. small unfinished things can take up more space in the mind than they did last week.",
    "energyWhy": "steady rather than surging. it suits long, focused work.",
    "attentionWhy": "settling toward detail and completion. finishing comes easier than starting.",
-   "whyBeThere": "steadiness is what helps most here. when meals happen and promises are kept, there’s less to hold in their head and more room to enjoy the calm.",
-   "whyCook": "the body burns slightly more at rest now, so extra hunger is a real need. protein and fiber satisfy it for longer, and going too long without food can feel rougher than usual.",
-   "whyPlan": "steady movement helps a slower gut, and it’s easier than hard effort when the body is already warm. getting the house settled now also makes the weeks ahead lighter.",
    "forecast": {
     "strength": 0.7,
     "recovery": 0.55,
@@ -1853,56 +1187,7 @@
     "mood": 0.7,
     "focus": 0.75,
     "libido": 0.55
-   },
-   "plate": [
-    [
-     "protein",
-     "more"
-    ],
-    [
-     "carbs",
-     "usual"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "usual"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "protein",
-     "foods": [
-      "eggs",
-      "greek yogurt",
-      "cottage cheese",
-      "fish"
-     ]
-    },
-    {
-     "name": "fiber",
-     "foods": [
-      "squash",
-      "oats",
-      "lentils"
-     ]
-    }
-   ],
-   "intensity": 0.6,
-   "bestFor": [
-    "moderate strength",
-    "pilates",
-    "steady endurance"
-   ],
-   "expect": [
-    "running warmer",
-    "slower digestion",
-    "bigger appetite",
-    "steady focus"
-   ]
+   }
   },
   "midLuteal": {
    "name": "mid luteal",
@@ -1919,161 +1204,103 @@
     15323078
    ],
    "dark": 0,
-   "dinners": [
-    {
-     "title": "salmon, brown rice & spinach",
-     "text": "omega-3 and magnesium together"
-    },
-    {
-     "title": "beef & sweet potato chili",
-     "text": "protein, iron and slow carbs"
-    },
-    {
-     "title": "trout with roasted potatoes",
-     "text": "omega-3s, plus potassium for bloating"
-    },
-    {
-     "title": "chicken & greens with buckwheat noodles",
-     "text": "magnesium and protein"
-    }
-   ],
-   "happening": "progesterone reaches its peak, and estrogen has a second, smaller rise. in a few days both will start to fall.",
-   "canFeel": "energy easing, lighter sleep, and attention turned inward. some people feel more sensitive, and more perceptive too.",
-   "mood": "perceptive",
-   "company": "quiet nights in",
-   "lines": [
-    "{name} is turning inward. make room for it.",
-    "a good time to get ahead of the week to come.",
-    "what matters gets clearer in this phase.",
-    "slower evenings support what the body is doing.",
-    "good food, soft light and time together.",
-    "keep things simple this week."
-   ],
-   "beThere": [
-    {
-     "title": "ask what kind of support would help",
-     "text": "listening, ideas or hands are three different things."
-    },
+   "headline": "turning inward",
+   "under": "she may be sleeping lighter and feeling more.",
+   "moves": [
     {
      "title": "take something off the shared list",
      "text": "choose it yourself and see it through."
     },
     {
-     "title": "protect sleep for both of you",
-     "text": "a cool, dark room and an earlier night."
+     "title": "help her sleep well tonight",
+     "text": "a cool, dark room and an early night for both of you."
     },
     {
-     "title": "ask what they’ve been noticing",
-     "text": "then take the answer seriously."
+     "title": "run her a bath",
+     "text": "then guard the door."
     },
     {
-     "title": "warm a towel while they shower",
-     "text": "a few minutes in the dryer is enough."
-    },
-    {
-     "title": "bring good dark chocolate",
-     "text": "a source of magnesium, and a comfort."
-    },
-    {
-     "title": "make baked apples with cinnamon",
-     "text": "warm, sweet and simple."
-    },
-    {
-     "title": "soft socks or new pajamas",
-     "text": "comfort counts as the body slows down."
-    },
-    {
-     "title": "run them a bath",
-     "text": "and give them time to enjoy it alone."
-    },
-    {
-     "title": "tell them something they’re doing well",
-     "text": "be specific."
+     "title": "tell her something she’s doing well",
+     "text": "make it specific. she’ll know if it isn’t."
     }
    ],
-   "plan": [
+   "doing": [
     {
-     "title": "a long walk and an early night",
-     "text": "steady movement suits this phase better than intensity."
+     "title": "energy is easing off",
+     "text": "hard efforts start to feel harder."
     },
     {
-     "title": "lighten next week",
-     "text": "look at the calendar together and move one thing."
+     "title": "room for quiet nights in",
+     "text": "the couch is a plan."
     },
     {
-     "title": "shop for the week",
-     "text": "the grocery list below is matched to this phase."
+     "title": "progesterone is at its peak",
+     "text": "a warmer body makes sleep easier to break."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she notices everything",
+     "why": "it can feel like one less layer between her and the world.",
+     "help": "ask what she’s seeing. she’s often right."
     },
     {
-     "title": "a comfort meal at home",
+     "see": "she’s up in the night",
+     "why": "her body temperature is higher, so sleep is lighter.",
+     "help": "lighter covers and a cooler room."
+    },
+    {
+     "see": "she’s uncomfortable in her clothes",
+     "why": "hormones change how the body holds water. bloating is common.",
+     "help": "tell her she looks good, and mean it."
+    },
+    {
+     "see": "the usual to-do list feels heavier",
+     "why": "overwhelm can come faster this week.",
+     "help": "take one thing off it without being asked."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "move one thing off next week’s calendar",
+     "text": "a little space now helps later."
+    },
+    {
+     "way": "feed her well",
+     "title": "salmon, brown rice and spinach",
      "text": "slow carbs in the evening can support mood and sleep."
     },
     {
-     "title": "stretch together before bed",
-     "text": "ten minutes can help the body settle."
-    },
-    {
-     "title": "cook extra",
-     "text": "it makes next week easier."
-    },
-    {
-     "title": "a slow dinner at home",
-     "text": "finish with chocolate or baked fruit."
-    },
-    {
-     "title": "read or listen to a book together",
-     "text": "a calm way to end the day."
-    },
-    {
-     "title": "drive somewhere with a view",
-     "text": "bring something warm to drink."
-    },
-    {
-     "title": "trade massages",
-     "text": "shoulders and lower back are good places to start."
+     "way": "be close",
+     "title": "a long walk and an early night",
+     "text": "steady movement suits this week better than hard effort."
     }
    ],
-   "goodToKnow": [
+   "say": [
     {
-     "title": "feelings get closer to the surface",
-     "text": "joy, tenderness and irritation can all feel stronger than they did last week."
+     "say": "do you want ideas, or just an ear?",
+     "not": "have you tried not worrying about it?"
     },
     {
-     "title": "self-criticism can get louder",
-     "text": "sincere, specific appreciation helps."
+     "say": "i took care of it.",
+     "not": "you should have asked me."
     },
     {
-     "title": "overwhelm can come faster",
-     "text": "the same list can feel heavier than it did two weeks ago."
-    },
-    {
-     "title": "irritation often points to a need",
-     "text": "it may be rest, help or space."
-    },
-    {
-     "title": "sleep can feel lighter",
-     "text": "body temperature stays up after ovulation, and some people wake more."
-    },
-    {
-     "title": "magnesium-rich foods may help",
-     "text": "greens, pumpkin seeds and dark chocolate are good sources."
-    },
-    {
-     "title": "discernment is a strength of this phase",
-     "text": "seeing what isn’t working is useful."
-    },
-    {
-     "title": "the body holds fluid differently now",
-     "text": "bloating is common, whatever they’ve been eating."
+     "say": "that makes sense.",
+     "not": "you’re overthinking it."
     }
    ],
+   "coming": "her period is about {days} days away. some women feel the days before it strongly, and some barely notice them.",
+   "why": "progesterone is at its highest point of the month. it keeps her warmer, makes sleep lighter, and can bring feelings closer to the surface.",
+   "happening": "progesterone reaches its peak, and estrogen has a second, smaller rise. in a few days both will start to fall.",
+   "canFeel": "energy easing, lighter sleep, and attention turned inward. some women feel more sensitive, and more perceptive too.",
+   "mood": "perceptive",
+   "company": "quiet nights in",
    "science": "progesterone is at its highest point of the whole cycle. a warmer body makes sleep easier to break. hormones also change how the body holds salt and water, which is part of where bloating comes from.",
-   "inside": "it can feel like having one less layer between them and the world. a tone of voice, a messy kitchen or a kind word can all land harder. they may be handling it well and still find it tiring, because noticing everything takes energy.",
+   "inside": "it can feel like having one less layer between her and the world. a tone of voice, a messy kitchen or a kind word can all land harder. she may be handling it well and still find it tiring, because noticing everything takes energy.",
    "energyWhy": "easing off. hard efforts start to feel harder from here.",
    "attentionWhy": "turning inward and getting more discerning. what isn’t working is easier to see.",
-   "whyBeThere": "when everything asks for attention, even explaining what would help is work. choosing something yourself and finishing it takes care of the job and the managing of it.",
-   "whyCook": "appetite often goes up because the body is using a little more. slow carbs with protein keep energy even, and magnesium helps muscles and nerves work well.",
-   "whyPlan": "hard exercise can feel harder when the body is warm and holding fluid differently. slower plans fit what’s already happening.",
    "forecast": {
     "strength": 0.6,
     "recovery": 0.45,
@@ -2084,62 +1311,7 @@
     "mood": 0.55,
     "focus": 0.65,
     "libido": 0.45
-   },
-   "plate": [
-    [
-     "protein",
-     "more"
-    ],
-    [
-     "carbs",
-     "more"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "more"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "magnesium",
-     "foods": [
-      "pumpkin seeds",
-      "cacao",
-      "leafy greens"
-     ]
-    },
-    {
-     "name": "omega-3",
-     "foods": [
-      "salmon",
-      "walnuts",
-      "sardines"
-     ]
-    },
-    {
-     "name": "sodium",
-     "foods": [
-      "salty broth before hot workouts"
-     ]
-    }
-   ],
-   "intensity": 0.45,
-   "bestFor": [
-    "yoga",
-    "pilates",
-    "long walks",
-    "easy cardio"
-   ],
-   "expect": [
-    "early bloating",
-    "breast tenderness",
-    "bigger appetite",
-    "lighter sleep"
-   ]
+   }
   },
   "lateLuteal": {
    "name": "late luteal",
@@ -2156,165 +1328,107 @@
     14856332
    ],
    "dark": 1,
-   "dinners": [
-    {
-     "title": "roast chicken, beets & quinoa",
-     "text": "protein, nitrates and slow carbs"
-    },
-    {
-     "title": "tofu & bok choy stir-fry with brown rice",
-     "text": "calcium and magnesium"
-    },
-    {
-     "title": "salmon, sweet potato & spinach",
-     "text": "omega-3, magnesium and slow carbs"
-    },
-    {
-     "title": "lentil & vegetable stew",
-     "text": "steady energy, gentle on the gut"
-    }
-   ],
-   "happening": "estrogen and progesterone are both falling. as they drop, serotonin can shift too, and so can sleep, fluid and temperature.",
-   "canFeel": "it varies a lot. some people notice very little. others have bloating, sore breasts, headaches, less energy or stronger emotions.",
-   "mood": "honest",
-   "company": "close and calm",
-   "lines": [
-    "hormones are shifting quickly right now.",
-    "a time for honesty, rest and less on the calendar.",
-    "{name} may need more space, or more closeness. ask which.",
-    "slowing down is what this phase is for.",
-    "the couch is a perfectly good plan.",
-    "patience and warmth matter more than solutions."
-   ],
-   "beThere": [
-    {
-     "title": "take what they say at face value",
-     "text": "a feeling can be stronger this week and still be right."
-    },
+   "headline": "everything a little louder",
+   "under": "her hormones are falling, and ordinary days can take more out of her.",
+   "moves": [
     {
      "title": "ask “company or quiet?”",
      "text": "both are good answers."
     },
     {
-     "title": "keep things steady at home",
-     "text": "meals, sleep and a calm evening all help."
+     "title": "keep the evening simple",
+     "text": "warm food, low lights, nowhere to be."
     },
     {
-     "title": "offer touch, and let them choose",
-     "text": "a back rub or a hug can help, if it’s wanted."
-    },
-    {
-     "title": "tell them something they handled well this month",
-     "text": "be specific."
-    },
-    {
-     "title": "bring their favorite chocolate",
-     "text": "dark has the most magnesium, but go with what they love."
-    },
-    {
-     "title": "something salty and sweet",
-     "text": "chocolate-covered pretzels or salted nuts."
-    },
-    {
-     "title": "roast sweet potatoes",
-     "text": "slow carbs can help keep energy and mood steady."
-    },
-    {
-     "title": "make a warm drink for bed",
-     "text": "chamomile, cacao or golden milk."
+     "title": "bring home her favorite treat",
+     "text": "dark chocolate has the most magnesium, but go with what she loves."
     },
     {
      "title": "change the sheets",
      "text": "a small comfort when sleep is lighter."
+    },
+    {
+     "title": "handle tonight",
+     "text": "dinner, dishes, the lot. she can clock out early."
     }
    ],
-   "plan": [
+   "doing": [
     {
-     "title": "a lighter few days",
-     "text": "leave open space where you can."
+     "title": "energy is low",
+     "text": "it keeps dropping a little until her period."
     },
     {
-     "title": "warm, simple meals",
-     "text": "steady blood sugar helps energy and mood stay even."
+     "title": "room for closeness and calm",
+     "text": "which one can change within a day."
     },
     {
-     "title": "gentle movement",
-     "text": "a walk or stretching together can ease tension."
+     "title": "estrogen and progesterone are both falling",
+     "text": "her brain is adjusting within a few days."
+    }
+   ],
+   "notice": [
+    {
+     "see": "a feeling comes on fast",
+     "why": "falling hormones can turn up the volume. the feeling is still real.",
+     "help": "listen first. solving can wait."
     },
     {
-     "title": "stock what’s needed for next week",
-     "text": "period supplies, and food that’s easy to make."
+     "see": "she’s hard on herself",
+     "why": "the inner critic is often loudest this week.",
+     "help": "remind her of something she handled well."
     },
     {
-     "title": "an evening with nothing planned",
-     "text": "put it on the calendar and keep it free."
+     "see": "she’s sore, bloated or has a headache",
+     "why": "the drop affects fluid, sleep and pain too.",
+     "help": "offer warmth, water and an easy night."
     },
     {
-     "title": "make soup for the freezer",
-     "text": "it’ll be ready for the first day."
+     "see": "she wants you close, then wants space",
+     "why": "both are normal, and it isn’t rejection.",
+     "help": "follow her lead."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "clear one evening and keep it clear",
+     "text": "nothing planned is a gift this week."
     },
     {
+     "way": "feed her well",
+     "title": "roast chicken and sweet potatoes",
+     "text": "slow carbs help keep energy and mood even."
+    },
+    {
+     "way": "be close",
      "title": "rewatch a favorite movie",
-     "text": "familiar can be soothing."
-    },
-    {
-     "title": "takeout at home",
-     "text": "order their favorite and light a candle."
-    },
-    {
-     "title": "a spa night in",
-     "text": "a bath, a face mask and quiet music."
-    },
-    {
-     "title": "look at the stars",
-     "text": "from the yard, or from the car if it’s cold."
-    },
-    {
-     "title": "a comedy special and dessert",
-     "text": "something light, if they’re in the mood for it."
+     "text": "familiar is soothing. you both know how it ends."
     }
    ],
-   "goodToKnow": [
+   "say": [
     {
-     "title": "sadness, anger or worry can come on quickly",
-     "text": "hormones can turn up the volume. the feeling is still real."
+     "say": "that sounds really hard.",
+     "not": "it’s just hormones."
     },
     {
-     "title": "the inner critic is often loudest here",
-     "text": "they may be harder on themselves than anyone else is."
+     "say": "i’m not going anywhere.",
+     "not": "what did i do now?"
     },
     {
-     "title": "small criticism can land hard",
-     "text": "if it can wait a few days, let it wait."
-    },
-    {
-     "title": "wanting space isn’t rejection",
-     "text": "some people need closeness, some need time alone, and it can change within a day."
-    },
-    {
-     "title": "this openness can bring you closer",
-     "text": "being heard without being fixed builds a lot of trust."
-    },
-    {
-     "title": "it isn’t about having too much hormone",
-     "text": "research points to some brains being more sensitive to the normal change."
-    },
-    {
-     "title": "what comes up now is often worth hearing",
-     "text": "it may have been there all month."
-    },
-    {
-     "title": "exercise can feel harder",
-     "text": "that’s the hormones, not a loss of fitness."
+     "say": "want a hug, or some space?",
+     "not": "you need to relax."
     }
    ],
-   "science": "the gland that made progesterone is winding down, so progesterone and estrogen fall together. the brain has been working with both for two weeks, and now it adjusts within days. how strongly someone feels that depends a lot on how sensitive their brain is to the change.",
-   "inside": "picture being tired and sore while everything lands a little harder, and part of you wonders if you’re overreacting. people are often very aware of this in themselves. hearing “it’s just hormones” can hurt, because hormones can make a feeling louder without making it up.",
-   "energyWhy": "low, and still dropping toward the period. ordinary days can take more out of them.",
-   "attentionWhy": "turned inward, where the inner critic gets loud. their perception is sharp too.",
-   "whyBeThere": "being believed is calming in a way advice usually isn’t. asking “company or quiet?” works because it gives a choice and doesn’t ask for an explanation.",
-   "whyCook": "cravings are common while hormones fall, and the body is using a little more energy. regular meals with slow carbs and protein soften the dips. and sometimes chocolate is just chocolate.",
-   "whyPlan": "sleep can be lighter and stress harder to shake off, so an empty evening does real good. what you get ready this week also makes the first days of the period easier.",
+   "coming": "her period is about {days} days away. for many women, mood lifts once it starts.",
+   "why": "estrogen and progesterone are dropping together, and serotonin can shift with them. how strongly she feels it depends on how sensitive her brain is to the change.",
+   "happening": "estrogen and progesterone are both falling. as they drop, serotonin can shift too, and so can sleep, fluid and temperature.",
+   "canFeel": "it varies a lot. some women notice very little. others have bloating, sore breasts, headaches, less energy or stronger emotions.",
+   "mood": "honest",
+   "company": "close and calm",
+   "science": "the gland that made progesterone is winding down, so progesterone and estrogen fall together. the brain has been working with both for two weeks, and now it adjusts within days. how strongly she feels that depends a lot on how sensitive her brain is to the change.",
+   "inside": "picture being tired and sore while everything lands a little harder, and part of you wonders if you’re overreacting. many women are very aware of this in themselves. hearing “it’s just hormones” can hurt, because hormones can make a feeling louder without making it up.",
+   "energyWhy": "low, and still dropping toward the period. ordinary days can take more out of her.",
+   "attentionWhy": "turned inward, where the inner critic gets loud. her perception is sharp too.",
    "forecast": {
     "strength": 0.45,
     "recovery": 0.35,
@@ -2325,66 +1439,7 @@
     "mood": 0.35,
     "focus": 0.45,
     "libido": 0.35
-   },
-   "plate": [
-    [
-     "protein",
-     "more"
-    ],
-    [
-     "carbs",
-     "more"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "more"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "calcium",
-     "foods": [
-      "yogurt",
-      "kefir",
-      "sesame"
-     ]
-    },
-    {
-     "name": "magnesium",
-     "foods": [
-      "dark chocolate",
-      "almonds",
-      "spinach"
-     ]
-    },
-    {
-     "name": "nitrates",
-     "foods": [
-      "beets",
-      "spinach",
-      "pomegranate"
-     ]
-    }
-   ],
-   "intensity": 0.3,
-   "bestFor": [
-    "stretching",
-    "swimming",
-    "walking",
-    "rest"
-   ],
-   "expect": [
-    "bloating",
-    "cravings",
-    "irritability",
-    "low mood",
-    "headaches",
-    "breakouts"
-   ]
+   }
   },
   "beforeBleeding": {
    "name": "before bleeding",
@@ -2401,90 +1456,90 @@
     13207418
    ],
    "dark": 1,
-   "dinners": [
+   "headline": "winding down",
+   "under": "her period is close. she may feel heavy, tired or tender.",
+   "moves": [
     {
-     "title": "a big pot of soup, enough for tomorrow",
-     "text": "warm now, ready for the first day"
+     "title": "set up a soft landing",
+     "text": "heating pad, tea and a snack, all within reach."
     },
     {
-     "title": "baked salmon with roasted roots",
-     "text": "omega-3s and warmth"
-    },
-    {
-     "title": "beef & vegetable stew",
-     "text": "iron before the bleeding starts"
-    },
-    {
-     "title": "dal with rice & ginger",
-     "text": "warm and gentle, with iron and protein"
+     "title": "make tonight an early one",
+     "text": "sleep helps with whatever tomorrow brings."
     }
    ],
+   "doing": [
+    {
+     "title": "energy is at its lowest",
+     "text": "the reset is close."
+    },
+    {
+     "title": "room for close and quiet",
+     "text": "just the two of you is plenty."
+    },
+    {
+     "title": "progesterone has nearly finished falling",
+     "text": "when it does, her period starts."
+    }
+   ],
+   "notice": [
+    {
+     "see": "she’s sad, and nothing happened",
+     "why": "hormones are close to their lowest. it often lifts once bleeding starts.",
+     "help": "sit with her. it doesn’t need a reason."
+    },
+    {
+     "see": "she has cramps already",
+     "why": "they can start before any bleeding does.",
+     "help": "warmth helps. so does ginger tea."
+    },
+    {
+     "see": "she says exactly what she means",
+     "why": "feelings can come through with less filter.",
+     "help": "take it seriously. it may have been there all month."
+    }
+   ],
+   "ways": [
+    {
+     "way": "lighten her load",
+     "title": "keep tomorrow a little open",
+     "text": "the first day can go either way."
+    },
+    {
+     "way": "feed her well",
+     "title": "a big pot of soup",
+     "text": "dinner tonight, and one less thing tomorrow."
+    },
+    {
+     "way": "be close",
+     "title": "look through old photos together",
+     "text": "an easy way to feel close without going anywhere."
+    }
+   ],
+   "say": [
+    {
+     "say": "what would feel good tonight?",
+     "not": "you were fine this morning."
+    },
+    {
+     "say": "you don’t have to explain it.",
+     "not": "why are you crying?"
+    },
+    {
+     "say": "i’ll take care of tomorrow morning.",
+     "not": "are you about to start?"
+    }
+   ],
+   "coming": "her period could start any day now. the first day is a good one to keep flexible.",
+   "why": "progesterone has been holding the lining of the uterus in place. as the last of it goes, the lining begins to shed and a new cycle starts.",
    "happening": "progesterone has almost finished falling. when it reaches its lowest, the lining begins to shed and a new cycle starts.",
    "canFeel": "a sense of winding down. some feel early cramps or tiredness, and some feel a release as the period arrives.",
    "mood": "winding down",
    "company": "close and quiet",
-   "lines": [
-    "one cycle is closing and the next is about to begin.",
-    "a good time for rest.",
-    "close, quiet and warm is enough."
-   ],
-   "beThere": [
-    {
-     "title": "get a few things ready together",
-     "text": "something warm to eat, a heating pad within reach."
-    },
-    {
-     "title": "ask what would feel good tonight",
-     "text": "then help make it happen."
-    },
-    {
-     "title": "put together a small basket for tomorrow",
-     "text": "chocolate, tea and a snack."
-    },
-    {
-     "title": "make a warm dessert",
-     "text": "a crumble or brownies."
-    }
-   ],
-   "plan": [
-    {
-     "title": "leave tomorrow a little open",
-     "text": "the first day can go either way."
-    },
-    {
-     "title": "an early night",
-     "text": "sleep helps with whatever tomorrow brings."
-    },
-    {
-     "title": "an early dinner at home",
-     "text": "unhurried, with time to rest after."
-    },
-    {
-     "title": "look through old photos",
-     "text": "an easy way to feel close."
-    }
-   ],
-   "goodToKnow": [
-    {
-     "title": "this can be the most emotionally open day of the cycle",
-     "text": "feelings may come through with very little filter."
-    },
-    {
-     "title": "mood can shift before the period arrives",
-     "text": "a wave of sadness or irritation is sometimes the first sign."
-    },
-    {
-     "title": "emotions can ease once bleeding starts",
-     "text": "hormones settle at a low, steady level."
-    }
-   ],
    "science": "progesterone has been holding the lining in place. as the last of it goes, prostaglandins build up and the blood vessels in the lining tighten. that’s why cramps can start before any bleeding does.",
-   "inside": "there can be a heaviness, in the body and in the mood, and a sense of waiting. some people feel a sadness that doesn’t match anything in the day. it often lifts once the period starts, though knowing that doesn’t always make tonight lighter.",
+   "inside": "there can be a heaviness, in the body and in the mood, and a sense of waiting. some women feel a sadness that doesn’t match anything in the day. it often lifts once the period starts, though knowing that doesn’t always make tonight lighter.",
    "energyWhy": "at a low ebb, right before the reset.",
    "attentionWhy": "fully inward. there’s a pull to tie things up and step back from the world.",
-   "whyBeThere": "getting things ready now means nobody has to ask for them tomorrow. tonight, company without many questions is often enough.",
-   "whyCook": "warm, simple food is easy on a body that may be starting to cramp. making extra tonight means tomorrow’s meal is already done.",
-   "whyPlan": "sleep helps with almost everything the next few days can bring. an early, quiet evening gives it the best chance.",
    "forecast": {
     "strength": 0.4,
     "recovery": 0.4,
@@ -2495,84 +1550,57 @@
     "mood": 0.3,
     "focus": 0.4,
     "libido": 0.3
-   },
-   "plate": [
-    [
-     "protein",
-     "usual"
-    ],
-    [
-     "carbs",
-     "usual"
-    ],
-    [
-     "fats",
-     "usual"
-    ],
-    [
-     "calories",
-     "more"
-    ]
-   ],
-   "nutrients": [
-    {
-     "name": "magnesium",
-     "foods": [
-      "dark chocolate",
-      "pumpkin seeds"
-     ]
-    },
-    {
-     "name": "omega-3",
-     "foods": [
-      "sardines",
-      "walnuts"
-     ]
-    },
-    {
-     "name": "warmth",
-     "foods": [
-      "soup",
-      "fresh ginger",
-      "chamomile"
-     ]
-    }
-   ],
-   "intensity": 0.2,
-   "bestFor": [
-    "deep squats",
-    "gentle stretching",
-    "rest"
-   ],
-   "expect": [
-    "spotting",
-    "cramps starting",
-    "fatigue",
-    "relief soon"
-   ]
+   }
+  }
+ },
+ "asks": {
+  "hold": {
+   "words": "hold me",
+   "title": "sit close and stay a while",
+   "text": "nothing to fix. just be there."
+  },
+  "space": {
+   "words": "give me space",
+   "title": "give her the evening",
+   "text": "take care of what needs doing, and let her come find you."
+  },
+  "load": {
+   "words": "take something off my plate",
+   "title": "handle dinner tonight, start to finish",
+   "text": "cleaning up counts too."
+  },
+  "listen": {
+   "words": "just listen",
+   "title": "hear the whole thing",
+   "text": "save the advice unless she asks for it."
+  },
+  "nothing": {
+   "words": "nothing today",
+   "title": "take her at her word",
+   "text": "that’s a real answer. a good night can be an ordinary one."
   }
  },
  "checkIns": {
   "low": [
    "being with someone in a low mood helps more than trying to lift it.",
    "ask “company or quiet?” and go with the answer.",
-   "bring a blanket and something they like to eat."
+   "bring a blanket and something she likes to eat."
   ],
   "anxious": [
    "the nervous system may be on high alert today. calm, unhurried company helps.",
    "ask “what would make today easier?” then do that one thing.",
-   "if something’s bothering them, hear it out before offering an answer.",
-   "offer a walk, and let them talk or not talk."
+   "if something’s bothering her, hear it out before offering an answer.",
+   "offer a walk, and let her talk or not talk."
   ],
   "tired": [
    "the body is asking for rest. look at what can wait, and what you can take on.",
    "a good dinner and an earlier night will help tomorrow too.",
-   "offer to cover part of the day so there’s time to rest.",
+   "offer to cover part of the day so she has time to rest.",
    "keep the evening simple: dinner, a warm shower, lights out early."
   ],
   "achy": [
    "warmth, water and rest all help. ask which one sounds good.",
-   "gentle touch or a slow walk can ease tension, if it’s wanted.",
+   "gentle touch or a slow walk can ease tension, if she’d like that.",
    "bring a hot water bottle and a cup of ginger tea."
   ],
   "foggy": [
@@ -2584,7 +1612,7 @@
    "{name} feels good today. ask what’s been going well.",
    "a good day to do something you both enjoy.",
    "notice what helped today feel good. it’s worth remembering.",
-   "a good night for a date, if they’d like one."
+   "a good night for a date, if she’d like one."
   ]
  },
  "feelings": {
@@ -2995,13 +2023,13 @@
  },
  "signals": {
   "sleep": "estrogen supports deeper sleep. after ovulation the body runs warmer, and good sleep needs it to cool down, so sleep can get lighter toward the period and in the first days of bleeding.",
-  "focus": "ideas and words often come most easily as estrogen rises. after ovulation, focus can shift toward detail and finishing, then get foggier just before the period. some people notice very little change.",
-  "strength": "many people feel strongest as estrogen climbs toward ovulation. later in the cycle the same effort can feel harder, even though fitness hasn’t changed.",
+  "focus": "ideas and words often come most easily as estrogen rises. after ovulation, focus can shift toward detail and finishing, then get foggier just before the period. some women notice very little change.",
+  "strength": "many women feel strongest as estrogen climbs toward ovulation. later in the cycle the same effort can feel harder, even though fitness hasn’t changed.",
   "digestion": "usually easiest in the first half. progesterone slows the gut after ovulation. around the start of the period, the same chemicals that cause cramps can unsettle the stomach.",
   "temperature": "lower until ovulation, then a few tenths of a degree higher until the period. warm rooms and hard workouts can feel hotter in the second half.",
   "metabolism": "the body uses slightly more energy at rest after ovulation. it’s one reason appetite goes up before the period.",
-  "energy": "builds from the end of the period to ovulation, then eases off. it’s the clearest place to see that the same person has different amounts to give in different weeks.",
-  "mood": "estrogen supports serotonin and dopamine, so mood often lifts in the first half. when both hormones fall before the period, lows and irritation can come more easily. it’s a pattern, so go by how {name} seems and what they say.",
+  "energy": "builds from the end of the period to ovulation, then eases off. it’s the clearest place to see that the same woman has different amounts to give in different weeks.",
+  "mood": "estrogen supports serotonin and dopamine, so mood often lifts in the first half. when both hormones fall before the period, lows and irritation can come more easily. it’s a pattern, so go by how {name} seems and what she says.",
   "libido": "desire often climbs with estrogen and peaks around ovulation, when testosterone rises a little too. it usually dips before and during the period. a dip is mostly hormones and energy, so it’s rarely about you.",
   "recovery": "the body bounces back fastest in the first half. after ovulation, it can take longer to feel ready again, after a hard workout or a hard day."
  }
