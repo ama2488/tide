@@ -169,7 +169,7 @@ enum MomentDetails {
                 nutrients: [
                     N(name: "magnesium", foods: ["pumpkin seeds", "cacao", "leafy greens"]),
                     N(name: "omega-3", foods: ["salmon", "walnuts", "sardines"]),
-                    N(name: "sodium", foods: ["salty broth before hot workouts"])
+                    N(name: "sodium", foods: ["salty broth before you sweat"])
                 ],
                 easeOff: ["sweaty workouts without electrolytes", "late nights", "alcohol"],
                 intensity: 0.45,

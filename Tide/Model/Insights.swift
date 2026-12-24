@@ -39,7 +39,7 @@ extension CycleWindow {
         case .menstrual: "your period isn't holding you back. rest when you need to, move if you feel like it."
         case .follicular: "rising estrogen tends to lift energy and mood. a good week for harder training and starting things."
         case .ovulatory: "estrogen peaks around now. energy, mood and focus are often at their best."
-        case .earlyLuteal: "progesterone is rising but you feel steady. keep fueling well, and a little more carbs when you train hard."
+        case .earlyLuteal: "progesterone is rising but you feel steady. keep fueling well, with a little more carbs before you move."
         case .lateLuteal: "feeling good this close to your period is worth noting. steady meals and sleep help protect it."
         }
     }
