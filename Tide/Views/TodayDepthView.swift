@@ -17,7 +17,7 @@ struct TodayDepthView: View {
 
     var body: some View {
         let calendar = store.cycle
-        let r = page.content.readings
+        let r = page.readings
         let phase = page.phase.content
 
         ZStack {

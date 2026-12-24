@@ -271,7 +271,7 @@ struct TodayView: View {
     // MARK: - Overview, painted
 
     private func overview(_ page: DayPage, accent: Color) -> some View {
-        let r = page.content.readings
+        let r = page.readings
         return VStack(spacing: 30) {
             VStack(spacing: 12) {
                 Text(page.content.body)
@@ -437,7 +437,7 @@ struct TodayView: View {
 
     @ViewBuilder
     private func sheetContent(_ which: TodaySheet, page: DayPage) -> some View {
-        let r = page.content.readings
+        let r = page.readings
         let accent = page.painting.colors[1]
         switch which {
         case .depth:

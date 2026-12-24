@@ -22,6 +22,8 @@ struct DayPage {
     let forecast: [Double]
     /// Which day of this moment today is (0 = its first day).
     let dayInMoment: Int
+    /// Energy, attention and hormones, worded for this day.
+    let readings: MomentReadings
 
     /// Today's meal ideas: two per meal, rotating through the moment.
     var meals: [MealSlot] { moment.meals.forDay(dayInMoment) }
@@ -82,7 +84,8 @@ struct DayPage {
             rituals: rituals.filter { $0.windows.contains(window) },
             painting: PaintingState.make(day: day, calendar: calendar),
             forecast: CycleBlend.values(day: day, calendar: calendar) { $0.detail.forecast },
-            dayInMoment: dayInMoment
+            dayInMoment: dayInMoment,
+            readings: DailyReadings.readings(day: day, calendar: calendar)
         )
     }
 }
