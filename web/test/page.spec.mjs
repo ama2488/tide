@@ -221,7 +221,8 @@ test('today’s three readings, painted like the app, each open', async () => {
   for (const [i, title] of ['energy', 'attention', 'hormones'].entries()) {
     assert.ok((await one.nth(i).locator('.detail').textContent()).length > 5);
     await one.nth(i).click();
-    assert.equal(await t.text('detail-title'), title);
+    assert.equal(await t.text('detail-title'), title === 'attention' ? 'where her attention is' : title);
+    if (title === 'attention') assert.doesNotMatch(await detail.textContent(), /undefined|halo|inward|outward|balanced/);
     if (title === 'hormones') assert.equal(await detail.locator('.role[aria-pressed="true"]').count(), 0);
     else assert.ok(await detail.locator('.value, .now').textContent());
     await detail.locator('.close').click();

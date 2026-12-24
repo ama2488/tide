@@ -7,7 +7,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 ### First day
 **What’s happening:** estrogen and progesterone have both dropped to their lowest, and that drop is what starts a period. the uterus tightens and releases to shed its lining, which is what cramps are.
 **How it can feel:** for some, a relief, with energy starting to return today. for others, cramps, a sore back or an unsettled stomach. it can change from month to month.
-**Mood:** inward
+**Mood:** quiet
 **Company:** close and quiet
 **The science:** the uterus is releasing the lining it built last month. it does that with prostaglandins, chemicals that make the muscle tighten. more of them usually means stronger cramps. they can reach the gut too, which is why digestion can be off today.
 **From the inside:** picture a deep ache that comes in waves while the day carries on as usual. many women work, parent and answer emails through it without mentioning it. others feel lighter today than they have all week. it’s hard to tell from the outside, so asking matters.
@@ -22,7 +22,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** with estrogen and progesterone both low, the brain sends out follicle-stimulating hormone, which wakes a new group of eggs in the ovaries. so while one cycle is still finishing, the next has already started.
 **From the inside:** the body is doing two jobs at once, sometimes on less sleep than usual. when she’s quiet, she may just have a little less to spare. it can also be a clear-headed time, when it’s easier to see what matters.
 **Energy:** still low, and climbing a little each day. the heaviest bleeding is usually over after the first two days.
-**Attention:** turned inward. it’s a reflective stretch, when ideas and clarity can surface if there’s room.
+**Attention:** her mind may be more on her own thoughts than on plans. it can be a good stretch for thinking things through.
 
 ### End of bleed
 **What’s happening:** bleeding is finishing. one egg has started to take the lead, and the follicle around it is making more estrogen each day.
@@ -32,7 +32,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** the estrogen from that follicle tells the uterus to start rebuilding its lining. it also acts on the brain, which is part of why mood and motivation begin to lift.
 **From the inside:** it can feel like coming back into the room after a few days somewhere quieter. there may be a pile of things waiting, and a wish to get to all of them. some days the wanting arrives before the energy does.
 **Energy:** turning the corner. rising estrogen starts lifting mood and motivation over the next few days.
-**Attention:** still half in the quiet of the period. easing out of it feels better than jumping back into a full schedule.
+**Attention:** she’s coming out of the quiet of her period. easing back in tends to feel better than jumping into a full schedule.
 
 ### Into follicular
 **What’s happening:** estrogen is climbing steadily. it supports serotonin and dopamine, two brain chemicals tied to mood and motivation.
@@ -42,7 +42,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** estrogen affects how the brain makes and uses serotonin and dopamine. serotonin helps steady mood, and dopamine helps effort feel worth it. that’s why interest in things can come back before anything around them has changed.
 **From the inside:** things that felt like too much last week may look possible again. that can be exciting and a little disorienting, because it’s the same life seen with more energy. it can also bring pressure to make up for lost time.
 **Energy:** rising with estrogen. after the quiet of the period, it can arrive as a surge.
-**Attention:** crossing from inward to outward. the world gets interesting again, sometimes all at once.
+**Attention:** people and plans start to sound good again, sometimes all at once.
 
 ### Early follicular
 **What’s happening:** estrogen rises each day as the egg matures. progesterone stays low, and the uterus is rebuilding its lining.
@@ -52,7 +52,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** the leading egg’s follicle makes more estrogen every day. that thickens the lining of the uterus, and it also reaches the brain, muscles and skin, so the change can show up all over.
 **From the inside:** concentration can come more easily, and people can feel like less work. some describe feeling most like themselves here. that can make the other weeks seem like falling short, when they’re only a different part of the same rhythm.
 **Energy:** building day by day. starting things takes less effort than it did last week.
-**Attention:** turning outward: more social, more curious, more willing to try.
+**Attention:** she may be more social, more curious and more willing to try things.
 
 ### Late follicular
 **What’s happening:** estrogen is nearing its peak and testosterone is rising too. ovulation is getting closer.
@@ -62,7 +62,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** estrogen is climbing to its highest point of the cycle, and testosterone, which the ovaries also make, rises alongside it. together they support drive, strength and confidence.
 **From the inside:** there may be a sense of being able to do anything, and of being wanted everywhere. it feels good, and it’s easy to promise this energy to a week when the body may not have it. some women also feel wired or overstretched.
 **Energy:** near its highest point of the cycle. the body is ready for big efforts.
-**Attention:** pointed outward. confidence and drive make it easier to ask, pitch and start.
+**Attention:** confidence and drive are up, so asking, pitching and starting things can come easier.
 
 ### Into ovulation
 **What’s happening:** estrogen is at or near its peak. that peak signals the brain to release a surge of another hormone, which tells the ovary to let the egg go.
@@ -72,7 +72,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** for most of the month, estrogen holds back a hormone called LH. once estrogen has been high for about two days it does the opposite, and LH surges. the egg is released roughly a day and a half after the surge begins.
 **From the inside:** words may come quickly, and feelings may be easy to read. wanting to be close and listened to can be strong. if that meets a distracted answer, the distance can feel bigger than it looks from your side.
 **Energy:** close to its peak for the cycle.
-**Attention:** about as outward as it gets. there’s a lot to give, and a lot asking for it.
+**Attention:** she may have a lot to give right now, and a lot of people asking for it.
 
 ### Ovulation
 **What’s happening:** the ovary releases an egg. estrogen dips just after its peak, and progesterone begins to rise.
@@ -82,7 +82,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** the follicle opens and lets the egg go. estrogen drops for a few days, and what’s left of the follicle starts making progesterone. that one change shapes the next two weeks.
 **From the inside:** some women feel open, warm and sure of themselves. others notice a dip as estrogen falls, and may not know why their mood changed in the middle of a good week. it’s the same event, felt differently.
 **Energy:** the highest of the cycle for many women.
-**Attention:** fully outward. this is often when she’s most expressive and connected.
+**Attention:** this is often when she’s most expressive and connected.
 
 ### Into luteal
 **What’s happening:** the follicle that released the egg now makes progesterone, which prepares the uterus and can have a calming effect.
@@ -92,7 +92,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** the empty follicle becomes a small temporary gland called the corpus luteum, and it makes progesterone for about two weeks. the body turns some of that into a compound that acts on the brain’s own calming system.
 **From the inside:** after a stretch of being switched on, the volume starts to come down. that can be a relief, or it can feel like losing something. she may say yes to plans out of habit, then realize she’d rather be home.
 **Energy:** still good, and just past its peak.
-**Attention:** starting to turn back inward. it’s a natural moment to look back at what she’s done.
+**Attention:** she may want a little less going on. it’s a natural moment to look back at what she’s done.
 
 ### Early luteal
 **What’s happening:** progesterone is climbing. it raises body temperature slightly, slows digestion a little and changes how the body uses energy.
@@ -102,7 +102,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen dips after ovulation, then starts to climb again, more gently this time.
 **From the inside:** she may be warm when you’re comfortable, hungry again soon after eating, or full and heavy for no obvious reason. underneath, many women feel calm and focused. small unfinished things can take up more space in the mind than they did last week.
 **Energy:** steady rather than surging. it suits long, focused work.
-**Attention:** settling toward detail and completion. finishing comes easier than starting.
+**Attention:** finishing things may come easier than starting new ones.
 
 ### Mid luteal
 **What’s happening:** progesterone reaches its peak, and estrogen has a second, smaller rise. in a few days both will start to fall.
@@ -112,7 +112,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** progesterone is at its highest point of the whole cycle. a warmer body makes sleep easier to break. hormones also change how the body holds salt and water, which is part of where bloating comes from.
 **From the inside:** it can feel like having one less layer between her and the world. a tone of voice, a messy kitchen or a kind word can all land harder. she may be handling it well and still find it tiring, because noticing everything takes energy.
 **Energy:** easing off. hard efforts start to feel harder from here.
-**Attention:** turning inward and getting more discerning. what isn’t working is easier to see.
+**Attention:** she may want less noise and fewer plans. it can also be easier to see what isn’t working.
 
 ### Late luteal
 **What’s happening:** estrogen and progesterone are both falling. as they drop, serotonin can shift too, and so can sleep, fluid and temperature.
@@ -122,7 +122,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** the gland that made progesterone is winding down, so progesterone and estrogen fall together. the brain has been working with both for two weeks, and now it adjusts within days. how strongly she feels that depends a lot on how sensitive her brain is to the change.
 **From the inside:** picture being tired and sore while everything lands a little harder, and part of you wonders if you’re overreacting. many women are very aware of this in themselves. hearing “it’s just hormones” can hurt, because hormones can make a feeling louder without making it up.
 **Energy:** low, and still dropping toward the period. ordinary days can take more out of her.
-**Attention:** turned inward, where the inner critic gets loud. her perception is sharp too.
+**Attention:** she may be harder on herself right now. she’s also noticing a lot, and she’s often right.
 
 ### Before bleeding
 **What’s happening:** progesterone has almost finished falling. when it reaches its lowest, the lining begins to shed and a new cycle starts.
@@ -132,7 +132,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **The science:** progesterone has been holding the lining in place. as the last of it goes, prostaglandins build up and the blood vessels in the lining tighten. that’s why cramps can start before any bleeding does.
 **From the inside:** there can be a heaviness, in the body and in the mood, and a sense of waiting. some women feel a sadness that doesn’t match anything in the day. it often lifts once the period starts, though knowing that doesn’t always make tonight lighter.
 **Energy:** at a low ebb, right before the reset.
-**Attention:** fully inward. there’s a pull to tie things up and step back from the world.
+**Attention:** she may want to finish things up and step back from everything else for a bit.
 
 ## Hormones
 

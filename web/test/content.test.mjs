@@ -29,6 +29,15 @@ test('six check-in groups, every feeling named, every grocery window filled', ()
   for (const g of Object.values(c.groceries)) assert.ok(g.length > 10);
 });
 
+test('attention is said plainly, with a phrase for every level', () => {
+  const page = readFileSync(new URL('../public/partner/app.js', import.meta.url), 'utf8');
+  const known = [...page.match(/const FOCUS = \{([^}]+)\}/)[1].matchAll(/'([^']+)': /g)].map(m => m[1]);
+  for (const [id, m] of Object.entries(c.moments)) {
+    assert.ok(known.includes(m.attentionLabel), `${id} ${m.attentionLabel}`);
+    assert.doesNotMatch([m.attentionWhy, m.mood, m.company].join(' '), /inward|outward/, id);
+  }
+});
+
 test('no markup left over, no mention of what stays out', () => {
   const text = JSON.stringify(c);
   assert.doesNotMatch(text, /\*\*|\[name\]|fertile|pregnan/i);

@@ -177,20 +177,32 @@ function orbs(p) {
   const el = make('div', 'orbs');
   el.append(...['energy', 'attention'].map(id => {
     const box = make('button');
-    box.append(art[id](p), make('span', 'label', `${id} · ${p[id].label}`), make('span', 'detail', p[id].why));
+    box.append(art[id](p), make('span', 'label', id === 'attention' ? id : `${id} · ${p[id].label}`), make('span', 'detail', p[id].why));
     box.addEventListener('click', () => openReading(id, p));
     return box;
   }));
   return el;
 }
 
+/** The app's words for attention, said plainly to someone else. */
+const FOCUS = {
+  'inward': 'mostly on herself',
+  'mostly inward': 'more on herself than on plans',
+  'balanced': 'half on people, half on herself',
+  'mostly outward': 'more on people and plans',
+  'outward': 'on people and plans',
+};
+
 function openReading(id, p) {
   if (id === 'hormones') return charts.curves();
   const big = make('div', 'big-orb'), today = [make('p', 'label across', 'today'), make('p', 'about', p[id].why)];
   big.append(art[id](p));
   if (id === 'energy') return charts.energy(big, ...today);
-  openDetail(id, big, make('p', 'value', p[id].label), make('p', 'label', 'a wide halo when outward · a dense core when inward'),
-    ...today, make('p', 'label across', 'mood and company'), make('p', 'about', `${p.mood}. ${p.company}.`));
+  const say = s => speak(s, record.pronouns);
+  openDetail(say('where her attention is'), big, make('p', 'value', say(FOCUS[p[id].label])),
+    make('p', 'about', say('the bigger the glow, the more she’s up for people and plans.')),
+    ...today, make('p', 'label across', say('her mood')), make('p', 'about', `${p.mood}.`),
+    make('p', 'label across', 'company'), make('p', 'about', `${p.company}.`));
 }
 
 /** Energy, attention and hormones, in words. Each opens what's behind it. */
