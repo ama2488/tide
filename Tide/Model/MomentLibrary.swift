@@ -301,8 +301,8 @@ enum MomentLibrary {
               "caffeine about 45 minutes before training helps you push harder. earlier in the day is kinder to your sleep.", need: "training hard"),
             s("coconut water after training", "electrolytes for big efforts",
               "replaces the potassium you sweat out on hard days.", need: "hydration"),
-            s("iced hibiscus", "tart and cooling after hard efforts",
-              "rich in antioxidants. cold is welcome when you're hot from a hard session; the rest of the time, have it warm or at room temperature.", need: "cooling off")
+            s("hibiscus", "tart and bright after hard efforts",
+              "rich in antioxidants, and it replaces some of the fluid you sweat out.", need: "cooling off")
         ],
         move: [
             m("intervals or a heavy lift", "your best window for intensity",
@@ -535,8 +535,8 @@ enum MomentLibrary {
               "sleep is getting lighter. switching to caffeine-free after noon protects it.", need: "skipping caffeine"),
             s("chamomile", "calms and relaxes muscle",
               "relaxes smooth muscle and settles the nervous system.", need: "tension"),
-            s("tart cherry juice before bed", "a small, cold glass",
-              "tart cherry is naturally high in melatonin and calms inflammation, which can disrupt sleep. a cold glass about 30 minutes before bed also helps your core temperature drop, just what lighter luteal sleep needs. it's sweet, so keep it small.", need: "sleep")
+            s("tart cherry juice before bed", "a small glass",
+              "tart cherry is naturally high in melatonin and calms inflammation, which can disrupt sleep. have it about 30 minutes before bed. it's sweet, so keep it small.", need: "sleep")
         ],
         move: [
             m("yoga or a long walk", "lower intensity, longer time",

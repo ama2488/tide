@@ -98,7 +98,7 @@ enum GroceryLibrary {
                 g(.pantry, "brown rice", "steady carbs"),
                 g(.pantry, "oats", "fiber"),
                 g(.pantry, "walnuts", "omega-3s"),
-                g(.pantry, "tart cherry juice", "a small, cold glass before bed"),
+                g(.pantry, "tart cherry juice", "a small glass before bed"),
                 g(.teas, "tulsi tea", "steadying as progesterone rises"),
                 g(.teas, "peppermint tea", "settles your gut"),
                 g(.teas, "chamomile tea", "to unwind"),
