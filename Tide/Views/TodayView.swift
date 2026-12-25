@@ -18,7 +18,7 @@ struct TodayView: View {
     enum Reading: String { case energy, attention, hormones }
 
     enum TodaySheet: Identifiable {
-        case depth, cycle, settings, logStart, logEnd, logToday
+        case depth, ahead, settings, logStart, logEnd, logToday
         case reading(Reading)
         case support(Suggestion)
         case signal(BodySignal)
@@ -31,7 +31,7 @@ struct TodayView: View {
         var id: String {
             switch self {
             case .depth: "depth"
-            case .cycle: "cycle"
+            case .ahead: "ahead"
             case .settings: "settings"
             case .logStart: "logStart"
             case .logEnd: "logEnd"
@@ -73,6 +73,7 @@ struct TodayView: View {
                         prompt
                         overview(page, accent: accent)
                         support(page)
+                        comingUp
                         footer(page)
                     }
                     .padding(.horizontal, 20)
@@ -332,6 +333,32 @@ struct TodayView: View {
         .padding(.bottom, 40)
     }
 
+    // MARK: - Coming up
+
+    /// The next change in the cycle, and the way to every day after it.
+    private var comingUp: some View {
+        Button { sheet = .ahead } label: {
+            VStack(spacing: 6) {
+                Eyebrow("coming up")
+                Text(LookAhead(calendar: store.cycle, today: today).comingUp)
+                    .font(TideFont.display(24))
+                    .italic()
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("look ahead →")
+                    .font(TideFont.body(15))
+                    .italic()
+                    .foregroundStyle(Palette.ink.opacity(0.7))
+            }
+            .padding(.vertical, 8)
+            .background { PaperGlow() }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+        .padding(.bottom, 36)
+    }
+
     private func finishGuide() {
         withAnimation(.easeInOut(duration: 0.4)) { showGuide = false }
         seenGuide = true
@@ -442,8 +469,8 @@ struct TodayView: View {
         switch which {
         case .depth:
             TodayDepthView(page: page)
-        case .cycle:
-            CycleView(today: today)
+        case .ahead:
+            LookAheadView(today: today)
         case .settings:
             SettingsView()
         case .logStart:

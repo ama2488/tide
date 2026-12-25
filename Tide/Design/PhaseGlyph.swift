@@ -65,60 +65,6 @@ struct PhaseGlyph: View {
     }
 }
 
-// MARK: - Cycle wheel
-
-/// The whole cycle as a hand-drawn ring of four colored arcs.
-struct CycleWheel: View {
-    let calendar: CycleCalendar
-    let today: Int
-
-    var body: some View {
-        GeometryReader { geo in
-            let s = min(geo.size.width, geo.size.height)
-            let length = Double(calendar.cycleLength)
-            let radius = Double(s) / 2 - 16
-            let angle = (Double(min(today, calendar.cycleLength)) - 0.5) / length * 2 * .pi - .pi / 2
-
-            ZStack {
-                WobblyCircle(seed: 77, wobble: 0.01)
-                    .stroke(Palette.faint, lineWidth: 1)
-                    .padding(32)
-
-                ForEach(Phase.allCases) { phase in
-                    let b = calendar.bounds(of: phase)
-                    if b.end >= b.start {
-                        WobblyArc(
-                            start: Double(b.start - 1) / length + 0.018,
-                            end: Double(b.end) / length - 0.018,
-                            seed: phase.seed
-                        )
-                        .stroke(phase.color, style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                        .padding(16)
-                    }
-                }
-
-                WobblyCircle(seed: 5, wobble: 0.08, closed: true)
-                    .fill(Palette.ink)
-                    .frame(width: 18, height: 18)
-                    .overlay(WobblyCircle(seed: 6, wobble: 0.08).stroke(Palette.paper, lineWidth: 2.5))
-                    .offset(x: cos(angle) * radius, y: sin(angle) * radius)
-
-                VStack(spacing: 2) {
-                    Eyebrow("day")
-                    Text("\(today)")
-                        .font(TideFont.display(64))
-                        .monospacedDigit()
-                    Eyebrow("of \(calendar.cycleLength)")
-                }
-            }
-            .frame(width: geo.size.width, height: geo.size.height)
-        }
-        .aspectRatio(1, contentMode: .fit)
-        .accessibilityElement()
-        .accessibilityLabel("day \(today) of \(calendar.cycleLength)")
-    }
-}
-
 // MARK: - Hormone curve
 
 /// A loose, hand-sketched picture of estrogen and progesterone across the cycle.

@@ -110,7 +110,7 @@ Tide/
     TodayView.swift          the day's page
     SupportViews.swift       recommendation tiles, reasoning sheet, ritual cards
     PhaseDetailView.swift    hormones, how you might feel, full lists
-    CycleView.swift          the whole cycle + "my period started today"
+    LookAheadView.swift      the cycle as a wheel: drag to any coming day
     PeriodViews.swift        Today prompt card, log/edit sheet, history
     SettingsView.swift
     OnboardingView.swift     three questions (+ optional Apple Health)

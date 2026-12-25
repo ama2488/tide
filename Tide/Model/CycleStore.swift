@@ -228,9 +228,6 @@ final class CycleStore: ObservableObject {
         periods = list.sorted { $0.start < $1.start }
     }
 
-    /// Kept for the cycle screen's button.
-    func markPeriodStarted(on date: Date) { logPeriodStart(on: date) }
-
     func logPeriodEnd(on date: Date) {
         guard var latest = latestPeriod else { return }
         latest.end = max(Calendar.current.startOfDay(for: date), latest.start)
