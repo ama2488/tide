@@ -248,6 +248,12 @@ function showCloser(p) {
     ...p.ways.map((w, i) => {
       const card = group('slab', ['p', 'label', w.way], ['h4', '', w.title], ['p', 'detail', w.text]);
       card.style.setProperty('--tint', WAYS[i]);
+      if (w.way.startsWith('feed ')) {
+        const list = make('button', 'link list', 'the grocery list →');
+        list.id = 'food-list';
+        list.addEventListener('click', () => openSheet('groceries'));
+        card.append(list);
+      }
       return card;
     }),
     make('h3', '', 'say this, not that'),
@@ -355,7 +361,7 @@ function openSheet(id) {
 }
 $('closer').addEventListener('close', () => hero.back());
 $('detail').addEventListener('click', e => { if (e.target === $('detail')) $('detail').close(); });
-for (const id of ['groceries-link', 'move-list', 'coming-list']) $(id).addEventListener('click', () => openSheet('groceries'));
+for (const id of ['move-list', 'coming-list']) $(id).addEventListener('click', () => openSheet('groceries'));
 for (const b of document.querySelectorAll('.close')) b.addEventListener('click', () => b.closest('dialog').close());
 $('clear').addEventListener('click', () => { saveTicks({}); showGroceries(); });
 $('retry').addEventListener('click', () => { say('one moment…'); refresh(); });

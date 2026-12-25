@@ -193,8 +193,7 @@ test('her playbook, on the card, in what not to say and on the list', async () =
   await t.page.locator('#other').click();
   await t.page.locator('#closer .slab', { hasText: 'june says, please don’t say' }).getByText('“you’re just tired”').waitFor();
   if (shots) { await t.page.getByText('say this, not that').scrollIntoViewIfNeeded(); await t.page.screenshot({ path: `${shots}/playbook-say.png` }); }
-  await t.page.locator('#closer .close').first().click();
-  await t.page.locator('#groceries-link').click();
+  await t.page.locator('#food-list').click();
   await t.page.locator('#comfort').waitFor({ state: 'visible' });
   assert.equal(await t.text('comfort-words'), `“${long}”`);
   assert.equal(await t.page.evaluate(() => { const d = document.querySelector('#groceries .sheet'); return d.scrollWidth <= d.clientWidth; }), true);
@@ -397,18 +396,28 @@ test('an ask can come on its own', async () => {
   await t.context.close();
 });
 
+async function openGroceries(t) {
+  await t.page.locator('#other').click();
+  await t.page.locator('.slab', { hasText: 'feed her well' }).locator('#food-list').click();
+  await t.page.locator('#groceries').waitFor({ state: 'visible' });
+}
+
 test('grocery ticks stay, clear, and run out after three days', async () => {
   const t = await openPage(record());
   await t.ready();
-  await t.page.locator('#groceries-link').click();
+  await openGroceries(t);
   const first = t.page.locator('.item').first(), pressed = () => first.getAttribute('aria-pressed');
   assert.equal(await t.page.locator('#clear').isVisible(), false);
+  // close at the top goes back to the page it was opened from
+  await t.page.locator('#groceries .close').first().click({ timeout: 3000 });
+  assert.equal(await t.page.locator('#closer').isVisible(), true);
+  await t.page.locator('#food-list').click();
   await first.click();
   assert.equal(await pressed(), 'true');
   if (shots) await t.page.screenshot({ path: `${shots}/groceries.png` });
   await t.page.reload();
   await t.ready();
-  await t.page.locator('#groceries-link').click();
+  await openGroceries(t);
   assert.equal(await pressed(), 'true');
   await t.page.locator('#clear').click();
   assert.equal(await pressed(), 'false');
@@ -416,7 +425,7 @@ test('grocery ticks stay, clear, and run out after three days', async () => {
   await t.page.clock.setSystemTime(new Date('2026-12-24T11:00:00'));
   await t.page.reload();
   await t.ready();
-  await t.page.locator('#groceries-link').click();
+  await openGroceries(t);
   assert.equal(await t.page.locator('.item[aria-pressed="true"]').count(), 0);
   await t.context.close();
 });

@@ -73,6 +73,10 @@ test('it’s written about her', () => {
   assert.doesNotMatch(JSON.stringify([lines, c.checkIns, c.asks]), /\b(them|their|themselves)\b/i);
 });
 
+test('every day has one food card, which holds the way to the list', () => {
+  for (const m of [...Object.values(c.moments), c.late]) assert.equal(m.ways.filter(w => w.way.startsWith('feed ')).length, 1);
+});
+
 test('some phases have a nudge to stock the house, with the list a tap away', () => {
   const nudged = Object.values(c.moments).filter(m => m.moves.some(i => i.list)).map(m => m.name);
   assert.deepEqual(nudged, ['menstrual', 'into follicular', 'early luteal', 'mid luteal', 'late luteal']);
