@@ -1,7 +1,8 @@
 import SwiftUI
 
-// The pop-ups come in like the tide: a wavy paper edge with two swells behind
-// it, in the colors of the day's painting.
+// The pop-ups come in like the tide: a soft paper edge with two swells painted
+// behind it, in the colors of the day's painting. Each swell is a few sheer
+// washes laid a little apart, so the color bleeds and pools like watercolor.
 
 /// One wave line. `level` and `height` are in points from the top of the pop-up.
 struct Swell {
@@ -12,37 +13,41 @@ struct Swell {
     /// Where along the wave the left edge starts, in radians.
     let start: Double
 
-    static let far = Swell(level: 11, height: 8, waves: 1.7, start: 2.6)
-    static let near = Swell(level: 27, height: 8, waves: 1.9, start: 4.9)
-    static let paper = Swell(level: 43, height: 7, waves: 2.1, start: 0.4)
+    static let far = Swell(level: 17, height: 6, waves: 1.45, start: 2.6)
+    static let near = Swell(level: 29, height: 6, waves: 1.6, start: 4.9)
+    static let paper = Swell(level: 43, height: 5, waves: 1.75, start: 0.4)
 
     /// The strip along the top that belongs to the waves. Below it, it's all paper.
     static let band: Double = 52
+    /// How many washes make up one swell. The middle one sits on the wave itself.
+    static let washes = 5
 
-    /// The wave's height at a point, where `x` runs from 0 to 1 across the screen.
-    /// The crests lean a little, the way real ones do.
-    func y(at x: Double, drift: Double = 0) -> Double {
-        let t = x * waves * 2 * Double.pi + start + drift
-        let lean = sin(t + 0.38 * sin(t))
-        let uneven = 0.22 * sin(t * 0.5 + start)
-        return level - height * (lean + uneven)
+    /// The height of one wash at a point, where `x` runs from 0 to 1 across the screen.
+    func y(at x: Double, drift: Double = 0, wash: Int = 2) -> Double {
+        let k = Double(wash)
+        let t = x * waves * 2 * Double.pi + start + drift + k * 0.22
+        let roll = sin(t + 0.25 * sin(t)) + 0.22 * sin(t * 0.5 + start)
+        // the small waver of a hand-held brush
+        let brush = 0.4 * sin(t * 3.3 + k * 2.1) + 0.14 * sin(t * 9.7 + k * 4.4)
+        return level + (k - 2) * 2.3 - height * roll - brush
     }
 
-    func line(width: Double, drift: Double = 0) -> Path {
+    /// Runs a little past both sides, so softening the edge doesn't fade the ends.
+    func line(width: Double, drift: Double = 0, wash: Int = 2) -> Path {
         var path = Path()
-        for i in 0...90 {
-            let x = Double(i) / 90
-            let point = CGPoint(x: x * width, y: y(at: x, drift: drift))
+        for i in 0...110 {
+            let x = -0.05 + 1.1 * Double(i) / 110
+            let point = CGPoint(x: x * width, y: y(at: x, drift: drift, wash: wash))
             if i == 0 { path.move(to: point) } else { path.addLine(to: point) }
         }
         return path
     }
 
-    /// Everything under the line, down to `bottom`.
-    func water(width: Double, bottom: Double, drift: Double = 0) -> Path {
-        var path = line(width: width, drift: drift)
-        path.addLine(to: CGPoint(x: width, y: bottom))
-        path.addLine(to: CGPoint(x: 0, y: bottom))
+    /// Everything under the line, and a little past `bottom`.
+    func water(width: Double, bottom: Double, drift: Double = 0, wash: Int = 2) -> Path {
+        var path = line(width: width, drift: drift, wash: wash)
+        path.addLine(to: CGPoint(x: width * 1.05, y: bottom + 40))
+        path.addLine(to: CGPoint(x: width * -0.05, y: bottom + 40))
         path.closeSubpath()
         return path
     }
@@ -61,23 +66,41 @@ private struct SwellsBehind: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     let far: Color
     let near: Color
-    let foam: Color
-    let night: Bool
+
+    /// How strong the pigment is along a wash: it pools in places and thins in others.
+    private static let pigment: [Double] = [0.30, 0.10, 0.24, 0.07, 0.19]
 
     var body: some View {
         TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: reduceMotion)) { timeline in
             let t = reduceMotion ? 0 : timeline.date.timeIntervalSinceReferenceDate
             Canvas { context, size in
-                let w = Double(size.width), h = Double(size.height)
-                context.fill(Swell.far.water(width: w, bottom: h, drift: t * 0.22), with: .color(far))
-                context.stroke(Swell.far.line(width: w, drift: t * 0.22),
-                               with: .color(foam.opacity(night ? 0.25 : 0.45)), lineWidth: 1.6)
-                context.fill(Swell.near.water(width: w, bottom: h, drift: t * 0.32), with: .color(near))
-                context.stroke(Swell.near.line(width: w, drift: t * 0.32),
-                               with: .color(foam.opacity(night ? 0.3 : 0.6)), lineWidth: 1.6)
+                paint(Swell.far, color: far, drift: t * 0.14, in: context, size: size)
+                paint(Swell.near, color: near, drift: t * 0.2, in: context, size: size)
+
+                // the tooth of the paper, showing through the paint
+                var grain = context
+                grain.clip(to: Swell.far.water(width: Double(size.width), bottom: Double(size.height), drift: t * 0.14))
+                let all = Path(CGRect(origin: .zero, size: size))
+                for _ in 0..<2 {
+                    grain.fill(all, with: .tiledImage(PaperGrain.image, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: 1))
+                }
             }
         }
-        .frame(height: CGFloat(Swell.band))
+        // reaches a little under the paper, so its soft edge has paint behind it
+        .frame(height: CGFloat(Swell.band) + 14)
+    }
+
+    private func paint(_ swell: Swell, color: Color, drift: Double, in context: GraphicsContext, size: CGSize) {
+        let w = Double(size.width), h = Double(size.height)
+        context.drawLayer { layer in
+            layer.addFilter(.blur(radius: 3.5))
+            for wash in 0..<Swell.washes {
+                let colors = (0..<5).map { color.opacity(Self.pigment[($0 * 2 + wash) % 5]) }
+                layer.fill(swell.water(width: w, bottom: h, drift: drift, wash: wash),
+                           with: .linearGradient(Gradient(colors: colors), startPoint: .zero,
+                                                 endPoint: CGPoint(x: w, y: 0)))
+            }
+        }
     }
 }
 
@@ -86,14 +109,12 @@ private struct TidePaper: View {
     @Environment(\.colorScheme) private var colorScheme
 
     var body: some View {
-        let night = colorScheme == .dark
         ZStack(alignment: .top) {
             if let state = SheetPaint.state {
-                let sea = state.swells(night: night)
-                SwellsBehind(far: Color(hex: sea.far), near: Color(hex: sea.near),
-                             foam: Color(hex: night ? 0xEFE8DB : 0xFFFDF6), night: night)
+                let sea = state.swells(night: colorScheme == .dark)
+                SwellsBehind(far: Color(hex: sea.far), near: Color(hex: sea.near))
             }
-            PaperBackground().clipShape(PaperEdge())
+            PaperBackground().mask { PaperEdge().fill(Color.black).blur(radius: 5) }
         }
         .ignoresSafeArea()
         .allowsHitTesting(false)

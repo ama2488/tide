@@ -31,8 +31,8 @@ struct PaintingState {
     /// down with the paper they roll over.
     func swells(night: Bool) -> (far: UInt32, near: UInt32) {
         let paper: UInt32 = night ? 0x141210 : 0xF6F1E7
-        return (Self.mix(hexes[0], paper, night ? 0.51 : 0.22),
-                Self.mix(hexes[1], paper, night ? 0.53 : 0.38))
+        return (Self.mix(hexes[0], paper, night ? 0.58 : 0.42),
+                Self.mix(hexes[1], paper, night ? 0.59 : 0.55))
     }
 
     /// The paper the washes sit on: light for light days, deep for deep ones, blended between.
