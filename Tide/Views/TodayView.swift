@@ -28,6 +28,14 @@ struct TodayView: View {
         case checkIn
         case rituals
 
+        /// Comes partway up the screen, over the day, instead of filling it.
+        var isPopUp: Bool {
+            switch self {
+            case .reading, .support, .signal: true
+            default: false
+            }
+        }
+
         var id: String {
             switch self {
             case .depth: "depth"
@@ -141,10 +149,15 @@ struct TodayView: View {
             withAnimation(.easeInOut(duration: 0.4)) { showGuide = true }
         }
         .sheet(item: $sheet) { which in
-            sheetContent(which, page: page)
-                .environmentObject(store)
-                .presentationBackground(Palette.paper)
-                .presentationCornerRadius(28)
+            if which.isPopUp {
+                // these bring their own paper, with the tide along the top
+                sheetContent(which, page: page).environmentObject(store)
+            } else {
+                sheetContent(which, page: page)
+                    .environmentObject(store)
+                    .presentationBackground(Palette.paper)
+                    .presentationCornerRadius(28)
+            }
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {

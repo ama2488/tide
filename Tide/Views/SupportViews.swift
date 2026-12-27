@@ -214,7 +214,6 @@ struct SupportSheet: View {
 
     var body: some View {
         ZStack {
-            PaperBackground()
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 26) {
                     SheetHeader(title: "\(suggestion.label) · \(moment.name)") { dismiss() }
@@ -272,10 +271,7 @@ struct SupportSheet: View {
             }
         }
         .sheet(item: $editingRitual) { RitualEditor(existing: $0).environmentObject(store) }
-        .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.paper)
-        .presentationCornerRadius(28)
-        .presentationDragIndicator(.visible)
+        .tidePopUp()
     }
 }
 

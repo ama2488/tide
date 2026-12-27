@@ -186,7 +186,6 @@ struct ReadingSheet<Graphic: View>: View {
 
     var body: some View {
         ZStack {
-            PaperBackground()
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 28) {
                     SheetHeader(title: title) { dismiss() }
@@ -211,9 +210,6 @@ struct ReadingSheet<Graphic: View>: View {
                 .padding(28)
             }
         }
-        .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.paper)
-        .presentationCornerRadius(28)
-        .presentationDragIndicator(.visible)
+        .tidePopUp()
     }
 }

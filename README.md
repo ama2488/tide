@@ -102,6 +102,7 @@ Tide/
     Library.swift            all copy: foods, herbs, movement, practices, words
   Design/
     Theme.swift              palette, type, buttons, steppers
+    TidePopUp.swift          the waves along the top of every pop-up
     HandDrawn.swift          wobbly circle/line/capsule/arc, paper grain, check
     PhaseGlyph.swift         moon glyphs, cycle wheel, hormone sketch
     DayArt.swift             the daily watercolor painting

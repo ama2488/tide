@@ -217,7 +217,6 @@ struct SignalSheet: View {
         let v = page.value(signal)
 
         ZStack {
-            PaperBackground()
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 26) {
                     SheetHeader(title: signal.label) { dismiss() }
@@ -241,10 +240,7 @@ struct SignalSheet: View {
                 .padding(28)
             }
         }
-        .presentationDetents([.medium, .large])
-        .presentationBackground(Palette.paper)
-        .presentationCornerRadius(28)
-        .presentationDragIndicator(.visible)
+        .tidePopUp()
     }
 }
 

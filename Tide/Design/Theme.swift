@@ -183,7 +183,6 @@ struct InkConfirm: View {
 
     var body: some View {
         ZStack {
-            PaperBackground()
             VStack(spacing: 24) {
                 VStack(spacing: 10) {
                     Text(title)
@@ -206,9 +205,7 @@ struct InkConfirm: View {
             }
             .padding(28)
         }
-        .presentationDetents([.height(330), .large])
-        .presentationBackground(Palette.paper)
-        .presentationCornerRadius(28)
+        .tidePopUp([.height(382), .large])
     }
 }
 
