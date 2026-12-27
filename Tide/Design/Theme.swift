@@ -205,7 +205,7 @@ struct InkConfirm: View {
             }
             .padding(28)
         }
-        .tidePopUp([.height(382), .large])
+        .tidePopUp([.height(388), .large])
     }
 }
 

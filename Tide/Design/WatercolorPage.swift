@@ -338,7 +338,7 @@ private struct WatercolorPainter {
 // MARK: - Paper
 
 /// A small tile of cold-press grain: faint dark and light flecks.
-enum PaperGrain {
+private enum PaperGrain {
     static let image: Image = {
         let size = 128
         var bytes = [UInt8](repeating: 0, count: size * size * 4)

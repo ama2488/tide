@@ -27,12 +27,17 @@ struct PaintingState {
     var colors: [Color] { hexes.map { Color(hex: $0) } }
     var lightText: Bool { darkness > 0.5 }
 
-    /// The waves along the top of a pop-up: the day's two deepest colors, let
-    /// down with the paper they roll over.
-    func swells(night: Bool) -> (far: UInt32, near: UInt32) {
-        let paper: UInt32 = night ? 0x141210 : 0xF6F1E7
-        return (Self.mix(hexes[0], paper, night ? 0.58 : 0.42),
-                Self.mix(hexes[1], paper, night ? 0.59 : 0.55))
+    /// The bare paper: warm white by day, deep ink-dark at night.
+    static func paper(night: Bool) -> UInt32 { night ? 0x141210 : 0xF6F1E7 }
+
+    /// The waves along the top of a pop-up, back to front: the day's three
+    /// deepest colors. By day they're let down with a little water; at night
+    /// they sink toward blue-violet, with a touch of moonlight.
+    func waves(night: Bool) -> [UInt32] {
+        hexes.prefix(3).map { hex in
+            night ? Self.mix(Self.mix(hex, 0x24203A, 0.28), 0xF8EBD2, 0.06)
+                  : Self.mix(hex, Self.paper(night: false), 0.12)
+        }
     }
 
     /// The paper the washes sit on: light for light days, deep for deep ones, blended between.

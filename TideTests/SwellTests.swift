@@ -1,31 +1,53 @@
 import XCTest
+import SwiftUI
 @testable import Tide
 
 final class SwellTests: XCTestCase {
-    /// However far they've drifted, the waves stay inside their strip, so none
-    /// is cut off at the top and none reaches the words.
-    func testWavesStayInTheirStrip() {
-        for step in 0..<400 {
-            for i in 0...60 {
-                let x = Double(i) / 60, drift = Double(step) * 0.1
-                for wash in 0..<Swell.washes {
-                    XCTAssertGreaterThan(Swell.far.y(at: x, drift: drift, wash: wash), 5)
-                    XCTAssertGreaterThan(Swell.near.y(at: x, drift: drift, wash: wash), 0.8)
+    /// The torn edge is never cut off at the top of the pop-up, and it's all
+    /// paper by the line where the solid part starts.
+    func testEdgeStaysInItsStrip() {
+        for day in 0...60 {
+            for width in [320.0, 375, 393, 440] {
+                let art = TidePainting(seed: day, width: width)
+                XCTAssertEqual(art.edge.count, 16)
+                for mark in art.edge {
+                    XCTAssertGreaterThan(mark.path.boundingRect.minY, 0)
                 }
-                XCTAssertLessThan(Swell.paper.y(at: x, drift: drift), Swell.band)
+                for point in art.top {
+                    XCTAssertLessThan(Double(point.y) + 6, TidePainting.edgeDepth)
+                }
             }
         }
     }
 
-    func testSwellsTakeTheDaysTwoDeepestColors() {
+    func testThreeWavesReachPastBothSides() {
+        for day in 1...35 {
+            let art = TidePainting(seed: day, width: 393)
+            XCTAssertEqual(art.washes.count, 3)
+            for wash in art.washes {
+                for mark in wash.body {
+                    let box = mark.path.boundingRect
+                    XCTAssertLessThan(box.minX, 0)
+                    XCTAssertGreaterThan(box.maxX, 393)
+                    XCTAssertLessThan(Double(box.maxY), TidePainting.depth)
+                }
+            }
+        }
+    }
+
+    func testSameDayIsTheSamePaintingAndTheNextIsNot() {
+        XCTAssertEqual(TidePainting(seed: 12, width: 393).top, TidePainting(seed: 12, width: 393).top)
+        XCTAssertNotEqual(TidePainting(seed: 12, width: 393).top, TidePainting(seed: 13, width: 393).top)
+    }
+
+    func testWavesTakeTheDaysColors() {
         let calendar = CycleCalendar(lastPeriodStart: Date(), cycleLength: 29, periodLength: 5)
         for day in 1...29 {
             let state = PaintingState.make(day: day, calendar: calendar)
             for night in [false, true] {
-                let sea = state.swells(night: night)
-                XCTAssertNotEqual(sea.far, sea.near)
+                XCTAssertEqual(state.waves(night: night).count, 3)
             }
-            XCTAssertEqual(state.swells(night: false).far, PaintingState.mix(state.hexes[0], 0xF6F1E7, 0.42))
+            XCTAssertEqual(state.waves(night: false)[0], PaintingState.mix(state.hexes[0], 0xF6F1E7, 0.12))
         }
     }
 }
