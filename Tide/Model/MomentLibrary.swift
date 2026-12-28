@@ -211,8 +211,8 @@ enum MomentLibrary {
         nourish: [
             n("something fresh: citrus, sprouts or lightly cooked greens", "lighter food feels good now",
               "appetite and digestion lighten as estrogen rises. fresh flavors and lightly cooked greens fit that without chilling your digestion."),
-            n("beans, greens & a whole grain", "fiber, any day of the month",
-              "most people don't get enough. fiber feeds your gut, keeps you full and keeps things moving. a can of beans is an easy way in.")
+            n("beans, greens & a whole grain", "an easy way to get more fiber",
+              "most people don't get enough. fiber feeds your gut, keeps you full and keeps things moving. a can of beans counts.")
         ],
         steep: [
             s("lemon balm", "bright and calm at once",
@@ -258,7 +258,7 @@ enum MomentLibrary {
             n("ground flax on breakfast", "fiber and lignans",
               "flax brings fiber, omega-3s and plant compounds called lignans. eaten every day, it eased breast pain before periods in a couple of studies. grind it, or buy it ground."),
             n("protein at breakfast", "eggs, yogurt or last night's dinner",
-              "a palm-sized portion keeps you full until lunch. good any day of the month.")
+              "a palm-sized portion keeps you full until lunch.")
         ],
         steep: [
             s("green tea", "clear, steady focus",
@@ -296,7 +296,7 @@ enum MomentLibrary {
             t("gua sha or a face massage", "five slow minutes",
               "a chinese tradition. a little oil, a smooth stone or your knuckles, light strokes up and out. it brings blood to your skin, loosens your jaw, and feels good."),
             t("pick a bedtime and keep it", "give or take half an hour",
-              "sleeping and waking at regular times is one of the best things you can do for sleep, all month long."),
+              "sleeping and waking at regular times is one of the best things you can do for sleep."),
             t("get your bloodwork done", "iron, vitamin d, thyroid",
               "have a checkup coming, or feel tired a lot? ask about ferritin, vitamin d and thyroid. low iron is common when you have periods, and easy to miss.")
         ],
@@ -348,7 +348,7 @@ enum MomentLibrary {
             m("a hard run or ride", "push the pace",
               "if you feel good, go. if you don't, an easy one still counts."),
             m("a walk after dinner", "ten minutes is enough",
-              "walking after you eat steadies your blood sugar. good any night of the month.")
+              "walking after you eat steadies your blood sugar.")
         ],
         tend: [
             t("start the project", "drive is high",
@@ -442,7 +442,7 @@ enum MomentLibrary {
             t("do something just for pleasure", "food, sun, music",
               "desire often peaks around now, and not only for sex. indulge your senses."),
             t("get outside first thing", "ten minutes, before you scroll",
-              "morning daylight sets your body clock, so you fall asleep easier tonight. good any day of the month.")
+              "morning daylight sets your body clock, so you fall asleep easier tonight.")
         ],
         words: ["say it out loud.", "be seen.", "take up room."],
         art: MomentArt(palette: palette(0xE8875F, 0xF2B66A, 0xEFA3A6, 0xF9DCC9),
