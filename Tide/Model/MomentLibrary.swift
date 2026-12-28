@@ -166,7 +166,7 @@ enum MomentLibrary {
             n("beets & eggs", "folate and protein",
               "beets bring folate, and eggs bring protein and choline. add lentils or beef if you want the iron too."),
             n("pumpkin seeds & greens", "zinc, magnesium and folate",
-              "small, easy, and good every week of the month. add lemon to the greens so you absorb more of their iron."),
+              "small and easy. add lemon to the greens so you absorb more of their iron."),
             n("oats with black sesame, goji & dates", "building foods",
               "in chinese medicine, the week after your period is for rebuilding your blood. black sesame, goji and red dates are the classic foods for it.")
         ],
@@ -230,7 +230,7 @@ enum MomentLibrary {
             t("keep one quiet hour", "don't fill the whole day",
               "transition days go better when you don't overbook them. protect an hour of the calm you just had."),
             t("ten minutes of morning light", "outside, before you scroll",
-              "morning light sets your body clock, which helps you feel awake now and sleepy tonight. worth doing every day of the month.")
+              "morning light sets your body clock, which helps you feel awake now and sleepy tonight.")
         ],
         words: ["start small.", "one thing, then the next."],
         art: MomentArt(palette: palette(0xE7B9A0, 0xF0CFA8, 0xC8D5AE, 0xF7E6CF),
@@ -318,7 +318,7 @@ enum MomentLibrary {
         ),
         nourish: [
             n("carbs & protein before hard workouts", "fuel the big efforts",
-              "carbs are the fuel for hard efforts, any week of the month. eat a real meal or snack with carbs and protein before you go."),
+              "carbs are the fuel for hard efforts. eat a real meal or snack with carbs and protein before you go."),
             n("broccoli, cauliflower, sprouts", "fiber, folate and vitamin c",
               "some of the best vegetables you can eat, and good for your liver. you'll hear that they clear out estrogen. when premenopausal women ate them daily for eight weeks, that didn't change. eat them anyway."),
             n("bitter greens, beets & olive oil", "a traditional liver-supporting plate",
