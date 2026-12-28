@@ -48,6 +48,11 @@ lighter sleep after ovulation ([2015](https://pubmed.ncbi.nlm.nih.gov/26079775/)
 - **Research:** calcium foods; morning light; coffee and tea an hour away from
   iron ([trial](https://pubmed.ncbi.nlm.nih.gov/29046302/)); lifting twice a week all month; flax for breast pain
   ([trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC4147287)); bigger lunch, lighter dinner.
+- **Good any day:** fiber, protein at breakfast, three real meals, a regular
+  bedtime, morning daylight, a walk after dinner, less alcohol
+  ([pms](https://pmc.ncbi.nlm.nih.gov/articles/PMC5905748)), and asking about
+  ferritin, vitamin d and thyroid. These take turns in the daily cards. Yearly
+  tests aren't standard advice for everyone, so the card says when to ask.
 - **Ayurveda:** kitchari; warm oil massage
   ([pilot](https://pubmed.ncbi.nlm.nih.gov/21568717/)); oiling your feet;
   cumin, coriander & fennel tea; stewed apples; warm spiced milk.

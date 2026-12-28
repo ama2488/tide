@@ -210,7 +210,9 @@ enum MomentLibrary {
         ),
         nourish: [
             n("something fresh: citrus, sprouts or lightly cooked greens", "lighter food feels good now",
-              "appetite and digestion lighten as estrogen rises. fresh flavors and lightly cooked greens fit that without chilling your digestion.")
+              "appetite and digestion lighten as estrogen rises. fresh flavors and lightly cooked greens fit that without chilling your digestion."),
+            n("beans, greens & a whole grain", "fiber, any day of the month",
+              "most people don't get enough. fiber feeds your gut, keeps you full and keeps things moving. a can of beans is an easy way in.")
         ],
         steep: [
             s("lemon balm", "bright and calm at once",
@@ -254,7 +256,9 @@ enum MomentLibrary {
             n("eggs & whole grains", "fuel the rising energy",
               "protein plus steady carbs, so you have something behind the energy you feel coming back."),
             n("ground flax on breakfast", "fiber and lignans",
-              "flax brings fiber, omega-3s and plant compounds called lignans. eaten every day, it eased breast pain before periods in a couple of studies. grind it, or buy it ground.")
+              "flax brings fiber, omega-3s and plant compounds called lignans. eaten every day, it eased breast pain before periods in a couple of studies. grind it, or buy it ground."),
+            n("protein at breakfast", "eggs, yogurt or last night's dinner",
+              "a palm-sized portion keeps you full until lunch. good any day of the month.")
         ],
         steep: [
             s("green tea", "clear, steady focus",
@@ -290,7 +294,11 @@ enum MomentLibrary {
             t("make plans with friends", "social energy is often up",
               "many people feel more social in this phase. say yes to someone."),
             t("gua sha or a face massage", "five slow minutes",
-              "a chinese tradition. a little oil, a smooth stone or your knuckles, light strokes up and out. it brings blood to your skin, loosens your jaw, and feels good.")
+              "a chinese tradition. a little oil, a smooth stone or your knuckles, light strokes up and out. it brings blood to your skin, loosens your jaw, and feels good."),
+            t("pick a bedtime and keep it", "give or take half an hour",
+              "sleeping and waking at regular times is one of the best things you can do for sleep, all month long."),
+            t("get your bloodwork done", "iron, vitamin d, thyroid",
+              "have a checkup coming, or feel tired a lot? ask about ferritin, vitamin d and thyroid. low iron is common when you have periods, and easy to miss.")
         ],
         words: ["try the new thing.", "say yes before you overthink it."],
         art: MomentArt(palette: palette(0xB9CB98, 0xF2C9A6, 0xE9DDB4, 0xF8EEDC),
@@ -316,7 +324,9 @@ enum MomentLibrary {
             n("bitter greens, beets & olive oil", "a traditional liver-supporting plate",
               "arugula, dandelion greens, beets and olive oil: traditional chinese medicine pairs bitter and sour flavors with liver support around the estrogen peak."),
             n("ground flax & berries", "fiber and omega-3s",
-              "ground flax brings fiber and omega-3s, and berries add more fiber. grind the flax, or buy it ground, so your body can absorb it.")
+              "ground flax brings fiber and omega-3s, and berries add more fiber. grind the flax, or buy it ground, so your body can absorb it."),
+            n("three real meals", "even when you're busy",
+              "it's easy to run on coffee when your energy is up. eating too little for too long can throw off your cycle, so sit down and eat.")
         ],
         steep: [
             s("green tea", "focus for a high-output stretch",
@@ -336,7 +346,9 @@ enum MomentLibrary {
             m("a team sport or a match", "competitive energy is up",
               "high estrogen often brings drive and confidence. warm up well: some studies find knees a little looser around ovulation."),
             m("a hard run or ride", "push the pace",
-              "if you feel good, go. if you don't, an easy one still counts.")
+              "if you feel good, go. if you don't, an easy one still counts."),
+            m("a walk after dinner", "ten minutes is enough",
+              "walking after you eat steadies your blood sugar. good any night of the month.")
         ],
         tend: [
             t("start the project", "drive is high",
@@ -428,7 +440,9 @@ enum MomentLibrary {
             t("have the conversation", "say the hard thing kindly",
               "confidence and warmth often run high around ovulation. a good time for the talk you've been putting off."),
             t("do something just for pleasure", "food, sun, music",
-              "desire often peaks around now, and not only for sex. indulge your senses.")
+              "desire often peaks around now, and not only for sex. indulge your senses."),
+            t("get outside first thing", "ten minutes, before you scroll",
+              "morning daylight sets your body clock, so you fall asleep easier tonight. good any day of the month.")
         ],
         words: ["say it out loud.", "be seen.", "take up room."],
         art: MomentArt(palette: palette(0xE8875F, 0xF2B66A, 0xEFA3A6, 0xF9DCC9),
@@ -598,7 +612,9 @@ enum MomentLibrary {
             t("keep the bedroom cool", "as sleep turns lighter",
               "progesterone peaks now, raising your temperature and making sleep lighter. cool room, light covers."),
             t("a warm foot soak", "twenty minutes, an hour before bed",
-              "a chinese medicine habit, and a good one. warming your feet helps the rest of your body cool down, which is how you fall asleep.")
+              "a chinese medicine habit, and a good one. warming your feet helps the rest of your body cool down, which is how you fall asleep."),
+            t("the same bedtime all week", "give or take half an hour",
+              "sleep gets lighter from here, and regular hours help protect it.")
         ],
         words: ["say no to one thing.", "keep only what matters."],
         art: MomentArt(palette: palette(0x9A6B88, 0xC98A6B, 0xE2AE52, 0xE9CFC6),
@@ -667,7 +683,9 @@ enum MomentLibrary {
             t("head off a headache", "eat, drink, sleep on time",
               "falling estrogen can set off headaches. being hungry, thirsty or short on sleep makes one more likely, so cover the basics this week."),
             t("oil your feet before bed", "then put on socks",
-              "an ayurvedic habit for a busy mind. rub a little warm sesame oil into your feet, slowly, and get into bed.")
+              "an ayurvedic habit for a busy mind. rub a little warm sesame oil into your feet, slowly, and get into bed."),
+            t("skip the wine tonight", "tea in a nice glass instead",
+              "alcohol breaks up your sleep, which is already lighter now. people who drink more also tend to have worse pms.")
         ],
         words: ["hold off on big decisions.", "keep it simple.", "three things, max."],
         art: MomentArt(palette: palette(0x5E4A6E, 0x9A6B88, 0xC98A6B, 0xE2B08C),
