@@ -57,9 +57,9 @@ lighter sleep after ovulation ([2015](https://pubmed.ncbi.nlm.nih.gov/26079775/)
 
 **Traditional rituals and herbs stay, with or without studies.** They say whose
 tradition they come from and don't claim to be proven. Shatavari, dong quai,
-ashwagandha, chasteberry (vitex) and valerian are all in. Who should skip an herb
-isn't listed on the card; the disclaimer covers it. Ashwagandha keeps one line
-about daily use, because the rare liver problems can happen to anyone.
+ashwagandha, chasteberry (vitex) and valerian are all in. Cautions aren't
+listed on the cards; the disclaimer in settings covers them. For the record:
+ashwagandha supplements have been linked to rare liver injury.
 
 ## Not claims
 

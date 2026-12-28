@@ -572,7 +572,7 @@ enum MomentLibrary {
             s("chamomile", "calms and relaxes muscle",
               "relaxes smooth muscle and settles the nervous system.", need: "tension"),
             s("ashwagandha moon milk", "ayurveda's bedtime drink",
-              "a half teaspoon of ashwagandha in warm milk with cinnamon, nutmeg and honey. ayurveda uses it for stress and deep sleep. have it now and then, not every night, because daily supplements have been linked to rare liver problems.", need: "stress & sleep"),
+              "a half teaspoon of ashwagandha in warm milk with cinnamon, nutmeg and honey. ayurveda uses it for stress and deep sleep. sip it about an hour before bed.", need: "stress & sleep"),
             s("tart cherry juice before bed", "a small glass",
               "a few small studies found it helps people who sleep badly. others found no difference. have it about 30 minutes before bed. it's sweet, so keep it small.", need: "sleep")
         ],
