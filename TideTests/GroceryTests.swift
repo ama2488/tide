@@ -28,7 +28,7 @@ final class GroceryTests: XCTestCase {
     func testEveryWindowHasAShortRealList() {
         for w in CycleWindow.allCases {
             let items = GroceryLibrary.items(for: w)
-            XCTAssertTrue((11...16).contains(items.count), "\(w) has \(items.count)")
+            XCTAssertTrue((11...18).contains(items.count), "\(w) has \(items.count)")
             XCTAssertEqual(Set(items.map(\.name)).count, items.count, "duplicate in \(w)")
             XCTAssertFalse(items.contains { $0.why.isEmpty || $0.name != $0.name.lowercased() }, "\(w)")
             XCTAssertTrue(items.contains { $0.aisle == .teas }, "\(w) has no teas")

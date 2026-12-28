@@ -20,7 +20,7 @@ review summaries, not full papers. Where a claim is tradition, it now says so.
 | Broccoli and fiber clear estrogen | No change in estrogen breakdown in premenopausal women | [trial, 2023](https://www.imrpress.com/journal/ijvnr/94/3-4/10.1024/0300-9831/a000785) |
 | Beets and nitrates prevent pre-period headaches | No evidence; nitrates are a suspected trigger for some | [review](https://pubmed.ncbi.nlm.nih.gov/27699780/) |
 | Protein within 30 minutes | Daily total matters; no narrow window | [meta-analysis](https://pubmed.ncbi.nlm.nih.gov/24299050/) |
-| Valerian helps you fall asleep | No evidence it works for insomnia (removed) | [umbrella review, 2024](https://pubmed.ncbi.nlm.nih.gov/38359657/) |
+| Valerian helps you fall asleep | No evidence it works for insomnia (kept as a traditional herb, without the claim) | [umbrella review, 2024](https://pubmed.ncbi.nlm.nih.gov/38359657/) |
 | Tart cherry works through melatonin | Mixed; may help people who sleep badly | [review, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12438961/) |
 | Progesterone slows the gut | Studies are split | [1](https://pmc.ncbi.nlm.nih.gov/articles/PMC1434225), [2](https://pubmed.ncbi.nlm.nih.gov/7227774/) |
 | A mug of golden milk treats pms | Trials used 500 mg capsules; now described as an ayurvedic ritual | [review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10973707) |
@@ -55,16 +55,11 @@ lighter sleep after ovulation ([2015](https://pubmed.ncbi.nlm.nih.gov/26079775/)
   ([2016 review](https://www.pubmed.gov/27863617/)); black sesame, goji &
   dates; rose tea; foot soaks; tai chi or qigong; gua sha.
 
-**Traditional rituals stay, with or without studies.** They say whose tradition
-they come from and don't claim to be proven. They're left out only for safety.
-Shatavari was swapped for a date & cardamom latte: same idea, all kitchen
-ingredients, no list of people who should skip it.
-
-**Left out on purpose:** ashwagandha (linked to liver injury) and dong quai (it
-can interact with blood thinners). Vitex has some support for pms but acts on
-hormones, so it belongs in a conversation with a doctor, not a daily card.
-Acupressure at the ankle point shows only while bleeding, because tradition
-avoids it in pregnancy.
+**Traditional rituals and herbs stay, with or without studies.** They say whose
+tradition they come from and don't claim to be proven. Shatavari, dong quai,
+ashwagandha, chasteberry (vitex) and valerian are all in. Who should skip an herb
+isn't listed on the card; the disclaimer covers it. Ashwagandha keeps one line
+about daily use, because the rare liver problems can happen to anyone.
 
 ## Not claims
 

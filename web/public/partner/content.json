@@ -1788,6 +1788,11 @@
    },
    {
     "aisle": "teas",
+    "name": "dong quai",
+    "why": "chinese medicine’s herb for women"
+   },
+   {
+    "aisle": "teas",
     "name": "nettle leaf tea",
     "why": "a traditional mineral tea"
    },
@@ -1852,6 +1857,11 @@
     "aisle": "pantry",
     "name": "dates & cardamom",
     "why": "for a warm latte"
+   },
+   {
+    "aisle": "teas",
+    "name": "shatavari powder",
+    "why": "ayurveda’s tonic for women"
    },
    {
     "aisle": "teas",
@@ -1999,6 +2009,16 @@
    },
    {
     "aisle": "teas",
+    "name": "ashwagandha powder",
+    "why": "for moon milk"
+   },
+   {
+    "aisle": "teas",
+    "name": "chasteberry tea",
+    "why": "an old herb for pms"
+   },
+   {
+    "aisle": "teas",
     "name": "tulsi tea",
     "why": "steadying as progesterone rises"
    },
@@ -2083,6 +2103,11 @@
     "aisle": "teas",
     "name": "chamomile tea",
     "why": "a calmer night"
+   },
+   {
+    "aisle": "teas",
+    "name": "valerian tea",
+    "why": "an old sleep herb"
    },
    {
     "aisle": "teas",

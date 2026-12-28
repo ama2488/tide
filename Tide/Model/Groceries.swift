@@ -50,6 +50,7 @@ enum GroceryLibrary {
                 g(.pantry, "bone broth", "warmth"),
                 g(.teas, "ginger tea", "warmth & cramps"),
                 g(.teas, "red raspberry leaf tea", "a traditional uterine tonic"),
+                g(.teas, "dong quai", "chinese medicine's herb for women"),
                 g(.teas, "nettle leaf tea", "a traditional mineral tea"),
                 g(.teas, "chamomile tea", "to unwind")
             ]
@@ -66,6 +67,7 @@ enum GroceryLibrary {
                 g(.produce, "kimchi or sauerkraut", "probiotics"),
                 g(.pantry, "oats", "fiber"),
                 g(.pantry, "dates & cardamom", "for a warm latte"),
+                g(.teas, "shatavari powder", "ayurveda's tonic for women"),
                 g(.teas, "green tea", "steady focus, in the morning"),
                 g(.teas, "matcha", "calm, steady focus, before noon"),
                 g(.teas, "rooibos", "caffeine-free, afternoons"),
@@ -100,6 +102,8 @@ enum GroceryLibrary {
                 g(.pantry, "oats", "fiber"),
                 g(.pantry, "walnuts", "omega-3s"),
                 g(.pantry, "tart cherry juice", "a small glass before bed"),
+                g(.teas, "ashwagandha powder", "for moon milk"),
+                g(.teas, "chasteberry tea", "an old herb for pms"),
                 g(.teas, "tulsi tea", "steadying as progesterone rises"),
                 g(.teas, "peppermint tea", "bloating & gas"),
                 g(.teas, "chamomile tea", "to unwind"),
@@ -120,6 +124,7 @@ enum GroceryLibrary {
                 g(.pantry, "tahini or sesame", "calcium"),
                 g(.teas, "ginger tea", "bloating & a touchy gut"),
                 g(.teas, "chamomile tea", "a calmer night"),
+                g(.teas, "valerian tea", "an old sleep herb"),
                 g(.teas, "passionflower tea", "when sleep turns light"),
                 g(.teas, "rose tea", "a short fuse"),
                 g(.teas, "lemon balm tea", "anxiety & irritability")
