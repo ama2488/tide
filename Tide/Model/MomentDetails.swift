@@ -158,7 +158,7 @@ enum MomentDetails {
                 easeOff: ["training in the heat", "skipping meals"],
                 intensity: 0.6,
                 bestFor: ["moderate strength", "pilates", "steady endurance"],
-                expect: ["running warmer", "slower digestion", "bigger appetite", "steady focus"]
+                expect: ["running warmer", "bloating", "bigger appetite", "steady focus"]
             )
         case .midLuteal:
             MomentDetail(
