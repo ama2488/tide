@@ -65,7 +65,7 @@ enum GroceryLibrary {
                 g(.dairyAndEggs, "yogurt", "probiotics"),
                 g(.produce, "kimchi or sauerkraut", "probiotics"),
                 g(.pantry, "oats", "fiber"),
-                g(.teas, "shatavari powder", "ayurveda's tonic for women"),
+                g(.pantry, "dates & cardamom", "for a warm latte"),
                 g(.teas, "green tea", "steady focus, in the morning"),
                 g(.teas, "matcha", "calm, steady focus, before noon"),
                 g(.teas, "rooibos", "caffeine-free, afternoons"),

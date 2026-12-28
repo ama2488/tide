@@ -57,7 +57,8 @@ lighter sleep after ovulation ([2015](https://pubmed.ncbi.nlm.nih.gov/26079775/)
 
 **Traditional rituals stay, with or without studies.** They say whose tradition
 they come from and don't claim to be proven. They're left out only for safety.
-Shatavari is in on that basis, with its cautions.
+Shatavari was swapped for a date & cardamom latte: same idea, all kitchen
+ingredients, no list of people who should skip it.
 
 **Left out on purpose:** ashwagandha (linked to liver injury) and dong quai (it
 can interact with blood thinners). Vitex has some support for pms but acts on
