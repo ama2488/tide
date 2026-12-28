@@ -23,8 +23,8 @@ review summaries, not full papers. Where a claim is tradition, it now says so.
 | Valerian helps you fall asleep | No evidence it works for insomnia (removed) | [umbrella review, 2024](https://pubmed.ncbi.nlm.nih.gov/38359657/) |
 | Tart cherry works through melatonin | Mixed; may help people who sleep badly | [review, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12438961/) |
 | Progesterone slows the gut | Studies are split | [1](https://pmc.ncbi.nlm.nih.gov/articles/PMC1434225), [2](https://pubmed.ncbi.nlm.nih.gov/7227774/) |
-| A mug of golden milk treats pms | Trials used 500 mg capsules | [review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10973707) |
-| Seed cycling supports hormones | The timed rotation is untested; now says so | [review, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12461132/) |
+| A mug of golden milk treats pms | Trials used 500 mg capsules; now described as an ayurvedic ritual | [review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10973707) |
+| Seed cycling supports hormones | The timed rotation is untested; now called a tradition | [review, 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12461132/) |
 
 "drink on a schedule" was also filed under move. It was the only pick in the
 wrong category; "salty broth before you sweat" and "water with a pinch of salt"
@@ -55,8 +55,12 @@ lighter sleep after ovulation ([2015](https://pubmed.ncbi.nlm.nih.gov/26079775/)
   ([2016 review](https://www.pubmed.gov/27863617/)); black sesame, goji &
   dates; rose tea; foot soaks; tai chi or qigong; gua sha.
 
-**Left out on purpose:** ashwagandha (linked to liver injury), shatavari (no
-good trials found), and dong quai. Vitex has some support for pms but acts on
+**Traditional rituals stay, with or without studies.** They say whose tradition
+they come from and don't claim to be proven. They're left out only for safety.
+Shatavari is in on that basis, with its cautions.
+
+**Left out on purpose:** ashwagandha (linked to liver injury) and dong quai (it
+can interact with blood thinners). Vitex has some support for pms but acts on
 hormones, so it belongs in a conversation with a doctor, not a daily card.
 Acupressure at the ankle point shows only while bleeding, because tradition
 avoids it in pregnancy.

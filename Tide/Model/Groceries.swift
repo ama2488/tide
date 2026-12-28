@@ -49,7 +49,7 @@ enum GroceryLibrary {
                 g(.pantry, "dark chocolate", "magnesium"),
                 g(.pantry, "bone broth", "warmth"),
                 g(.teas, "ginger tea", "warmth & cramps"),
-                g(.teas, "red raspberry leaf tea", "a traditional period tea"),
+                g(.teas, "red raspberry leaf tea", "a traditional uterine tonic"),
                 g(.teas, "nettle leaf tea", "a traditional mineral tea"),
                 g(.teas, "chamomile tea", "to unwind")
             ]
@@ -65,6 +65,7 @@ enum GroceryLibrary {
                 g(.dairyAndEggs, "yogurt", "probiotics"),
                 g(.produce, "kimchi or sauerkraut", "probiotics"),
                 g(.pantry, "oats", "fiber"),
+                g(.teas, "shatavari powder", "ayurveda's tonic for women"),
                 g(.teas, "green tea", "steady focus, in the morning"),
                 g(.teas, "matcha", "calm, steady focus, before noon"),
                 g(.teas, "rooibos", "caffeine-free, afternoons"),

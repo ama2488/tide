@@ -51,14 +51,14 @@ enum Library {
                 kind: .seeds,
                 name: "flax + pumpkin",
                 action: "a tablespoon each of ground flax and pumpkin seeds",
-                why: "seed cycling pairs flax and pumpkin seeds with the first half of the cycle. switching seeds by phase hasn't been properly tested, but the seeds are good for you either way. flax brings fiber, lignans and omega-3s; pumpkin seeds bring zinc and magnesium. grind the flax, or buy it ground, so your body can absorb it. you'll switch to sunflower and sesame after ovulation."
+                why: "a natural-health tradition. seed cycling pairs flax and pumpkin seeds with the first half of the cycle. flax brings fiber, lignans and omega-3s; pumpkin seeds bring zinc and magnesium. grind the flax, or buy it ground, so your body can absorb it. you'll switch to sunflower and sesame after ovulation."
             )
         case .second:
             Suggestion(
                 kind: .seeds,
                 name: "sunflower + sesame",
                 action: "a tablespoon each of sunflower and sesame seeds",
-                why: "after ovulation, seed cycling switches to sunflower and sesame for the progesterone half of the cycle. sunflower seeds bring vitamin e and selenium; sesame brings zinc, calcium and lignans. the timing is a tradition, not proven science. the seeds are good for you either way. you'll switch back to flax and pumpkin when your next period starts."
+                why: "after ovulation, seed cycling switches to sunflower and sesame for the progesterone half of the cycle. sunflower seeds bring vitamin e and selenium; sesame brings zinc, calcium and lignans. you'll switch back to flax and pumpkin when your next period starts."
             )
         }
     }

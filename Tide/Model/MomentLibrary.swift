@@ -73,10 +73,10 @@ enum MomentLibrary {
         steep: [
             s("fresh ginger & honey", "eases period pain",
               "ginger eased period pain in several studies, partly by lowering prostaglandins. most of them used powdered ginger, so make your tea strong: a thumb of fresh ginger, ten minutes, then honey.", need: "cramps"),
-            s("red raspberry leaf", "a traditional period tea",
-              "used for generations to support the uterus. there's almost no research on it for periods, so drink it because you like it.", need: "a gentle tonic"),
-            s("turmeric golden milk", "warm and comforting",
-              "curcumin, from turmeric, eased period pain in a few small studies. those used capsules and a mug has much less, so think of it as comfort. black pepper and a little fat help you absorb it.", need: "aches & inflammation"),
+            s("red raspberry leaf", "a traditional uterine tonic",
+              "used for generations to support the uterus through bleeding. drink it warm.", need: "a gentle tonic"),
+            s("turmeric golden milk", "warm, golden, ayurvedic",
+              "ayurveda's cup for aches: turmeric simmered in warm milk with a pinch of black pepper and a little ghee. sip it slowly under a blanket.", need: "aches & inflammation"),
             s("chamomile before bed", "helps you wind down",
               "calming before sleep, and small studies suggest it can ease period pain too.", need: "sleep")
         ],
@@ -92,7 +92,7 @@ enum MomentLibrary {
             t("heat on your belly", "hot water bottle, warm socks",
               "heat relaxes the uterine muscle and eases cramps. traditional chinese medicine also keeps the feet warm while you bleed."),
             t("press the spot above your ankle", "acupressure for cramps",
-              "four finger-widths above your inner ankle bone, just behind the shin. chinese medicine calls it spleen 6. press with your thumb for a minute or two on each leg, a few times today. it eased period pain in a number of small studies, and works better with practice.")
+              "four finger-widths above your inner ankle bone, just behind the shin. chinese medicine calls it spleen 6. press with your thumb for a minute or two on each leg, a few times today. it gets easier with practice.")
         ],
         words: ["cancel something.", "do less, on purpose.", "the bare minimum is plenty today."],
         art: MomentArt(palette: palette(0x3E2B3F, 0x7E4450, 0xB85E4A, 0xD99A86),
@@ -122,7 +122,7 @@ enum MomentLibrary {
         ],
         steep: [
             s("nettle leaf", "a traditional mineral tea",
-              "traditionally drunk to rebuild after bleeding. a cup gives you a little iron and calcium. food does most of the work.", need: "replenishing minerals"),
+              "traditionally drunk to rebuild after bleeding. brew it strong and drink it warm.", need: "replenishing minerals"),
             s("rooibos", "caffeine-free",
               "low in tannins, so unlike black tea or coffee it won't get in the way of the iron you're eating.", need: "skipping caffeine"),
             s("red date & goji tea", "warm and gently sweet",
@@ -144,7 +144,7 @@ enum MomentLibrary {
             t("in bed by ten", "an extra hour this week",
               "cramps and bleeding can make sleep lighter. chinese medicine puts the most restorative sleep before midnight. go to bed early either way."),
             t("press the spot above your ankle", "acupressure for cramps",
-              "four finger-widths above your inner ankle bone, just behind the shin. chinese medicine calls it spleen 6. press with your thumb for a minute or two on each leg. it eased period pain in a number of small studies, and works better with practice.")
+              "four finger-widths above your inner ankle bone, just behind the shin. chinese medicine calls it spleen 6. press with your thumb for a minute or two on each leg. it gets easier with practice.")
         ],
         words: ["rest counts.", "slow is fine.", "you don't have to earn a quiet day."],
         art: MomentArt(palette: palette(0x4A3346, 0x8A4C58, 0xC06E58, 0xE2AE98),
@@ -186,7 +186,7 @@ enum MomentLibrary {
             t("name one thing you want this cycle", "give your energy somewhere to go",
               "estrogen is about to bring drive and momentum. decide now what you want to point it at."),
             t("warm oil massage", "ten minutes before your shower",
-              "abhyanga is ayurveda's daily self-massage. warm a little sesame oil, use long strokes toward your heart, then rinse. it's traditionally skipped while you bleed, so this is the week to start. in a small study it lowered stress. mind the slippery floor.")
+              "abhyanga is ayurveda's daily self-massage. warm a little sesame oil, use long strokes toward your heart, then rinse. it's traditionally skipped while you bleed, so this is the week to start. mind the slippery floor.")
         ],
         words: ["ease back in.", "no need to sprint."],
         art: MomentArt(palette: palette(0x6B4A62, 0xB0624F, 0xE0A08A, 0xF0CDBF),
@@ -259,6 +259,8 @@ enum MomentLibrary {
               "gentle caffeine with l-theanine gives focus without the spike. keep it to the morning.", need: "focus"),
             s("rooibos with orange", "bright and caffeine-free",
               "a lift without caffeine, for the afternoons.", need: "skipping caffeine"),
+            s("shatavari in warm milk", "ayurveda's tonic for women",
+              "a half teaspoon of the powdered root, warm milk, a little honey. ayurveda has given it to women for centuries to nourish and cool. skip it if you're allergic to asparagus, pregnant, or have a hormone-sensitive condition, and check first if you take medicine.", need: "nourishing"),
             s("matcha, before noon", "calm, steady focus",
               "caffeine with l-theanine gives clear focus without the jitters. keep it to the morning.", need: "calm focus"),
             s("lemon balm", "light and uplifting",
@@ -553,8 +555,8 @@ enum MomentLibrary {
               "sweet potato, oats or brown rice. people who eat more whole grains tend to have milder pms.")
         ],
         steep: [
-            s("turmeric golden milk", "warm and comforting",
-              "curcumin, from turmeric, eased pms in some small studies. those used capsules and a mug has much less, so have it because it's warm and good. black pepper and a little fat help you absorb it.", need: "aches & pms"),
+            s("turmeric golden milk", "warm, golden, ayurvedic",
+              "ayurveda's cup for aches: turmeric simmered in warm milk with a pinch of black pepper and a little ghee. a good one to start the week before your period.", need: "aches & pms"),
             s("dandelion leaf", "for early bloating",
               "a gentle, traditional tea for water retention.", need: "water retention"),
             s("fennel tea", "for bloating and gas",
@@ -622,8 +624,8 @@ enum MomentLibrary {
         steep: [
             s("ginger tea", "for bloating and a touchy gut",
               "digestion gets touchier as hormones fall. ginger settles nausea and bloating, and can ease cramps once your period starts.", need: "bloating & nausea"),
-            s("turmeric golden milk", "warm and comforting",
-              "curcumin, from turmeric, eased pms in some small studies. those used capsules and a mug has much less, so have it because it's warm and good. black pepper and a little fat help you absorb it.", need: "aches & inflammation"),
+            s("turmeric golden milk", "warm, golden, ayurvedic",
+              "ayurveda's cup for aches: turmeric simmered in warm milk with a pinch of black pepper and a little ghee. good for the achy, heavy days before your period.", need: "aches & inflammation"),
             s("chamomile before bed", "settles you for sleep",
               "calming, and studies suggest it can ease pms mood and cramping.", need: "low mood & cramps"),
             s("passionflower at night", "when sleep turns light",
@@ -689,8 +691,8 @@ enum MomentLibrary {
               "in some studies people started ginger a day or two before bleeding, and their cramps were milder.", need: "getting ahead of cramps"),
             s("passionflower at night", "when sleep turns light",
               "sleep can be lighter right before your period. in a small study, people said they slept better on passionflower tea.", need: "sleep"),
-            s("turmeric golden milk", "warm and comforting",
-              "curcumin, from turmeric, eased period pain in a few small studies. those used capsules and a mug has much less, so think of it as comfort. black pepper and a little fat help you absorb it.", need: "aches & inflammation")
+            s("turmeric golden milk", "warm, golden, ayurvedic",
+              "ayurveda's cup for aches: turmeric simmered in warm milk with a pinch of black pepper and a little ghee. have it tonight, before the cramps do.", need: "aches & inflammation")
         ],
         move: [
             m("deep squats & long breaths", "gentle and grounding",
