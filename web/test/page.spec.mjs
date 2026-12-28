@@ -2,15 +2,16 @@
 import { describe, test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
-import { extname } from 'node:path';
+import { extname, join } from 'node:path';
 import { seal, toBase64url } from '../public/partner/crypto.js';
 import { dayNumber, dayString } from '../public/partner/cycle.js';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = new URL('../public', import.meta.url).pathname;
-const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json' };
 const csp = (await readFile(new URL('../../netlify.toml', import.meta.url), 'utf8')).match(/Content-Security-Policy = "([^"]+)"/)[1];
 const NOW = '2026-12-21', shots = process.env.SHOTS;
 let server, browser, base;
@@ -401,6 +402,46 @@ async function openGroceries(t) {
   await t.page.locator('.slab', { hasText: 'feed her well' }).locator('#food-list').click();
   await t.page.locator('#groceries').waitFor({ state: 'visible' });
 }
+
+test('added to a home screen, it opens the last link that worked', async () => {
+  const t = await openPage(record());
+  await t.ready();
+  await t.page.goto('about:blank');
+  await t.page.goto(base);   // how an installed app starts: no private part
+  await t.ready();
+  assert.match(await t.text('eyebrow'), /^june/);
+  // a broken link says so, and doesn't replace the good one
+  await t.page.goto(`${base}#abc.def`);
+  await t.page.locator('#message').waitFor({ state: 'visible' });
+  await t.page.goto('about:blank');
+  await t.page.goto(base);
+  await t.ready();
+  assert.deepEqual(t.problems, []);
+  for (const s of t.sent) assert.ok(!s.includes(t.link.key));
+  await t.context.close();
+});
+
+test('android can install it, and iphones are left alone', async () => {
+  const folder = await mkdtemp(join(tmpdir(), 'tidaily-'));
+  const context = await chromium.launchPersistentContext(folder);   // private windows can't install
+  const page = await context.newPage();
+  await page.goto(base);
+  await page.locator('link[rel=manifest]').waitFor({ state: 'attached' });
+  const cdp = await context.newCDPSession(page);
+  const { errors, data } = await cdp.send('Page.getAppManifest');
+  assert.deepEqual(errors, []);
+  assert.equal(JSON.parse(data).start_url, '/partner/');
+  assert.deepEqual((await cdp.send('Page.getInstallabilityErrors')).installabilityErrors, []);
+  await context.close();
+  await rm(folder, { recursive: true });
+
+  const phone = await browser.newContext({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1' });
+  const safari = await phone.newPage();
+  await safari.goto(base);
+  await safari.locator('#message-text', { hasText: 'incomplete' }).waitFor();
+  assert.equal(await safari.locator('link[rel=manifest]').count(), 0);
+  await phone.close();
+});
 
 test('grocery ticks stay, clear, and run out after three days', async () => {
   const t = await openPage(record());

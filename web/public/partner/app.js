@@ -23,6 +23,24 @@ function make(tag, className, text) {
   return el;
 }
 
+// MARK: the link
+
+// Added to an Android home screen, the page opens without the private part of
+// its address, so this phone's browser remembers the last link that worked.
+// The key never goes in the manifest: phones may send that to Google.
+const LINK = 'tidaily.link';
+const remember = hash => { try { localStorage.setItem(LINK, hash); } catch { /* private window: this visit only */ } };
+const remembered = () => { try { return localStorage.getItem(LINK); } catch { return null; } };
+
+// iPhones keep the whole address on their own, and with a manifest they'd open
+// the bare one, in a new space that remembers nothing. So they don't get one.
+if (/Android|Chrome\//.test(navigator.userAgent)) {
+  const manifest = document.createElement('link');
+  manifest.rel = 'manifest';
+  manifest.href = 'app.webmanifest';
+  document.head.append(manifest);
+}
+
 // MARK: getting the record
 
 class NotShared extends Error {}
@@ -47,7 +65,8 @@ function say(text, canRetry = false) {
 
 let latest = 0;
 async function refresh() {
-  const mine = ++latest, link = parseLink(location.hash);
+  const hash = location.hash || remembered();
+  const mine = ++latest, link = parseLink(hash);
   if (!link) { record = null; return say('this link looks incomplete. ask for it to be sent again.'); }
   try {
     written ??= await fetch('content.json').then(r => { if (!r.ok) throw new Error('content'); return r.json(); });
@@ -55,6 +74,7 @@ async function refresh() {
     const next = await fetchRecord(link);
     if (mine !== latest) return;
     record = next;
+    remember(hash);
     content = speakAll(written, record.pronouns);
     show();
   } catch (error) {
