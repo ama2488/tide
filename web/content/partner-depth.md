@@ -46,7 +46,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 
 ### Early follicular
 **What’s happening:** estrogen rises each day as the egg matures. progesterone stays low, and the uterus is rebuilding its lining.
-**How it can feel:** curious, focused and more social. learning something new can feel easier.
+**How it can feel:** curious and more social. trying something new can feel easier.
 **Mood:** curious
 **Company:** up for things
 **The science:** the leading egg’s follicle makes more estrogen every day. that thickens the lining of the uterus, and it also reaches the brain, muscles and skin, so the change can show up all over.
@@ -56,12 +56,12 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 
 ### Late follicular
 **What’s happening:** estrogen is nearing its peak and testosterone is rising too. ovulation is getting closer.
-**How it can feel:** strong, confident and quick to recover. talking and connecting may come easily.
+**How it can feel:** strong, confident and full of energy. talking and connecting may come easily.
 **Mood:** confident
 **Company:** social
-**The science:** estrogen is climbing to its highest point of the cycle, and testosterone, which the ovaries also make, rises alongside it. together they support drive, strength and confidence.
+**The science:** estrogen is climbing to its highest point of the cycle, and testosterone, which the ovaries also make, rises alongside it. together they support drive and confidence.
 **From the inside:** there may be a sense of being able to do anything, and of being wanted everywhere. it feels good, and it’s easy to promise this energy to a week when the body may not have it. some women also feel wired or overstretched.
-**Energy:** near its highest point of the cycle. the body is ready for big efforts.
+**Energy:** near its highest point of the cycle for many women.
 **Attention:** confidence and drive are up, so asking, pitching and starting things can come easier.
 
 ### Into ovulation
@@ -95,11 +95,11 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **Attention:** she may want a little less going on. it’s a natural moment to look back at what she’s done.
 
 ### Early luteal
-**What’s happening:** progesterone is climbing. it raises body temperature slightly, slows digestion a little and changes how the body uses energy.
+**What’s happening:** progesterone is climbing. it raises body temperature slightly, and appetite often goes up too.
 **How it can feel:** steady and grounded. warmer than usual, and hungrier.
 **Mood:** steady
 **Company:** you, not a crowd
-**The science:** progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen dips after ovulation, then starts to climb again, more gently this time.
+**The science:** progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it resets the part of the brain that works like a thermostat, and it acts on the brain’s calming system too. estrogen dips after ovulation, then starts to climb again, more gently this time.
 **From the inside:** she may be warm when you’re comfortable, hungry again soon after eating, or full and heavy for no obvious reason. underneath, many women feel calm and focused. small unfinished things can take up more space in the mind than they did last week.
 **Energy:** steady rather than surging. it suits long, focused work.
 **Attention:** finishing things may come easier than starting new ones.
@@ -111,7 +111,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **Company:** quiet nights in
 **The science:** progesterone is at its highest point of the whole cycle. a warmer body makes sleep easier to break. hormones also change how the body holds salt and water, which is part of where bloating comes from.
 **From the inside:** it can feel like having one less layer between her and the world. a tone of voice, a messy kitchen or a kind word can all land harder. she may be handling it well and still find it tiring, because noticing everything takes energy.
-**Energy:** easing off. hard efforts start to feel harder from here.
+**Energy:** easing off. hard efforts can feel harder from here.
 **Attention:** she may want less noise and fewer plans. it can also be easier to see what isn’t working.
 
 ### Late luteal
@@ -136,21 +136,21 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 
 ## Hormones
 
-- **estrogen.** builds the lining of the uterus, and supports mood, focus and energy.
-- **progesterone.** made after ovulation. it warms the body, slows digestion and can be calming. when it falls, the period starts.
-- **testosterone.** made in small amounts all month. it supports drive, strength and confidence.
+- **estrogen.** builds the lining of the uterus, and supports mood, energy and desire.
+- **progesterone.** made after ovulation. it warms the body and can be calming. when it falls, the period starts.
+- **testosterone.** made in small amounts all month. it supports drive and desire.
 - **LH.** short for luteinizing hormone. a message from the brain that stays quiet most of the month, then surges for about a day to release the egg.
 - **FSH.** short for follicle-stimulating hormone. another message from the brain. it rises around the period to wake the next group of eggs.
 
 ## The body
 
-- **sleep.** estrogen supports deeper sleep. after ovulation the body runs warmer, and good sleep needs it to cool down, so sleep can get lighter toward the period and in the first days of bleeding.
-- **focus.** ideas and words often come most easily as estrogen rises. after ovulation, focus can shift toward detail and finishing, then get foggier just before the period. some women notice very little change.
-- **strength.** many women feel strongest as estrogen climbs toward ovulation. later in the cycle the same effort can feel harder, even though fitness hasn’t changed.
-- **digestion.** usually easiest in the first half. progesterone slows the gut after ovulation. around the start of the period, the same chemicals that cause cramps can unsettle the stomach.
+- **sleep.** after ovulation the body runs warmer, and good sleep needs it to cool down, so sleep can get lighter toward the period and in the first days of bleeding.
+- **focus.** a review of more than a hundred studies found no real change in memory, attention or creativity across the cycle. poor sleep, cramps and pms can make anyone feel foggier. her mind is fine.
+- **strength.** it barely changes across the month, and muscle builds just as well in either half. what changes is how hard it feels, usually around cramps, bad sleep or the last few days before the period.
+- **digestion.** bloating is more common after ovulation, and studies are split on whether the gut really slows down. around the start of the period, the same chemicals that cause cramps can unsettle the stomach.
 - **temperature.** lower until ovulation, then a few tenths of a degree higher until the period. warm rooms and hard workouts can feel hotter in the second half.
-- **metabolism.** the body uses slightly more energy at rest after ovulation. it’s one reason appetite goes up before the period.
+- **metabolism.** the body uses slightly more energy at rest after ovulation. appetite goes up by more than that, so being hungrier before the period is normal.
 - **energy.** builds from the end of the period to ovulation, then eases off. it’s the clearest place to see that the same woman has different amounts to give in different weeks.
 - **mood.** estrogen supports serotonin and dopamine, so mood often lifts in the first half. when both hormones fall before the period, lows and irritation can come more easily. it’s a pattern, so go by how {name} seems and what she says.
 - **libido.** desire often climbs with estrogen and peaks around ovulation, when testosterone rises a little too. it usually dips before and during the period. a dip is mostly hormones and energy, so it’s rarely about you.
-- **recovery.** the body bounces back fastest in the first half. after ovulation, it can take longer to feel ready again, after a hard workout or a hard day.
+- **recovery.** muscles repair the same all month. sleep, food and stress matter more than the day of the cycle, and sleep can be lighter before the period.

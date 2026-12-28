@@ -16,7 +16,7 @@ enum BodySignal: String, CaseIterable, Identifiable {
     /// A word for today's level.
     func word(for v: Double) -> String {
         switch self {
-        case .metabolism: v >= 0.75 ? "running high" : v >= 0.5 ? "rising" : "baseline"
+        case .metabolism: v >= 0.75 ? "a little higher" : v >= 0.5 ? "rising" : "baseline"
         case .temperature: v >= 0.7 ? "raised" : v >= 0.45 ? "rising" : "baseline"
         case .digestion: v >= 0.7 ? "easy" : v >= 0.45 ? "slower" : "touchy"
         case .sleep: v >= 0.75 ? "deep" : v >= 0.5 ? "steady" : "lighter"
@@ -28,21 +28,21 @@ enum BodySignal: String, CaseIterable, Identifiable {
     var explanation: String {
         switch self {
         case .strength:
-            "strength and power build through the first half of the cycle, while hormones are low and estrogen rises, and peak around ovulation. in the luteal phase, progesterone breaks muscle down faster, so strength is easier to hold than to build."
+            "your strength barely changes across the month, and muscle builds just as well in either half. what changes is how hard it feels, usually when you're crampy, tired or a few days from your period. lift all month and go by feel."
         case .recovery:
-            "you bounce back fastest in the low-hormone first half. after ovulation, progesterone slows muscle repair and raises your temperature, so recovery takes longer, especially in the last week before your period."
+            "studies that measured muscle repair found it works the same all month. sleep, food and stress matter more than the day of your cycle. if you feel sore longer before your period, lighter sleep may be why."
         case .metabolism:
-            "your resting metabolism is lowest in the first half and climbs after ovulation, running about 5–10% higher in the days before your period. that's roughly 100–200 extra calories a day, and why appetite rises."
+            "your resting metabolism is lowest in the first half and climbs a little after ovulation. the change is small, somewhere around 30 to 120 calories a day. appetite climbs more than that, so being hungrier before your period is normal."
         case .temperature:
-            "your resting temperature sits low until ovulation, then progesterone lifts it by a few tenths of a degree until your period. warm days and hard workouts feel hotter in the second half."
+            "your resting temperature sits low until ovulation, then progesterone lifts it by a few tenths of a degree until your period. warm days and hard workouts can feel hotter in the second half."
         case .sleep:
-            "estrogen supports deeper, more continuous sleep. in the luteal phase, progesterone raises your temperature and interferes with melatonin, so sleep gets lighter toward your period and the first days of bleeding."
+            "after ovulation you run a little warmer, and studies find more waking in the night. sleep is often lightest in the last days before your period and the first days of it."
         case .digestion:
-            "digestion is easiest in the follicular phase. progesterone slows the gut after ovulation, and in the days before and at the start of your period, prostaglandins can cause cramping and looser stools."
+            "bloating is more common after ovulation. studies are split on whether your gut really slows down then. around the start of your period, prostaglandins can cause cramping and looser stools."
         case .mood:
-            "estrogen lifts serotonin and dopamine, so mood rises through the first half and peaks near ovulation. the hormone drop at the end of the luteal phase is what brings pms lows and a shorter fuse."
+            "many people feel brighter as estrogen rises, and lower or snappier as hormones drop before a period. plenty of people notice no pattern at all. your check-ins show yours."
         case .focus:
-            "verbal and creative thinking are sharpest as estrogen rises. after ovulation, focus shifts toward detail and finishing, then gets foggier as hormones fall right before your period."
+            "your mind works the same all month. a review of more than a hundred studies found no real change in memory, attention or creativity. poor sleep, cramps and pms can make you feel foggier, though."
         case .libido:
             "desire climbs with estrogen and peaks around ovulation, when testosterone bumps up too. it usually dips in the late luteal phase and during bleeding."
         }

@@ -37,27 +37,27 @@ extension CycleWindow {
     var bestNote: String {
         switch self {
         case .menstrual: "your period isn't holding you back. rest when you need to, move if you feel like it."
-        case .follicular: "rising estrogen tends to lift energy and mood. a good week for harder training and starting things."
-        case .ovulatory: "estrogen peaks around now. energy, mood and focus are often at their best."
-        case .earlyLuteal: "progesterone is rising but you feel steady. keep fueling well, with a little more carbs before you move."
+        case .follicular: "rising estrogen tends to lift energy and mood. a good week for starting things."
+        case .ovulatory: "estrogen peaks around now. energy and mood are often at their best."
+        case .earlyLuteal: "progesterone is rising but you feel steady. keep eating well. being hungrier is normal."
         case .lateLuteal: "feeling good this close to your period is worth noting. steady meals and sleep help protect it."
         }
     }
 }
 
 extension Feeling {
-    /// What the books suggest, in tidaily's voice. Nothing here treats anything.
+    /// What tends to help, in tidaily's voice. Nothing here treats anything.
     var insightAdvice: String {
         switch self {
-        case .cramps: "magnesium and omega-3s help many people with cramps, and warmth on your belly eases them. starting magnesium a few days before your period is worth a try."
-        case .sleptBadly: "keep caffeine to the morning, skip evening alcohol, and try magnesium and a wind-down tea at night."
-        case .anxious: "go easy on caffeine and alcohol in those days, keep meals steady, and choose slow movement over hard training."
+        case .cramps: "heat on your belly and gentle movement work well for cramps. ginger and omega-3s help many people too, and magnesium is worth a try."
+        case .sleptBadly: "keep caffeine to the morning, skip evening alcohol, and take a warm bath an hour or two before bed. a cool room helps too."
+        case .anxious: "go easy on caffeine and alcohol in those days, keep meals steady, and move in a way you like. lemon balm tea can take the edge off."
         case .bloated: "warm, cooked food, less salt and less alcohol. ginger or fennel tea can help."
         case .tired: "enough protein and carbs, iron-rich foods, and real rest. if you're tired all month, ask your doctor to check iron."
         case .headache: "drink enough water, keep meals steady, keep caffeine and alcohol modest, and try magnesium."
-        case .achy: "omega-3s, turmeric and warmth can calm aches. gentle movement helps more than none."
-        case .low: "steady meals, daylight, omega-3s and gentle movement. if it lingers or deepens, talk to someone you trust or your doctor."
-        case .irritable: "protein with each meal keeps blood sugar steady. less caffeine and alcohol helps, and so does magnesium."
+        case .achy: "warmth and omega-3s can calm aches. gentle movement helps more than none."
+        case .low: "daylight, regular exercise and steady meals. getting enough calcium from food may help before a period. if it lingers or deepens, talk to someone you trust or your doctor."
+        case .irritable: "protein with each meal helps keep blood sugar steady, and an early night helps too. regular exercise makes pms milder."
         case .foggy: "protein at breakfast, enough water, sleep, and a short walk. it usually lifts as your cycle moves on."
         case .energized, .calm, .rested, .clear, .strong, .happy, .good: ""
         }

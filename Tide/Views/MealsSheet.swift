@@ -10,7 +10,7 @@ struct MealsSheet: View {
     @State private var shift = 0
 
     private var plan: [MealSlot] {
-        page.moment.meals.forDay(page.dayInMoment + shift)
+        page.moment.meals.forDay(page.pick + shift)
     }
 
     var body: some View {

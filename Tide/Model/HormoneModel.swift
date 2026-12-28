@@ -23,9 +23,9 @@ struct HormoneModel {
         var role: String {
             switch self {
             case .estrogen:
-                "builds the uterine lining, lifts mood, focus and verbal skill, supports bone and muscle, and helps you use fat for fuel. it peaks just before ovulation and makes a second, smaller rise in the luteal phase."
+                "builds the uterine lining, supports mood, bone, muscle, skin and desire. it peaks just before ovulation and makes a second, smaller rise in the luteal phase."
             case .progesterone:
-                "made after ovulation. it calms and warms, prepares the lining, raises body temperature, slows digestion and breaks muscle down faster. its fall at the end of the cycle starts your period."
+                "made after ovulation. it warms you, can calm you, prepares the lining and raises body temperature. its fall at the end of the cycle starts your period."
             case .testosterone:
                 "present in small amounts. it drives libido, confidence and power, and bumps up around ovulation."
             case .lh:

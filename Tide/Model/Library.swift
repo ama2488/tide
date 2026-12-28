@@ -12,13 +12,13 @@ enum Library {
             PhaseContent(
                 tagline: "rest and replenish.",
                 hormones: "estrogen and progesterone are at their lowest. the drop signals your lining to shed, and prostaglandins make the uterus contract, which is where cramps come from. most of the lining leaves in the first day or two.",
-                feel: "tired, quieter, sometimes clearer. low hormones also mean less pain sensitivity and fast recovery, so movement can feel surprisingly good once the first heavy day passes."
+                feel: "tired, quieter, sometimes clearer. movement can feel surprisingly good once the first heavy day passes, and it helps with cramps."
             )
         case .follicular:
             PhaseContent(
                 tagline: "build.",
-                hormones: "follicle-stimulating hormone wakes a group of follicles, and the leading one releases estrogen. estrogen climbs through this phase, rebuilding your lining and lifting mood, focus and verbal ease. testosterone rises toward the end.",
-                feel: "lighter, curious, social, motivated. your body uses carbohydrates well and builds strength more easily than in the second half of the cycle."
+                hormones: "follicle-stimulating hormone wakes a group of follicles, and the leading one releases estrogen. estrogen climbs through this phase, rebuilding your lining and often lifting mood and energy. testosterone rises toward the end.",
+                feel: "lighter, curious, social, motivated. energy often makes everything feel a little easier."
             )
         case .ovulatory:
             PhaseContent(
@@ -29,8 +29,8 @@ enum Library {
         case .luteal:
             PhaseContent(
                 tagline: "slow down and finish.",
-                hormones: "the empty follicle becomes the corpus luteum and releases progesterone, which warms and calms. estrogen dips after ovulation, then makes a second, smaller rise. progesterone peaks about a week before your period, then both fall, and that fall sets off pms.",
-                feel: "first steady and focused, then more sensitive, hungrier and slower as hormones drop. metabolism runs higher, muscle is harder to build, heat feels hotter, and hard exercise feels harder."
+                hormones: "the empty follicle becomes the corpus luteum and releases progesterone, which warms and calms. estrogen dips after ovulation, then makes a second, smaller rise. progesterone peaks about a week before your period, then both fall, and for some people that fall sets off pms.",
+                feel: "first steady and focused, then more sensitive, hungrier and slower as hormones drop. appetite goes up, heat can feel hotter, and hard exercise can feel harder. you're not losing strength."
             )
         }
     }
@@ -51,14 +51,14 @@ enum Library {
                 kind: .seeds,
                 name: "flax + pumpkin",
                 action: "a tablespoon each of ground flax and pumpkin seeds",
-                why: "seed cycling pairs flax and pumpkin seeds with the first, estrogen-building half of the cycle. flax brings fiber, lignans and omega-3s; pumpkin seeds bring zinc, which the developing follicle uses. grind the flax, or buy it ground, so your body can absorb it. you'll switch to sunflower and sesame after ovulation."
+                why: "seed cycling pairs flax and pumpkin seeds with the first half of the cycle. switching seeds by phase hasn't been properly tested, but the seeds are good for you either way. flax brings fiber, lignans and omega-3s; pumpkin seeds bring zinc and magnesium. grind the flax, or buy it ground, so your body can absorb it. you'll switch to sunflower and sesame after ovulation."
             )
         case .second:
             Suggestion(
                 kind: .seeds,
                 name: "sunflower + sesame",
                 action: "a tablespoon each of sunflower and sesame seeds",
-                why: "after ovulation, seed cycling switches to sunflower and sesame for the progesterone half of the cycle. sunflower seeds bring vitamin e and selenium; sesame brings zinc, calcium and lignans. you'll switch back to flax and pumpkin when your next period starts."
+                why: "after ovulation, seed cycling switches to sunflower and sesame for the progesterone half of the cycle. sunflower seeds bring vitamin e and selenium; sesame brings zinc, calcium and lignans. the timing is a tradition, not proven science. the seeds are good for you either way. you'll switch back to flax and pumpkin when your next period starts."
             )
         }
     }

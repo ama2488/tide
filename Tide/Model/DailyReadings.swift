@@ -35,7 +35,7 @@ enum DailyReadings {
                   "mostly outward", "attention turns outward: more social, more curious, more willing to try."),
             .init("picking up", "you may have more to give than you did a few days ago. use it.",
                   "curious", "new things come easier now. try the one you've been putting off."),
-            .init("strong", "energy is strong, and you bounce back fast.",
+            .init("strong", "energy is strong. enjoy it.",
                   "social", "you're warming up to people. make the plan. send the text.")
         ]
         case .lateFollicular: [
@@ -43,7 +43,7 @@ enum DailyReadings {
                   "outward", "confidence and drive point you outward. good days for asking, pitching, starting."),
             .init("running high", "hard efforts can feel easier now. make them count.",
                   "confident", "it's easier to say what you want right now. so say it."),
-            .init("high tide", "energy is near its peak. your body is ready for big efforts right now.",
+            .init("high tide", "energy is near its peak. take on something big.",
                   "talkative", "words come easily. have the conversation, make the call."),
             .init("almost peak", "almost at the top. don't book every hour just because you can.",
                   "outward", "it's easy to say yes to everyone right now. be picky.")

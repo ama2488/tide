@@ -56,7 +56,9 @@ page:
 Nothing to check off. Content lives in `Tide/Model/MomentLibrary.swift`; the
 guidance draws on ideas from *ROAR* (Stacy Sims), *Wild Power* (Alexandra Pope &
 Sjanie Hugo Wurlitzer), *The First Forty Days* and *Awakening Fertility* (Heng Ou),
-written in tidaily's own words. The one disclaimer lives in settings.
+plus Ayurveda and Chinese medicine, named as tradition. Health claims are checked
+against studies, and the studies win (`docs/audit/2026-12-28-evidence-audit.md`).
+The one disclaimer lives in settings.
 
 ## Seed cycling
 

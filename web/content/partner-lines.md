@@ -227,7 +227,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 | You might notice | Why | What helps |
 | --- | --- | --- |
-| she’s starting things | focus and motivation both come more easily now. | ask what she’s excited about. |
+| she’s starting things | energy and motivation often pick up now. | ask what she’s excited about. |
 | she wants to see people | being social can feel like less work. | say yes to a plan. |
 | she’s more playful, or more interested in you | libido often starts to climb as estrogen does. | flirt back. |
 | doubts still sting | confidence is new, and easy to bruise. | ask questions instead of poking holes. |
@@ -237,7 +237,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | Way | Do this | Why |
 | --- | --- | --- |
 | lighten her load | own a chore for the whole week | she doesn’t have to think about it once. |
-| feed her well | chicken, rice and roasted vegetables | her body uses carbs well right now. |
+| feed her well | chicken, rice and roasted vegetables | filling, and good before a busy week. |
 | be close | bowling, mini golf or an arcade | nobody looks cool bowling. go anyway. |
 
 **Say this, not that**
@@ -250,7 +250,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 **Coming up:** her energy usually peaks in the next week or so. it’s a good time to put a real date on the calendar.
 
-**Why this happens:** the follicle around the leading egg makes more estrogen every day. it rebuilds the lining of the uterus, and it lifts mood, focus and strength along the way.
+**Why this happens:** the follicle around the leading egg makes more estrogen every day. it rebuilds the lining of the uterus, and it often lifts mood and energy along the way.
 
 ## Late follicular
 
@@ -267,7 +267,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 **How she may be doing**
 
-- **energy is near its high point.** she may recover faster and want to do more.
+- **energy is near its high point.** she may want to do more.
 - **room for everyone.** talking and connecting can come easily.
 - **estrogen is almost at its peak.** testosterone is rising too, and together they support drive and confidence.
 
@@ -298,7 +298,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 **Coming up:** ovulation is about {ovulation} days away. feeling close and being noticed often matter a lot around then.
 
-**Why this happens:** estrogen is climbing to its highest point of the month and testosterone rises with it. together they support strength, drive and confidence.
+**Why this happens:** estrogen is climbing to its highest point of the month and testosterone rises with it. together they support drive and confidence.
 
 ## Into ovulation
 
@@ -522,8 +522,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | Way | Do this | Why |
 | --- | --- | --- |
 | lighten her load | move one thing off next week’s calendar | a little space now helps later. |
-| feed her well | salmon, brown rice and spinach | slow carbs in the evening can support mood and sleep. |
-| be close | a long walk and an early night | steady movement suits this week better than hard effort. |
+| feed her well | salmon, brown rice and spinach | omega-3s and whole grains. people who eat plenty tend to have milder pms. |
+| be close | a long walk and an early night | an easy pace can feel better than a hard effort right now. |
 
 **Say this, not that**
 
@@ -572,7 +572,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | Way | Do this | Why |
 | --- | --- | --- |
 | lighten her load | clear one evening and keep it clear | nothing planned is a gift this week. |
-| feed her well | roast chicken and sweet potatoes | slow carbs help keep energy and mood even. |
+| feed her well | roast chicken and sweet potatoes | warm, filling, and no effort from her. |
 | be close | rewatch a favorite movie | familiar is soothing. you both know how it ends. |
 
 **Say this, not that**

@@ -40,7 +40,7 @@ enum GroceryLibrary {
                 g(.produce, "spinach", "iron"),
                 g(.produce, "lemons", "help your body absorb iron"),
                 g(.produce, "fresh ginger", "warmth for cramps"),
-                g(.produce, "beets", "iron & folate"),
+                g(.produce, "beets", "folate"),
                 g(.meatAndFish, "beef or lamb", "iron"),
                 g(.pantry, "lentils", "iron & fiber"),
                 g(.meatAndFish, "salmon or sardines", "omega-3s, easier cramps"),
@@ -49,8 +49,8 @@ enum GroceryLibrary {
                 g(.pantry, "dark chocolate", "magnesium"),
                 g(.pantry, "bone broth", "warmth"),
                 g(.teas, "ginger tea", "warmth & cramps"),
-                g(.teas, "red raspberry leaf tea", "a traditional uterine tonic"),
-                g(.teas, "nettle leaf tea", "minerals to replenish"),
+                g(.teas, "red raspberry leaf tea", "a traditional period tea"),
+                g(.teas, "nettle leaf tea", "a traditional mineral tea"),
                 g(.teas, "chamomile tea", "to unwind")
             ]
         case .follicular:
@@ -72,7 +72,7 @@ enum GroceryLibrary {
             ]
         case .ovulatory:
             [
-                g(.produce, "broccoli & cauliflower", "supports your liver"),
+                g(.produce, "broccoli & cauliflower", "fiber & vitamin c"),
                 g(.produce, "arugula or radicchio", "bitter greens"),
                 g(.produce, "berries", "antioxidants"),
                 g(.produce, "fresh ginger", "warming"),
@@ -100,26 +100,27 @@ enum GroceryLibrary {
                 g(.pantry, "walnuts", "omega-3s"),
                 g(.pantry, "tart cherry juice", "a small glass before bed"),
                 g(.teas, "tulsi tea", "steadying as progesterone rises"),
-                g(.teas, "peppermint tea", "settles your gut"),
+                g(.teas, "peppermint tea", "bloating & gas"),
                 g(.teas, "chamomile tea", "to unwind"),
-                g(.teas, "cinnamon tea", "steady blood sugar")
+                g(.teas, "cinnamon tea", "sweet without sugar")
             ]
         case .lateLuteal:
             [
                 g(.produce, "spinach", "magnesium"),
-                g(.produce, "beets", "nitrates, for pre-period headaches"),
-                g(.produce, "pomegranate", "nitrates"),
+                g(.produce, "beets", "folate & fiber"),
+                g(.produce, "pomegranate", "antioxidants"),
                 g(.produce, "fresh ginger", "bloating"),
-                g(.produce, "sweet potatoes & squash", "steady blood sugar"),
+                g(.produce, "sweet potatoes & squash", "slow carbs"),
                 g(.meatAndFish, "salmon or sardines", "omega-3s"),
-                g(.dairyAndEggs, "yogurt or kefir", "probiotics & protein"),
+                g(.dairyAndEggs, "yogurt or kefir", "calcium & protein"),
                 g(.pantry, "dark chocolate", "magnesium"),
                 g(.pantry, "almonds", "magnesium"),
-                g(.pantry, "walnuts", "omega-3s"),
+                g(.pantry, "oats", "whole grains"),
+                g(.pantry, "tahini or sesame", "calcium"),
                 g(.teas, "ginger tea", "bloating & a touchy gut"),
                 g(.teas, "chamomile tea", "a calmer night"),
                 g(.teas, "passionflower tea", "when sleep turns light"),
-                g(.teas, "valerian tea", "an old sleep herb"),
+                g(.teas, "rose tea", "a short fuse"),
                 g(.teas, "lemon balm tea", "anxiety & irritability")
             ]
         }

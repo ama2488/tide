@@ -1,7 +1,7 @@
 import Foundation
 
-/// Everything one day's page shows. Built from the cycle day, so the same
-/// day of the cycle always gets the same, deliberately chosen support.
+/// Everything one day's page shows. The picks move on each cycle, so every one
+/// of them gets its turn, and the next cycle doesn't repeat this one.
 struct DayPage {
     let date: Date
     let cycleDay: Int
@@ -22,11 +22,13 @@ struct DayPage {
     let forecast: [Double]
     /// Which day of this moment today is (0 = its first day).
     let dayInMoment: Int
+    /// Which of the moment's picks today gets: carries on from last cycle's.
+    let pick: Int
     /// Energy, attention and hormones, worded for this day.
     let readings: MomentReadings
 
     /// Today's meal ideas: two per meal, rotating through the moment.
-    var meals: [MealSlot] { moment.meals.forDay(dayInMoment) }
+    var meals: [MealSlot] { moment.meals.forDay(pick) }
 
     /// The nightly magnesium & omega-3s, shown for the 7 nights before your
     /// period (and any days it runs late).
@@ -68,8 +70,9 @@ struct DayPage {
         let content = moment.content
         let window = calendar.window(forDay: day)
         // which day of this moment today is (0 = its first day)
-        let start = calendar.days(of: moment)?.lowerBound ?? day
-        let dayInMoment = max(day - start, 0)
+        let days = calendar.days(of: moment)
+        let dayInMoment = max(day - (days?.lowerBound ?? day), 0)
+        let pick = dayInMoment + turn(for: date, cycleDay: day, calendar: calendar) * max(days?.count ?? 1, 1)
 
         return DayPage(
             date: date,
@@ -78,14 +81,26 @@ struct DayPage {
             phase: moment.phase,
             moment: moment,
             daysUntilPeriod: calendar.daysUntilNextPeriod(from: date),
-            support: content.support(dayInMoment: dayInMoment),
+            support: content.support(pick: pick),
             seeds: includeSeeds ? Library.seeds(forDay: day, ovulationDay: calendar.ovulationDay) : nil,
             words: content.words(dayInMoment: dayInMoment),
             rituals: rituals.filter { $0.windows.contains(window) },
             painting: PaintingState.make(day: day, calendar: calendar),
             forecast: CycleBlend.values(day: day, calendar: calendar) { $0.detail.forecast },
             dayInMoment: dayInMoment,
+            pick: pick,
             readings: DailyReadings.readings(day: day, calendar: calendar)
         )
+    }
+
+    /// Counts cycles, near enough: it goes up by about one each time a new one
+    /// starts, and stays the same all through it.
+    static func turn(for date: Date, cycleDay: Int, calendar: CycleCalendar) -> Int {
+        let cal = calendar.calendar
+        let today = cal.startOfDay(for: date)
+        let began = cal.date(byAdding: .day, value: 1 - cycleDay, to: today) ?? today
+        let origin = cal.startOfDay(for: Date(timeIntervalSinceReferenceDate: 0))
+        let days = cal.dateComponents([.day], from: origin, to: began).day ?? 0
+        return max(Int((Double(days) / 28).rounded()), 0)
     }
 }

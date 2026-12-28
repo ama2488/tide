@@ -129,10 +129,9 @@ struct MomentContent {
     /// eat, rather than taking turns with the other picks.
     var daily: Suggestion? = nil
 
-    /// One pick per kind for a given day of this moment. Each list is an
-    /// authored sequence: the first day of the moment gets the first entry,
-    /// the second day the second, and so on.
-    func support(dayInMoment i: Int) -> [Suggestion] {
+    /// One pick per kind. Each list is an authored sequence: days take the
+    /// entries in order, and the next cycle carries on where this one stopped.
+    func support(pick i: Int) -> [Suggestion] {
         [nourish, steep, move, tend].map { $0[max(i, 0) % $0.count] }
     }
 

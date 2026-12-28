@@ -105,14 +105,14 @@
    "energyWhy": "hormones are at their lowest point. for some that’s a relief, and energy starts coming back today. for others, cramps or heavy bleeding take most of it.",
    "attentionWhy": "the first day of bleeding pulls attention toward the body. there’s often less left over for everything else.",
    "forecast": {
-    "strength": 0.45,
-    "recovery": 0.6,
+    "strength": 0.6,
+    "recovery": 0.62,
     "metabolism": 0.3,
     "temperature": 0.2,
     "sleep": 0.5,
     "digestion": 0.4,
     "mood": 0.35,
-    "focus": 0.35,
+    "focus": 0.54,
     "libido": 0.25
    }
   },
@@ -234,14 +234,14 @@
    "energyWhy": "still low, and climbing a little each day. the heaviest bleeding is usually over after the first two days.",
    "attentionWhy": "her mind may be more on her own thoughts than on plans. it can be a good stretch for thinking things through.",
    "forecast": {
-    "strength": 0.6,
-    "recovery": 0.7,
+    "strength": 0.63,
+    "recovery": 0.64,
     "metabolism": 0.3,
     "temperature": 0.2,
     "sleep": 0.6,
     "digestion": 0.55,
     "mood": 0.45,
-    "focus": 0.45,
+    "focus": 0.56,
     "libido": 0.3
    }
   },
@@ -349,8 +349,8 @@
    "energyWhy": "turning the corner. rising estrogen starts lifting mood and motivation over the next few days.",
    "attentionWhy": "she’s coming out of the quiet of her period. easing back in tends to feel better than jumping into a full schedule.",
    "forecast": {
-    "strength": 0.7,
-    "recovery": 0.8,
+    "strength": 0.65,
+    "recovery": 0.66,
     "metabolism": 0.35,
     "temperature": 0.2,
     "sleep": 0.75,
@@ -465,14 +465,14 @@
    "energyWhy": "rising with estrogen. after the quiet of the period, it can arrive as a surge.",
    "attentionWhy": "people and plans start to sound good again, sometimes all at once.",
    "forecast": {
-    "strength": 0.75,
-    "recovery": 0.8,
+    "strength": 0.67,
+    "recovery": 0.66,
     "metabolism": 0.35,
     "temperature": 0.25,
     "sleep": 0.8,
     "digestion": 0.75,
     "mood": 0.7,
-    "focus": 0.7,
+    "focus": 0.62,
     "libido": 0.5
    }
   },
@@ -528,7 +528,7 @@
    "notice": [
     {
      "see": "she’s starting things",
-     "why": "focus and motivation both come more easily now.",
+     "why": "energy and motivation often pick up now.",
      "help": "ask what she’s excited about."
     },
     {
@@ -556,7 +556,7 @@
     {
      "way": "feed her well",
      "title": "chicken, rice and roasted vegetables",
-     "text": "her body uses carbs well right now."
+     "text": "filling, and good before a busy week."
     },
     {
      "way": "be close",
@@ -579,9 +579,9 @@
     }
    ],
    "coming": "her energy usually peaks in the next week or so. it’s a good time to put a real date on the calendar.",
-   "why": "the follicle around the leading egg makes more estrogen every day. it rebuilds the lining of the uterus, and it lifts mood, focus and strength along the way.",
+   "why": "the follicle around the leading egg makes more estrogen every day. it rebuilds the lining of the uterus, and it often lifts mood and energy along the way.",
    "happening": "estrogen rises each day as the egg matures. progesterone stays low, and the uterus is rebuilding its lining.",
-   "canFeel": "curious, focused and more social. learning something new can feel easier.",
+   "canFeel": "curious and more social. trying something new can feel easier.",
    "mood": "curious",
    "company": "up for things",
    "science": "the leading egg’s follicle makes more estrogen every day. that thickens the lining of the uterus, and it also reaches the brain, muscles and skin, so the change can show up all over.",
@@ -589,14 +589,14 @@
    "energyWhy": "building day by day. starting things takes less effort than it did last week.",
    "attentionWhy": "she may be more social, more curious and more willing to try things.",
    "forecast": {
-    "strength": 0.85,
-    "recovery": 0.85,
+    "strength": 0.69,
+    "recovery": 0.67,
     "metabolism": 0.4,
     "temperature": 0.25,
     "sleep": 0.85,
     "digestion": 0.8,
     "mood": 0.8,
-    "focus": 0.8,
+    "focus": 0.65,
     "libido": 0.6
    }
   },
@@ -638,7 +638,7 @@
    "doing": [
     {
      "title": "energy is near its high point",
-     "text": "she may recover faster and want to do more."
+     "text": "she may want to do more."
     },
     {
      "title": "room for everyone",
@@ -703,24 +703,24 @@
     }
    ],
    "coming": "ovulation is about {ovulation} days away. feeling close and being noticed often matter a lot around then.",
-   "why": "estrogen is climbing to its highest point of the month and testosterone rises with it. together they support strength, drive and confidence.",
+   "why": "estrogen is climbing to its highest point of the month and testosterone rises with it. together they support drive and confidence.",
    "happening": "estrogen is nearing its peak and testosterone is rising too. ovulation is getting closer.",
-   "canFeel": "strong, confident and quick to recover. talking and connecting may come easily.",
+   "canFeel": "strong, confident and full of energy. talking and connecting may come easily.",
    "mood": "confident",
    "company": "social",
-   "science": "estrogen is climbing to its highest point of the cycle, and testosterone, which the ovaries also make, rises alongside it. together they support drive, strength and confidence.",
+   "science": "estrogen is climbing to its highest point of the cycle, and testosterone, which the ovaries also make, rises alongside it. together they support drive and confidence.",
    "inside": "there may be a sense of being able to do anything, and of being wanted everywhere. it feels good, and it’s easy to promise this energy to a week when the body may not have it. some women also feel wired or overstretched.",
-   "energyWhy": "near its highest point of the cycle. the body is ready for big efforts.",
+   "energyWhy": "near its highest point of the cycle for many women.",
    "attentionWhy": "confidence and drive are up, so asking, pitching and starting things can come easier.",
    "forecast": {
-    "strength": 0.95,
-    "recovery": 0.9,
+    "strength": 0.71,
+    "recovery": 0.68,
     "metabolism": 0.45,
     "temperature": 0.3,
     "sleep": 0.85,
     "digestion": 0.8,
     "mood": 0.9,
-    "focus": 0.9,
+    "focus": 0.68,
     "libido": 0.8
    }
   },
@@ -829,14 +829,14 @@
    "energyWhy": "close to its peak for the cycle.",
    "attentionWhy": "she may have a lot to give right now, and a lot of people asking for it.",
    "forecast": {
-    "strength": 0.95,
-    "recovery": 0.85,
+    "strength": 0.71,
+    "recovery": 0.67,
     "metabolism": 0.5,
     "temperature": 0.35,
     "sleep": 0.8,
     "digestion": 0.75,
     "mood": 0.9,
-    "focus": 0.85,
+    "focus": 0.66,
     "libido": 0.95
    }
   },
@@ -949,14 +949,14 @@
    "energyWhy": "the highest of the cycle for many women.",
    "attentionWhy": "this is often when she’s most expressive and connected.",
    "forecast": {
-    "strength": 1,
-    "recovery": 0.8,
+    "strength": 0.72,
+    "recovery": 0.66,
     "metabolism": 0.55,
     "temperature": 0.5,
     "sleep": 0.75,
     "digestion": 0.7,
     "mood": 0.95,
-    "focus": 0.8,
+    "focus": 0.65,
     "libido": 1
    }
   },
@@ -1064,14 +1064,14 @@
    "energyWhy": "still good, and just past its peak.",
    "attentionWhy": "she may want a little less going on. it’s a natural moment to look back at what she’s done.",
    "forecast": {
-    "strength": 0.8,
-    "recovery": 0.65,
+    "strength": 0.68,
+    "recovery": 0.63,
     "metabolism": 0.65,
     "temperature": 0.75,
     "sleep": 0.7,
     "digestion": 0.6,
     "mood": 0.75,
-    "focus": 0.75,
+    "focus": 0.64,
     "libido": 0.7
    }
   },
@@ -1184,23 +1184,23 @@
    ],
    "coming": "her period is about {days} days away. the week before can be harder for some women. keep plans light, and take a chore or two off her list.",
    "why": "after ovulation, progesterone rises. that’s why she may be warmer and hungrier this week.",
-   "happening": "progesterone is climbing. it raises body temperature slightly, slows digestion a little and changes how the body uses energy.",
+   "happening": "progesterone is climbing. it raises body temperature slightly, and appetite often goes up too.",
    "canFeel": "steady and grounded. warmer than usual, and hungrier.",
    "mood": "steady",
    "company": "you, not a crowd",
-   "science": "progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it relaxes the muscles of the gut, so food moves more slowly, and it resets the part of the brain that works like a thermostat. estrogen dips after ovulation, then starts to climb again, more gently this time.",
+   "science": "progesterone’s main job is to keep the lining steady, but it reaches much more than the uterus. it resets the part of the brain that works like a thermostat, and it acts on the brain’s calming system too. estrogen dips after ovulation, then starts to climb again, more gently this time.",
    "inside": "she may be warm when you’re comfortable, hungry again soon after eating, or full and heavy for no obvious reason. underneath, many women feel calm and focused. small unfinished things can take up more space in the mind than they did last week.",
    "energyWhy": "steady rather than surging. it suits long, focused work.",
    "attentionWhy": "finishing things may come easier than starting new ones.",
    "forecast": {
-    "strength": 0.7,
-    "recovery": 0.55,
+    "strength": 0.65,
+    "recovery": 0.61,
     "metabolism": 0.7,
     "temperature": 0.85,
     "sleep": 0.6,
     "digestion": 0.5,
     "mood": 0.7,
-    "focus": 0.75,
+    "focus": 0.64,
     "libido": 0.55
    }
   },
@@ -1289,12 +1289,12 @@
     {
      "way": "feed her well",
      "title": "salmon, brown rice and spinach",
-     "text": "slow carbs in the evening can support mood and sleep."
+     "text": "omega-3s and whole grains. people who eat plenty tend to have milder pms."
     },
     {
      "way": "be close",
      "title": "a long walk and an early night",
-     "text": "steady movement suits this week better than hard effort."
+     "text": "an easy pace can feel better than a hard effort right now."
     }
    ],
    "say": [
@@ -1320,17 +1320,17 @@
    "company": "quiet nights in",
    "science": "progesterone is at its highest point of the whole cycle. a warmer body makes sleep easier to break. hormones also change how the body holds salt and water, which is part of where bloating comes from.",
    "inside": "it can feel like having one less layer between her and the world. a tone of voice, a messy kitchen or a kind word can all land harder. she may be handling it well and still find it tiring, because noticing everything takes energy.",
-   "energyWhy": "easing off. hard efforts start to feel harder from here.",
+   "energyWhy": "easing off. hard efforts can feel harder from here.",
    "attentionWhy": "she may want less noise and fewer plans. it can also be easier to see what isn’t working.",
    "forecast": {
-    "strength": 0.6,
-    "recovery": 0.45,
+    "strength": 0.63,
+    "recovery": 0.59,
     "metabolism": 0.8,
     "temperature": 0.9,
     "sleep": 0.55,
     "digestion": 0.45,
     "mood": 0.55,
-    "focus": 0.65,
+    "focus": 0.61,
     "libido": 0.45
    }
   },
@@ -1424,7 +1424,7 @@
     {
      "way": "feed her well",
      "title": "roast chicken and sweet potatoes",
-     "text": "slow carbs help keep energy and mood even."
+     "text": "warm, filling, and no effort from her."
     },
     {
      "way": "be close",
@@ -1457,14 +1457,14 @@
    "energyWhy": "low, and still dropping toward the period. ordinary days can take more out of her.",
    "attentionWhy": "she may be harder on herself right now. she’s also noticing a lot, and she’s often right.",
    "forecast": {
-    "strength": 0.45,
-    "recovery": 0.35,
+    "strength": 0.6,
+    "recovery": 0.57,
     "metabolism": 0.9,
     "temperature": 0.85,
     "sleep": 0.4,
     "digestion": 0.35,
     "mood": 0.35,
-    "focus": 0.45,
+    "focus": 0.56,
     "libido": 0.35
    }
   },
@@ -1568,14 +1568,14 @@
    "energyWhy": "at a low ebb, right before the reset.",
    "attentionWhy": "she may want to finish things up and step back from everything else for a bit.",
    "forecast": {
-    "strength": 0.4,
-    "recovery": 0.4,
+    "strength": 0.59,
+    "recovery": 0.58,
     "metabolism": 0.85,
     "temperature": 0.6,
     "sleep": 0.45,
     "digestion": 0.4,
     "mood": 0.3,
-    "focus": 0.4,
+    "focus": 0.55,
     "libido": 0.3
    }
   }
@@ -1739,7 +1739,7 @@
    {
     "aisle": "produce",
     "name": "beets",
-    "why": "iron & folate"
+    "why": "folate"
    },
    {
     "aisle": "meatAndFish",
@@ -1784,12 +1784,12 @@
    {
     "aisle": "teas",
     "name": "red raspberry leaf tea",
-    "why": "a traditional uterine tonic"
+    "why": "a traditional period tea"
    },
    {
     "aisle": "teas",
     "name": "nettle leaf tea",
-    "why": "minerals to replenish"
+    "why": "a traditional mineral tea"
    },
    {
     "aisle": "teas",
@@ -1873,7 +1873,7 @@
    {
     "aisle": "produce",
     "name": "broccoli & cauliflower",
-    "why": "supports the liver"
+    "why": "fiber & vitamin c"
    },
    {
     "aisle": "produce",
@@ -2000,7 +2000,7 @@
    {
     "aisle": "teas",
     "name": "peppermint tea",
-    "why": "settles the gut"
+    "why": "bloating & gas"
    },
    {
     "aisle": "teas",
@@ -2010,7 +2010,7 @@
    {
     "aisle": "teas",
     "name": "cinnamon tea",
-    "why": "steady blood sugar"
+    "why": "sweet without sugar"
    }
   ],
   "lateLuteal": [
@@ -2022,12 +2022,12 @@
    {
     "aisle": "produce",
     "name": "beets",
-    "why": "nitrates, for pre-period headaches"
+    "why": "folate & fiber"
    },
    {
     "aisle": "produce",
     "name": "pomegranate",
-    "why": "nitrates"
+    "why": "antioxidants"
    },
    {
     "aisle": "produce",
@@ -2037,7 +2037,7 @@
    {
     "aisle": "produce",
     "name": "sweet potatoes & squash",
-    "why": "steady blood sugar"
+    "why": "slow carbs"
    },
    {
     "aisle": "meatAndFish",
@@ -2047,7 +2047,7 @@
    {
     "aisle": "dairyAndEggs",
     "name": "yogurt or kefir",
-    "why": "probiotics & protein"
+    "why": "calcium & protein"
    },
    {
     "aisle": "pantry",
@@ -2061,8 +2061,13 @@
    },
    {
     "aisle": "pantry",
-    "name": "walnuts",
-    "why": "omega-3s"
+    "name": "oats",
+    "why": "whole grains"
+   },
+   {
+    "aisle": "pantry",
+    "name": "tahini or sesame",
+    "why": "calcium"
    },
    {
     "aisle": "teas",
@@ -2081,8 +2086,8 @@
    },
    {
     "aisle": "teas",
-    "name": "valerian tea",
-    "why": "an old sleep herb"
+    "name": "rose tea",
+    "why": "a short fuse"
    },
    {
     "aisle": "teas",
@@ -2092,22 +2097,22 @@
   ]
  },
  "hormones": {
-  "estrogen": "builds the lining of the uterus, and supports mood, focus and energy.",
-  "progesterone": "made after ovulation. it warms the body, slows digestion and can be calming. when it falls, the period starts.",
-  "testosterone": "made in small amounts all month. it supports drive, strength and confidence.",
+  "estrogen": "builds the lining of the uterus, and supports mood, energy and desire.",
+  "progesterone": "made after ovulation. it warms the body and can be calming. when it falls, the period starts.",
+  "testosterone": "made in small amounts all month. it supports drive and desire.",
   "lh": "short for luteinizing hormone. a message from the brain that stays quiet most of the month, then surges for about a day to release the egg.",
   "fsh": "short for follicle-stimulating hormone. another message from the brain. it rises around the period to wake the next group of eggs."
  },
  "signals": {
-  "sleep": "estrogen supports deeper sleep. after ovulation the body runs warmer, and good sleep needs it to cool down, so sleep can get lighter toward the period and in the first days of bleeding.",
-  "focus": "ideas and words often come most easily as estrogen rises. after ovulation, focus can shift toward detail and finishing, then get foggier just before the period. some women notice very little change.",
-  "strength": "many women feel strongest as estrogen climbs toward ovulation. later in the cycle the same effort can feel harder, even though fitness hasn’t changed.",
-  "digestion": "usually easiest in the first half. progesterone slows the gut after ovulation. around the start of the period, the same chemicals that cause cramps can unsettle the stomach.",
+  "sleep": "after ovulation the body runs warmer, and good sleep needs it to cool down, so sleep can get lighter toward the period and in the first days of bleeding.",
+  "focus": "a review of more than a hundred studies found no real change in memory, attention or creativity across the cycle. poor sleep, cramps and pms can make anyone feel foggier. her mind is fine.",
+  "strength": "it barely changes across the month, and muscle builds just as well in either half. what changes is how hard it feels, usually around cramps, bad sleep or the last few days before the period.",
+  "digestion": "bloating is more common after ovulation, and studies are split on whether the gut really slows down. around the start of the period, the same chemicals that cause cramps can unsettle the stomach.",
   "temperature": "lower until ovulation, then a few tenths of a degree higher until the period. warm rooms and hard workouts can feel hotter in the second half.",
-  "metabolism": "the body uses slightly more energy at rest after ovulation. it’s one reason appetite goes up before the period.",
+  "metabolism": "the body uses slightly more energy at rest after ovulation. appetite goes up by more than that, so being hungrier before the period is normal.",
   "energy": "builds from the end of the period to ovulation, then eases off. it’s the clearest place to see that the same woman has different amounts to give in different weeks.",
   "mood": "estrogen supports serotonin and dopamine, so mood often lifts in the first half. when both hormones fall before the period, lows and irritation can come more easily. it’s a pattern, so go by how {name} seems and what she says.",
   "libido": "desire often climbs with estrogen and peaks around ovulation, when testosterone rises a little too. it usually dips before and during the period. a dip is mostly hormones and energy, so it’s rarely about you.",
-  "recovery": "the body bounces back fastest in the first half. after ovulation, it can take longer to feel ready again, after a hard workout or a hard day."
+  "recovery": "muscles repair the same all month. sleep, food and stress matter more than the day of the cycle, and sleep can be lighter before the period."
  }
 }

@@ -114,13 +114,32 @@ final class CycleCalendarTests: XCTestCase {
         }
     }
 
-    func testTheSameCycleDayAlwaysGetsTheSamePage() {
+    func testEveryPickGetsItsTurnWithinAFewCycles() {
+        for length in [24, 28, 33] {
+            let c = make(cycle: length)
+            var shown: [Moment: Set<String>] = [:]
+            for offset in 0..<(length * 14) {
+                let page = DayPage.make(for: cal.date(byAdding: .day, value: offset, to: date(2026, 11, 1))!, calendar: c)
+                for s in page.support { shown[page.moment, default: []].insert("\(s.kind) \(s.name)") }
+            }
+            for (moment, names) in shown {
+                let k = moment.content
+                for s in k.nourish + k.steep + k.move + k.tend {
+                    XCTAssertTrue(names.contains("\(s.kind) \(s.name)"), "\(length)-day cycle, \(moment): \(s.name) never shows")
+                }
+            }
+        }
+    }
+
+    func testPicksHoldStillAllThroughACycle() {
         let c = make()
-        let a = DayPage.make(for: date(2026, 11, 10), calendar: c)
-        let b = DayPage.make(for: date(2026, 12, 8), calendar: c) // day 10 of the next cycle
-        XCTAssertEqual(a.cycleDay, b.cycleDay)
-        XCTAssertEqual(a.support, b.support)
-        XCTAssertEqual(a.words, b.words)
+        let turns = (0..<28).map { offset -> Int in
+            let d = cal.date(byAdding: .day, value: offset, to: date(2026, 11, 1))!
+            return DayPage.turn(for: d, cycleDay: c.cycleDay(on: d), calendar: c)
+        }
+        XCTAssertEqual(Set(turns).count, 1)
+        let next = date(2026, 11, 29)
+        XCTAssertEqual(DayPage.turn(for: next, cycleDay: c.cycleDay(on: next), calendar: c), turns[0] + 1)
     }
 
     func testPageHasOneOfEachKindAndOptionalSeeds() {

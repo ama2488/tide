@@ -52,7 +52,7 @@ export function makeBody(cycle, content) {
     const v = value(signal, day);
     switch (signal) {
       case 'energy': return content.moments[cycle.moment(day)].energyLabel;
-      case 'metabolism': return v >= 0.75 ? 'running high' : v >= 0.5 ? 'rising' : 'baseline';
+      case 'metabolism': return v >= 0.75 ? 'a little higher' : v >= 0.5 ? 'rising' : 'baseline';
       case 'temperature': return v >= 0.7 ? 'raised' : v >= 0.45 ? 'rising' : 'baseline';
       case 'digestion': return v >= 0.7 ? 'easy' : v >= 0.45 ? 'slower' : 'touchy';
       case 'sleep': return v >= 0.75 ? 'deep' : v >= 0.5 ? 'steady' : 'lighter';

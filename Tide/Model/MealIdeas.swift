@@ -1,10 +1,10 @@
 import Foundation
 
 // Meal ideas for every moment of the cycle: four per meal, chosen for what
-// your hormones need right then (iron while you bleed, fiber and cruciferous
-// veg as estrogen peaks, protein and slow carbs as progesterone rises, magnesium,
-// calcium and steady blood sugar before your period). Each day shows its own
-// pair, rotating through the moment, so neighboring days differ.
+// helps right then (iron while you bleed, plenty of plants through the middle,
+// protein and slow carbs as appetite climbs, calcium, whole grains and omega-3s
+// before your period). Each day shows its own pair, and the next cycle carries
+// on where this one stopped.
 
 struct Meal: Hashable {
     let name: String
@@ -45,21 +45,21 @@ extension Moment {
         switch self {
         case .firstDay:
             MealPlan(
-                breakfast: [m("warm oats with cacao & pumpkin seeds", "magnesium for cramps, easy on your gut"),
+                breakfast: [m("warm oats with cacao & pumpkin seeds", "magnesium, and easy on your gut"),
                             m("eggs scrambled with spinach", "iron and b12 as you start to bleed"),
-                            m("congee with ginger & a soft egg", "warm and gentle; ginger eases cramps"),
-                            m("warm chia pudding with cinnamon", "omega-3s to calm cramping")],
+                            m("congee with ginger & a soft egg", "warm and gentle; ginger can ease cramps"),
+                            m("warm chia pudding with cinnamon", "fiber and plant omega-3s")],
                 lunch: [m("chicken & ginger soup", "warmth, fluid and minerals"),
                         m("lentil soup with lemon", "iron, with vitamin c to absorb it"),
-                        m("salmon & rice bowl with cooked greens", "omega-3s ease cramps"),
+                        m("salmon & rice bowl with cooked greens", "omega-3s can ease cramps"),
                         m("miso soup with tofu & seaweed", "minerals and warmth, easy to digest")],
                 dinner: [m("beef & vegetable stew", "iron to replace what you lose"),
                          m("salmon, sweet potato & wilted kale", "omega-3, magnesium and iron together"),
                          m("dal with spinach & rice", "iron and protein, warm and soothing"),
                          m("bone broth noodle soup with greens", "minerals, protein and warmth")],
-                snack: [m("dark chocolate & almonds", "magnesium for cramps"),
+                snack: [m("dark chocolate & almonds", "magnesium"),
                         m("dates & walnuts", "quick energy plus omega-3s"),
-                        m("warm golden milk", "turmeric and ginger soothe"),
+                        m("warm golden milk", "warm and comforting"),
                         m("a handful of pumpkin seeds", "magnesium and zinc")]
             )
         case .menstrual:
@@ -85,7 +85,7 @@ extension Moment {
             MealPlan(
                 breakfast: [m("spinach & feta omelet", "folate and iron to rebuild"),
                             m("avocado toast with an egg & sprouts", "folate, good fats and protein"),
-                            m("beet & potato hash with eggs", "folate for the new follicle, plus protein"),
+                            m("beet & potato hash with eggs", "folate and protein"),
                             m("oats with ground flax & berries", "fiber and fresh energy")],
                 lunch: [m("roasted beet & lentil salad", "folate and iron together"),
                         m("asparagus & chicken grain bowl", "folate and protein"),
@@ -104,7 +104,7 @@ extension Moment {
             MealPlan(
                 breakfast: [m("warm oats with berries", "fiber and b vitamins"),
                             m("spinach & mushroom frittata, kiwi on the side", "folate and vitamin c, still light"),
-                            m("eggs on whole-grain toast with sprouts", "b vitamins for rising energy"),
+                            m("eggs on whole-grain toast with sprouts", "protein and b vitamins"),
                             m("yogurt with citrus & granola", "probiotics and vitamin c")],
                 lunch: [m("chickpea & roasted vegetable salad", "fiber and plant protein"),
                         m("quinoa tabbouleh with lemon & herbs", "fiber, folate and vitamin c"),
@@ -117,7 +117,7 @@ extension Moment {
                 snack: [m("a bowl of berries", "vitamin c and antioxidants"),
                         m("snap peas & carrots with hummus", "fiber"),
                         m("two kiwis", "vitamin c and fiber"),
-                        m("a brazil nut or two", "selenium, which supports healthy follicles")]
+                        m("a brazil nut or two", "selenium. two is plenty")]
             )
         case .earlyFollicular:
             MealPlan(
@@ -142,10 +142,10 @@ extension Moment {
             MealPlan(
                 breakfast: [m("oats with berries & greek yogurt", "carbs and protein for hard sessions"),
                             m("egg & veggie breakfast burrito", "protein and carbs before training"),
-                            m("sweet potato hash with eggs", "slow carbs to fuel your peak"),
+                            m("sweet potato hash with eggs", "slow carbs and protein"),
                             m("banana oat pancakes with greek yogurt", "carbs and protein, warm off the pan")],
-                lunch: [m("quinoa bowl with roasted broccoli", "cruciferous veg help clear estrogen as it climbs"),
-                        m("arugula, chicken & farro salad", "bitter greens support your liver"),
+                lunch: [m("quinoa bowl with roasted broccoli", "fiber, folate and slow carbs"),
+                        m("arugula, chicken & farro salad", "bitter greens, protein and whole grains"),
                         m("turkey wrap with brussels sprout slaw", "cruciferous crunch and protein"),
                         m("tuna & cucumber rice bowl", "carbs and lean protein")],
                 dinner: [m("steak, roasted cauliflower & potatoes", "protein, carbs and cruciferous veg"),
@@ -179,17 +179,17 @@ extension Moment {
         case .ovulation:
             MealPlan(
                 breakfast: [m("chia pudding with berries", "omega-3s and fiber"),
-                            m("smoked salmon & avocado toast", "omega-3s at your estrogen high"),
-                            m("turmeric tofu scramble", "anti-inflammatory, with protein"),
-                            m("oats with ground flax & raspberries", "fiber helps clear peak estrogen")],
-                lunch: [m("salmon or sardine salad with greens", "omega-3s calm inflammation"),
+                            m("smoked salmon & avocado toast", "omega-3s and good fats"),
+                            m("turmeric tofu scramble", "protein, with a warming spice"),
+                            m("oats with ground flax & raspberries", "plenty of fiber")],
+                lunch: [m("salmon or sardine salad with greens", "omega-3s, calcium and greens"),
                         m("warm quinoa salad with roasted veggies & beans", "fiber to keep digestion moving"),
-                        m("lentil soup with turmeric", "fiber and an anti-inflammatory spice"),
+                        m("lentil soup with turmeric", "fiber and a warming spice"),
                         m("tuna & white bean salad", "omega-3s and fiber")],
                 dinner: [m("baked salmon, asparagus & quinoa", "omega-3s and fiber"),
-                         m("ginger chicken with broccoli & rice", "anti-inflammatory and cruciferous"),
+                         m("ginger chicken with broccoli & rice", "warming, with protein and greens"),
                          m("trout or mackerel with roasted veg", "rich in omega-3s"),
-                         m("chickpea & vegetable curry", "fiber and anti-inflammatory spices")],
+                         m("chickpea & vegetable curry", "fiber and warming spices")],
                 snack: [m("walnuts & berries", "omega-3s and antioxidants"),
                         m("roasted veggies & guacamole", "fiber and good fats"),
                         m("a ripe pear", "fiber"),
@@ -205,7 +205,7 @@ extension Moment {
                         m("turkey & avocado on whole grain", "protein"),
                         m("brown rice bowl with salmon", "protein and steady carbs"),
                         m("lentil & sweet potato soup", "fiber and slow carbs")],
-                dinner: [m("roast chicken with squash & brown rice", "protein and slow carbs as progesterone rises"),
+                dinner: [m("roast chicken with squash & brown rice", "protein and slow carbs"),
                          m("turkey meatballs with whole-wheat pasta", "protein"),
                          m("salmon, roasted potatoes & green beans", "protein and carbs"),
                          m("chickpea & spinach stew", "fiber and slow carbs")],
@@ -224,11 +224,11 @@ extension Moment {
                         m("tuna & chickpea salad", "protein and fiber"),
                         m("turkey & hummus wrap", "protein"),
                         m("lentil salad with feta", "fiber and protein")],
-                dinner: [m("baked cod with squash & greens", "lean protein, easy on a slower gut"),
+                dinner: [m("baked cod with squash & greens", "lean protein, easy to digest"),
                          m("turkey chili", "protein and fiber"),
                          m("tofu & vegetable curry with brown rice", "protein and fiber"),
                          m("chicken thighs with lentils & greens", "protein and fiber")],
-                snack: [m("a protein shake after training", "20–25 g protein within half an hour"),
+                snack: [m("a protein shake after training", "20–25 g of protein"),
                         m("roasted chickpeas", "fiber and protein"),
                         m("greek yogurt with honey", "protein"),
                         m("sunflower seeds & an apple", "fiber and healthy fats")]
@@ -245,39 +245,39 @@ extension Moment {
                         m("chicken & avocado grain salad", "protein and good fats")],
                 dinner: [m("salmon, brown rice & spinach", "omega-3 and magnesium together"),
                          m("beef & sweet potato chili", "protein, iron and slow carbs"),
-                         m("trout with roasted potatoes", "omega-3s, plus potassium for bloating"),
+                         m("trout with roasted potatoes", "omega-3s and potassium"),
                          m("chicken & greens with buckwheat noodles", "magnesium and protein")],
-                snack: [m("dark chocolate & almonds", "magnesium for cravings"),
+                snack: [m("dark chocolate & almonds", "magnesium, for a craving"),
                         m("banana & peanut butter", "potassium and protein"),
                         m("pumpkin seeds & dried figs", "magnesium"),
                         m("a handful of walnuts", "omega-3s")]
             )
         case .lateLuteal:
             MealPlan(
-                breakfast: [m("yogurt with oats, berries & sesame", "calcium and steady blood sugar"),
-                            m("eggs, spinach & whole-grain toast", "protein and magnesium, no crash"),
-                            m("oats cooked in milk with banana & almond butter", "calcium and magnesium for pms"),
-                            m("warm buckwheat porridge with cinnamon", "slow carbs; cinnamon steadies blood sugar")],
-                lunch: [m("beet, lentil & goat cheese salad", "nitrates for headaches, plus calcium"),
+                breakfast: [m("yogurt with oats, berries & sesame", "calcium and whole grains"),
+                            m("eggs, spinach & whole-grain toast", "protein, magnesium and whole grains"),
+                            m("oats cooked in milk with banana & almond butter", "calcium and whole grains"),
+                            m("warm buckwheat porridge with cinnamon", "slow carbs, warm and a little sweet")],
+                lunch: [m("beet, lentil & goat cheese salad", "fiber, folate and protein"),
                         m("salmon & spinach salad with sesame", "calcium, magnesium and omega-3"),
                         m("chicken & vegetable soup", "easy to digest, keeps you steady"),
                         m("sardines with greens & potatoes", "calcium and omega-3s")],
-                dinner: [m("roast chicken, beets & quinoa", "protein, nitrates and slow carbs"),
+                dinner: [m("roast chicken, beets & quinoa", "protein and slow carbs"),
                          m("tofu & bok choy stir-fry with brown rice", "calcium and magnesium"),
                          m("salmon, sweet potato & spinach", "omega-3, magnesium and slow carbs"),
                          m("lentil & vegetable stew", "steady energy, gentle on your gut")],
-                snack: [m("dark chocolate & almonds", "magnesium instead of a sugar crash"),
-                        m("yogurt with pomegranate", "calcium and nitrates"),
+                snack: [m("dark chocolate & almonds", "magnesium, and it hits the spot"),
+                        m("yogurt with pomegranate", "calcium and protein"),
                         m("a pear with cheese", "fiber and calcium"),
-                        m("oatcakes with almond butter", "steady blood sugar")]
+                        m("oatcakes with almond butter", "slow carbs and good fats")]
             )
         case .beforeBleeding:
             MealPlan(
-                breakfast: [m("warm oats with cacao & pumpkin seeds", "magnesium before cramps start"),
+                breakfast: [m("warm oats with cacao & pumpkin seeds", "magnesium and slow carbs"),
                             m("congee with ginger & an egg", "warm and gentle"),
                             m("eggs with sweet potato", "protein and slow carbs, simple"),
-                            m("warm chia pudding", "omega-3s ahead of your period")],
-                lunch: [m("ginger chicken soup", "warm; ginger eases coming cramps"),
+                            m("warm chia pudding", "fiber and plant omega-3s")],
+                lunch: [m("ginger chicken soup", "warm; ginger can ease cramps"),
                         m("miso soup with salmon & rice", "omega-3 and warmth"),
                         m("leftover stew", "easy, warm, already made"),
                         m("lentil & spinach soup", "iron ahead of your period")],
@@ -285,10 +285,10 @@ extension Moment {
                          m("baked salmon with roasted roots", "omega-3s and warmth"),
                          m("beef & vegetable stew", "iron before you start to lose it"),
                          m("dal with rice & ginger", "warm and gentle, with iron and protein")],
-                snack: [m("a square or two of dark chocolate", "magnesium for cramps"),
+                snack: [m("a square or two of dark chocolate", "magnesium"),
                         m("ginger tea & dates", "warmth and quick energy"),
                         m("a handful of walnuts", "omega-3s"),
-                        m("warm golden milk", "turmeric and ginger soothe")]
+                        m("warm golden milk", "warm and comforting")]
             )
         }
     }

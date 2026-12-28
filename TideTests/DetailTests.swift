@@ -35,12 +35,19 @@ final class DetailTests: XCTestCase {
         }
     }
 
-    func testStrengthPeaksBeforeLibidoDropsLate() {
+    // muscle works the same all month, so the chart mustn't say otherwise
+    func testStrengthRecoveryAndFocusStayNearlyFlat() {
+        for (i, signal) in BodySignal.allCases.enumerated() where [.strength, .recovery, .focus].contains(signal) {
+            let all = Moment.allCases.map { $0.detail.forecast[i] }
+            XCTAssertLessThan(all.max()! - all.min()!, 0.2, signal.rawValue)
+        }
+    }
+
+    func testMetabolismAndTemperatureRiseLate() {
         let c = cycle()
         func value(_ s: BodySignal, _ day: Int) -> Double {
             DayPage.make(for: cal.date(byAdding: .day, value: day - 1, to: c.lastPeriodStart)!, calendar: c).value(s)
         }
-        XCTAssertGreaterThan(value(.strength, 13), value(.strength, 26))
         XCTAssertGreaterThan(value(.metabolism, 25), value(.metabolism, 8))
         XCTAssertGreaterThan(value(.temperature, 22), value(.temperature, 8))
     }
@@ -58,7 +65,8 @@ final class DetailTests: XCTestCase {
         for (offset, day) in (24...27).enumerated() {
             let page = DayPage.make(for: cal.date(byAdding: .day, value: day - 1, to: c.lastPeriodStart)!, calendar: c)
             XCTAssertEqual(page.moment, .lateLuteal)
-            XCTAssertEqual(page.support[0], late.nourish[offset % late.nourish.count], "day \(day)")
+            XCTAssertEqual(page.support[0], late.nourish[page.pick % late.nourish.count], "day \(day)")
+            XCTAssertEqual(page.dayInMoment, offset)
         }
     }
 
