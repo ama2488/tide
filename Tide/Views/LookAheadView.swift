@@ -43,7 +43,7 @@ struct LookAheadView: View {
                 .padding(28)
             }
         }
-        .sheet(item: $selected) { item in
+        .popUp(item: $selected) { item in
             SupportSheet(suggestion: item, moment: page.moment).environmentObject(store)
         }
         .sheet(isPresented: $showPhase) {

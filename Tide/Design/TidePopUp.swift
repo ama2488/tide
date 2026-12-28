@@ -333,22 +333,18 @@ private struct TidePaper: View {
             TideArt(state: SheetPaint.state, width: Double(page.size.width), night: colorScheme == .dark)
                 .equatable()
         }
-        .ignoresSafeArea()
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 }
 
 extension View {
-    /// Shows this sheet as a pop-up with the tide along its top edge. The
-    /// waves draw the paper too, so the page itself needs no background.
-    func tidePopUp(_ detents: Set<PresentationDetent> = [.medium, .large]) -> some View {
+    /// The paper of a pop-up, with the tide along its top edge. The waves draw
+    /// the paper too, so the page itself needs no background. Show the result
+    /// with `popUp(item:)`.
+    func tidePopUp() -> some View {
         frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(.top, CGFloat(TidePainting.band))
             .background { TidePaper() }
-            .presentationDetents(detents)
-            .presentationBackground(.clear)
-            .presentationCornerRadius(0)
-            .presentationDragIndicator(.hidden)
     }
 }

@@ -1,0 +1,190 @@
+import SwiftUI
+
+// tidaily's own pop-up. The phone's version floats in from the edges inside a
+// glass box (since iOS 26), which boxes in the painted top. This one is only
+// the paper: it slides up over the page, edge to edge, with the page dimmed
+// behind it. Used for everything that comes partway up; pages that fill the
+// screen are still ordinary sheets.
+
+/// What a pop-up tells the views inside it.
+struct PopUpActions {
+    /// Slides it away. Does nothing outside a pop-up.
+    var close: () -> Void = {}
+    /// Where the header is now, so a pull down only closes from the top.
+    var headerMoved: (CGFloat) -> Void = { _ in }
+}
+
+private struct PopUpActionsKey: EnvironmentKey {
+    static let defaultValue = PopUpActions()
+}
+
+extension EnvironmentValues {
+    var popUp: PopUpActions {
+        get { self[PopUpActionsKey.self] }
+        set { self[PopUpActionsKey.self] = newValue }
+    }
+}
+
+/// How far up a pop-up comes to begin with.
+enum PopUpHeight: Equatable {
+    /// Just past halfway, with room to pull it taller.
+    case half
+    /// This many points, plus the bit under the home bar.
+    case points(CGFloat)
+}
+
+enum PopUpLayout {
+    /// Page left showing above a pop-up that's all the way up.
+    static let topGap: CGFloat = 64
+    /// How far a pull has to go to count.
+    static let pull: CGFloat = 90
+
+    static func height(_ height: PopUpHeight, expanded: Bool, screen: CGFloat) -> CGFloat {
+        let tallest = max(screen - topGap, 0)
+        if expanded { return tallest }
+        switch height {
+        case .half: return min(screen * 0.58, tallest)
+        case .points(let points): return min(points, tallest)
+        }
+    }
+
+    enum Move: Equatable { case close, shrink, grow, stay }
+
+    /// What letting go of the painted top does.
+    static func move(pulled: CGFloat, expanded: Bool, canGrow: Bool) -> Move {
+        if pulled > pull { return expanded ? .shrink : .close }
+        if pulled < -pull / 2, canGrow, !expanded { return .grow }
+        return .stay
+    }
+}
+
+private struct PopUpLayer<Content: View>: View {
+    let height: PopUpHeight
+    let onClosed: () -> Void
+    @ViewBuilder let content: () -> Content
+
+    @State private var isUp = false
+    @State private var isClosing = false
+    @State private var expanded = false
+    @State private var pulled: CGFloat = 0
+    /// Where the header sits before any scrolling.
+    @State private var headerRest: CGFloat?
+    @State private var headerNow: CGFloat = 0
+    /// Where the latest pull on the words began, and whether they were at the top then.
+    @State private var pullStart: CGPoint?
+    @State private var pullFromTop = false
+
+    private var atTop: Bool {
+        guard let headerRest else { return true }
+        return headerNow >= headerRest - 2
+    }
+
+    var body: some View {
+        GeometryReader { screen in
+            let tall = PopUpLayout.height(height, expanded: expanded, screen: screen.size.height)
+
+            ZStack(alignment: .bottom) {
+                Color.black.opacity(isUp ? 0.24 : 0)
+                    .contentShape(Rectangle())
+                    .onTapGesture { close() }
+                    .accessibilityHidden(true)
+
+                content()
+                    .environment(\.popUp, PopUpActions(close: close, headerMoved: headerMoved))
+                    .coordinateSpace(name: PopUpSpace.name)
+                    .simultaneousGesture(pullOnWords)
+                    .overlay(alignment: .top) { handle }
+                    .frame(height: tall)
+                    .offset(y: isUp ? max(pulled, 0) : tall + 40)
+                    .accessibilityAddTraits(.isModal)
+                    .accessibilityAction(.escape) { close() }
+            }
+            .frame(width: screen.size.width, height: screen.size.height, alignment: .bottom)
+        }
+        .ignoresSafeArea()
+        .onAppear {
+            withAnimation(.spring(duration: 0.42, bounce: 0)) { isUp = true }
+        }
+    }
+
+    /// The painted top is the handle: pull it down to close, up for more.
+    private var handle: some View {
+        Color.clear
+            .frame(height: CGFloat(TidePainting.band))
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture(minimumDistance: 6, coordinateSpace: .global)
+                    .onChanged { pulled = $0.translation.height }
+                    .onEnded { drag in
+                        settle(PopUpLayout.move(pulled: drag.translation.height,
+                                                expanded: expanded, canGrow: height == .half))
+                    }
+            )
+            .accessibilityHidden(true)
+    }
+
+    /// Pulling down on the words closes it too, but only from the top.
+    private var pullOnWords: some Gesture {
+        DragGesture(minimumDistance: 12, coordinateSpace: .global)
+            .onChanged { drag in
+                if pullStart != drag.startLocation {
+                    pullStart = drag.startLocation
+                    pullFromTop = atTop
+                }
+            }
+            .onEnded { drag in
+                let down = drag.translation.height
+                let mostlyDown = down > abs(drag.translation.width) * 1.5
+                if pullFromTop, mostlyDown, down > PopUpLayout.pull { close() }
+            }
+    }
+
+    private func headerMoved(_ y: CGFloat) {
+        if headerRest == nil { headerRest = y }
+        headerNow = y
+    }
+
+    private func settle(_ move: PopUpLayout.Move) {
+        switch move {
+        case .close:
+            close()
+        case .grow, .shrink, .stay:
+            withAnimation(.spring(duration: 0.35, bounce: 0)) {
+                if move == .grow { expanded = true }
+                if move == .shrink { expanded = false }
+                pulled = 0
+            }
+        }
+    }
+
+    private func close() {
+        guard !isClosing else { return }
+        isClosing = true
+        withAnimation(.easeIn(duration: 0.24)) { isUp = false } completion: { onClosed() }
+    }
+}
+
+enum PopUpSpace {
+    static let name = "popUp"
+}
+
+extension View {
+    /// Shows a pop-up over this whole page while `item` has something in it.
+    /// Close it from inside with `@Environment(\.popUp)`.
+    func popUp<Item: Identifiable, Content: View>(
+        item: Binding<Item?>,
+        height: PopUpHeight = .half,
+        @ViewBuilder content: @escaping (Item) -> Content
+    ) -> some View {
+        overlay {
+            if let value = item.wrappedValue {
+                PopUpLayer(height: height, onClosed: { item.wrappedValue = nil }) {
+                    content(value)
+                }
+                .id(value.id)
+            }
+        }
+        // on a page that's a sheet itself, a pull belongs to the pop-up
+        .interactiveDismissDisabled(item.wrappedValue != nil)
+    }
+}

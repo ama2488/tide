@@ -110,11 +110,11 @@ struct TodayDepthView: View {
         .sheet(isPresented: $showAhead) {
             LookAheadView(today: page.date).environmentObject(store)
         }
-        .sheet(item: $selectedSip) { sip in
+        .popUp(item: $selectedSip) { sip in
             SupportSheet(suggestion: sip, moment: page.moment)
                 .environmentObject(store)
         }
-        .sheet(item: $selectedSignal) { signal in
+        .popUp(item: $selectedSignal) { signal in
             SignalSheet(signal: signal, page: page, calendar: calendar)
         }
         .presentationDetents([.large])

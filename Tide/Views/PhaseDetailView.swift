@@ -75,7 +75,7 @@ struct PhaseDetailView: View {
             }
         }
         .toolbarBackground(.hidden, for: .navigationBar)
-        .sheet(item: $selected) { item in
+        .popUp(item: $selected) { item in
             SupportSheet(suggestion: item, moment: selectedMoment).environmentObject(store)
         }
     }

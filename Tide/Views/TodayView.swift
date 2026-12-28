@@ -148,16 +148,15 @@ struct TodayView: View {
             guard !Task.isCancelled, !seenGuide, sheet == nil else { return }
             withAnimation(.easeInOut(duration: 0.4)) { showGuide = true }
         }
-        .sheet(item: $sheet) { which in
-            if which.isPopUp {
-                // these bring their own paper, with the tide along the top
-                sheetContent(which, page: page).environmentObject(store)
-            } else {
-                sheetContent(which, page: page)
-                    .environmentObject(store)
-                    .presentationBackground(Palette.paper)
-                    .presentationCornerRadius(28)
-            }
+        .sheet(item: fullPage) { which in
+            sheetContent(which, page: page)
+                .environmentObject(store)
+                .presentationBackground(Palette.paper)
+                .presentationCornerRadius(28)
+        }
+        // these bring their own paper, with the tide along the top
+        .popUp(item: partway) { which in
+            sheetContent(which, page: page).environmentObject(store)
         }
         .onChange(of: scenePhase) { _, newPhase in
             if newPhase == .active {
@@ -177,6 +176,16 @@ struct TodayView: View {
             await LineNotifier.reschedule(store: store)
         }
         .task(id: page.cycleDay) { SheetPaint.state = page.painting }
+    }
+
+    /// What's open, when it fills the screen.
+    private var fullPage: Binding<TodaySheet?> {
+        Binding(get: { sheet.flatMap { $0.isPopUp ? nil : $0 } }, set: { sheet = $0 })
+    }
+
+    /// What's open, when it only comes partway up.
+    private var partway: Binding<TodaySheet?> {
+        Binding(get: { sheet.flatMap { $0.isPopUp ? $0 : nil } }, set: { sheet = $0 })
     }
 
     // MARK: - Painting and title

@@ -46,7 +46,7 @@ struct PartnerView: View {
         .onChange(of: name) {
             if name.count > PartnerRecord.longestName { name = String(name.prefix(PartnerRecord.longestName)) }
         }
-        .sheet(item: $asking) { question in
+        .popUp(item: $asking, height: .points(400)) { question in
             switch question {
             case .stop:
                 InkConfirm(title: "stop sharing?",

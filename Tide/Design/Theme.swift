@@ -174,7 +174,7 @@ struct InkLinkLabel: View {
 
 /// "are you sure?" on tidaily's own paper, in place of the phone's pop-up.
 struct InkConfirm: View {
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.popUp) private var popUp
     let title: String
     let message: String
     let yes: String
@@ -198,14 +198,14 @@ struct InkConfirm: View {
                 .fixedSize(horizontal: false, vertical: true)
 
                 InkButton(title: yes, filled: true, seed: 61) {
-                    dismiss()
+                    popUp.close()
                     action()
                 }
-                InkLink(title: no) { dismiss() }
+                InkLink(title: no) { popUp.close() }
             }
             .padding(28)
         }
-        .tidePopUp([.height(388), .large])
+        .tidePopUp()
     }
 }
 
@@ -230,6 +230,7 @@ struct LearnedValue: View {
 struct SheetHeader: View {
     let title: String
     let close: () -> Void
+    @Environment(\.popUp) private var popUp
 
     var body: some View {
         HStack {
@@ -245,6 +246,9 @@ struct SheetHeader: View {
             }
             .buttonStyle(.plain)
         }
+        .onGeometryChange(for: CGFloat.self) { proxy in
+            proxy.frame(in: .named(PopUpSpace.name)).minY
+        } action: { popUp.headerMoved($0) }
     }
 }
 
