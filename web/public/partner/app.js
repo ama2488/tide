@@ -323,10 +323,11 @@ function repaint() {
 
   // a long page at full sharpness is a lot of memory for an older phone
   const scale = Math.min(devicePixelRatio || 1, 2, Math.sqrt(8e6 / (width * height)));
-  const key = JSON.stringify([state, width, height, night.matches, scale]);
+  const wordsEnd = Math.round($('under').getBoundingClientRect().bottom - page.getBoundingClientRect().top);
+  const key = JSON.stringify([state, width, height, night.matches, scale, wordsEnd]);
   if (key === painted) return;
   painted = key;
-  paint($('painting'), { state, width, height, skyHeight: 430, night: night.matches, scale });
+  paint($('painting'), { state, width, height, skyHeight: 430, night: night.matches, scale, wordsEnd });
 }
 
 // MARK: groceries
@@ -394,5 +395,6 @@ night.addEventListener('change', repaintAll);
 let resizing;
 const watcher = new ResizeObserver(() => { clearTimeout(resizing); resizing = setTimeout(repaintAll, 150); });
 watcher.observe($('page'));
+document.fonts.ready.then(repaintAll);   // the words move a little when their font lands
 
 refresh();

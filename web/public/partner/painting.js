@@ -5,7 +5,7 @@ const rgb = hex => [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255];
 const mix = (a, b, t) => a.map((c, i) => c + (b[i] - c) * t);
 const css = (c, a = 1) => `rgba(${c.map(Math.round).join(',')},${a})`;
 const DAY = rgb(0xE9E5DA), NIGHT = rgb(0x101415), PIG = rgb(0x16282E), SEA = rgb(0x4E7079), MOON = [252, 247, 238], TAU = 2 * Math.PI;
-export function paint(canvas, { state, width: w, height: h, skyHeight, night, scale, sheet = false }) {
+export function paint(canvas, { state, width: w, height: h, skyHeight, night, scale, sheet = false, wordsEnd = 0 }) {
   canvas.width = Math.round(w * scale); canvas.height = Math.round(h * scale);
   const ctx = canvas.getContext('2d'); ctx.scale(canvas.width / w, canvas.height / h);
   const rng = new SeededRandom(Math.max(state.seed, 0) * 7919 + 13), u = () => rng.unit();
@@ -38,11 +38,14 @@ export function paint(canvas, { state, width: w, height: h, skyHeight, night, sc
     ridge(62, 24, mix(p[1], paper, .42 + lift), 5, 300, .07); ridge(132, 22, mix(p[2], paper, .52 + lift), 6, 300, .06); ridge(196, 20, mix(p[3], paper, .6), 5, 320, .05); ridge(252, 16, paper, 6, 330, 0);
     ctx.fillStyle = css(paper); ctx.fillRect(0, 285, w, h);
   } else {
-    const phase = state.moonPhase, hz = skyHeight * .97 - 45 * Math.sin(Math.PI * phase);
+    const phase = state.moonPhase, R = 42, high = skyHeight * .97 - 45 * Math.sin(Math.PI * phase);
+    // the moon always hangs below the words; if they run long, the water makes room
+    const my = Math.max(high - 78, wordsEnd + 18 + R), hz = Math.max(high, my + 32);
+    canvas.dataset.moonTop = Math.round(my - R);
     ctx.fillStyle = css(c(0)); ctx.fillRect(0, 0, w, h);
     if (night || deep) dots(night ? 34 : 16, hz * .5);
     ridge(100, 40, c(1), 4, h); ridge(hz * .52, 34, c(2), 5, h);
-    const lit = .5 - .5 * Math.cos(TAU * phase), R = 42, mx = w * (.26 + .48 * phase), my = hz - 78, N = 14;
+    const lit = .5 - .5 * Math.cos(TAU * phase), mx = w * (.26 + .48 * phase), N = 14;
     const ring = r => Array.from({ length: N }, (_, i) => [mx + Math.cos(i / N * TAU + .2) * r, my + Math.sin(i / N * TAU + .2) * r]);
     poly(ring(R * 2.1), css(MOON, .05 + .07 * lit)); poly(ring(R * 1.5), css(MOON, .06 + .08 * lit)); poly(ring(R), css(MOON));
     const wax = phase < .5, s = wax ? 1 : -1, k = wax ? Math.cos(TAU * phase) : -Math.cos(TAU * (phase - .5)), sh = [];

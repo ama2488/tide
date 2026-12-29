@@ -59,6 +59,25 @@ const DAYS = { 1: 'first day', 3: 'menstrual', 5: 'end of bleed', 6: 'into folli
 
 describe('the partner page', { concurrency: 4 }, () => {
 
+test('the moon never sits behind the words, even under a phone\'s clock', async () => {
+  for (const width of [320, 393]) for (const n of Object.keys(DAYS).map(Number)) {
+    const t = await openPage(record({ start: onDay(n) }), { width });
+    await t.ready();
+    // stand in for the space an iPhone keeps for the clock
+    await t.page.evaluate(() => { document.querySelector('header').style.paddingTop = '123px'; dispatchEvent(new Event('hashchange')); });
+    await t.page.setViewportSize({ width: width + 1, height: 844 });
+    await t.page.clock.runFor(400);
+    const gap = () => t.page.evaluate(() => {
+      const end = document.getElementById('under').getBoundingClientRect().bottom - document.getElementById('page').getBoundingClientRect().top;
+      return Number(document.getElementById('painting').dataset.moonTop) - end;
+    });
+    for (let i = 0; i < 20 && await gap() < 12; i++) { await t.page.clock.runFor(200); await new Promise(r => setTimeout(r, 50)); }
+    assert.ok(await gap() >= 12, `day ${n} at ${width}: ${await gap()}`);
+    if (shots && width === 393 && [1, 11, 14, 25].includes(n)) await t.page.screenshot({ path: `${shots}/moon${n}.png` });
+    await t.context.close();
+  }
+});
+
 for (const [dark, width] of [[false, 390], [true, 390], [false, 360], [true, 320]]) {
   test(`every moment fits, ${dark ? 'dark' : 'light'} at ${width}`, async () => {
     for (const n of Object.keys(DAYS).map(Number)) {
