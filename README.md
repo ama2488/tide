@@ -33,6 +33,10 @@ encrypted record. Its words come from the app's Swift files and
 `web/content/partner-lines.md`. After changing either, run `npm run content` in
 `web/`, then `npm test`, `npm run test:page` and the app's own tests (⌘U).
 
+The site publishes itself when a push changes `web/`. Add `[skip netlify]` to a
+commit message to hold it back; the next commit without it publishes everything
+that's been waiting.
+
 ### Trying Apple Health in the simulator
 The simulator has its own Health app. Open it → *Browse* → *Cycle Tracking* →
 log a few periods a month apart. Then in tidaily: *settings → connect apple health*.
