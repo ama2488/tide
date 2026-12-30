@@ -70,16 +70,22 @@ private struct PopUpLayer<Content: View>: View {
     @State private var isClosing = false
     @State private var expanded = false
     @State private var pulled: CGFloat = 0
-    /// Where the words sit before any scrolling.
-    @State private var wordsRest: CGFloat?
-    @State private var wordsNow: CGFloat = 0
+    @State private var words = WordsSpot()
     /// Where the latest pull on the words began, and whether they were at the top then.
     @State private var pullStart: CGPoint?
     @State private var pullFromTop = false
 
+    /// Where the words are. Kept outside the view's state: they move on every
+    /// frame of a scroll, and nothing needs redrawing when they do.
+    private final class WordsSpot {
+        /// Before any scrolling.
+        var rest: CGFloat?
+        var now: CGFloat = 0
+    }
+
     private var atTop: Bool {
-        guard let wordsRest else { return true }
-        return wordsNow >= wordsRest - 2
+        guard let rest = words.rest else { return true }
+        return words.now >= rest - 2
     }
 
     var body: some View {
@@ -143,8 +149,8 @@ private struct PopUpLayer<Content: View>: View {
     }
 
     private func wordsMoved(_ y: CGFloat) {
-        if wordsRest == nil { wordsRest = y }
-        wordsNow = y
+        if words.rest == nil { words.rest = y }
+        words.now = y
     }
 
     private func settle(_ move: PopUpLayout.Move) {

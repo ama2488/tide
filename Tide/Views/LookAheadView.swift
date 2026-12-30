@@ -23,7 +23,7 @@ struct LookAheadLayer: View {
     @State private var paintings = 0
     @State private var isOpen = false
     @State private var isClosing = false
-    @State private var scrolled = false
+    @State private var clock = ClockScroll()
     @State private var scroll = ScrollSpot()
     @State private var selected: Suggestion?
     @State private var showPhase = false
@@ -72,7 +72,7 @@ struct LookAheadLayer: View {
                 } action: { y in
                     scroll.y = y
                     let past = y < -4
-                    if past != scrolled { withAnimation(.easeInOut(duration: 0.25)) { scrolled = past } }
+                    if past != clock.past { withAnimation(.easeInOut(duration: 0.25)) { clock.past = past } }
                 }
                 .background(alignment: .top) {
                     painting(sky).opacity(isOpen ? 1 : 0)
@@ -81,7 +81,7 @@ struct LookAheadLayer: View {
             .coordinateSpace(name: "lookAhead")
             .ignoresSafeArea()
 
-            ClockFade().opacity(scrolled && isOpen ? 1 : 0)
+            ScrolledClockFade(scroll: clock).opacity(isOpen ? 1 : 0)
         }
         .popUp(item: $selected) { item in
             SupportSheet(suggestion: item, moment: page.moment).environmentObject(store)
@@ -360,6 +360,20 @@ private struct RingBand: Shape {
         var path = Path(ellipseIn: rect)
         path.addEllipse(in: rect.insetBy(dx: thickness, dy: thickness))
         return path
+    }
+}
+
+/// Whether a page has scrolled. Only the fade under the clock watches it, so
+/// starting to scroll doesn't work out the whole page again.
+final class ClockScroll: ObservableObject {
+    @Published var past = false
+}
+
+struct ScrolledClockFade: View {
+    @ObservedObject var scroll: ClockScroll
+
+    var body: some View {
+        ClockFade().opacity(scroll.past ? 1 : 0)
     }
 }
 

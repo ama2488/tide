@@ -323,12 +323,35 @@ struct SupportRow: View {
 /// The paper left a little lighter behind lettering, so words read on the paint.
 struct PaperGlow: View {
     var body: some View {
-        Ellipse()
-            .fill(Palette.paper.opacity(0.5))
+        SoftPaper(shape: Ellipse(), opacity: 0.5, blur: 22)
             .padding(.horizontal, -10)
             .padding(.vertical, -14)
-            .blur(radius: 22)
-            .allowsHitTesting(false)
+    }
+}
+
+/// A blurred patch of paper, blurred once and kept as a small picture. A live
+/// blur is worked out again on every frame of a scroll, and the page has many.
+/// It's soft enough that a quarter of the size looks the same.
+struct SoftPaper<Patch: Shape>: View {
+    let shape: Patch
+    let opacity: Double
+    let blur: CGFloat
+
+    private static var small: CGFloat { 0.25 }
+
+    var body: some View {
+        GeometryReader { geo in
+            shape
+                .fill(Palette.paper.opacity(opacity))
+                .frame(width: geo.size.width * Self.small, height: geo.size.height * Self.small)
+                .blur(radius: blur * Self.small)
+                // room for the blur, so its edge isn't cut
+                .padding(blur * 3.5 * Self.small)
+                .drawingGroup()
+                .scaleEffect(1 / Self.small)
+                .position(x: geo.size.width / 2, y: geo.size.height / 2)
+        }
+        .allowsHitTesting(false)
     }
 }
 
