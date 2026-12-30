@@ -377,14 +377,6 @@ private struct WatercolorPainter {
         for _ in 0..<14 {
             context.fill(path(deform(shadow, depth: 3, variance: 0.1)), with: .color(shade.color(night ? 0.09 : 0.05)))
         }
-
-        // pigment settles unevenly inside the shadow
-        var inside = context
-        inside.clip(to: path(shadow))
-        wash(&inside, x: mx - mr * 0.3, y: my + mr * 0.4, rx: mr * 0.8, ry: mr * 0.68, color: p[0],
-             alpha: 0.012, layers: 14, wet: true, melts: true)
-        wash(&inside, x: mx + mr * 0.4, y: my - mr * 0.35, rx: mr * 0.7, ry: mr * 0.6,
-             color: p[2].mix(night ? Self.nightPaper : Self.moonWhite, 0.5), alpha: 0.016, layers: 14, wet: true, melts: true)
     }
 
     private mutating func paintReflection(_ context: inout GraphicsContext, x mx: Double, horizon: Double, lit: Double, scale: Double) {
