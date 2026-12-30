@@ -1523,7 +1523,7 @@
    ],
    "dark": 1,
    "headline": "everything a little louder",
-   "under": "her hormones are falling, and ordinary days can take more out of her.",
+   "under": "her hormones are falling. bloating, tender breasts, low mood or a short fuse are common now.",
    "moves": [
     {
      "title": "ask “company or quiet?”",
@@ -1568,7 +1568,7 @@
    ],
    "notice": [
     {
-     "see": "a feeling comes on fast",
+     "see": "a short fuse, or tears out of nowhere",
      "why": "falling hormones can turn up the volume. the feeling is still real.",
      "help": "listen first. solving can wait."
     },
@@ -1578,7 +1578,7 @@
      "help": "remind her of something she handled well."
     },
     {
-     "see": "she’s sore, bloated or has a headache",
+     "see": "bloating, tender breasts or a headache",
      "why": "the drop affects fluid, sleep and pain too.",
      "help": "offer warmth, water and an easy night."
     },
@@ -1638,7 +1638,7 @@
    "company": "close and calm",
    "science": "the gland that made progesterone is winding down, so progesterone and estrogen fall together. the brain has been working with both for two weeks, and now it adjusts within days. how strongly she feels that depends a lot on how sensitive her brain is to the change.",
    "inside": "picture being tired and sore while everything lands a little harder, and part of you wonders if you’re overreacting. many women are very aware of this in themselves. hearing “it’s just hormones” can hurt, because hormones can make a feeling louder without making it up.",
-   "energyWhy": "low, and still dropping toward the period. ordinary days can take more out of her.",
+   "energyWhy": "low, and still dropping toward the period. things that were easy last week can feel like work.",
    "attentionWhy": "she may be harder on herself right now. she’s also noticing a lot, and she’s often right.",
    "forecast": {
     "strength": 0.6,

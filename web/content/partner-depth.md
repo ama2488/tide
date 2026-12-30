@@ -121,7 +121,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **Company:** close and calm
 **The science:** the gland that made progesterone is winding down, so progesterone and estrogen fall together. the brain has been working with both for two weeks, and now it adjusts within days. how strongly she feels that depends a lot on how sensitive her brain is to the change.
 **From the inside:** picture being tired and sore while everything lands a little harder, and part of you wonders if you’re overreacting. many women are very aware of this in themselves. hearing “it’s just hormones” can hurt, because hormones can make a feeling louder without making it up.
-**Energy:** low, and still dropping toward the period. ordinary days can take more out of her.
+**Energy:** low, and still dropping toward the period. things that were easy last week can feel like work.
 **Attention:** she may be harder on herself right now. she’s also noticing a lot, and she’s often right.
 
 ### Before bleeding

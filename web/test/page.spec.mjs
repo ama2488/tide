@@ -272,6 +272,36 @@ test('the hero flies, then opens everything for the moment', async () => {
   }
 });
 
+test('the page behind a pop-up holds still, and is where it was after', async () => {
+  const t = await openPage(record());
+  await t.ready();
+  const top = () => t.page.locator('#move').evaluate(el => Math.round(el.getBoundingClientRect().top));
+  const openers = [['detail', t.page.locator('#doing button').first()], ['closer', t.page.locator('#other')]];
+  for (const [id, opener] of openers) {
+    await opener.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    const was = await top();
+    await opener.click();
+    await t.page.locator(`#${id}`).waitFor({ state: 'visible' });
+    const opened = await top();
+    // to the end of the pop-up and well past it, then back up past its start
+    for (const y of [700, 40]) {   // on the pop-up, then above it
+      await t.page.mouse.move(195, y);
+      for (const by of [4000, 900, -9000, -900]) {
+        await t.page.mouse.wheel(0, by);
+        await t.page.waitForTimeout(120);
+        assert.equal(await top(), opened, `${id} at ${y}, ${by}`);
+      }
+    }
+    await t.page.locator(`#${id} .close`).first().click();
+    await t.page.locator(`#${id}`).waitFor({ state: 'hidden' });
+    assert.ok(Math.abs(await top() - was) <= 1, `${id} moved the page from ${was} to ${await top()}`);
+    await t.page.mouse.wheel(0, 200);
+    await t.page.waitForTimeout(150);
+    assert.notEqual(await top(), was, 'and it scrolls again');
+  }
+  await t.context.close();
+});
+
 test('any day of the cycle is a touch away', async () => {
   for (const [width, dark, start] of [[320, false, onDay(21)], [390, true, onDay(29)]]) {
     const t = await openPage(record({ start }), { width, dark });

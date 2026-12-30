@@ -236,10 +236,27 @@ function doing(p) {
   });
 }
 
+/** Opens a pop-up and pins the page behind it. Phones scroll that page once a pop-up runs out. */
+let heldAt = null;
+function open(dialog) {
+  if (heldAt === null) {
+    const root = document.documentElement, bar = innerWidth - root.clientWidth;
+    heldAt = scrollY;
+    Object.assign(document.body.style, { position: 'fixed', top: `${-heldAt}px`, left: '0', right: `${bar}px` });
+  }
+  dialog.showModal();
+}
+for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => {
+  if (heldAt === null || document.querySelector('dialog[open]')) return;
+  Object.assign(document.body.style, { position: '', top: '', left: '', right: '' });
+  scrollTo(0, heldAt);
+  heldAt = null;
+});
+
 function openDetail(title, ...parts) {
   put('detail-title', title);
   $('detail-body').replaceChildren(...parts);
-  $('detail').showModal();
+  open($('detail'));
   $('detail').querySelector('.sheet').scrollTop = 0;
 }
 
@@ -381,7 +398,7 @@ const hero = mountHero($('hero'), $('hero-art'), () => { if (record) openSheet('
 $('other').addEventListener('click', () => openSheet('closer'));
 function openSheet(id) {
   if ($(id).open) return;
-  $(id).showModal();
+  open($(id));
   $(id).querySelector('.sheet').scrollTop = 0;
 }
 $('closer').addEventListener('close', () => hero.back());
