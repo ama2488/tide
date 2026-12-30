@@ -5,6 +5,8 @@ import Foundation
 struct LookAhead {
     let calendar: CycleCalendar
     let today: Date
+    /// The everyday basics you keep, so a day ahead shows what it will on the day.
+    var habits: [DailyHabit] = []
 
     var length: Int { max(calendar.cycleLength, 1) }
     var todayDay: Int { calendar.cycleDay(on: today) }
@@ -41,7 +43,7 @@ struct LookAhead {
         var c = calendar
         // looking ahead, the next cycle starts on time instead of running late
         if !isWaiting { c.lateGrace = 0 }
-        return DayPage.make(for: date(offset: offset), calendar: c, includeSeeds: false)
+        return DayPage.make(for: date(offset: offset), calendar: c, includeSeeds: false, habits: habits)
     }
 
     /// The small line above a day.

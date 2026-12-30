@@ -278,6 +278,7 @@ struct RitualsView: View {
     @State private var editing: Ritual?
     @State private var adding = false
     @State private var addingIdea: RitualIdea?
+    @State private var choosingHabits = false
 
     var body: some View {
         ZStack {
@@ -313,6 +314,8 @@ struct RitualsView: View {
                         }
                     }
 
+                    basics
+
                     ideas
 
                     InkButton(title: "add a ritual", seed: 43) { adding = true }
@@ -327,6 +330,37 @@ struct RitualsView: View {
             RitualEditor(suggestedWindows: [idea.window], suggestedName: idea.name, suggestedKind: idea.kind)
                 .environmentObject(store)
         }
+        .popUp(isPresented: $choosingHabits, height: DailyHabitsPicker.height) {
+            DailyHabitsPicker(habits: store.habits).environmentObject(store)
+        }
+    }
+
+    /// The everyday basics, added all at once.
+    private var basics: some View {
+        let on = !store.habits.isEmpty
+        return VStack(alignment: .leading, spacing: 10) {
+            Eyebrow(on ? "every day" : "a good place to start")
+            Button { choosingHabits = true } label: {
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("the everyday basics")
+                            .font(TideFont.body(21))
+                            .foregroundStyle(Palette.ink)
+                        Text(on ? store.habits.map(\.name).joined(separator: " · ")
+                                : "four small habits, on your home page every day")
+                            .font(TideFont.body(15))
+                            .italic()
+                            .foregroundStyle(Palette.soft)
+                    }
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 4)
+                    Text(on ? "→" : "+").font(TideFont.body(17)).foregroundStyle(Palette.soft)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     /// A few ideas tidaily doesn't already suggest, one quiet line each.
@@ -336,7 +370,7 @@ struct RitualsView: View {
         let available = RitualIdeas.available(excluding: store.rituals)
         if !available.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                Eyebrow("ideas to start with")
+                Eyebrow("more ideas")
                 ForEach(available) { idea in
                     Button { addingIdea = idea } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 8) {

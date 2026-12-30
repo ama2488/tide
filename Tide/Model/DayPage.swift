@@ -64,7 +64,7 @@ struct DayPage {
     }
 
     static func make(for date: Date, calendar: CycleCalendar, includeSeeds: Bool = true,
-                     rituals: [Ritual] = []) -> DayPage {
+                     rituals: [Ritual] = [], habits: [DailyHabit] = []) -> DayPage {
         let day = calendar.cycleDay(on: date)
         let moment = calendar.moment(forDay: day)
         let content = moment.content
@@ -81,7 +81,7 @@ struct DayPage {
             phase: moment.phase,
             moment: moment,
             daysUntilPeriod: calendar.daysUntilNextPeriod(from: date),
-            support: content.support(pick: pick),
+            support: content.support(pick: pick, habits: habits),
             seeds: includeSeeds ? Library.seeds(forDay: day, ovulationDay: calendar.ovulationDay) : nil,
             words: content.words(dayInMoment: dayInMoment),
             rituals: rituals.filter { $0.windows.contains(window) },

@@ -56,6 +56,8 @@ page:
 - four curated recommendations (nourish, steep, move, tend); tap any for the
   reasoning
 - seeds for the day, a short line, and your own rituals for this window
+- if you add them from the rituals page, the everyday basics: up to four habits
+  in one small group that stays the same every day (`DailyHabit.swift`)
 
 Nothing to check off. Content lives in `Tide/Model/MomentLibrary.swift`; the
 guidance draws on ideas from *ROAR* (Stacy Sims), *Wild Power* (Alexandra Pope &

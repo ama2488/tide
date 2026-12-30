@@ -27,11 +27,12 @@ struct TodayView: View {
         case groceries
         case checkIn
         case rituals
+        case habits
 
         /// Comes partway up the screen, over the day, instead of filling it.
         var isPopUp: Bool {
             switch self {
-            case .reading, .support, .signal: true
+            case .reading, .support, .signal, .habits: true
             default: false
             }
         }
@@ -52,6 +53,7 @@ struct TodayView: View {
             case .groceries: "groceries"
             case .checkIn: "checkIn"
             case .rituals: "rituals"
+            case .habits: "habits"
             }
         }
     }
@@ -155,7 +157,7 @@ struct TodayView: View {
                 .presentationCornerRadius(28)
         }
         // these bring their own paper, with the tide along the top
-        .popUp(item: partway) { which in
+        .popUp(item: partway, height: sheet?.id == TodaySheet.habits.id ? DailyHabitsPicker.height : .half) { which in
             sheetContent(which, page: page).environmentObject(store)
         }
         .onChange(of: scenePhase) { _, newPhase in
@@ -350,6 +352,9 @@ struct TodayView: View {
                                plain: easeOff.joined(separator: "\n"),
                                onSelect: { sheet = .support($0) })
                 }
+                if !store.habits.isEmpty {
+                    DailyHabitsRow(habits: store.habits) { sheet = .habits }
+                }
             }
         }
         .padding(.bottom, 40)
@@ -514,6 +519,8 @@ struct TodayView: View {
             GroceriesSheet(calendar: store.cycle, seedCycling: store.seedCycling, today: page.date)
         case .rituals:
             NavigationStack { RitualsView(showsClose: true) }
+        case .habits:
+            DailyHabitsPicker(habits: store.habits)
         case .hormones:
             HormoneSheet(model: HormoneModel(calendar: store.cycle), day: page.cycleDay)
         case .reading(.energy):

@@ -13,7 +13,7 @@ struct LookAheadView: View {
     @State private var showPhase = false
 
     var body: some View {
-        let ahead = LookAhead(calendar: store.cycle, today: today)
+        let ahead = LookAhead(calendar: store.cycle, today: today, habits: store.habits)
         // the cycle can change underneath, when a period comes in from Health
         let shown = ahead.isWaiting ? 0 : min(offset, ahead.length - 1)
         let page = ahead.page(offset: shown)

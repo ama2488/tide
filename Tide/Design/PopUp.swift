@@ -168,7 +168,20 @@ enum PopUpSpace {
     static let name = "popUp"
 }
 
+private struct OnePopUp: Identifiable { let id = 0 }
+
 extension View {
+    /// The same, for a page with only one thing to pop up.
+    func popUp<Content: View>(
+        isPresented: Binding<Bool>,
+        height: PopUpHeight = .half,
+        @ViewBuilder content: @escaping () -> Content
+    ) -> some View {
+        popUp(item: Binding<OnePopUp?>(get: { isPresented.wrappedValue ? OnePopUp() : nil },
+                                       set: { isPresented.wrappedValue = $0 != nil }),
+              height: height) { _ in content() }
+    }
+
     /// Shows a pop-up over this whole page while `item` has something in it.
     /// Close it from inside with `@Environment(\.popUp)`.
     func popUp<Item: Identifiable, Content: View>(

@@ -17,6 +17,7 @@ final class CycleStore: ObservableObject {
         static let dismissed = "tide.promptDismissed"
         static let seeds = "tide.seedCycling"
         static let rituals = "tide.rituals"
+        static let habits = "tide.habits"
         static let checkIns = "tide.checkIns"
         static let ask = "tide.ask"
         static let lineNotify = "tide.lineNotify"
@@ -56,6 +57,11 @@ final class CycleStore: ObservableObject {
         didSet {
             if let data = try? JSONEncoder().encode(rituals) { defaults.set(data, forKey: Keys.rituals) }
         }
+    }
+
+    /// The everyday basics you've chosen to see. None until you add them.
+    @Published private(set) var habits: [DailyHabit] {
+        didSet { defaults.set(habits.map(\.rawValue), forKey: Keys.habits) }
     }
 
     /// How you've said you feel, one entry per day, oldest first.
@@ -98,6 +104,7 @@ final class CycleStore: ObservableObject {
 
         rituals = defaults.data(forKey: Keys.rituals)
             .flatMap { try? JSONDecoder().decode([Ritual].self, from: $0) } ?? []
+        habits = (defaults.stringArray(forKey: Keys.habits) ?? []).compactMap(DailyHabit.init(rawValue:))
 
         // people who onboarded before the log existed: seed it from their start date
         if periods.isEmpty && hasOnboarded {
@@ -146,7 +153,7 @@ final class CycleStore: ObservableObject {
 
     /// Everything the day's page shows, curated for this exact point in the cycle.
     func page(for date: Date) -> DayPage {
-        DayPage.make(for: date, calendar: cycle, includeSeeds: seedCycling, rituals: rituals)
+        DayPage.make(for: date, calendar: cycle, includeSeeds: seedCycling, rituals: rituals, habits: habits)
     }
 
     // MARK: - Check-ins
@@ -178,6 +185,11 @@ final class CycleStore: ObservableObject {
     }
 
     // MARK: - Rituals
+
+    /// Shows these of the everyday basics from now on, in the order a day goes.
+    func keep(_ chosen: Set<DailyHabit>) {
+        habits = DailyHabit.allCases.filter { chosen.contains($0) }
+    }
 
     /// Days until any of these windows is in effect (0 = today).
     func daysUntil(_ windows: Set<CycleWindow>, from date: Date = Date()) -> Int? {
@@ -323,6 +335,7 @@ final class CycleStore: ObservableObject {
         seedCycling = backup.seedCycling
         periods = backup.periods.sorted { $0.start < $1.start }
         rituals = backup.rituals
+        habits = backup.habits.compactMap(DailyHabit.init(rawValue:))
         checkIns = backup.checkIns.sorted { $0.day < $1.day }
         dismissedPrompt = ""
         hasOnboarded = true
@@ -340,6 +353,7 @@ final class CycleStore: ObservableObject {
         lineMinutes = 480
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
         rituals = []
+        habits = []
         checkIns = []
         dayAsk = nil
         healthConnected = false

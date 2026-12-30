@@ -131,8 +131,14 @@ struct MomentContent {
 
     /// One pick per kind. Each list is an authored sequence: days take the
     /// entries in order, and the next cycle carries on where this one stopped.
-    func support(pick i: Int) -> [Suggestion] {
-        [nourish, steep, move, tend].map { $0[max(i, 0) % $0.count] }
+    /// Picks that repeat a habit you keep every day sit out.
+    func support(pick i: Int, habits: [DailyHabit] = []) -> [Suggestion] {
+        let said = Set(habits.flatMap(\.alreadySays))
+        return [nourish, steep, move, tend].map { all in
+            let left = all.filter { !said.contains($0.name) }
+            let list = left.isEmpty ? all : left
+            return list[max(i, 0) % list.count]
+        }
     }
 
     func words(dayInMoment i: Int) -> String { words[max(i, 0) % words.count] }

@@ -20,6 +20,8 @@ struct Backup: Codable {
     var rituals: [Ritual]
     var hiddenSuggestions: [String]
     var checkIns: [CheckIn]
+    /// DailyHabit names. Ones this version doesn't know are skipped.
+    var habits: [String]
 
     enum BackupError: LocalizedError {
         case notPersi
@@ -28,7 +30,7 @@ struct Backup: Codable {
 
     init(lastPeriodStart: Date, cycleLength: Int, periodLength: Int, useHistory: Bool,
          seedCycling: Bool, periods: [PeriodEntry], rituals: [Ritual], hiddenSuggestions: [String],
-         checkIns: [CheckIn] = []) {
+         checkIns: [CheckIn] = [], habits: [String] = []) {
         self.lastPeriodStart = lastPeriodStart
         self.cycleLength = cycleLength
         self.periodLength = periodLength
@@ -38,12 +40,13 @@ struct Backup: Codable {
         self.rituals = rituals
         self.hiddenSuggestions = hiddenSuggestions
         self.checkIns = checkIns
+        self.habits = habits
     }
 
     // Tolerant decoding, so backups from older or newer versions still load.
     private enum CodingKeys: String, CodingKey {
         case app, version, exportedAt, lastPeriodStart, cycleLength, periodLength,
-             useHistory, seedCycling, periods, rituals, hiddenSuggestions, checkIns
+             useHistory, seedCycling, periods, rituals, hiddenSuggestions, checkIns, habits
     }
 
     init(from decoder: Decoder) throws {
@@ -64,6 +67,7 @@ struct Backup: Codable {
         rituals = try c.decodeIfPresent([Ritual].self, forKey: .rituals) ?? []
         hiddenSuggestions = try c.decodeIfPresent([String].self, forKey: .hiddenSuggestions) ?? []
         checkIns = try c.decodeIfPresent([CheckIn].self, forKey: .checkIns) ?? []
+        habits = try c.decodeIfPresent([String].self, forKey: .habits) ?? []
     }
 
     // MARK: file format
@@ -118,7 +122,8 @@ extension CycleStore {
             periods: periods,
             rituals: rituals,
             hiddenSuggestions: [],   // retired feature; field kept so older backups still load
-            checkIns: checkIns
+            checkIns: checkIns,
+            habits: habits.map(\.rawValue)
         )
     }
 }
