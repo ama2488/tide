@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { build } from '../tools/extract.mjs';
 import { pageFor, says } from '../public/partner/words.js';
-import { weekList } from '../public/partner/groceries.js';
+import { dinnerList, weekList } from '../public/partner/groceries.js';
 import { makeCycle, dayNumber, dayString } from '../public/partner/cycle.js';
 
 const content = build();
@@ -140,4 +140,20 @@ test('the week list covers the next seven days, by aisle', () => {
   assert.equal(new Set(names).size, names.length);
   assert.ok(names.includes('turkey') && names.includes('pomegranate'));
   assert.ok(!names.includes('oats'));
+});
+
+test('the grocery list has what the food card says to cook', () => {
+  const small = new Set(['with', 'and', 'extra', 'for', 'tomorrow', 'a', 'big', 'pot', 'of', 'or', 'make', 'baked', 'roast', 'roasted', 'grilled',
+    'soup', 'stew', 'chili', 'tacos', 'meatballs', 'herb', 'tzatziki', 'greens', 'vegetables']);
+  for (const [id, m] of Object.entries(content.moments)) {
+    const title = m.ways[1].title, items = m.dinner.flatMap(d => d.items).join(', ');
+    for (const d of m.dinner) assert.ok(d.items.length >= 3 && title.includes(d.dish), `${id}: ${d.dish}`);
+    for (const word of title.replaceAll(',', '').split(' ').filter(w => !small.has(w))) assert.ok(items.includes(word), `${id}: ${word}`);
+  }
+  // day 25: roast chicken and sweet potatoes, and not sweet potatoes twice
+  const cycle = makeCycle(record()), dinner = dinnerList(cycle, '2026-12-25', content);
+  assert.deepEqual(dinner[0].items.slice(0, 2), ['chicken', 'sweet potatoes']);
+  const rest = weekList(cycle, '2026-12-25', content, dinner).flatMap(a => a.items.map(i => i.name));
+  assert.ok(!rest.some(n => n.includes('sweet potato') || n.includes('chicken')) && rest.length > 5);
+  assert.deepEqual(dinnerList(cycle, '2027-01-03', content), []);
 });

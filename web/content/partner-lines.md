@@ -2,7 +2,8 @@
 
 The approved lines for the partner page. {name} is what the sharer asks to be called.
 {days} and {ovulation} are filled in by the page. The first sentence of "coming up" is its
-headline. A line that ends in [list] gets a link to the groceries, and [food] adds her comfort foods from the playbook. Everything is written as
+headline. A line that ends in [list] gets a link to the groceries, and [food] adds her comfort foods from the playbook. "Dinner needs" is what to buy for
+the food card, dish by dish; it opens the grocery list. Everything is written as
 "she"; public/partner/pronouns.js says it as "he" or "they". Run `npm run content` after changing anything here.
 
 ## When she asks for something
@@ -50,6 +51,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | lighten her load | take over one thing she had planned today | rest is easier when the list is shorter. |
 | feed her well | make soup or stew | warm, filling and easy to digest. |
 | be close | a movie at home, her pick | blanket included. real pants optional. |
+
+**Dinner needs:** soup or stew: chicken or beef, carrots, onions, potatoes, broth
 
 **Say this, not that**
 
@@ -100,6 +103,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | feed her well | beef and broccoli, or turkey chili | both help replace the iron she’s losing. |
 | be close | a slow walk together | gentle movement can ease cramps and lift energy. |
 
+**Dinner needs:** beef and broccoli: beef, broccoli, garlic, soy sauce, rice; turkey chili: ground turkey, kidney beans, canned tomatoes, onions
+
 **Say this, not that**
 
 | Say | Not |
@@ -146,6 +151,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | feed her well | salmon with asparagus, or lamb meatballs and greens | iron and protein help her rebuild. |
 | be close | a sunset walk and dinner out | relaxed, and home before it’s late. |
 
+**Dinner needs:** salmon with asparagus: salmon, asparagus, lemons; lamb meatballs and greens: ground lamb, spinach, garlic, eggs
+
 **Say this, not that**
 
 | Say | Not |
@@ -191,6 +198,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | lighten her load | cover something so she has an hour to herself | new ideas need a little room. |
 | feed her well | lemon herb chicken, or fish tacos | fresh and light suits the change. |
 | be close | try a place you’ve both been curious about | new things often appeal more now. |
+
+**Dinner needs:** lemon herb chicken: chicken, lemons, fresh herbs; fish tacos: white fish, corn tortillas, cabbage, limes
 
 **Say this, not that**
 
@@ -240,6 +249,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | feed her well | chicken, rice and roasted vegetables | filling, and good before a busy week. |
 | be close | bowling, mini golf or an arcade | nobody looks cool bowling. go anyway. |
 
+**Dinner needs:** chicken, rice and roasted vegetables: chicken, rice, bell peppers, zucchini, red onion
+
 **Say this, not that**
 
 | Say | Not |
@@ -288,6 +299,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | feed her well | steak and roasted potatoes, or salmon and rice | big days need real fuel. |
 | be close | live music, comedy or dinner with friends | a night out suits this energy. |
 
+**Dinner needs:** steak and roasted potatoes: steak, potatoes, salad greens; salmon and rice: salmon, rice, cucumber
+
 **Say this, not that**
 
 | Say | Not |
@@ -333,6 +346,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | lighten her load | do the hosting, and the cleaning up after | she gets to enjoy the people. |
 | feed her well | grilled fish, or chicken with tzatziki | light, fresh and good to share. |
 | be close | that restaurant you keep saving | you’ve said “we should go there” long enough. |
+
+**Dinner needs:** grilled fish: fish, lemons, salad greens; chicken with tzatziki: chicken, greek yogurt, cucumber, pita
 
 **Say this, not that**
 
@@ -381,6 +396,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | feed her well | baked salmon and asparagus, or ginger chicken | protein and greens for a full day. |
 | be close | go dancing | or put music on at home, where there are no witnesses. |
 
+**Dinner needs:** baked salmon and asparagus: salmon, asparagus, lemons; ginger chicken: chicken, fresh ginger, soy sauce, rice
+
 **Say this, not that**
 
 | Say | Not |
@@ -426,6 +443,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | lighten her load | finish one job around the house | one less open tab. |
 | feed her well | roast chicken with squash and rice | steady food for steadier energy. |
 | be close | make pasta at home and light a candle | a date with no parking. |
+
+**Dinner needs:** roast chicken with squash and rice: chicken, squash, rice, garlic
 
 **Say this, not that**
 
@@ -476,6 +495,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | feed her well | turkey chili, with extra for tomorrow | protein and fiber keep her full for longer. |
 | be close | a walk after dinner | talking is easier side by side. |
 
+**Dinner needs:** turkey chili: ground turkey, kidney beans, canned tomatoes, onions, bell peppers
+
 **Say this, not that**
 
 | Say | Not |
@@ -524,6 +545,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | lighten her load | move one thing off next week’s calendar | a little space now helps later. |
 | feed her well | salmon, brown rice and spinach | omega-3s and whole grains. people who eat plenty tend to have milder pms. |
 | be close | a long walk and an early night | an easy pace can feel better than a hard effort right now. |
+
+**Dinner needs:** salmon, brown rice and spinach: salmon, brown rice, spinach, lemons
 
 **Say this, not that**
 
@@ -575,6 +598,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | feed her well | roast chicken and sweet potatoes | warm, filling, and no effort from her. |
 | be close | rewatch a favorite movie | familiar is soothing. you both know how it ends. |
 
+**Dinner needs:** roast chicken and sweet potatoes: chicken, sweet potatoes, fresh herbs, olive oil
+
 **Say this, not that**
 
 | Say | Not |
@@ -619,6 +644,8 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | lighten her load | keep tomorrow a little open | the first day can go either way. |
 | feed her well | a big pot of soup | dinner tonight, and one less thing tomorrow. |
 | be close | look through old photos together | an easy way to feel close without going anywhere. |
+
+**Dinner needs:** a big pot of soup: chicken, carrots, celery, onions, broth
 
 **Say this, not that**
 

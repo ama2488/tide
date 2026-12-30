@@ -2,7 +2,7 @@ import { parseLink, open as unscramble, BadRecord } from './crypto.js';
 import { makeCycle, today } from './cycle.js';
 import { pageFor, says } from './words.js';
 import { speak, speakAll } from './pronouns.js';
-import { weekList } from './groceries.js';
+import { dinnerList, weekList } from './groceries.js';
 import { svg, energyOrb, attentionOrb, hormoneWisp, tickCircle } from './art.js';
 import { paintState } from './paint-state.js';
 import { PAINT } from './palette.js';
@@ -344,25 +344,29 @@ function saveTicks(next) {
 }
 
 function showGroceries() {
-  put('groceries-lead', `fresh things to have around for ${record.name} over the next 7 days.`);
+  const cycle = makeCycle(record), dinner = dinnerList(cycle, shownDay, content);
+  put('groceries-lead', `${dinner.length ? 'dinner first, then ' : ''}fresh things to have around for ${record.name} over the next 7 days.`);
   const food = says(record, 'food');
   $('comfort').hidden = !food;
   put('comfort-who', `${record.name}’s comfort foods`);
   put('comfort-words', food ?? '');
   const ticked = ticks();
   $('clear').hidden = !Object.keys(ticked).length;
-  $('aisles').replaceChildren(...weekList(makeCycle(record), shownDay, content).flatMap(group => [
+  const groups = [...dinner.map(d => ({ aisle: `for ${d.dish}`, items: d.items.map(name => ({ name, why: '', key: `${d.dish}: ${name}` })) })),
+    ...weekList(cycle, shownDay, content, dinner)];
+  $('aisles').replaceChildren(...groups.flatMap(group => [
     make('h3', 'label aisle', group.aisle),
     ...group.items.map(item => {
+      const key = item.key ?? item.name;
       // only the circle and the name tick it, so a brush while scrolling does nothing
       const row = make('div', 'grocery'), button = make('button', 'item');
-      button.setAttribute('aria-pressed', String(item.name in ticked));
-      button.setAttribute('aria-label', `${item.name}, ${item.why}`);
+      button.setAttribute('aria-pressed', String(key in ticked));
+      button.setAttribute('aria-label', [item.name, item.why].filter(Boolean).join(', '));
       button.append(tickCircle(item.name), make('b', '', item.name));
-      row.append(button, make('p', 'detail', item.why));
+      row.append(button, ...(item.why ? [make('p', 'detail', item.why)] : []));
       button.addEventListener('click', () => {
-        const now = ticks(), on = !(item.name in now);
-        if (on) now[item.name] = Date.now(); else delete now[item.name];
+        const now = ticks(), on = !(key in now);
+        if (on) now[key] = Date.now(); else delete now[key];
         saveTicks(now);
         button.setAttribute('aria-pressed', String(on));
         $('clear').hidden = !Object.keys(now).length;

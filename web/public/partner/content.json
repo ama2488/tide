@@ -80,6 +80,18 @@
      "text": "blanket included. real pants optional."
     }
    ],
+   "dinner": [
+    {
+     "dish": "soup or stew",
+     "items": [
+      "chicken or beef",
+      "carrots",
+      "onions",
+      "potatoes",
+      "broth"
+     ]
+    }
+   ],
    "say": [
     {
      "say": "how’s today feeling?",
@@ -209,6 +221,27 @@
      "text": "gentle movement can ease cramps and lift energy."
     }
    ],
+   "dinner": [
+    {
+     "dish": "beef and broccoli",
+     "items": [
+      "beef",
+      "broccoli",
+      "garlic",
+      "soy sauce",
+      "rice"
+     ]
+    },
+    {
+     "dish": "turkey chili",
+     "items": [
+      "ground turkey",
+      "kidney beans",
+      "canned tomatoes",
+      "onions"
+     ]
+    }
+   ],
    "say": [
     {
      "say": "that can wait. sit with me.",
@@ -322,6 +355,25 @@
      "way": "be close",
      "title": "a sunset walk and dinner out",
      "text": "relaxed, and home before it’s late."
+    }
+   ],
+   "dinner": [
+    {
+     "dish": "salmon with asparagus",
+     "items": [
+      "salmon",
+      "asparagus",
+      "lemons"
+     ]
+    },
+    {
+     "dish": "lamb meatballs and greens",
+     "items": [
+      "ground lamb",
+      "spinach",
+      "garlic",
+      "eggs"
+     ]
     }
    ],
    "say": [
@@ -438,6 +490,25 @@
      "way": "be close",
      "title": "try a place you’ve both been curious about",
      "text": "new things often appeal more now."
+    }
+   ],
+   "dinner": [
+    {
+     "dish": "lemon herb chicken",
+     "items": [
+      "chicken",
+      "lemons",
+      "fresh herbs"
+     ]
+    },
+    {
+     "dish": "fish tacos",
+     "items": [
+      "white fish",
+      "corn tortillas",
+      "cabbage",
+      "limes"
+     ]
     }
    ],
    "say": [
@@ -564,6 +635,18 @@
      "text": "nobody looks cool bowling. go anyway."
     }
    ],
+   "dinner": [
+    {
+     "dish": "chicken, rice and roasted vegetables",
+     "items": [
+      "chicken",
+      "rice",
+      "bell peppers",
+      "zucchini",
+      "red onion"
+     ]
+    }
+   ],
    "say": [
     {
      "say": "show me what you’re working on.",
@@ -688,6 +771,24 @@
      "text": "a night out suits this energy."
     }
    ],
+   "dinner": [
+    {
+     "dish": "steak and roasted potatoes",
+     "items": [
+      "steak",
+      "potatoes",
+      "salad greens"
+     ]
+    },
+    {
+     "dish": "salmon and rice",
+     "items": [
+      "salmon",
+      "rice",
+      "cucumber"
+     ]
+    }
+   ],
    "say": [
     {
      "say": "you were great at that.",
@@ -802,6 +903,25 @@
      "way": "be close",
      "title": "that restaurant you keep saving",
      "text": "you’ve said “we should go there” long enough."
+    }
+   ],
+   "dinner": [
+    {
+     "dish": "grilled fish",
+     "items": [
+      "fish",
+      "lemons",
+      "salad greens"
+     ]
+    },
+    {
+     "dish": "chicken with tzatziki",
+     "items": [
+      "chicken",
+      "greek yogurt",
+      "cucumber",
+      "pita"
+     ]
     }
    ],
    "say": [
@@ -924,6 +1044,25 @@
      "text": "or put music on at home, where there are no witnesses."
     }
    ],
+   "dinner": [
+    {
+     "dish": "baked salmon and asparagus",
+     "items": [
+      "salmon",
+      "asparagus",
+      "lemons"
+     ]
+    },
+    {
+     "dish": "ginger chicken",
+     "items": [
+      "chicken",
+      "fresh ginger",
+      "soy sauce",
+      "rice"
+     ]
+    }
+   ],
    "say": [
     {
      "say": "let’s go out. i’ll plan it.",
@@ -1037,6 +1176,17 @@
      "way": "be close",
      "title": "make pasta at home and light a candle",
      "text": "a date with no parking."
+    }
+   ],
+   "dinner": [
+    {
+     "dish": "roast chicken with squash and rice",
+     "items": [
+      "chicken",
+      "squash",
+      "rice",
+      "garlic"
+     ]
     }
    ],
    "say": [
@@ -1168,6 +1318,18 @@
      "text": "talking is easier side by side."
     }
    ],
+   "dinner": [
+    {
+     "dish": "turkey chili",
+     "items": [
+      "ground turkey",
+      "kidney beans",
+      "canned tomatoes",
+      "onions",
+      "bell peppers"
+     ]
+    }
+   ],
    "say": [
     {
      "say": "i’ve got dinner.",
@@ -1295,6 +1457,17 @@
      "way": "be close",
      "title": "a long walk and an early night",
      "text": "an easy pace can feel better than a hard effort right now."
+    }
+   ],
+   "dinner": [
+    {
+     "dish": "salmon, brown rice and spinach",
+     "items": [
+      "salmon",
+      "brown rice",
+      "spinach",
+      "lemons"
+     ]
     }
    ],
    "say": [
@@ -1432,6 +1605,17 @@
      "text": "familiar is soothing. you both know how it ends."
     }
    ],
+   "dinner": [
+    {
+     "dish": "roast chicken and sweet potatoes",
+     "items": [
+      "chicken",
+      "sweet potatoes",
+      "fresh herbs",
+      "olive oil"
+     ]
+    }
+   ],
    "say": [
     {
      "say": "that sounds really hard.",
@@ -1541,6 +1725,18 @@
      "way": "be close",
      "title": "look through old photos together",
      "text": "an easy way to feel close without going anywhere."
+    }
+   ],
+   "dinner": [
+    {
+     "dish": "a big pot of soup",
+     "items": [
+      "chicken",
+      "carrots",
+      "celery",
+      "onions",
+      "broth"
+     ]
     }
    ],
    "say": [

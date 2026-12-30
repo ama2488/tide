@@ -115,6 +115,12 @@ const groups = {
 /** A line, and whether it links to the groceries or brings up her comfort foods. */
 const listed = s => { const m = / \[(list|food)\]$/.exec(s); return m ? { text: s.slice(0, m.index), [m[1]]: true } : { text: s }; };
 
+/** "a dish: this, that; another: these" */
+const dishes = s => s.split('; ').map(d => {
+  const [dish, items] = need(d.match(/^([^:]+): (.+)$/), `dinner ${d}`).slice(1);
+  return { dish, items: items.split(', ') };
+});
+
 function parseLines(text) {
   const moments = {}, checkIns = {}, asks = {};
   let part = null, moment = null, list = null, columns = null;
@@ -127,6 +133,7 @@ function parseLines(text) {
       list = columns = moment = null;
       if (!/^When she/.test(part)) moment = moments[part.toLowerCase()] = {};
     } else if ((m = line.match(/^\*\*([^*]+?):\*\* (.+)/))) {
+      if (m[1] === 'Dinner needs') { moment.dinner = dishes(m[2]); continue; }
       const { text, list: links } = listed(m[2]);
       moment[need(said[m[1]], `line ${m[1]}`)] = text;
       if (links) moment[`${said[m[1]]}List`] = true;
