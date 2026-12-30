@@ -54,7 +54,7 @@ enum MomentLibrary {
         focus: "rest · warmth · less",
         readings: MomentReadings(
             energy: 0.3, energyLabel: "turning",
-            energyWhy: "hormones are at the bottom, which can feel like a relief. some people feel energy coming back today, while cramps or heavy bleeding keep others on the couch. go by how you feel.",
+            energyWhy: "the days before your period are often the hardest, and they're behind you now. some people feel lighter today, while cramps or heavy bleeding keep others on the couch. go by how you feel.",
             attention: 0.92, attentionLabel: "inward",
             attentionWhy: "the first day of bleeding pulls attention inward. it's the natural day to cancel, retreat and do as little as your life allows.",
             hormoneLabel: "both at their lowest",

@@ -337,11 +337,11 @@ private struct WatercolorPainter {
             context.fill(path(deform(halo, depth: 2, variance: 0.2)),
                          with: .color(Self.moonWhite.color(night ? 0.012 : 0.035)))
         }
-        paintDisc(&context, x: mx, y: my, r: radius, phase: state.moonPhase, palette: p, corners: 40, steps: 30)
+        paintDisc(&context, x: mx, y: my, r: radius, phase: state.moonPhase, palette: p, corners: 40, steps: 30, over: 1)
     }
 
     private mutating func paintDisc(_ context: inout GraphicsContext, x mx: Double, y my: Double, r mr: Double,
-                                    phase: Double, palette p: [RGB], corners: Int, steps: Int) {
+                                    phase: Double, palette p: [RGB], corners: Int, steps: Int, over: Double = 1.02) {
         // the disc, left nearly as bare paper, with pigment pooled at its rim
         var disc: [Point] = []
         for i in 0..<corners {
@@ -362,7 +362,7 @@ private struct WatercolorPainter {
         var shadow: [Point] = []
         for i in 0...steps {
             let a = -Double.pi / 2 + Double.pi * Double(i) / Double(steps)
-            shadow.append(Point(x: mx - side * mr * cos(a) * 1.02, y: my + mr * sin(a) * 1.02, v: 0.1))
+            shadow.append(Point(x: mx - side * mr * cos(a) * over, y: my + mr * sin(a) * over, v: 0.1))
         }
         for i in stride(from: steps, through: 0, by: -1) {
             let a = -Double.pi / 2 + Double.pi * Double(i) / Double(steps)
