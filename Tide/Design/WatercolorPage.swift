@@ -182,7 +182,7 @@ private struct WatercolorPainter {
         for layer in 0..<layers {
             var start = base
             if melts {
-                let size = 0.72 + 0.5 * (Double(layer) + 0.5) / Double(layers)
+                let size = 0.9 + 0.2 * (Double(layer) + 0.5) / Double(layers)
                 start = base.map { Point(x: cx + ($0.x - cx) * size, y: cy + ($0.y - cy) * size, v: $0.v) }
             }
             let shape = path(deform(start, depth: isWet ? 3 : 2, variance: isWet ? 0.5 : 0.3, squash: squash))
@@ -226,6 +226,11 @@ private struct WatercolorPainter {
             // `MoonDial` on top, so it can grow and move
             paintBloom(&context, x: Double(moon.center.x), y: Double(moon.center.y), r: Double(moon.radius),
                        lit: lit, palette: p)
+            // still worked out, just not shown: the brush shakes the same way
+            // after it, so the sea is the same as when the moon is painted in
+            var unseen = context
+            unseen.opacity = 0
+            paintDisc(&unseen, x: mx, y: my, r: mr, phase: phase, palette: p)
         } else {
             paintBloom(&context, x: mx, y: my, r: mr, lit: lit, palette: p)
             paintDisc(&context, x: mx, y: my, r: mr, phase: phase, palette: p)
@@ -319,15 +324,18 @@ private struct WatercolorPainter {
     /// A soft darker sky around the moon, so the bare paper reads as light.
     private mutating func paintBloom(_ context: inout GraphicsContext, x mx: Double, y my: Double, r mr: Double,
                                      lit: Double, palette p: [RGB]) {
+        // a big moon's bloom is stretched, so its edges need to melt a little
+        let isBig = mr > 40
+        let layers = isBig ? 26 : 18, thin = 18 / Double(layers)
         if night {
             wash(&context, x: mx, y: my, rx: mr * 2.6, ry: mr * 2.4, color: Self.moonGlow,
-                 alpha: 0.0055 + 0.009 * lit, layers: 40, wet: true, melts: true)
+                 alpha: (0.012 + 0.02 * lit) * thin, layers: layers, wet: true, melts: isBig)
         } else {
             wash(&context, x: mx, y: my, rx: mr * 2.2, ry: mr * 2.0, color: p[1].mix(p[0], 0.3),
-                 alpha: 0.0063, layers: 40, wet: true, melts: true)
+                 alpha: 0.014 * thin, layers: layers, wet: true, melts: isBig)
         }
         wash(&context, x: mx, y: my, rx: mr * 3, ry: mr * 2.6, color: Self.moonGlow.mix(p[3], 0.4),
-             alpha: 0.0125 * lit, layers: 32, wet: true, melts: true)
+             alpha: 0.025 * lit, layers: 16, wet: true)
     }
 
     /// Only the moon, for a `PaintedMoon`, on the same paper as the page.
