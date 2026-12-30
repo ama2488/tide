@@ -133,13 +133,17 @@ struct LookAheadLayer: View {
 
     private func painting(_ sky: PaintingState) -> some View {
         ZStack(alignment: .top) {
-            WatercolorPage(state: sky, skyHeight: Self.sky, night: colorScheme == .dark, bareSky: true, lightX: 0.5)
-                .equatable()
-                .id(paintings)
-                .zIndex(Double(paintings))
-                // the new one comes in over the old one, so there's never a gap
-                .transition(.asymmetric(insertion: .opacity,
-                                        removal: .opacity.animation(.linear(duration: 0.2).delay(0.7))))
+            GeometryReader { geo in
+                WatercolorPage(state: sky, skyHeight: Self.sky, night: colorScheme == .dark,
+                               moon: .init(center: CGPoint(x: geo.size.width / 2, y: Self.moonY),
+                                           radius: MoonSpot.radius * MoonSpot.grown))
+                    .equatable()
+            }
+            .id(paintings)
+            .zIndex(Double(paintings))
+            // the new one comes in over the old one, so there's never a gap
+            .transition(.asymmetric(insertion: .opacity,
+                                    removal: .opacity.animation(.linear(duration: 0.2).delay(0.7))))
         }
         .frame(height: Self.paintingHeight)
     }

@@ -64,8 +64,15 @@ struct MoonDial: View {
                 let from = Double(b.start - 1) / Double(ahead.length) + 0.009
                 let to = Double(b.end) / Double(ahead.length) - 0.009
                 guard to > from else { continue }
-                let stroke = Self.brushstroke(from: from, to: to, center: center, radius: radius, width: 1.4 * scale)
-                context.fill(stroke, with: .color(color(phase).opacity(0.95)))
+                // a few thin glazes that don't quite line up, like a loaded brush
+                for glaze in 0..<3 {
+                    let stroke = Self.brushstroke(from: from, to: to, center: center, radius: radius,
+                                                  scale: scale, glaze: glaze)
+                    context.fill(stroke, with: .color(color(phase).opacity(deepSky ? 0.5 : 0.42)))
+                }
+                // a little more pigment where the brush lifts
+                let lift = Self.point(turn: to - 0.004, center: center, radius: radius)
+                context.fill(circle(lift, 1.1 * scale), with: .color(color(phase).opacity(0.65)))
             }
 
             if offset != 0 {
@@ -98,16 +105,26 @@ struct MoonDial: View {
         return CGPoint(x: center.x + radius * CGFloat(cos(angle)), y: center.y + radius * CGFloat(sin(angle)))
     }
 
-    /// One stroke of a fine brush: fuller in the middle, thin at both ends.
-    static func brushstroke(from: Double, to: Double, center: CGPoint, radius: CGFloat, width: CGFloat) -> Path {
-        let steps = max(12, Int((to - from) * 120))
+    /// One stroke of a fine brush: thin at both ends, pressed harder in some
+    /// places than others, and never quite a perfect circle. Each glaze wanders
+    /// its own way, and the same way every time, so the line holds still.
+    static func brushstroke(from: Double, to: Double, center: CGPoint, radius: CGFloat,
+                            scale: CGFloat, glaze: Int) -> Path {
+        let steps = max(12, Int((to - from) * 160))
+        let shift = Double(glaze) * 2.1 + from * 9
         var outer: [CGPoint] = [], inner: [CGPoint] = []
         for i in 0...steps {
             let along = Double(i) / Double(steps)
             let turn = from + (to - from) * along
-            let half = width / 2 * CGFloat(0.5 + 0.6 * sin(Double.pi * along))
-            outer.append(point(turn: turn, center: center, radius: radius + half))
-            inner.append(point(turn: turn, center: center, radius: radius - half))
+            let angle: Double = turn * 2 * Double.pi
+            let slow: Double = sin(angle * 3 + shift) * 0.4
+            let quick: Double = sin(angle * 8 + shift * 1.7) * 0.2
+            let press: Double = 0.75 + 0.4 * sin(angle * 5 + shift * 2.3) + 0.2 * sin(angle * 17 + shift)
+            let taper: Double = 0.3 + 0.8 * pow(max(sin(Double.pi * along), 0), 0.6)
+            let drift = CGFloat(slow + quick) * scale
+            let half = CGFloat(1.1 * taper * press) * scale
+            outer.append(point(turn: turn, center: center, radius: radius + drift + half))
+            inner.append(point(turn: turn, center: center, radius: radius + drift - half))
         }
         var path = Path()
         path.addLines(outer + inner.reversed())

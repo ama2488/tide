@@ -99,7 +99,9 @@ struct TodayView: View {
                 // the whole page is one painting, scrolling with you from sky to sea
                 .background(alignment: .top) {
                     GeometryReader { geo in
-                        WatercolorPage(state: page.painting, skyHeight: artHeight, night: colorScheme == .dark, bareSky: true)
+                        WatercolorPage(state: page.painting, skyHeight: artHeight, night: colorScheme == .dark,
+                                       moon: .init(center: MoonSpot.home(width: geo.size.width, sky: artHeight, phase: page.painting.moonPhase),
+                                                   radius: MoonSpot.radius))
                             .equatable()
                             .frame(width: geo.size.width, height: geo.size.height + 400)
                     }
