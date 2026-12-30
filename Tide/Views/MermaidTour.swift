@@ -117,7 +117,7 @@ struct MermaidTour: View {
                         .foregroundStyle(Palette.ink.opacity(0.6))
                         .buttonStyle(.plain)
                 }
-                InkButton(title: last ? "let's go" : "next", filled: true, seed: UInt64(page + 40),
+                InkButton(title: last ? "let's go" : "next", seed: UInt64(page + 40),
                           cornerRadius: 8) {
                     if last {
                         dive(then: onDone)

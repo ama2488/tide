@@ -71,7 +71,7 @@ struct OnboardingView: View {
 
                 if step == 4 {
                     VStack(spacing: 18) {
-                        InkButton(title: connecting ? "connecting…" : "connect apple health", filled: true, seed: 9) {
+                        InkButton(title: connecting ? "connecting…" : "connect apple health", seed: 9) {
                             connecting = true
                             Task {
                                 saveAnswers()
@@ -84,7 +84,7 @@ struct OnboardingView: View {
                     }
                 } else {
                     let waiting = step == 1 && start == nil
-                    InkButton(title: step == 0 ? "begin" : (step == lastStep ? "meet your day" : "next"), filled: true, seed: UInt64(step + 3)) {
+                    InkButton(title: step == 0 ? "begin" : (step == lastStep ? "meet your day" : "next"), seed: UInt64(step + 3)) {
                         advance()
                     }
                     .disabled(waiting)

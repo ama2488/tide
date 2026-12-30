@@ -54,4 +54,34 @@ final class PlaybookTests: XCTestCase {
         XCTAssertEqual(p.shared(includeFeelings: true), ["upset": "a hug"])
         XCTAssertNil(p.shared(includeFeelings: false))
     }
+
+    func testTappingIdeasAddsAndTakesOut() {
+        var text = Playbook.toggling("hug me", in: "")
+        XCTAssertEqual(text, "hug me")
+        text = Playbook.toggling("just listen", in: text)
+        XCTAssertEqual(text, "hug me, just listen")
+        XCTAssertTrue(Playbook.has("hug me", in: text))
+        XCTAssertEqual(Playbook.toggling("hug me", in: text), "just listen")
+        // it follows on from your own words
+        XCTAssertEqual(Playbook.toggling("flowers", in: "good bread. "), "good bread, flowers")
+        // and one there's no room for changes nothing
+        let long = String(repeating: "a", count: 98)
+        XCTAssertEqual(Playbook.toggling("flowers", in: long), long)
+    }
+
+    func testEveryIdeaFitsAndTogglesBackOff() {
+        for q in PlaybookQuestion.allCases {
+            for idea in q.ideas {
+                let on = Playbook.toggling(idea, in: "")
+                XCTAssertTrue(Playbook.has(idea, in: on), idea)
+                XCTAssertEqual(Playbook.clean(on), on)
+                XCTAssertEqual(Playbook.toggling(idea, in: on), "")
+            }
+        }
+    }
+
+    func testWhatAPartnerSeesMakesSenseOnItsOwn() {
+        XCTAssertEqual(PlaybookQuestion.energy.seen("dinner", from: "june").words, "“when i'm wiped out, take over: dinner”")
+        XCTAssertEqual(PlaybookQuestion.dont.seen("\"calm down\"", from: "june").words, "\"calm down\"")
+    }
 }

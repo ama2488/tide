@@ -101,7 +101,6 @@ struct PressStyle: ButtonStyle {
 /// A hand-drawn pill button.
 struct InkButton: View {
     let title: String
-    var filled: Bool = false
     var seed: UInt64 = 7
     /// nil = a pill; a number gives a hand-drawn rounded rectangle.
     var cornerRadius: Double? = nil
@@ -109,7 +108,7 @@ struct InkButton: View {
 
     var body: some View {
         Button(action: action) {
-            InkButtonLabel(title: title, filled: filled, seed: seed, cornerRadius: cornerRadius)
+            InkButtonLabel(title: title, seed: seed, cornerRadius: cornerRadius)
         }
         .buttonStyle(PressStyle())
     }
@@ -118,20 +117,17 @@ struct InkButton: View {
 /// The look of an InkButton, for use inside a ShareLink.
 struct InkButtonLabel: View {
     let title: String
-    var filled: Bool = false
     var seed: UInt64 = 7
     var cornerRadius: Double? = nil
 
     var body: some View {
         Text(title)
             .font(TideFont.body(18))
-            .foregroundStyle(filled ? Palette.paper : Palette.ink)
+            .foregroundStyle(Palette.ink)
             .padding(.vertical, 17)
             .frame(maxWidth: .infinity)
             .background {
                 ZStack {
-                    WobblyCapsule(seed: seed, cornerRadius: cornerRadius)
-                        .fill(filled ? Palette.ink : Color.clear)
                     WobblyCapsule(seed: seed, cornerRadius: cornerRadius)
                         .stroke(Palette.ink, lineWidth: 1.2)
                     WobblyCapsule(seed: seed &+ 11, amount: 2.2, cornerRadius: cornerRadius)
@@ -139,6 +135,39 @@ struct InkButtonLabel: View {
                 }
             }
             .contentShape(Rectangle())
+    }
+}
+
+/// A hand-placed label to tap on and off: slightly crooked, with a soft
+/// painted wash when picked.
+struct InkPill: View {
+    let word: String
+    let on: Bool
+    let fill: Color
+    var line: Color = Palette.ink
+    let action: () -> Void
+
+    var body: some View {
+        let seed = UInt64(word.count * 7 + 3)
+        let tilt = Double(Int(seed % 5) - 2) * 0.45
+        Button(action: action) {
+            Text(word)
+                .font(TideFont.body(18))
+                .foregroundStyle(Palette.ink)
+                .padding(.vertical, 9)
+                .padding(.horizontal, 17)
+                .background {
+                    ZStack {
+                        WobblyCapsule(seed: seed, amount: 1, cornerRadius: 12)
+                            .fill(on ? fill : Palette.paper.opacity(0.35))
+                        WobblyCapsule(seed: seed, amount: 1, cornerRadius: 12)
+                            .stroke(line.opacity(on ? 0.8 : 0.5), lineWidth: 1.1)
+                    }
+                }
+                .rotationEffect(.degrees(tilt))
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }
 
@@ -197,7 +226,7 @@ struct InkConfirm: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
-                InkButton(title: yes, filled: true, seed: 61) {
+                InkButton(title: yes, seed: 61) {
                     popUp.close()
                     action()
                 }

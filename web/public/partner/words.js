@@ -18,22 +18,32 @@ function list(words) {
   return `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`;
 }
 
-/** Her own answer from the playbook, or null. It's plain text like the name, and may come from any app version. */
-export function says(record, id) {
+/** Her own answer from "how to help me", or null. It's plain text like the name, and may come from any app version. */
+function answer(record, id) {
   const all = record.playbook;
   if (!all || typeof all !== 'object' || !Object.hasOwn(all, id) || typeof all[id] !== 'string') return null;
   const words = all[id].replace(/\s+/g, ' ').trim().replace(/^"([^"]*)"$/, '$1').slice(0, 200).trim()
     .replace(/'/g, '’').replace(/(^|[\s(])"/g, '$1“').replace(/"/g, '”');
-  // someone who already quoted their own words doesn't need it twice
-  return words ? (/[“”]/.test(words) ? words : `“${words}”`) : null;
+  return words || null;
 }
 
-/** Which answer goes with a check-in. */
-const ANSWERS = [['upset', ['low', 'anxious', 'irritable']], ['energy', ['tired', 'sleptBadly']]];
+// someone who already quoted their own words doesn't need it twice
+const quote = words => /[“”]/.test(words) ? words : `“${words}”`;
+
+export function says(record, id) {
+  const words = answer(record, id);
+  return words && quote(words);
+}
+
+/** Which answer goes with a check-in, and the question it finishes. */
+const ANSWERS = [
+  ['upset', ['low', 'anxious', 'irritable'], 'when i’m upset, first:'],
+  ['energy', ['tired', 'sleptBadly'], 'when i’m wiped out, take over:'],
+];
 function answerFor(record, felt) {
-  for (const [id, when] of ANSWERS) {
-    const words = when.some(f => felt.includes(f)) && says(record, id);
-    if (words) return `${record.name} says: ${words}`;
+  for (const [id, when, lead] of ANSWERS) {
+    const words = when.some(f => felt.includes(f)) && answer(record, id);
+    if (words) return `${record.name} says: ${quote(`${lead} ${words}`)}`;
   }
   return null;
 }
@@ -83,8 +93,8 @@ export function pageFor(record, day, content) {
 
   const say = s => s.replaceAll('{days}', cycle.daysUntilPeriod(day)).replaceAll('{ovulation}', cycle.ovulationDay - n)
     .replaceAll('{name}', () => record.name);
-  const food = says(record, 'food');
-  const item = i => ({ ...i, title: say(i.title), text: say(i.text) + (i.food && food ? ` ${record.name} says: ${food}` : '') });
+  const food = answer(record, 'food');
+  const item = i => ({ ...i, title: say(i.title), text: say(i.text) + (i.food && food ? ` ${record.name} says: ${quote(`bring me ${food}`)}` : '') });
   const note = checkIn(record, day, content), ask = askFor(record, day, content);
   const [energy, attention, hormones] = m.doing;
 

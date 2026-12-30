@@ -205,10 +205,10 @@ test('a stock the house nudge opens the list', async () => {
 });
 
 test('her playbook, on the card, in what not to say and on the list', async () => {
-  const long = 'mac'.repeat(33), playbook = { upset: '<b>a hug</b> first', dont: "you're just tired", food: long };
+  const long = 'mac'.repeat(33), playbook = { upset: '<b>a hug</b>', dont: "you're just tired", food: long };
   const t = await openPage(record({ playbook, feelings: ['low'], feltOn: NOW }), { width: 320 });
   await t.ready();
-  assert.equal(await t.text('felt-note'), 'june says: “<b>a hug</b> first”');
+  assert.equal(await t.text('felt-note'), 'june says: “when i’m upset, first: <b>a hug</b>”');
   assert.equal(await t.page.locator('.felt:visible').count(), 1);
   await t.page.locator('#other').click();
   await t.page.locator('#closer .slab', { hasText: 'june says, please don’t say' }).getByText('“you’re just tired”').waitFor();

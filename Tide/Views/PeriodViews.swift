@@ -129,7 +129,7 @@ struct LogPeriodSheet: View {
                             .foregroundStyle(Palette.soft)
                     }
 
-                    InkButton(title: "save", filled: true, seed: 31) {
+                    InkButton(title: "save", seed: 31) {
                         store.save(PeriodEntry(
                             id: existing?.id ?? UUID(),
                             start: start,

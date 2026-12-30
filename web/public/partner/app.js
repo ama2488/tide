@@ -365,7 +365,7 @@ function showGroceries() {
   put('groceries-lead', `${dinner.length ? 'dinner first, then ' : ''}fresh things to have around for ${record.name} over the next 7 days.`);
   const food = says(record, 'food');
   $('comfort').hidden = !food;
-  put('comfort-who', `${record.name}’s comfort foods`);
+  put('comfort-who', `${record.name} says, bring me`);
   put('comfort-words', food ?? '');
   const ticked = ticks();
   $('clear').hidden = !Object.keys(ticked).length;

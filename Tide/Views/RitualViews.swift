@@ -87,7 +87,7 @@ struct RitualEditor: View {
                         }
                     }
 
-                    InkButton(title: "save", filled: true, seed: 33) {
+                    InkButton(title: "save", seed: 33) {
                         guard canSave else { return }
                         store.save(Ritual(id: existing?.id ?? UUID(), name: name, note: note, kind: kind,
                                           windows: windows, items: items.map(\.text)))

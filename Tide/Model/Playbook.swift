@@ -1,6 +1,6 @@
 import Foundation
 
-/// Things worth knowing about you, in your own words, for a partner's page.
+/// "how to help me": a few answers in your own words, for a partner's page.
 /// Where each one shows up there is in web/public/partner/words.js.
 enum PlaybookQuestion: String, CaseIterable, Identifiable {
     case upset, energy, dont, food
@@ -9,10 +9,32 @@ enum PlaybookQuestion: String, CaseIterable, Identifiable {
 
     var words: String {
         switch self {
-        case .upset: "when i'm upset, i usually want…"
-        case .energy: "when i'm low on energy, it helps when you…"
-        case .dont: "please don't say…"
-        case .food: "my comfort foods are…"
+        case .upset: "when i'm upset, first…"
+        case .energy: "when i'm wiped out, take over…"
+        case .dont: "don't say…"
+        case .food: "bring me…"
+        }
+    }
+
+    /// Answers to tap, or to start from.
+    var ideas: [String] {
+        switch self {
+        case .upset: ["hug me", "just listen", "give me an hour alone", "make me laugh", "ask if i want advice"]
+        case .energy: ["dinner", "the dishes", "the kids or the pets", "the errands", "making plans"]
+        case .dont: ["“are you on your period?”", "“calm down”", "“you're overreacting”", "“what's wrong now?”"]
+        case .food: ["chocolate", "something salty", "takeout from our place", "a warm drink", "flowers"]
+        }
+    }
+
+    /// How the answer reads on a partner's page. The same words are in
+    /// web/public/partner/words.js and app.js.
+    func seen(_ answer: String, from name: String) -> (label: String, words: String) {
+        let quoted = { (words: String) in words.contains("\"") ? words : "“\(words)”" }
+        switch self {
+        case .upset: return ("\(name) says", quoted("when i'm upset, first: \(answer)"))
+        case .energy: return ("\(name) says", quoted("when i'm wiped out, take over: \(answer)"))
+        case .dont: return ("\(name) says, please don't say", quoted(answer))
+        case .food: return ("\(name) says, bring me", quoted(answer))
         }
     }
 
@@ -21,8 +43,8 @@ enum PlaybookQuestion: String, CaseIterable, Identifiable {
         switch self {
         case .upset: "shows when you check in as low, anxious or irritable."
         case .energy: "shows when you check in as tired or slept badly."
-        case .dont: "always there, next to what to say and what not to."
-        case .food: "at the top of their grocery list, and on days for a treat."
+        case .dont: "always there, next to what to say."
+        case .food: "shows on the grocery list, and on days for a treat."
         }
     }
 
@@ -44,7 +66,7 @@ struct Playbook: Codable, Equatable {
         answers[q.rawValue] = clean.isEmpty ? nil : clean
     }
 
-    /// Not asked again. It can still be answered from the playbook itself.
+    /// Not asked again. It can still be answered from the partner settings.
     mutating func skip(_ q: PlaybookQuestion) { skipped.insert(q.rawValue) }
 
     func isOpen(_ q: PlaybookQuestion) -> Bool { answers[q.rawValue] == nil && !skipped.contains(q.rawValue) }
@@ -68,6 +90,29 @@ struct Playbook: Codable, Equatable {
         asking = next.rawValue
         askedOn = day
         return next
+    }
+
+    // MARK: tapping ideas
+
+    private static func parts(_ text: String) -> [String] {
+        plain(text).split(separator: ",").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+    }
+
+    static func has(_ idea: String, in text: String) -> Bool {
+        parts(text).contains { $0.lowercased() == plain(idea) }
+    }
+
+    /// Adds an idea after what's already written, or takes it back out. Stays
+    /// as it was if there's no room.
+    static func toggling(_ idea: String, in text: String) -> String {
+        if has(idea, in: text) {
+            return parts(text).filter { $0.lowercased() != plain(idea) }.joined(separator: ", ")
+        }
+        let end = CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: ",."))
+        var start = plain(text).trimmingCharacters(in: .whitespacesAndNewlines)
+        while let last = start.unicodeScalars.last, end.contains(last) { start.unicodeScalars.removeLast() }
+        let longer = start.isEmpty ? plain(idea) : "\(start), \(plain(idea))"
+        return fits(longer) ? longer : text
     }
 
     // MARK: sending

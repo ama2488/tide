@@ -92,12 +92,12 @@ test('a late period is her own timing, for as long as it takes', () => {
 });
 
 test('her playbook comes up when it fits', () => {
-  const playbook = { upset: "a hug first. don't fix it.", energy: 'just start dinner', dont: '"you\'re just tired."', food: 'soup' };
+  const playbook = { upset: "a hug. don't fix it.", energy: 'dinner', dont: '"you\'re just tired."', food: 'soup' };
   const on = (feelings, over, day = '2026-12-21') => pageFor(record({ playbook, feelings, feltOn: day, ...over }), day, content);
-  assert.equal(on(['tired', 'low']).checkIn.note, 'june says: “a hug first. don’t fix it.”');
-  assert.equal(on(['irritable']).checkIn.note, 'june says: “a hug first. don’t fix it.”');
-  assert.equal(on(['sleptBadly']).checkIn.note, 'june says: “just start dinner”');
-  assert.equal(on(['tired', 'low'], { playbook: { energy: 'just start dinner' } }).checkIn.note, 'june says: “just start dinner”');
+  assert.equal(on(['tired', 'low']).checkIn.note, 'june says: “when i’m upset, first: a hug. don’t fix it.”');
+  assert.equal(on(['irritable']).checkIn.note, 'june says: “when i’m upset, first: a hug. don’t fix it.”');
+  assert.equal(on(['sleptBadly']).checkIn.note, 'june says: “when i’m wiped out, take over: dinner”');
+  assert.equal(on(['tired', 'low'], { playbook: { energy: 'dinner' } }).checkIn.note, 'june says: “when i’m wiped out, take over: dinner”');
   assert.ok(content.checkIns.good.includes(on(['happy']).checkIn.note.replace('june', '{name}')));
   assert.ok(content.checkIns.low.includes(on(['low'], { playbook: undefined }).checkIn.note));
   assert.equal(on([]).dont, '“you’re just tired.”');
@@ -105,7 +105,7 @@ test('her playbook comes up when it fits', () => {
   assert.equal(on(['low'], { ask: 'space', askedOn: '2026-12-21' }).move.title, 'give her the evening');
   const late = on(['low'], {}, '2027-01-02');
   assert.equal(late.headline, 'her own timing');
-  assert.equal(late.checkIn.note, 'june says: “a hug first. don’t fix it.”');
+  assert.equal(late.checkIn.note, 'june says: “when i’m upset, first: a hug. don’t fix it.”');
   assert.equal(late.dont, '“you’re just tired.”');
   // every tip is finished, on a late day too
   for (let i = 0; i < 8; i++) for (const start of ['2026-12-01', '2026-11-01']) {
@@ -114,7 +114,7 @@ test('her playbook comes up when it fits', () => {
   }
   const treats = Array.from({ length: 28 * 6 }, (_, i) => on([], { start: plus('2026-12-01', Math.floor(i / 28) * 28) }, plus('2026-12-01', i)).move)
     .filter(m => m.title === 'bring home her favorite treat');
-  assert.ok(treats.length && treats.every(m => m.text.endsWith('go with what she loves. june says: “soup”')));
+  assert.ok(treats.length && treats.every(m => m.text.endsWith('go with what she loves. june says: “bring me soup”')));
 });
 
 test('a playbook answer is only ever text, whatever it is', () => {

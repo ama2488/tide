@@ -111,11 +111,11 @@ struct CheckInSheet: View {
         .padding(.top, 8)
     }
 
-    /// One playbook question every few days, easy to scroll past.
+    /// One "how to help me" question every few days, easy to scroll past.
     private func nudge(_ q: PlaybookQuestion) -> some View {
         Button { answering = q } label: {
             VStack(alignment: .leading, spacing: 8) {
-                Eyebrow("for your playbook")
+                Eyebrow("how to help me")
                 Text(q.words)
                     .font(TideFont.display(22))
                     .italic()
@@ -151,28 +151,8 @@ struct CheckInSheet: View {
         var line: Color { self == .good ? Color(hex: 0x466E64) : Palette.ink }
     }
 
-    /// A hand-placed label: slightly crooked, with a soft painted wash when picked.
     private func pill(_ word: String, on: Bool, wash: Wash, action: @escaping () -> Void) -> some View {
-        let seed = UInt64(word.count * 7 + 3)
-        let tilt = Double(Int(seed % 5) - 2) * 0.45
-        return Button(action: action) {
-            Text(word)
-                .font(TideFont.body(18))
-                .foregroundStyle(Palette.ink)
-                .padding(.vertical, 9)
-                .padding(.horizontal, 17)
-                .background {
-                    ZStack {
-                        WobblyCapsule(seed: seed, amount: 1, cornerRadius: 12)
-                            .fill(on ? wash.fill : Palette.paper.opacity(0.35))
-                        WobblyCapsule(seed: seed, amount: 1, cornerRadius: 12)
-                            .stroke(wash.line.opacity(on ? 0.8 : 0.5), lineWidth: 1.1)
-                    }
-                }
-                .rotationEffect(.degrees(tilt))
-        }
-        .buttonStyle(PressStyle())
-        .accessibilityAddTraits(on ? .isSelected : [])
+        InkPill(word: word, on: on, fill: wash.fill, line: wash.line, action: action)
     }
 
     private func toggle(_ f: Feeling) {

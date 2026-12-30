@@ -11,14 +11,14 @@ struct PlaybookView: View {
             PaperBackground()
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 26) {
-                    SheetHeader(title: "your playbook") { dismiss() }
+                    SheetHeader(title: "") { dismiss() }
                     VStack(alignment: .leading, spacing: 8) {
-                        Text("things worth knowing about me")
+                        Text("how to help me")
                             .font(TideFont.display(38))
                             .italic()
                             .foregroundStyle(Palette.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text("write it once. your partner sees each one when it fits.")
+                        Text("answer once. your partner sees each one when it fits.")
                             .font(TideFont.body(18))
                             .italic()
                             .foregroundStyle(Palette.soft)
@@ -45,18 +45,18 @@ struct PlaybookView: View {
         let answer = partner.playbook.answer(to: q)
         return VStack(alignment: .leading, spacing: 5) {
             Text(q.words)
-                .font(TideFont.body(17))
+                .font(TideFont.display(23))
+                .italic()
+                .foregroundStyle(Palette.ink)
+            Text(partner.whenSeen(q))
+                .font(TideFont.body(15))
                 .italic()
                 .foregroundStyle(Palette.soft)
-            if answer.isEmpty {
-                Text("add yours")
-                    .font(TideFont.body(20))
-                    .italic()
-                    .foregroundStyle(Palette.soft)
-            } else {
+            if !answer.isEmpty {
                 Text(answer)
-                    .font(TideFont.body(20))
+                    .font(TideFont.body(19))
                     .foregroundStyle(Palette.ink)
+                    .padding(.top, 3)
             }
         }
         .multilineTextAlignment(.leading)
@@ -88,18 +88,19 @@ struct PlaybookQuestionView: View {
             PaperBackground()
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 26) {
-                    SheetHeader(title: "your playbook") { dismiss() }
+                    SheetHeader(title: "") { dismiss() }
                     VStack(alignment: .leading, spacing: 8) {
                         Text(question.words)
                             .font(TideFont.display(38))
                             .italic()
                             .foregroundStyle(Palette.ink)
                             .fixedSize(horizontal: false, vertical: true)
-                        Text("say it how you'd say it.")
+                        Text("tap what's true, or write your own.")
                             .font(TideFont.body(18))
                             .italic()
                             .foregroundStyle(Palette.soft)
                     }
+                    ideas
                     field
                     if !clean.isEmpty { preview }
                     actions
@@ -108,10 +109,7 @@ struct PlaybookQuestionView: View {
             }
             .scrollDismissesKeyboard(.interactively)
         }
-        .onAppear {
-            text = partner.playbook.answer(to: question)
-            if text.isEmpty { writing = true }
-        }
+        .onAppear { text = partner.playbook.answer(to: question) }
         .onChange(of: text) {
             var short = text
             while !short.isEmpty, !Playbook.fits(Playbook.plain(short)) { short.removeLast() }
@@ -121,11 +119,27 @@ struct PlaybookQuestionView: View {
         .presentationBackground(Palette.paper)
     }
 
+    private var ideas: some View {
+        FlowLayout(spacing: 12, lineSpacing: 14) {
+            ForEach(question.ideas, id: \.self) { idea in
+                let on = Playbook.has(idea, in: text)
+                let full = !on && Playbook.toggling(idea, in: text) == text
+                InkPill(word: idea, on: on, fill: Color(hex: 0xE2AE52).opacity(0.6)) {
+                    writing = false
+                    withAnimation(.easeInOut(duration: 0.2)) { text = Playbook.toggling(idea, in: text) }
+                }
+                .disabled(full)
+                .opacity(full ? 0.4 : 1)
+            }
+        }
+        .sensoryFeedback(.selection, trigger: question.ideas.filter { Playbook.has($0, in: text) })
+    }
+
     private var field: some View {
         TextField("your answer", text: $text, prompt: Text("in your words").foregroundStyle(Palette.faint), axis: .vertical)
             .font(TideFont.body(20))
             .foregroundStyle(Palette.ink)
-            .lineLimit(3...6)
+            .lineLimit(2...6)
             .focused($writing)
             .padding(18)
             .background {
@@ -135,11 +149,12 @@ struct PlaybookQuestionView: View {
     }
 
     private var preview: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Eyebrow("what your partner will see")
+        let seen = question.seen(clean, from: partner.name)
+        return VStack(alignment: .leading, spacing: 12) {
+            Eyebrow("what your partner sees")
             VStack(alignment: .leading, spacing: 6) {
-                Eyebrow("\(partner.name) says")
-                Text(clean)
+                Eyebrow(seen.label)
+                Text(seen.words)
                     .font(TideFont.body(21))
                     .italic()
                     .foregroundStyle(Palette.ink)
@@ -151,20 +166,18 @@ struct PlaybookQuestionView: View {
                 WobblyCapsule(seed: 23, amount: 1, cornerRadius: 12)
                     .fill(Color(hex: 0x5B7F86).opacity(0.26))
             }
-            Text(hidden ? "sent only if you share how you feel. that's off right now." : question.shows)
+            Text(partner.whenSeen(question))
                 .font(TideFont.body(15))
                 .foregroundStyle(Palette.soft)
                 .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    private var hidden: Bool { question.needsFeelings && !partner.sharesFeelings }
-
     @ViewBuilder
     private var actions: some View {
         VStack(spacing: 18) {
             if !clean.isEmpty {
-                InkButton(title: "save it", filled: true, seed: 53) {
+                InkButton(title: "save it", seed: 53) {
                     partner.playbook.set(text, for: question)
                     dismiss()
                 }
@@ -182,5 +195,11 @@ struct PlaybookQuestionView: View {
             }
         }
         .frame(maxWidth: .infinity)
+    }
+}
+
+private extension PartnerSync {
+    func whenSeen(_ q: PlaybookQuestion) -> String {
+        q.needsFeelings && !sharesFeelings ? "sent only if you share how you feel. that's off right now." : q.shows
     }
 }

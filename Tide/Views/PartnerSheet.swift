@@ -104,7 +104,7 @@ struct PartnerView: View {
             }
             .tint(Phase.menstrual.color)
             if failed { quiet("that didn't work. try again in a moment.") }
-            quiet("shared: your latest period's first day, your cycle and period lengths, what would help today, if you pick something in the check-in, and your playbook, if you write one.")
+            quiet("shared: your latest period's first day, your cycle and period lengths, what would help today, if you pick something in the check-in, and your answers in how to help me.")
             quiet("never shared: flow, past periods, your patterns, your rituals.")
             if store.healthConnected {
                 quiet("this includes a period start that came from apple health.")
@@ -177,10 +177,10 @@ struct PartnerView: View {
         Button { showsPlaybook = true } label: {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("your playbook")
+                    Text("how to help me")
                         .font(TideFont.body(17))
                         .foregroundStyle(Palette.ink)
-                    Eyebrow("things worth knowing about you")
+                    Eyebrow("what to do, say and bring")
                 }
                 Spacer()
                 Text("→")
@@ -199,7 +199,7 @@ struct PartnerView: View {
         VStack(alignment: .leading, spacing: 16) {
             if let link = partner.link {
                 ShareLink(item: link, message: Text(Self.note)) {
-                    InkButtonLabel(title: "send the invite", filled: true, seed: 53)
+                    InkButtonLabel(title: "send the invite", seed: 53)
                 }
                 .buttonStyle(PressStyle())
                 // plain text, so it pastes anywhere. the share sheet's own copy
