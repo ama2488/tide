@@ -44,13 +44,23 @@ test('an ask picks the move, on its own day only', () => {
   const on = (over, day = '2026-12-21') => pageFor(record(over), day, content);
   const asked = on({ ask: 'load', askedOn: '2026-12-21' });
   assert.equal(asked.ask, 'take something off my plate');
-  assert.equal(asked.move.title, 'handle dinner tonight, start to finish');
+  assert.equal(asked.moves[0].title, 'handle dinner tonight, start to finish');
   assert.equal(on({ ask: 'load', askedOn: '2026-12-20' }).ask, null);
   // something a newer app might send
   for (const ask of ['dance', 'toString', '__proto__', 7, null]) {
     assert.equal(on({ ask, askedOn: '2026-12-21' }).ask, null);
-    assert.deepEqual(on({ ask, askedOn: '2026-12-21' }).move, on({}).move);
+    assert.deepEqual(on({ ask, askedOn: '2026-12-21' }).moves[0], on({}).moves[0]);
   }
+});
+
+test('every other idea is there to swap to, and tomorrow’s comes up last', () => {
+  for (let i = 0; i < 34; i++) {
+    const on = n => pageFor(record(), plus('2026-12-01', n), content), p = on(i), next = on(i + 1);
+    const titles = p.moves.map(m => m.title), all = p.late ? content.late.moves : content.moments[p.moment].moves;
+    assert.equal(new Set(titles).size, all.length);
+    if (next.moment === p.moment) assert.equal(titles.at(-1), next.moves[0].title);
+  }
+  assert.equal(pageFor(record({ ask: 'load', askedOn: '2026-12-21' }), '2026-12-21', content).moves.length, 1);
 });
 
 test('no move comes back before its list has run out', () => {
@@ -58,8 +68,8 @@ test('no move comes back before its list has run out', () => {
   for (let i = 0; i < 28 * 12; i++) {
     const p = pageFor(record({ start: plus('2026-12-01', Math.floor(i / 28) * 28) }), plus('2026-12-01', i), content);
     const past = seen[p.moment] ??= [], size = content.moments[p.moment].moves.length;
-    assert.ok(!past.slice(-(size - 1)).includes(p.move.title), `${p.moment} repeats on day ${i}`);
-    past.push(p.move.title);
+    assert.ok(!past.slice(-(size - 1)).includes(p.moves[0].title), `${p.moment} repeats on day ${i}`);
+    past.push(p.moves[0].title);
   }
 });
 
@@ -84,7 +94,7 @@ test('a late period is her own timing, for as long as it takes', () => {
       assert.doesNotMatch(JSON.stringify({ ...p, late: 0, say: p.say.map(s => s.say) }).replace("\"late\":0", ""), /\d|luteal|follicular|hormone|\blate\b/, `day ${n}`);
     }
   }
-  assert.equal(on(33, { ask: 'space', askedOn: '2027-01-02' }).move.title, 'give her the evening');
+  assert.equal(on(33, { ask: 'space', askedOn: '2027-01-02' }).moves[0].title, 'give her the evening');
   assert.equal(on(33, { feelings: ['low'], feltOn: '2027-01-02' }).checkIn.words, 'low');
   // the list doesn't start a new cycle by itself either
   const names = n => weekList(makeCycle(record()), plus('2026-12-01', n - 1), content).flatMap(a => a.items.map(i => i.name));
@@ -102,7 +112,7 @@ test('her playbook comes up when it fits', () => {
   assert.ok(content.checkIns.low.includes(on(['low'], { playbook: undefined }).checkIn.note));
   assert.equal(on([]).dont, '“you’re just tired.”');
   // an ask still picks the move, and a late period still has her words
-  assert.equal(on(['low'], { ask: 'space', askedOn: '2026-12-21' }).move.title, 'give her the evening');
+  assert.equal(on(['low'], { ask: 'space', askedOn: '2026-12-21' }).moves[0].title, 'give her the evening');
   const late = on(['low'], {}, '2027-01-02');
   assert.equal(late.headline, 'her own timing');
   assert.equal(late.checkIn.note, 'june says: “when i’m upset, first: a hug. don’t fix it.”');
@@ -112,7 +122,7 @@ test('her playbook comes up when it fits', () => {
     const day = plus('2026-12-10', i);
     assert.doesNotMatch(on(['happy'], { start }, day).checkIn.note, /[{}]/);
   }
-  const treats = Array.from({ length: 28 * 6 }, (_, i) => on([], { start: plus('2026-12-01', Math.floor(i / 28) * 28) }, plus('2026-12-01', i)).move)
+  const treats = Array.from({ length: 28 * 6 }, (_, i) => on([], { start: plus('2026-12-01', Math.floor(i / 28) * 28) }, plus('2026-12-01', i)).moves[0])
     .filter(m => m.title === 'bring home her favorite treat');
   assert.ok(treats.length && treats.every(m => m.text.endsWith('go with what she loves. june says: “bring me soup”')));
 });
@@ -127,7 +137,7 @@ test('a playbook answer is only ever text, whatever it is', () => {
 
 test('works for dates before the start and names with odd characters', () => {
   const p = pageFor(record({ name: '$& <b>' }), '2024-01-05', content);
-  assert.ok(p.headline && p.move.title && p.coming.title);
+  assert.ok(p.headline && p.moves[0].title && p.coming.title);
   const first = pageFor(record({ name: '$&' }), '2026-12-01', content);
   assert.ok(!JSON.stringify(first).includes('{name}'));
   assert.match(first.eyebrow, /^\$& ·/);

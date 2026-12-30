@@ -71,13 +71,19 @@ function split(text) {
   return { title, text: rest };
 }
 
+/** Today's move, then the others to swap it for. Tomorrow's comes last, so it's still new tomorrow. */
+function movesFrom(all, index) {
+  const at = i => all[wrap(index + i, all.length)];
+  return [at(0), ...Array.from({ length: Math.max(0, all.length - 2) }, (_, i) => at(i + 2)), ...(all.length > 1 ? [at(1)] : [])];
+}
+
 /** Her period is later than expected: no day count, no phase, and nothing that guesses at her body. */
 function latePage(record, day, content, cycle) {
   const m = content.late, note = checkIn(record, day, content), ask = askFor(record, day, content);
   return {
     late: true, eyebrow: record.name, depthEyebrow: record.name, headline: m.headline, under: m.under,
     checkIn: note, dont: says(record, 'dont'), ask: ask && ask.words,
-    move: ask ? { title: ask.title, text: ask.text } : m.moves[wrap(dayNumber(day), m.moves.length)],
+    moves: ask ? [{ title: ask.title, text: ask.text }] : movesFrom(m.moves, dayNumber(day)),
     coming: split(m.coming), ways: m.ways, say: m.say, stale: cycle.isStale(day),
   };
 }
@@ -109,7 +115,7 @@ export function pageFor(record, day, content) {
     checkIn: note,
     dont: says(record, 'dont'),
     ask: ask && ask.words,
-    move: ask ? { title: ask.title, text: ask.text } : item(m.moves[wrap(index, m.moves.length)]),
+    moves: ask ? [{ title: ask.title, text: ask.text }] : movesFrom(m.moves, index).map(item),
     energy: { level: m.energy, label: m.energyLabel, why: say(m.energyWhy), ...energy },
     attention: { level: m.attention, label: m.attentionLabel, why: say(m.attentionWhy), ...attention },
     hormones,

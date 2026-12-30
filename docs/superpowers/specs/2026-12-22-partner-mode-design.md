@@ -87,7 +87,7 @@ sharing screen says so when Health is connected.
 ## Screens
 
 - **Partner home** (redesigned 2026-12-23): angled painting with a headline for the
-  moment; her check-in or ask if there is one today; "your one move" with an "i've got it" button
+  moment; her check-in or ask if there is one today; "your one move" with a "give me another idea" button that swaps it
   that stays on his phone; how she may be doing (energy, attention, hormones); coming up;
   groceries as a small link, plus a "stock the house" nudge once in some phases; the hero.
 - **Later than expected:** from the day after the period was due, the page says "her own timing" until a

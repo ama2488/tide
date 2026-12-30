@@ -394,27 +394,34 @@ test('any day of the cycle is a touch away', async () => {
   }
 });
 
-test('i’ve got it stays on his phone, for today only', async () => {
+test('another idea swaps the move, stays for today, and nobody hears about it', async () => {
   for (const motion of ['reduce', 'no-preference']) {
-    const t = await openPage(record(), { motion }), got = t.page.locator('#got'), pressed = () => got.getAttribute('aria-pressed');
+    const t = await openPage(record(), { motion, width: 320 }), another = t.page.locator('#another');
     await t.ready();
-    assert.equal(await t.text('got-words'), 'i’ve got it');
-    const before = t.sent.length;
-    await got.click();
-    assert.equal(await t.text('got-words'), 'it’s yours ✓');
-    assert.equal(await pressed(), 'true');
-    assert.equal(t.sent.length, before);   // she never hears about it
-    if (shots) { await t.page.waitForTimeout(700); await t.page.screenshot({ path: `${shots}/got.png`, fullPage: true }); }
+    const first = await t.text('move'), before = t.sent.length, seen = [first];
+    await another.scrollIntoViewIfNeeded();
+    await t.page.evaluate(() => scrollBy(0, 120));
+    const top = () => another.evaluate(el => el.getBoundingClientRect().top), spot = await top();
+    for (let i = 0; i < 4; i++) {
+      await another.click();
+      seen.push(await t.text('move'));
+      await t.page.waitForTimeout(60);
+      const now = await top();
+      assert.ok(Math.abs(now - spot) <= 3, `the button stays put: ${spot} to ${now}, ${seen.at(-1)}, at ${await t.page.evaluate(() => scrollY)}`);
+    }
+    assert.equal(new Set(seen).size, 5);
+    assert.equal(t.sent.length, before);
+    if (shots) { await t.page.waitForTimeout(500); await t.page.screenshot({ path: `${shots}/another.png`, fullPage: true }); }
     await t.page.reload();
     await t.ready();
-    assert.equal(await pressed(), 'true');
-    await got.click();                     // a slip of the thumb can be undone
-    assert.equal(await pressed(), 'false');
-    await got.click();
+    assert.equal(await t.text('move'), seen.at(-1));
+    await another.click();                 // and around again
+    assert.equal(await t.text('move'), first);
+    await another.click();
     await t.page.clock.setSystemTime(new Date('2026-12-22T09:00:00'));
     await t.page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
     await t.page.getByText('june · mid luteal · day 22').waitFor();
-    assert.equal(await pressed(), 'false');
+    assert.equal(await t.text('move'), seen.at(-1));   // tomorrow's own, the last one he was shown
     await t.page.locator('#other').click();
     await t.page.locator('#closer').waitFor();
     await t.page.locator('#closer .back').click();
@@ -422,6 +429,11 @@ test('i’ve got it stays on his phone, for today only', async () => {
     assert.deepEqual(t.problems, []);
     await t.context.close();
   }
+  const asked = await openPage(record({ ask: 'space', askedOn: NOW }));
+  await asked.ready();
+  assert.equal(await asked.text('move'), 'give her the evening');
+  assert.equal(await asked.page.locator('#another').isVisible(), false);
+  await asked.context.close();
 });
 
 test('what she asks for comes first', async () => {

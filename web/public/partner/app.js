@@ -138,10 +138,7 @@ function show() {
     put('felt-words', `“${p.ask}”`);
     put('felt-note', '');
   }
-  put('move', p.move.title);
-  put('move-text', p.move.text);
-  $('move-list').hidden = !p.move.list;
-  showGot(p);
+  showMove(p);
   put('coming', p.coming.title);
   put('coming-text', p.coming.text);
   $('coming-list').hidden = !p.coming.list;
@@ -156,21 +153,29 @@ function show() {
   repaintAll();
 }
 
-// MARK: i've got it. Stays on this phone, and only for today's move.
+// MARK: his one move, and swapping it. The one he lands on stays on this phone, for today.
 
-const GOT = 'tidaily.got';
-let gotIt = null;
-const saved = () => { try { return localStorage.getItem(GOT); } catch { return gotIt; } };
-function showGot(p) {
-  const key = `${shownDay} ${p.move.title}`, on = saved() === key;
-  $('got').setAttribute('aria-pressed', String(on));
-  put('got-words', on ? 'it’s yours ✓' : 'i’ve got it');
-  hero.cheer(on);
-  $('got').onclick = () => {
-    gotIt = on ? null : key;
-    try { if (gotIt) localStorage.setItem(GOT, gotIt); else localStorage.removeItem(GOT); } catch { /* private window: this visit only */ }
-    $('got').classList.toggle('burst', !on);
-    showGot(p);
+const MOVE = 'tidaily.move';
+let landedOn = null;
+const landed = () => { try { return localStorage.getItem(MOVE); } catch { return landedOn; } };
+function showMove(p) {
+  const key = m => `${shownDay} ${m.title}`, saved = landed();
+  const at = Math.max(0, p.moves.findIndex(m => key(m) === saved)), move = p.moves[at];
+  put('move', move.title);
+  put('move-text', move.text);
+  $('move-list').hidden = !move.list;
+  // she asked for something: that's the move
+  $('another').hidden = p.moves.length < 2;
+  $('another').onclick = () => {
+    const button = $('another'), before = button.getBoundingClientRect().top;
+    landedOn = key(p.moves[(at + 1) % p.moves.length]);
+    try { localStorage.setItem(MOVE, landedOn); } catch { /* private window: this visit only */ }
+    showMove(p);
+    // a longer or shorter idea shouldn't slide the button out from under his thumb
+    scrollBy(0, button.getBoundingClientRect().top - before);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const id of ['move', 'move-text']) $(id).animate([{ opacity: 0 }, {}], { duration: 350, easing: 'ease-out' });
+    }
   };
 }
 
