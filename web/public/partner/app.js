@@ -247,6 +247,9 @@ function open(dialog) {
   if (heldAt === null) {
     const root = document.documentElement, bar = innerWidth - root.clientWidth;
     heldAt = scrollY;
+    // a pinned page takes up no room, and a home screen app on an iPhone stops
+    // short of the bottom of the screen when there's too little page to fill it
+    root.style.minHeight = `${root.scrollHeight}px`;
     Object.assign(document.body.style, { position: 'fixed', top: `${-heldAt}px`, left: '0', right: `${bar}px` });
   }
   dialog.showModal();
@@ -254,6 +257,7 @@ function open(dialog) {
 for (const d of document.querySelectorAll('dialog')) d.addEventListener('close', () => {
   if (heldAt === null || document.querySelector('dialog[open]')) return;
   Object.assign(document.body.style, { position: '', top: '', left: '', right: '' });
+  document.documentElement.style.minHeight = '';
   scrollTo(0, heldAt);
   heldAt = null;
 });

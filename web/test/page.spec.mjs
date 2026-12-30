@@ -276,6 +276,7 @@ test('the page behind a pop-up holds still, and is where it was after', async ()
   const t = await openPage(record());
   await t.ready();
   const top = () => t.page.locator('#move').evaluate(el => Math.round(el.getBoundingClientRect().top));
+  const tall = () => t.page.evaluate(() => document.documentElement.scrollHeight), full = await tall();
   const openers = [['detail', t.page.locator('#doing button').first()], ['closer', t.page.locator('#other')]];
   for (const [id, opener] of openers) {
     await opener.evaluate(el => el.scrollIntoView({ block: 'center' }));
@@ -283,6 +284,8 @@ test('the page behind a pop-up holds still, and is where it was after', async ()
     await opener.click();
     await t.page.locator(`#${id}`).waitFor({ state: 'visible' });
     const opened = await top();
+    // iPhones leave a bare strip at the bottom of a home screen app if the page gets short
+    assert.equal(await tall(), full, `${id} left the page short`);
     // to the end of the pop-up and well past it, then back up past its start
     for (const y of [700, 40]) {   // on the pop-up, then above it
       await t.page.mouse.move(195, y);
@@ -295,6 +298,7 @@ test('the page behind a pop-up holds still, and is where it was after', async ()
     await t.page.locator(`#${id} .close`).first().click();
     await t.page.locator(`#${id}`).waitFor({ state: 'hidden' });
     assert.ok(Math.abs(await top() - was) <= 1, `${id} moved the page from ${was} to ${await top()}`);
+    assert.equal(await tall(), full);
     await t.page.mouse.wheel(0, 200);
     await t.page.waitForTimeout(150);
     assert.notEqual(await top(), was, 'and it scrolls again');
