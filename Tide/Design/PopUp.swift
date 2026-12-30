@@ -31,6 +31,9 @@ enum PopUpHeight: Equatable {
     case half
     /// This many points, plus the bit under the home bar.
     case points(CGFloat)
+
+    /// All the way up from the start, for a longer read.
+    static let tall = PopUpHeight.points(.infinity)
 }
 
 enum PopUpLayout {

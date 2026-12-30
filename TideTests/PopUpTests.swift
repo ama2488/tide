@@ -4,7 +4,7 @@ import XCTest
 final class PopUpTests: XCTestCase {
     func testAlwaysLeavesSomePageShowing() {
         for screen in [667.0, 852.0, 956.0] {
-            for height in [PopUpHeight.half, .points(400), .points(2000)] {
+            for height in [PopUpHeight.half, .points(400), .points(2000), .tall] {
                 for expanded in [true, false] {
                     let tall = PopUpLayout.height(height, expanded: expanded, screen: CGFloat(screen))
                     XCTAssertLessThanOrEqual(tall, CGFloat(screen) - PopUpLayout.topGap)

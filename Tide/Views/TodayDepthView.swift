@@ -106,11 +106,7 @@ struct TodayDepthView: View {
         .sheet(isPresented: $showHormones) {
             HormoneSheet(model: HormoneModel(calendar: calendar), day: page.cycleDay)
         }
-        .sheet(isPresented: $showPhase) {
-            PhaseDetailView(phase: page.phase, calendar: calendar, today: page.cycleDay)
-                .environmentObject(store)
-                .presentationBackground(Palette.paper)
-        }
+        .phasePopUp(isPresented: $showPhase, phase: page.phase, today: page.cycleDay)
         .popUp(item: $selectedSip) { sip in
             SupportSheet(suggestion: sip, moment: page.moment)
                 .environmentObject(store)

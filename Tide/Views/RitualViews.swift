@@ -436,7 +436,7 @@ struct PhaseRitualsSection: View {
                 .padding(.top, 16)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .sheet(item: $editing) { RitualEditor(existing: $0).environmentObject(store) }
-        .sheet(isPresented: $adding) { RitualEditor(suggestedWindows: windows).environmentObject(store) }
+        .sheet(item: $editing) { RitualEditor(existing: $0).environmentObject(store).environment(\.popUp, PopUpActions()) }
+        .sheet(isPresented: $adding) { RitualEditor(suggestedWindows: windows).environmentObject(store).environment(\.popUp, PopUpActions()) }
     }
 }

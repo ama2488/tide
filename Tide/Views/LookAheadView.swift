@@ -86,11 +86,7 @@ struct LookAheadLayer: View {
         .popUp(item: $selected) { item in
             SupportSheet(suggestion: item, moment: page.moment).environmentObject(store)
         }
-        .sheet(isPresented: $showPhase) {
-            PhaseDetailView(phase: page.phase, calendar: store.cycle, today: ahead.todayDay)
-                .environmentObject(store)
-                .presentationBackground(Palette.paper)
-        }
+        .phasePopUp(isPresented: $showPhase, phase: page.phase, today: ahead.todayDay)
         .task(id: offset) {
             guard offset != paintedOffset else { return }
             // paint once the finger rests, not for every day it passes

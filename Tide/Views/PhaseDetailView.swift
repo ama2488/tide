@@ -4,27 +4,22 @@ import SwiftUI
 /// moments inside it with what each one calls for.
 struct PhaseDetailView: View {
     @EnvironmentObject private var store: CycleStore
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.popUp) private var popUp
 
     let phase: Phase
     let calendar: CycleCalendar
     let today: Int?
-    var showsClose: Bool = true
-
-    @State private var selected: Suggestion?
-    @State private var selectedMoment: Moment = .firstDay
+    /// Opens the reason behind one pick, over the top of this.
+    let onSelect: (Suggestion, Moment) -> Void
 
     var body: some View {
         let content = phase.content
         let moments = Moment.allCases.filter { $0.phase == phase && calendar.days(of: $0) != nil }
 
         ZStack {
-            PaperBackground()
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 40) {
-                    if showsClose {
-                        SheetHeader(title: phase.season) { dismiss() }
-                    }
+                    SheetHeader(title: phase.season) { popUp.close() }
 
                     VStack(spacing: 14) {
                         PhaseGlyph(phase).frame(width: 120, height: 120)
@@ -55,8 +50,7 @@ struct PhaseDetailView: View {
                             Eyebrow("seed cycling")
                             ForEach(Library.seeds(for: phase)) { seeds in
                                 Button {
-                                    selectedMoment = moments.first ?? .firstDay
-                                    selected = seeds
+                                    onSelect(seeds, moments.first ?? .firstDay)
                                 } label: {
                                     HStack(spacing: 12) {
                                         KindIcon(kind: .seeds, size: 30)
@@ -74,10 +68,7 @@ struct PhaseDetailView: View {
                 .padding(28)
             }
         }
-        .toolbarBackground(.hidden, for: .navigationBar)
-        .popUp(item: $selected) { item in
-            SupportSheet(suggestion: item, moment: selectedMoment).environmentObject(store)
-        }
+        .tidePopUp()
     }
 
     private func momentBlock(_ moment: Moment) -> some View {
@@ -104,8 +95,7 @@ struct PhaseDetailView: View {
 
             ForEach(picks) { item in
                 Button {
-                    selectedMoment = moment
-                    selected = item
+                    onSelect(item, moment)
                 } label: {
                     HStack(spacing: 12) {
                         KindIcon(kind: item.kind, size: 28)
@@ -126,5 +116,44 @@ struct PhaseDetailView: View {
                 .frame(height: 3)
                 .padding(.top, 6)
         }
+    }
+}
+
+// MARK: - Showing it
+
+/// The phase pop-up, and the pop-up its picks open. Both sit over the whole
+/// page, one after the other, so the second isn't squeezed inside the first.
+private struct PhasePopUp: ViewModifier {
+    @EnvironmentObject private var store: CycleStore
+    @Binding var isPresented: Bool
+    let phase: Phase
+    let today: Int?
+
+    private struct Pick: Identifiable {
+        let suggestion: Suggestion
+        let moment: Moment
+        var id: String { "\(moment.rawValue)|\(suggestion.name)" }
+    }
+    @State private var pick: Pick?
+
+    func body(content: Content) -> some View {
+        content
+            .popUp(isPresented: $isPresented, height: .tall) {
+                PhaseDetailView(phase: phase, calendar: store.cycle, today: today) { suggestion, moment in
+                    pick = Pick(suggestion: suggestion, moment: moment)
+                }
+                .environmentObject(store)
+            }
+            .popUp(item: $pick) { pick in
+                SupportSheet(suggestion: pick.suggestion, moment: pick.moment)
+                    .environmentObject(store)
+            }
+    }
+}
+
+extension View {
+    /// The deeper read on a phase, over this whole page.
+    func phasePopUp(isPresented: Binding<Bool>, phase: Phase, today: Int?) -> some View {
+        modifier(PhasePopUp(isPresented: isPresented, phase: phase, today: today))
     }
 }
