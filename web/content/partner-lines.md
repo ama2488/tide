@@ -585,7 +585,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 | You might notice | Why | What helps |
 | --- | --- | --- |
-| a short fuse, or tears out of nowhere | falling hormones can turn up the volume. the feeling is still real. | listen first. solving can wait. |
+| a feeling comes on fast | falling hormones can turn up the volume. the feeling is still real. | listen first. solving can wait. |
 | she’s hard on herself | the inner critic is often loudest this week. | remind her of something she handled well. |
 | bloating, tender breasts or a headache | the drop affects fluid, sleep and pain too. | offer warmth, water and an easy night. |
 | she wants you close, then wants space | both are normal, and it isn’t rejection. | follow her lead. |
