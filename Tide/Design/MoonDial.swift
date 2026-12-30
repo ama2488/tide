@@ -1,8 +1,9 @@
 import SwiftUI
 
 // The moon on the home page, with your cycle drawn around it as one fine
-// line: a small break where each phase begins, and a pearl on today. Small on
-// the home page, and large when you look ahead.
+// line: a small break where each phase begins, and the phase you're in filled
+// with its color, up to today. Small on the home page, and large when you look
+// ahead.
 
 /// Where the moon hangs on the home page, and how big it is.
 enum MoonSpot {
@@ -59,37 +60,32 @@ struct MoonDial: View {
             let center = CGPoint(x: size.width / 2, y: size.height / 2)
             let radius = MoonSpot.ring * scale
             for phase in Phase.allCases {
-                let b = ahead.calendar.bounds(of: phase)
-                guard b.end >= b.start else { continue }
-                let from = Double(b.start - 1) / Double(ahead.length) + 0.009
-                let to = Double(b.end) / Double(ahead.length) - 0.009
-                guard to > from else { continue }
+                guard let (from, to) = ahead.arc(of: phase) else { continue }
                 let stroke = Self.brushstroke(from: from, to: to, center: center, radius: radius, width: 1.4 * scale)
                 context.fill(stroke, with: .color(color(phase).opacity(0.95)))
             }
 
-            if offset != 0 {
-                pearl(context, at: spot(ahead.wheelDay(offset: 0), center, radius), radius: 2.1 * scale)
+            let day = ahead.wheelDay(offset: offset)
+            if let (from, to) = ahead.filled(upTo: day) {
+                let paint = GraphicsContext.Shading.color(fillColor(ahead.calendar.phase(forDay: day)))
+                let width = 3.2 * scale
+                context.fill(Self.filling(from: from, to: to, center: center, radius: radius, width: width), with: paint)
+                // a rounded end, where the brush stopped
+                let end = Self.point(turn: to, center: center, radius: radius)
+                context.fill(Path(ellipseIn: CGRect(x: end.x - width / 2, y: end.y - width / 2, width: width, height: width)),
+                             with: paint)
             }
-            let here = spot(ahead.wheelDay(offset: offset), center, radius)
-            context.fill(circle(here, 5 * scale), with: .color(Color(hex: Self.moonWhite).opacity(0.7)))
-            context.stroke(circle(here, 4.2 * scale), with: .color(ink.opacity(0.85)), lineWidth: 0.8)
-            context.fill(circle(here, 2.4 * scale), with: .color(Color(hex: Self.moonWhite)))
+
+            // while you're on another day, a fine dash keeps today's place
+            if offset != 0 {
+                let turn = (Double(ahead.wheelDay(offset: 0)) - 0.5) / Double(ahead.length)
+                var dash = Path()
+                dash.move(to: Self.point(turn: turn, center: center, radius: radius - 7))
+                dash.addLine(to: Self.point(turn: turn, center: center, radius: radius + 7))
+                context.stroke(dash, with: .color(ink.opacity(0.8)), style: StrokeStyle(lineWidth: 1.2, lineCap: .round))
+            }
         }
         .allowsHitTesting(false)
-    }
-
-    private func pearl(_ context: GraphicsContext, at point: CGPoint, radius: CGFloat) {
-        context.fill(circle(point, radius), with: .color(Color(hex: Self.moonWhite)))
-        context.stroke(circle(point, radius), with: .color(ink.opacity(0.6)), lineWidth: 0.7)
-    }
-
-    private func circle(_ center: CGPoint, _ r: CGFloat) -> Path {
-        Path(ellipseIn: CGRect(x: center.x - r, y: center.y - r, width: r * 2, height: r * 2))
-    }
-
-    private func spot(_ day: Int, _ center: CGPoint, _ radius: CGFloat) -> CGPoint {
-        Self.point(turn: (Double(day) - 0.5) / Double(ahead.length), center: center, radius: radius)
     }
 
     /// A spot on the ring. 0 is the top, going clockwise to 1.
@@ -113,6 +109,35 @@ struct MoonDial: View {
         path.addLines(outer + inner.reversed())
         path.closeSubpath()
         return path
+    }
+
+    /// The color going in: thin where the phase began, full where it's got to.
+    static func filling(from: Double, to: Double, center: CGPoint, radius: CGFloat, width: CGFloat) -> Path {
+        let steps = max(12, Int((to - from) * 120))
+        var outer: [CGPoint] = [], inner: [CGPoint] = []
+        for i in 0...steps {
+            let along = Double(i) / Double(steps)
+            let turn = from + (to - from) * along
+            let half = width / 2 * CGFloat(0.25 + 0.75 * sin(Double.pi / 2 * along))
+            outer.append(point(turn: turn, center: center, radius: radius + half))
+            inner.append(point(turn: turn, center: center, radius: radius - half))
+        }
+        var path = Path()
+        path.addLines(outer + inner.reversed())
+        path.closeSubpath()
+        return path
+    }
+
+    /// The phase's full color: deep by day, so it holds up on any sky, and
+    /// light at night.
+    private func fillColor(_ phase: Phase) -> Color {
+        let night = colorScheme == .dark
+        return switch phase {
+        case .menstrual: Color(hex: night ? 0xE58A6E : 0xA3402B)
+        case .follicular: Color(hex: night ? 0xB4CC98 : 0x64804C)
+        case .ovulatory: Color(hex: night ? 0xF0BE58 : 0xC27F12)
+        case .luteal: Color(hex: night ? 0xCBA0BC : 0x74416A)
+        }
     }
 
     private static let moonWhite: UInt32 = 0xFCF7EE

@@ -32,6 +32,22 @@ struct LookAhead {
         return min(Int(t * Double(length)) + 1, length)
     }
 
+    /// Where a phase sits on the wheel, with a small break at each end.
+    func arc(of phase: Phase) -> (from: Double, to: Double)? {
+        let b = calendar.bounds(of: phase)
+        guard b.end >= b.start else { return nil }
+        let from = Double(b.start - 1) / Double(length) + 0.009
+        let to = Double(b.end) / Double(length) - 0.009
+        return to > from ? (from: from, to: to) : nil
+    }
+
+    /// How much of its own phase a day has reached, that day included.
+    func filled(upTo day: Int) -> (from: Double, to: Double)? {
+        guard let arc = arc(of: calendar.phase(forDay: day)) else { return nil }
+        let to = min(Double(day) / Double(length), arc.to)
+        return to > arc.from ? (from: arc.from, to: to) : nil
+    }
+
     /// Past the next period, dates are a guess.
     func isEstimate(offset: Int) -> Bool { !isWaiting && todayDay + offset > length }
 

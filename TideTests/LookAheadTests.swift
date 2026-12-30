@@ -31,6 +31,23 @@ final class LookAheadTests: XCTestCase {
         }
     }
 
+    func testColorFillsThePhaseUpToTheDay() throws {
+        for length in [20, 28, 29, 45] {
+            let a = ahead(day: 1, length: length)
+            var last: (phase: Phase, to: Double)?
+            for day in 1...length {
+                let phase = a.calendar.phase(forDay: day)
+                let arc = try XCTUnwrap(a.arc(of: phase)), fill = try XCTUnwrap(a.filled(upTo: day))
+                XCTAssertEqual(fill.from, arc.from)
+                XCTAssertLessThanOrEqual(fill.to, arc.to)
+                if let last, last.phase == phase { XCTAssertGreaterThan(fill.to, last.to, "day \(day) of \(length)") }
+                last = (phase, fill.to)
+            }
+            // the last day fills the phase to its end
+            XCTAssertEqual(a.filled(upTo: length)?.to, a.arc(of: .luteal)?.to)
+        }
+    }
+
     func testAPointOnTheRingIsTheDayDrawnThere() {
         let a = ahead(day: 20)
         for day in 1...29 { XCTAssertEqual(a.day(at: (Double(day) - 0.5) / 29), day) }
