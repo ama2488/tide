@@ -544,7 +544,7 @@ struct TodayView: View {
         case .rituals:
             NavigationStack { RitualsView(showsClose: true) }
         case .habits:
-            DailyHabitsPicker(habits: store.habits)
+            DailyHabitsPicker()
         case .hormones:
             HormoneSheet(model: HormoneModel(calendar: store.cycle), day: page.cycleDay)
         case .reading(.energy):

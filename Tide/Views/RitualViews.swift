@@ -331,7 +331,7 @@ struct RitualsView: View {
                 .environmentObject(store)
         }
         .popUp(isPresented: $choosingHabits, height: DailyHabitsPicker.height) {
-            DailyHabitsPicker(habits: store.habits).environmentObject(store)
+            DailyHabitsPicker().environmentObject(store)
         }
     }
 
