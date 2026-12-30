@@ -22,7 +22,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 **Headline:** a day to go easy
 
-**Under it:** her period started. today can feel like relief, or like work.
+**Under it:** her period started. cramps, a sore back and tiredness are common today.
 
 **Your one move**
 
@@ -70,7 +70,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 **Headline:** a quieter few days
 
-**Under it:** she may be tired, and thinking clearly.
+**Under it:** she may still be tired or crampy, with energy slowly coming back.
 
 **Your one move**
 
@@ -377,7 +377,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 - **energy is often at its highest.** a good day for something you’ll both remember.
 - **room for connection.** she may be open, warm and sure of herself.
-- **estrogen peaks, then dips.** progesterone starts rising and shapes the next two weeks.
+- **estrogen just peaked, and now it dips.** progesterone starts rising and shapes the next two weeks.
 
 **What you might notice**
 
@@ -513,7 +513,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 **Headline:** turning inward
 
-**Under it:** she may be sleeping lighter and feeling more.
+**Under it:** she may be sleeping lighter and feeling more, physically and emotionally.
 
 **Your one move**
 
@@ -587,7 +587,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | --- | --- | --- |
 | a feeling comes on fast | falling hormones can turn up the volume. the feeling is still real. | listen first. solving can wait. |
 | she’s hard on herself | the inner critic is often loudest this week. | remind her of something she handled well. |
-| bloating, tender breasts or a headache | the drop affects fluid, sleep and pain too. | offer warmth, water and an easy night. |
+| bloating, tender breasts, a headache or cravings | the drop affects fluid, sleep, pain and appetite too. | offer warmth, water and an easy night. |
 | she wants you close, then wants space | both are normal, and it isn’t rejection. | follow her lead. |
 
 **Three ways to show up**

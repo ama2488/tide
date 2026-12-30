@@ -408,15 +408,15 @@ enum MomentLibrary {
     )
 
     static let ovulation = MomentContent(
-        body: "estrogen peaks and an egg is released. energy, communication and magnetism crest, then your temperature rises slightly.",
+        body: "estrogen just peaked and an egg is released. energy, communication and magnetism crest, then your temperature rises slightly.",
         focus: "visibility · pleasure",
         readings: MomentReadings(
             energy: 1.0, energyLabel: "high tide",
             energyWhy: "the top of the tide: the highest energy of your cycle.",
             attention: 0.05, attentionLabel: "outward",
             attentionWhy: "fully outward. you're most visible, expressive and connected now.",
-            hormoneLabel: "estrogen peak · ovulation",
-            hormoneWhy: "estrogen peaks, the egg is released, and testosterone bumps up. once the egg is out, progesterone begins to rise and your resting temperature lifts by a few tenths of a degree."
+            hormoneLabel: "estrogen just peaked · ovulation",
+            hormoneWhy: "estrogen peaked a day or so ago, which set off the release of the egg. it dips from here, and testosterone bumps up. once the egg is out, progesterone begins to rise and your resting temperature lifts by a few tenths of a degree."
         ),
         nourish: [
             n("salmon or sardines", "omega-3s, and calmer inflammation",

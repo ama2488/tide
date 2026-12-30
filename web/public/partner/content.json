@@ -16,7 +16,7 @@
    ],
    "dark": 1,
    "headline": "a day to go easy",
-   "under": "her period started. today can feel like relief, or like work.",
+   "under": "her period started. cramps, a sore back and tiredness are common today.",
    "moves": [
     {
      "title": "ask how today feels",
@@ -144,7 +144,7 @@
    ],
    "dark": 1,
    "headline": "a quieter few days",
-   "under": "she may be tired, and thinking clearly.",
+   "under": "she may still be tired or crampy, with energy slowly coming back.",
    "moves": [
     {
      "title": "cook something with iron in it",
@@ -967,7 +967,7 @@
    "energyLabel": "high tide",
    "attention": 0.05,
    "attentionLabel": "outward",
-   "hormoneLabel": "estrogen peak · ovulation",
+   "hormoneLabel": "estrogen just peaked · ovulation",
    "palette": [
     15239007,
     15906410,
@@ -1001,7 +1001,7 @@
      "text": "she may be open, warm and sure of herself."
     },
     {
-     "title": "estrogen peaks, then dips",
+     "title": "estrogen just peaked, and now it dips",
      "text": "progesterone starts rising and shapes the next two weeks."
     }
    ],
@@ -1382,7 +1382,7 @@
    ],
    "dark": 0,
    "headline": "turning inward",
-   "under": "she may be sleeping lighter and feeling more.",
+   "under": "she may be sleeping lighter and feeling more, physically and emotionally.",
    "moves": [
     {
      "title": "take something off the shared list",
@@ -1578,8 +1578,8 @@
      "help": "remind her of something she handled well."
     },
     {
-     "see": "bloating, tender breasts or a headache",
-     "why": "the drop affects fluid, sleep and pain too.",
+     "see": "bloating, tender breasts, a headache or cravings",
+     "why": "the drop affects fluid, sleep, pain and appetite too.",
      "help": "offer warmth, water and an easy night."
     },
     {

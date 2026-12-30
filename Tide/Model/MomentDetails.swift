@@ -144,7 +144,7 @@ enum MomentDetails {
                 easeOff: ["saying yes to everything"],
                 intensity: 0.65,
                 bestFor: ["moderate strength", "steady cardio"],
-                expect: ["energy settling", "feeling warmer", "wanting to finish things"]
+                expect: ["energy settling", "a brief mood dip for some", "feeling warmer", "wanting to finish things"]
             )
         case .earlyLuteal:
             MomentDetail(
