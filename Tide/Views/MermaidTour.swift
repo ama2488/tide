@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A tiny first-visit guide: the mermaid swims up with a painted bubble and
-/// three short pages: tap for the why, dive with her, make it yours.
+/// four short pages: tap for the why, look ahead, dive with her, make it yours.
 /// She drifts a little further across with each page.
 struct MermaidTour: View {
     let tail: Color
@@ -24,6 +24,8 @@ struct MermaidTour: View {
     private let pages = [
         Page(title: "tap anything",
              line: "tap on anything to see why it's here today."),
+        Page(title: "look ahead",
+             line: "tap the moon, then drag around it to see the days to come."),
         Page(title: "dive deeper with me",
              line: "come find me. i live at the bottom of your page. tap me to go deeper into your hormones, food and training."),
         Page(title: "make it yours",
@@ -79,7 +81,7 @@ struct MermaidTour: View {
             }
             .frame(width: 84, height: 100)
         }
-        .offset(x: CGFloat(page - 1) * 70)
+        .offset(x: (CGFloat(page) - CGFloat(pages.count - 1) / 2) * 46)
         .animation(.spring(response: 0.9, dampingFraction: 0.75), value: page)
         .accessibilityHidden(true)
     }

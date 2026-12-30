@@ -24,20 +24,49 @@ struct WatercolorPage: View, Equatable {
     var style: Style = .page
     /// Dark mode: the same day painted as night, on deep paper, with stars.
     var night: Bool = false
+    /// Leaves the moon out, for the pages where it's a `MoonDial` of its own.
+    var bareSky: Bool = false
+    /// How far across the moonlight falls on the water, 0–1. Nil is under
+    /// where the moon hangs that day.
+    var lightX: Double? = nil
 
     static func == (a: WatercolorPage, b: WatercolorPage) -> Bool {
         a.state.seed == b.state.seed && a.state.hexes == b.state.hexes
             && a.state.moonPhase == b.state.moonPhase && a.skyHeight == b.skyHeight
-            && a.style == b.style && a.night == b.night
+            && a.style == b.style && a.night == b.night && a.bareSky == b.bareSky && a.lightX == b.lightX
     }
 
     var body: some View {
         Canvas(rendersAsynchronously: true) { context, size in
             var painter = WatercolorPainter(state: state, skyHeight: Double(skyHeight), night: night)
             switch style {
-            case .page: painter.paint(in: &context, size: size)
+            case .page: painter.paint(in: &context, size: size, bareSky: bareSky, lightX: lightX)
             case .sheet: painter.paintSheet(in: &context, size: size)
             }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// The moon by itself, in your cycle's phase, painted like the rest.
+struct PaintedMoon: View, Equatable {
+    let state: PaintingState
+    let radius: CGFloat
+    let night: Bool
+
+    /// Room for the moon and the light around it.
+    static func side(_ radius: CGFloat) -> CGFloat { radius * 3.4 }
+
+    static func == (a: PaintedMoon, b: PaintedMoon) -> Bool {
+        a.state.hexes == b.state.hexes && a.state.moonPhase == b.state.moonPhase
+            && a.radius == b.radius && a.night == b.night
+    }
+
+    var body: some View {
+        Canvas { context, size in
+            var painter = WatercolorPainter(state: state, skyHeight: 0, night: night)
+            painter.paintMoonAlone(in: &context, size: size, radius: Double(radius))
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -156,7 +185,7 @@ private struct WatercolorPainter {
 
     // MARK: paint
 
-    mutating func paint(in context: inout GraphicsContext, size: CGSize) {
+    mutating func paint(in context: inout GraphicsContext, size: CGSize, bareSky: Bool = false, lightX: Double? = nil) {
         let w = Double(size.width), h = Double(size.height)
         guard w > 0, h > 0 else { return }
 
@@ -166,7 +195,7 @@ private struct WatercolorPainter {
         guard p.count >= 4 else { return }
         let phase = state.moonPhase
         let tide = sin(.pi * phase)                  // low as you bleed, high near ovulation
-        let horizon = skyHeight * 0.97 - 45 * tide
+        let horizon = Double(MoonSpot.horizon(sky: CGFloat(skyHeight), phase: phase))
 
         // --- sky: deepest at the top, glowing toward the horizon
         wash(&context, x: w * 0.3, y: 40, rx: 300, ry: 150, color: p[0].mix(paper, 0.15), alpha: 0.05)
@@ -181,8 +210,16 @@ private struct WatercolorPainter {
         // --- the moon, in your cycle's phase
         let lit = 0.5 - 0.5 * cos(2 * .pi * phase)
         let mr = 40.0
-        let mx = w * (0.26 + 0.48 * phase), my = horizon - 72
-        paintMoon(&context, x: mx, y: my, r: mr, phase: phase, lit: lit, palette: p)
+        let mx = Double(MoonSpot.x(width: size.width, phase: phase)), my = horizon - 72
+        if bareSky {
+            // still worked out, just not shown: the brush shakes the same way
+            // after it, so the sea is the same with or without a moon
+            var unseen = context
+            unseen.opacity = 0
+            paintMoon(&unseen, x: mx, y: my, r: mr, phase: phase, lit: lit, palette: p)
+        } else {
+            paintMoon(&context, x: mx, y: my, r: mr, phase: phase, lit: lit, palette: p)
+        }
 
         // --- the sea: long horizontal strokes, deepening, fuller at high tide
         let order = [3, 2, 1, 2, 0, 1]
@@ -198,7 +235,7 @@ private struct WatercolorPainter {
         }
 
         // --- moonlight on the water: broken strokes of bare paper
-        paintReflection(&context, x: mx, horizon: horizon, lit: lit, scale: mr / 24)
+        paintReflection(&context, x: lightX.map { $0 * w } ?? mx, horizon: horizon, lit: lit, scale: mr / 24)
 
         // --- a flick of the brush: pigment drops
         for i in 0..<Int(30 + 30 * state.weatherAmount) {
@@ -281,11 +318,34 @@ private struct WatercolorPainter {
         }
         wash(&context, x: mx, y: my, rx: mr * 3, ry: mr * 2.6, color: Self.moonGlow.mix(p[3], 0.4),
              alpha: 0.025 * lit, layers: 16, wet: true)
+        paintDisc(&context, x: mx, y: my, r: mr, phase: phase, palette: p, corners: 16, steps: 14)
+    }
 
+    /// Only the moon, for a `PaintedMoon`: a breath of light, then the disc.
+    mutating func paintMoonAlone(in context: inout GraphicsContext, size: CGSize, radius: Double) {
+        let p = state.hexes.map { RGB(hex: $0) }
+        guard p.count >= 4 else { return }
+        rng = SeededRandom(seed: 71)                 // steady, so it doesn't shiver as the days turn
+        let mx = Double(size.width) / 2, my = Double(size.height) / 2
+        for layer in 0..<10 {
+            let r = radius * (1.08 + Double(layer) * 0.05)
+            var halo: [Point] = []
+            for i in 0..<20 {
+                let t = Double(i) / 20 * 2 * .pi
+                halo.append(Point(x: mx + cos(t) * r, y: my + sin(t) * r, v: 0.5))
+            }
+            context.fill(path(deform(halo, depth: 2, variance: 0.2)),
+                         with: .color(Self.moonWhite.color(night ? 0.012 : 0.035)))
+        }
+        paintDisc(&context, x: mx, y: my, r: radius, phase: state.moonPhase, palette: p, corners: 40, steps: 30)
+    }
+
+    private mutating func paintDisc(_ context: inout GraphicsContext, x mx: Double, y my: Double, r mr: Double,
+                                    phase: Double, palette p: [RGB], corners: Int, steps: Int) {
         // the disc, left nearly as bare paper, with pigment pooled at its rim
         var disc: [Point] = []
-        for i in 0..<16 {
-            let t = Double(i) / 16 * 2 * .pi
+        for i in 0..<corners {
+            let t = Double(i) / Double(corners) * 2 * .pi
             disc.append(Point(x: mx + cos(t) * mr, y: my + sin(t) * mr, v: 0.12))
         }
         let rim = RGB(210, 170, 120).color(0.18)
@@ -299,7 +359,6 @@ private struct WatercolorPainter {
         let waxing = phase < 0.5
         let side: Double = waxing ? 1 : -1
         let k = waxing ? cos(2 * .pi * phase) : -cos(2 * .pi * (phase - 0.5))
-        let steps = 14
         var shadow: [Point] = []
         for i in 0...steps {
             let a = -Double.pi / 2 + Double.pi * Double(i) / Double(steps)

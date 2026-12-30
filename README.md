@@ -112,6 +112,7 @@ Tide/
     Theme.swift              palette, type, buttons, steppers
     TidePopUp.swift          the watercolor waves along the top of every pop-up
     HandDrawn.swift          wobbly circle/line/capsule/arc, paper grain, check
+    MoonDial.swift           the home page's moon, with your cycle as a line around it
     PhaseGlyph.swift         moon glyphs, cycle wheel, hormone sketch
     DayArt.swift             the daily watercolor painting
     Infographic.swift        tide gauge, attention dial, hormone marker
@@ -119,7 +120,7 @@ Tide/
     TodayView.swift          the day's page
     SupportViews.swift       recommendation tiles, reasoning sheet, ritual cards
     PhaseDetailView.swift    hormones, how you might feel, full lists
-    LookAheadView.swift      the cycle as a wheel: drag to any coming day
+    LookAheadView.swift      tap the home page's moon, drag its ring to any coming day
     PeriodViews.swift        Today prompt card, log/edit sheet, history
     SettingsView.swift
     OnboardingView.swift     three questions (+ optional Apple Health)

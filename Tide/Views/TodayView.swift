@@ -13,12 +13,18 @@ struct TodayView: View {
     /// The mermaid's little first-visit guide.
     @AppStorage("tide.seenGuide") private var seenGuide = false
     @State private var showGuide = false
+    @State private var lookingAhead = false
+    @State private var moonPlace = MoonPlace()
+
+    /// Where the moon is on the screen right now. Kept outside the view's
+    /// state, so scrolling doesn't redraw the page.
+    private final class MoonPlace { var center = CGPoint.zero }
     @ObservedObject private var quick = QuickActions.shared
 
     enum Reading: String { case energy, attention, hormones }
 
     enum TodaySheet: Identifiable {
-        case depth, ahead, settings, logStart, logEnd, logToday
+        case depth, settings, logStart, logEnd, logToday
         case reading(Reading)
         case support(Suggestion)
         case signal(BodySignal)
@@ -40,7 +46,6 @@ struct TodayView: View {
         var id: String {
             switch self {
             case .depth: "depth"
-            case .ahead: "ahead"
             case .settings: "settings"
             case .logStart: "logStart"
             case .logEnd: "logEnd"
@@ -58,7 +63,8 @@ struct TodayView: View {
         }
     }
 
-    private let artHeight: CGFloat = 430
+    /// Tall enough for the words, then the moon and its ring underneath.
+    private let artHeight: CGFloat = 476
 
     var body: some View {
         let page = store.page(for: today)
@@ -93,7 +99,7 @@ struct TodayView: View {
                 // the whole page is one painting, scrolling with you from sky to sea
                 .background(alignment: .top) {
                     GeometryReader { geo in
-                        WatercolorPage(state: page.painting, skyHeight: artHeight, night: colorScheme == .dark)
+                        WatercolorPage(state: page.painting, skyHeight: artHeight, night: colorScheme == .dark, bareSky: true)
                             .equatable()
                             .frame(width: geo.size.width, height: geo.size.height + 400)
                     }
@@ -103,27 +109,12 @@ struct TodayView: View {
             .ignoresSafeArea()
 
             // once you scroll, keep text from sitting sharply under the clock
-            // one soft piece: solid behind the clock, then a long, even fade
-            // into the painting, so there's no edge
-            GeometryReader { geo in
-                let top = geo.safeAreaInsets.top
-                let fade: CGFloat = 40
-                Rectangle()
-                    .fill(.ultraThinMaterial)
-                    .overlay(Palette.paper.opacity(0.35))
-                    .frame(height: top + fade)
-                    .mask(
-                        LinearGradient(stops: [
-                            .init(color: .black, location: 0),
-                            .init(color: .black, location: top / (top + fade) * 0.85),
-                            .init(color: .black.opacity(0.5), location: (top / (top + fade) + 1) / 2),
-                            .init(color: .clear, location: 1)
-                        ], startPoint: .top, endPoint: .bottom)
-                    )
-                    .offset(y: -top)
+            ClockFade().opacity(scrolledPastArt ? 1 : 0)
+
+            if lookingAhead {
+                LookAheadLayer(today: today, homeMoon: { moonPlace.center }) { lookingAhead = false }
+                    .zIndex(1)
             }
-            .opacity(scrolledPastArt ? 1 : 0)
-            .allowsHitTesting(false)
 
             if showGuide {
                 MermaidTour(
@@ -261,6 +252,39 @@ struct TodayView: View {
         }
         .frame(maxWidth: .infinity)
         .frame(height: artHeight, alignment: .top)
+        .overlay {
+            GeometryReader { geo in
+                moon(page)
+                    .position(MoonSpot.home(width: geo.size.width, sky: artHeight, phase: painting.moonPhase))
+            }
+        }
+    }
+
+    /// The moon, with your cycle around it. Tap it to look ahead.
+    private func moon(_ page: DayPage) -> some View {
+        let ahead = LookAhead(calendar: store.cycle, today: today)
+        return Button { lookingAhead = true } label: {
+            MoonDial(ahead: ahead, offset: 0, state: page.painting,
+                     deepSky: page.painting.lightText || colorScheme == .dark)
+                .onGeometryChange(for: CGPoint.self) { proxy in
+                    let frame = proxy.frame(in: .global)
+                    return CGPoint(x: frame.midX, y: frame.midY)
+                } action: { moonPlace.center = $0 }
+                // while you look ahead, this moon is the big one
+                .opacity(lookingAhead ? 0 : 1)
+                .overlay(alignment: .bottom) {
+                    Text("look ahead")
+                        .font(TideFont.label(11))
+                        .tracking(1.2)
+                        .fixedSize()
+                        .foregroundStyle(Palette.ink.opacity(0.7))
+                        .offset(y: 13)
+                }
+                .contentShape(Circle().inset(by: -8))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("look ahead")
+        .accessibilityHint("see the days to come")
     }
 
     // MARK: - The quick reference
@@ -364,7 +388,7 @@ struct TodayView: View {
 
     /// The next change in the cycle, and the way to every day after it.
     private var comingUp: some View {
-        Button { sheet = .ahead } label: {
+        Button { lookingAhead = true } label: {
             VStack(spacing: 6) {
                 Eyebrow("coming up")
                 Text(LookAhead(calendar: store.cycle, today: today).comingUp)
@@ -495,9 +519,7 @@ struct TodayView: View {
         let accent = page.painting.colors[1]
         switch which {
         case .depth:
-            TodayDepthView(page: page)
-        case .ahead:
-            LookAheadView(today: today)
+            TodayDepthView(page: page) { lookingAhead = true }
         case .settings:
             SettingsView()
         case .logStart:

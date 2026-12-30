@@ -1,47 +1,87 @@
 import SwiftUI
 
-/// The whole cycle as a wheel you can turn: drag to any day of the next lap and
-/// that day shows underneath.
-struct LookAheadView: View {
+/// Looking ahead, right on the home page. The moon grows and comes to the
+/// middle, and the ring around it turns: drag to any day of the next lap and
+/// the page becomes that day, sky and all.
+///
+/// It's a layer over the home page, not a new layout for it, so the page
+/// underneath keeps its place and its painting.
+struct LookAheadLayer: View {
     @EnvironmentObject private var store: CycleStore
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
 
     let today: Date
+    /// Where the home page's moon is on the screen, asked for when it's needed.
+    let homeMoon: () -> CGPoint
+    let onClosed: () -> Void
+
     /// How many days from today is showing.
     @State private var offset = 0
+    /// The day that's painted. Follows a moment after your finger settles.
+    @State private var paintedOffset = 0
+    /// Goes up with each new painting, so the newest one is on top.
+    @State private var paintings = 0
+    @State private var isOpen = false
+    @State private var isClosing = false
+    @State private var scrolled = false
+    @State private var scroll = ScrollSpot()
     @State private var selected: Suggestion?
     @State private var showPhase = false
+
+    private static let sky: CGFloat = 560
+    private static let moonY: CGFloat = 332
+    private static let paintingHeight: CGFloat = 2200
+
+    /// Kept outside the view's state, so scrolling doesn't redraw the page.
+    private final class ScrollSpot { var y: CGFloat = 0 }
 
     var body: some View {
         let ahead = LookAhead(calendar: store.cycle, today: today, habits: store.habits)
         // the cycle can change underneath, when a period comes in from Health
-        let shown = ahead.isWaiting ? 0 : min(offset, ahead.length - 1)
+        let shown = clamped(offset, in: ahead)
         let page = ahead.page(offset: shown)
+        let sky = ahead.page(offset: clamped(paintedOffset, in: ahead)).painting
+        let deepSky = sky.lightText || colorScheme == .dark
 
-        ZStack {
-            PaperBackground()
+        ZStack(alignment: .top) {
+            Palette.paper.ignoresSafeArea()
+                .opacity(isOpen ? 1 : 0)
+
             ScrollView(showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 30) {
-                    SheetHeader(title: "look ahead") { dismiss() }
+                VStack(spacing: 0) {
+                    GeometryReader { geo in
+                        let width = geo.size.width
+                        ZStack(alignment: .top) {
+                            title(page, ahead: ahead, offset: shown,
+                                  color: deepSky ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420))
+                                .opacity(isOpen ? 1 : 0)
+                            dial(page, ahead: ahead, offset: shown, deepSky: deepSky)
+                                .modifier(MoonFlight(isOpen: isOpen, away: flight(width: width)))
+                                .position(x: width / 2, y: Self.moonY)
+                        }
+                    }
+                    .frame(height: Self.moonY + MoonDial.reach * MoonSpot.grown + 22)
 
-                    CycleWheel(ahead: ahead, offset: Binding(get: { shown }, set: { offset = $0 }))
-                        .frame(maxWidth: 300)
-                        .frame(maxWidth: .infinity)
-
-                    day(page, ahead: ahead, offset: shown)
-
-                    InkLink(title: "more on the \(page.phase.name) phase") { showPhase = true }
-
-                    Text(ahead.isWaiting
-                         ? "the days ahead are on hold until your period starts. log it and they'll come back."
-                         : "days ahead are estimates. they update when you log a period.")
-                        .font(TideFont.body(14))
-                        .italic()
-                        .foregroundStyle(Palette.soft)
-                        .fixedSize(horizontal: false, vertical: true)
+                    words(page, ahead: ahead, offset: shown)
+                        .opacity(isOpen ? 1 : 0)
+                        .padding(.horizontal, 20)
+                        .padding(.bottom, 80)
                 }
-                .padding(28)
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    proxy.frame(in: .named("lookAhead")).minY
+                } action: { y in
+                    scroll.y = y
+                    let past = y < -4
+                    if past != scrolled { withAnimation(.easeInOut(duration: 0.25)) { scrolled = past } }
+                }
+                .background(alignment: .top) {
+                    painting(sky).opacity(isOpen ? 1 : 0)
+                }
             }
+            .coordinateSpace(name: "lookAhead")
+            .ignoresSafeArea()
+
+            ClockFade().opacity(scrolled && isOpen ? 1 : 0)
         }
         .popUp(item: $selected) { item in
             SupportSheet(suggestion: item, moment: page.moment).environmentObject(store)
@@ -51,170 +91,300 @@ struct LookAheadView: View {
                 .environmentObject(store)
                 .presentationBackground(Palette.paper)
         }
-        .presentationDetents([.large])
-        .presentationBackground(Palette.paper)
-        .presentationCornerRadius(28)
+        .task(id: offset) {
+            guard offset != paintedOffset else { return }
+            // paint once the finger rests, not for every day it passes
+            try? await Task.sleep(for: .milliseconds(180))
+            guard !Task.isCancelled, !isClosing else { return }
+            withAnimation(.easeInOut(duration: 0.45)) {
+                paintings += 1
+                paintedOffset = offset
+            }
+            SheetPaint.state = ahead.page(offset: clamped(offset, in: ahead)).painting
+        }
+        .onAppear {
+            withAnimation(.spring(duration: 0.6, bounce: 0)) { isOpen = true }
+        }
+        .onDisappear { SheetPaint.state = store.page(for: today).painting }
+        .accessibilityAddTraits(.isModal)
+        .accessibilityAction(.escape) { close() }
     }
 
-    private func day(_ page: DayPage, ahead: LookAhead, offset: Int) -> some View {
-        VStack(alignment: .leading, spacing: 22) {
-            VStack(alignment: .leading, spacing: 6) {
-                Eyebrow(ahead.caption(offset: offset))
-                Text("\(page.moment.name), \(page.readings.energyLabel)")
-                    .font(TideFont.display(30))
+    private func clamped(_ offset: Int, in ahead: LookAhead) -> Int {
+        ahead.isWaiting ? 0 : min(max(offset, 0), ahead.length - 1)
+    }
+
+    /// How far the moon has to go to be back where the home page has it.
+    private func flight(width: CGFloat) -> CGSize {
+        let home = homeMoon()
+        return CGSize(width: home.x - width / 2, height: home.y - Self.moonY - scroll.y)
+    }
+
+    private func close() {
+        guard !isClosing else { return }
+        isClosing = true
+        withAnimation(.spring(duration: 0.5, bounce: 0)) {
+            offset = 0
+            isOpen = false
+        } completion: { onClosed() }
+    }
+
+    // MARK: the sky
+
+    private func painting(_ sky: PaintingState) -> some View {
+        ZStack(alignment: .top) {
+            WatercolorPage(state: sky, skyHeight: Self.sky, night: colorScheme == .dark, bareSky: true, lightX: 0.5)
+                .equatable()
+                .id(paintings)
+                .zIndex(Double(paintings))
+                // the new one comes in over the old one, so there's never a gap
+                .transition(.asymmetric(insertion: .opacity,
+                                        removal: .opacity.animation(.linear(duration: 0.2).delay(0.7))))
+        }
+        .frame(height: Self.paintingHeight)
+    }
+
+    private func title(_ page: DayPage, ahead: LookAhead, offset: Int, color: Color) -> some View {
+        let date = ahead.date(offset: offset).formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day())
+        return ZStack(alignment: .top) {
+            VStack(spacing: 8) {
+                Text("\(ahead.distance(offset: offset)) · \(date)".lowercased())
+                    .font(TideFont.label(11))
+                    .tracking(1.6)
+                    .foregroundStyle(color.opacity(0.88))
+                Text(page.moment.name)
+                    .font(TideFont.display(46))
                     .italic()
-                    .foregroundStyle(Palette.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                Text(page.readings.energyWhy)
-                    .font(TideFont.body(17))
-                    .lineSpacing(3)
-                    .foregroundStyle(Palette.ink.opacity(0.78))
-                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .foregroundStyle(color)
+                // past the next period it would be a guess about a guess
+                if !ahead.isEstimate(offset: offset) {
+                    Text(page.periodLine)
+                        .font(TideFont.label(11))
+                        .tracking(1.2)
+                        .foregroundStyle(color.opacity(0.8))
+                }
             }
+            .padding(.top, 84)
+            .padding(.horizontal, 24)
 
-            VStack(alignment: .leading, spacing: 18) {
-                ForEach(Array(zip(["eat", "sip", "move", "do"], page.support)), id: \.0) { title, pick in
-                    Button { selected = pick } label: {
-                        row(title) {
-                            Text(pick.name)
-                                .font(TideFont.body(18))
-                                .foregroundStyle(Palette.ink)
-                        }
+            HStack {
+                Spacer()
+                Button(action: close) {
+                    Text("close")
+                        .font(TideFont.label(11))
+                        .tracking(1.2)
+                        .foregroundStyle(color.opacity(0.8))
+                        .padding(10)
                         .contentShape(Rectangle())
-                    }
-                    .buttonStyle(PressStyle())
                 }
-                row("feel") {
-                    Text(page.detail.expect.prefix(3).joined(separator: ", "))
-                        .font(TideFont.body(16))
-                        .foregroundStyle(Palette.ink.opacity(0.75))
-                }
+                .buttonStyle(.plain)
             }
+            .padding(.top, 50)
+            .padding(.horizontal, 12)
         }
+        .frame(maxWidth: .infinity)
     }
 
-    private func row(_ title: String, @ViewBuilder words: () -> some View) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 14) {
-            Eyebrow(title).frame(width: 46, alignment: .leading)
-            words()
-                .multilineTextAlignment(.leading)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
-    }
-}
+    // MARK: the ring
 
-// MARK: - The wheel
+    private func dial(_ page: DayPage, ahead: LookAhead, offset: Int, deepSky: Bool) -> some View {
+        let scale = MoonSpot.grown
+        let side = MoonDial.reach * scale * 2
+        let now = MoonDial.point(turn: (Double(ahead.wheelDay(offset: 0)) - 0.5) / Double(ahead.length),
+                                 center: .zero, radius: MoonSpot.ring * scale + 26)
+        return ZStack {
+            MoonDial(ahead: ahead, offset: offset, state: page.painting, deepSky: deepSky, scale: scale)
+                .allowsHitTesting(false)
 
-/// The cycle as a hand-drawn ring of four colored arcs, a small dot for each
-/// day, and a big one to drag.
-struct CycleWheel: View {
-    let ahead: LookAhead
-    @Binding var offset: Int
+            if offset != 0 {
+                Text("today")
+                    .font(TideFont.label(11))
+                    .tracking(1.6)
+                    .foregroundStyle((deepSky ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420)).opacity(0.8))
+                    .offset(x: now.x, y: now.y)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
 
-    var body: some View {
-        GeometryReader { geo in
-            let side = min(geo.size.width, geo.size.height)
-            let radius = side / 2 - 18
-
-            ZStack {
-                ForEach(Phase.allCases) { phase in
-                    let b = ahead.calendar.bounds(of: phase), length = Double(ahead.length)
-                    if b.end >= b.start {
-                        WobblyArc(start: Double(b.start - 1) / length + 0.018, end: Double(b.end) / length - 0.018, seed: phase.seed)
-                            .stroke(phase.color, style: StrokeStyle(lineWidth: 14, lineCap: .round))
-                            .padding(18)
+            Color.clear
+                .frame(width: side + 24, height: side + 24)
+                // only the ring turns, so the page still scrolls around it
+                .contentShape(RingBand(thickness: 58), eoFill: true)
+                .highPriorityGesture(
+                    DragGesture(minimumDistance: 0).onChanged { touch in
+                        turn(to: touch.location, side: side + 24, ahead: ahead)
+                    }
+                )
+                .accessibilityElement()
+                .accessibilityLabel("look ahead")
+                .accessibilityValue("\(ahead.date(offset: offset).formatted(.dateTime.weekday(.wide).month(.wide).day())), \(ahead.distance(offset: offset)), \(page.moment.name)")
+                .accessibilityAdjustableAction { direction in
+                    guard !ahead.isWaiting else { return }
+                    switch direction {
+                    case .increment: self.offset = min(offset + 1, ahead.length - 1)
+                    case .decrement: self.offset = max(offset - 1, 0)
+                    @unknown default: break
                     }
                 }
 
-                ForEach(1...ahead.length, id: \.self) { day in
-                    Circle()
-                        .fill(Palette.paper.opacity(0.75))
-                        .frame(width: 3, height: 3)
-                        .offset(place(day, radius))
-                }
-
-                let now = ahead.wheelDay(offset: 0), shown = ahead.wheelDay(offset: offset)
-                if offset != 0 {
-                    WobblyCircle(seed: 6, wobble: 0.06, closed: true)
-                        .fill(Palette.paper)
-                        .overlay(WobblyCircle(seed: 6, wobble: 0.06).stroke(Palette.ink, lineWidth: 1.5))
-                        .frame(width: 12, height: 12)
-                        .offset(place(now, radius))
-                    Eyebrow("today").offset(place(now, radius - 38))
-                }
-                WobblyCircle(seed: 5, wobble: 0.05, closed: true)
-                    .fill(Palette.ink)
-                    .overlay(WobblyCircle(seed: 5, wobble: 0.05).stroke(Palette.paper, lineWidth: 3))
-                    .frame(width: 27, height: 27)
-                    .offset(place(shown, radius))
-
-                center
+            Button(action: close) {
+                Circle().fill(Color.clear).contentShape(Circle())
             }
-            .frame(width: geo.size.width, height: geo.size.height)
-            // only the ring turns the wheel, so the page still scrolls from the middle
-            .contentShape(Ring(thickness: 60), eoFill: true)
-            .highPriorityGesture(
-                DragGesture(minimumDistance: 0).onChanged { touch in
-                    turn(to: touch.location, in: geo.size)
-                }
-            )
+            .buttonStyle(.plain)
+            .frame(width: MoonSpot.radius * scale * 2, height: MoonSpot.radius * scale * 2)
+            .accessibilityLabel("back to today")
         }
-        .aspectRatio(1, contentMode: .fit)
+        .frame(width: side, height: side)
         .sensoryFeedback(.selection, trigger: offset)
-        .accessibilityElement()
-        .accessibilityLabel("look ahead")
-        .accessibilityValue("\(ahead.date(offset: offset).formatted(.dateTime.weekday(.wide).month(.wide).day())), \(ahead.caption(offset: offset))")
-        .accessibilityAdjustableAction { direction in
-            switch direction {
-            case .increment: step(1)
-            case .decrement: step(-1)
-            @unknown default: break
-            }
-        }
     }
 
-    private var center: some View {
-        let date = ahead.date(offset: offset)
-        return VStack(spacing: 2) {
-            Eyebrow(ahead.isEstimate(offset: offset) ? "around" : date.formatted(.dateTime.weekday(.abbreviated)))
-            Text(date.formatted(.dateTime.day()))
-                .font(TideFont.display(56))
-                .monospacedDigit()
-                .foregroundStyle(Palette.ink)
-            Eyebrow(date.formatted(.dateTime.month(.abbreviated)))
-        }
-    }
-
-    private func place(_ day: Int, _ radius: CGFloat) -> CGSize {
-        let angle: Double = (Double(day) - 0.5) / Double(ahead.length) * 2 * Double.pi - Double.pi / 2
-        let r = Double(radius)
-        return CGSize(width: cos(angle) * r, height: sin(angle) * r)
-    }
-
-    private func turn(to point: CGPoint, in size: CGSize) {
-        guard !ahead.isWaiting else { return }
-        let angle: Double = atan2(Double(point.y - size.height / 2), Double(point.x - size.width / 2))
+    private func turn(to point: CGPoint, side: CGFloat, ahead: LookAhead) {
+        guard isOpen, !isClosing, !ahead.isWaiting else { return }
+        let angle: Double = atan2(Double(point.y - side / 2), Double(point.x - side / 2))
         let around = (angle + Double.pi / 2) / (2 * Double.pi)
         let next = ahead.offset(forDay: ahead.day(at: around))
         if next != offset { offset = next }
     }
 
-    private func step(_ by: Int) {
-        guard !ahead.isWaiting else { return }
-        offset = min(max(offset + by, 0), ahead.length - 1)
+    // MARK: the day
+
+    private func words(_ page: DayPage, ahead: LookAhead, offset: Int) -> some View {
+        VStack(spacing: 40) {
+            hint(ahead: ahead, offset: offset)
+
+            VStack(spacing: 6) {
+                small("energy")
+                Text(page.readings.energyLabel)
+                    .font(TideFont.display(26))
+                    .italic()
+                    .foregroundStyle(Palette.ink)
+                Text(page.readings.energyWhy)
+                    .font(TideFont.body(16))
+                    .italic()
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Palette.ink.opacity(0.8))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, 12)
+            .background { PaperGlow() }
+
+            if page.support.count == 4 {
+                SupportRow(art: .eat, title: "eat", pick: page.support[0]) { selected = $0 }
+                SupportRow(art: .sip, title: "sip", pick: page.support[1]) { selected = $0 }
+                SupportRow(art: .move, title: "move", pick: page.support[2]) { selected = $0 }
+                SupportRow(art: .task, title: "do", pick: page.support[3]) { selected = $0 }
+            }
+
+            VStack(spacing: 6) {
+                small("feel")
+                Text(page.detail.expect.prefix(3).joined(separator: " · "))
+                    .font(TideFont.body(17))
+                    .italic()
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(Palette.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, 12)
+            .background { PaperGlow() }
+
+            VStack(spacing: 22) {
+                InkLink(title: "more on the \(page.phase.name) phase") { showPhase = true }
+                if !ahead.isWaiting {
+                    Text("days ahead are estimates. they update when you log a period.")
+                        .font(TideFont.body(14))
+                        .italic()
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(Palette.ink.opacity(0.7))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    @ViewBuilder
+    private func hint(ahead: LookAhead, offset: Int) -> some View {
+        if offset == 0 {
+            Text(ahead.isWaiting
+                 ? "the days ahead are on hold until your period starts. log it and they'll come back."
+                 : "drag around the moon to look ahead")
+                .font(TideFont.body(16))
+                .italic()
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Palette.ink.opacity(0.8))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.vertical, 8)
+                .background { PaperGlow() }
+        } else {
+            Button(action: close) {
+                Text("← back to today")
+                    .font(TideFont.label(12))
+                    .tracking(1.4)
+                    .foregroundStyle(Palette.ink.opacity(0.85))
+                    .padding(.vertical, 10)
+                    .padding(.horizontal, 14)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(PressStyle())
+            .background { PaperGlow() }
+        }
+    }
+
+    private func small(_ text: String) -> some View {
+        Text(text)
+            .font(TideFont.label(11))
+            .tracking(2.2)
+            .foregroundStyle(Palette.ink.opacity(0.72))
     }
 }
 
-/// The part of the wheel that can be touched: a band around the edge.
-private struct Ring: Shape {
+/// The moon's trip between its spot on the home page and the middle.
+private struct MoonFlight: ViewModifier {
+    let isOpen: Bool
+    let away: CGSize
+
+    func body(content: Content) -> some View {
+        content
+            .scaleEffect(isOpen ? 1 : 1 / MoonSpot.grown)
+            .offset(isOpen ? .zero : away)
+    }
+}
+
+/// The part of the ring that can be touched: a band around the edge.
+private struct RingBand: Shape {
     let thickness: CGFloat
 
     func path(in rect: CGRect) -> Path {
-        let side = min(rect.width, rect.height)
-        let outer = CGRect(x: rect.midX - side / 2, y: rect.midY - side / 2, width: side, height: side)
-        var path = Path(ellipseIn: outer.insetBy(dx: -8, dy: -8))
-        path.addEllipse(in: outer.insetBy(dx: thickness, dy: thickness))
+        var path = Path(ellipseIn: rect)
+        path.addEllipse(in: rect.insetBy(dx: thickness, dy: thickness))
         return path
+    }
+}
+
+/// Keeps words from sitting sharply under the clock once a page scrolls. One
+/// soft piece: solid behind the clock, then a long, even fade into the
+/// painting, so there's no edge.
+struct ClockFade: View {
+    var body: some View {
+        GeometryReader { geo in
+            let top = geo.safeAreaInsets.top
+            let fade: CGFloat = 40
+            Rectangle()
+                .fill(.ultraThinMaterial)
+                .overlay(Palette.paper.opacity(0.35))
+                .frame(height: top + fade)
+                .mask(
+                    LinearGradient(stops: [
+                        .init(color: .black, location: 0),
+                        .init(color: .black, location: top / (top + fade) * 0.85),
+                        .init(color: .black.opacity(0.5), location: (top / (top + fade) + 1) / 2),
+                        .init(color: .clear, location: 1)
+                    ], startPoint: .top, endPoint: .bottom)
+                )
+                .offset(y: -top)
+        }
+        .allowsHitTesting(false)
     }
 }

@@ -8,10 +8,11 @@ struct TodayDepthView: View {
     @Environment(\.dismiss) private var dismiss
 
     let page: DayPage
+    /// Looking ahead happens on the home page, so this one gets out of the way.
+    let onLookAhead: () -> Void
 
     @State private var showHormones = false
     @State private var showPhase = false
-    @State private var showAhead = false
     @State private var selectedSignal: BodySignal?
     @State private var selectedSip: Suggestion?
 
@@ -93,7 +94,10 @@ struct TodayDepthView: View {
                             .foregroundStyle(Palette.ink)
                             .fixedSize(horizontal: false, vertical: true)
                         InkLink(title: "more on the \(page.phase.name) phase") { showPhase = true }
-                        InkLink(title: "look ahead") { showAhead = true }
+                        InkLink(title: "look ahead") {
+                            onLookAhead()
+                            dismiss()
+                        }
                     }
                 }
                 .padding(28)
@@ -106,9 +110,6 @@ struct TodayDepthView: View {
             PhaseDetailView(phase: page.phase, calendar: calendar, today: page.cycleDay)
                 .environmentObject(store)
                 .presentationBackground(Palette.paper)
-        }
-        .sheet(isPresented: $showAhead) {
-            LookAheadView(today: page.date).environmentObject(store)
         }
         .popUp(item: $selectedSip) { sip in
             SupportSheet(suggestion: sip, moment: page.moment)

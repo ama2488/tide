@@ -54,19 +54,35 @@ final class LookAheadTests: XCTestCase {
         for day in 1...29 { XCTAssertEqual(a.offset(forDay: day), 0) }
         XCTAssertEqual(a.wheelDay(offset: 0), 29)
         XCTAssertEqual(a.page(offset: 0).moment, .beforeBleeding)
-        XCTAssertEqual(a.caption(offset: 0), "today · running a day long")
+        XCTAssertEqual(a.distance(offset: 0), "today")
         XCTAssertEqual(a.comingUp, "your period, any day now")
     }
 
     func testWords() {
         let a = ahead(day: 20)
         XCTAssertEqual(a.comingUp, "mid luteal, tomorrow")
-        XCTAssertEqual(a.caption(offset: 0), "today · period in ~10 days")
-        XCTAssertEqual(a.caption(offset: 1), "tomorrow · period in ~9 days")
-        XCTAssertEqual(a.caption(offset: 24), "in about 24 days")
+        XCTAssertEqual(a.distance(offset: 0), "today")
+        XCTAssertEqual(a.distance(offset: 1), "tomorrow")
+        XCTAssertEqual(a.distance(offset: 3), "in 3 days")
+        XCTAssertEqual(a.distance(offset: 24), "in about 24 days")
         XCTAssertEqual(a.page(offset: 24).moment, .ovulation)
         XCTAssertEqual(ahead(day: 21).comingUp, "late luteal, in 4 days")
         XCTAssertEqual(ahead(day: 29).comingUp, "your period, maybe tomorrow")
-        XCTAssertEqual(ahead(day: 29).caption(offset: 1), "maybe tomorrow")
+        XCTAssertEqual(ahead(day: 29).distance(offset: 1), "maybe tomorrow")
+    }
+
+    /// The home page's moon stays between the words above it and below it, all
+    /// cycle long, on the narrowest and widest phones.
+    func testTheMoonHasRoomOnEveryDay() {
+        let widths: [CGFloat] = [375, 393, 440]
+        for width in widths {
+            for step in 0..<100 {
+                let c = MoonSpot.home(width: width, sky: 476, phase: Double(step) / 100)
+                XCTAssertGreaterThan(c.y - MoonDial.reach, 244)          // under a two-line quote
+                XCTAssertLessThan(c.y + MoonDial.reach + 13, 456)        // "look ahead" clears the page's words
+                XCTAssertGreaterThan(c.x - MoonDial.reach, 16)
+                XCTAssertLessThan(c.x + MoonDial.reach, width - 16)
+            }
+        }
     }
 }

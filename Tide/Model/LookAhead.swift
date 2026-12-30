@@ -46,14 +46,12 @@ struct LookAhead {
         return DayPage.make(for: date(offset: offset), calendar: c, includeSeeds: false, habits: habits)
     }
 
-    /// The small line above a day.
-    func caption(offset: Int) -> String {
-        if isEstimate(offset: offset) { return offset == 1 ? "maybe tomorrow" : "in about \(offset) days" }
-        let line = page(offset: offset).periodLine
-        return switch offset {
-        case 0: "today · \(line)"
-        case 1: "tomorrow · \(line)"
-        default: "in \(offset) days · \(line)"
+    /// How far off a day is. Past the next period it's only about.
+    func distance(offset: Int) -> String {
+        switch offset {
+        case 0: "today"
+        case 1: isEstimate(offset: 1) ? "maybe tomorrow" : "tomorrow"
+        default: isEstimate(offset: offset) ? "in about \(offset) days" : "in \(offset) days"
         }
     }
 
