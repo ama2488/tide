@@ -163,10 +163,12 @@ private struct WatercolorPainter {
 
     /// One wash: a soft shape built from many faint glazes.
     /// Wet washes bleed out softly; dry ones keep a crisper, darker edge.
+    /// A melting one is glazed at slightly different sizes, small to large, so
+    /// its edges never stack up into one hard line.
     private mutating func wash(_ context: inout GraphicsContext,
                                x cx: Double, y cy: Double, rx: Double, ry: Double,
                                color: RGB, alpha: Double,
-                               layers: Int = 22, wet: Bool? = nil, sides: Int = 10, squash: Double = 1) {
+                               layers: Int = 22, wet: Bool? = nil, sides: Int = 10, squash: Double = 1, melts: Bool = false) {
         let coin = unit() < 0.5
         let isWet = wet ?? coin
         let color = night ? color.mix(Self.nightPigment, 0.28) : color
@@ -178,7 +180,12 @@ private struct WatercolorPainter {
         base = deform(base, depth: 3, variance: 0.4, squash: squash)
         let edge = color.mix(RGB(40, 30, 30), 0.15).color(0.06)
         for layer in 0..<layers {
-            let shape = path(deform(base, depth: isWet ? 3 : 2, variance: isWet ? 0.5 : 0.3, squash: squash))
+            var start = base
+            if melts {
+                let size = 0.72 + 0.5 * (Double(layer) + 0.5) / Double(layers)
+                start = base.map { Point(x: cx + ($0.x - cx) * size, y: cy + ($0.y - cy) * size, v: $0.v) }
+            }
+            let shape = path(deform(start, depth: isWet ? 3 : 2, variance: isWet ? 0.5 : 0.3, squash: squash))
             context.fill(shape, with: .color(color.color(alpha)))
             if !isWet && layer % 8 == 0 {
                 context.stroke(shape, with: .color(edge), lineWidth: 0.7)
@@ -314,13 +321,13 @@ private struct WatercolorPainter {
                                      lit: Double, palette p: [RGB]) {
         if night {
             wash(&context, x: mx, y: my, rx: mr * 2.6, ry: mr * 2.4, color: Self.moonGlow,
-                 alpha: 0.012 + 0.02 * lit, layers: 18, wet: true)
+                 alpha: 0.0055 + 0.009 * lit, layers: 40, wet: true, melts: true)
         } else {
             wash(&context, x: mx, y: my, rx: mr * 2.2, ry: mr * 2.0, color: p[1].mix(p[0], 0.3),
-                 alpha: 0.014, layers: 18, wet: true)
+                 alpha: 0.0063, layers: 40, wet: true, melts: true)
         }
         wash(&context, x: mx, y: my, rx: mr * 3, ry: mr * 2.6, color: Self.moonGlow.mix(p[3], 0.4),
-             alpha: 0.025 * lit, layers: 16, wet: true)
+             alpha: 0.0125 * lit, layers: 32, wet: true, melts: true)
     }
 
     /// Only the moon, for a `PaintedMoon`, on the same paper as the page.
@@ -375,9 +382,9 @@ private struct WatercolorPainter {
         var inside = context
         inside.clip(to: path(shadow))
         wash(&inside, x: mx - mr * 0.3, y: my + mr * 0.4, rx: mr * 0.8, ry: mr * 0.68, color: p[0],
-             alpha: 0.028, layers: 6, wet: true)
+             alpha: 0.012, layers: 14, wet: true, melts: true)
         wash(&inside, x: mx + mr * 0.4, y: my - mr * 0.35, rx: mr * 0.7, ry: mr * 0.6,
-             color: p[2].mix(night ? Self.nightPaper : Self.moonWhite, 0.5), alpha: 0.037, layers: 6, wet: true)
+             color: p[2].mix(night ? Self.nightPaper : Self.moonWhite, 0.5), alpha: 0.016, layers: 14, wet: true, melts: true)
     }
 
     private mutating func paintReflection(_ context: inout GraphicsContext, x mx: Double, horizon: Double, lit: Double, scale: Double) {
