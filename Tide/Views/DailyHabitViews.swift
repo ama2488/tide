@@ -40,13 +40,11 @@ struct DailyHabitsPicker: View {
     static let height: PopUpHeight = .points(570)
 
     @EnvironmentObject private var store: CycleStore
-    @Environment(\.popUp) private var popUp
 
     var body: some View {
         ScrollView(showsIndicators: false) {
             VStack(spacing: 22) {
                 VStack(spacing: 6) {
-                    SheetHeader(title: "") { popUp.close() }
                     Text("the everyday basics")
                         .font(TideFont.display(32))
                         .italic()
@@ -64,10 +62,10 @@ struct DailyHabitsPicker: View {
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)
-            .padding(28)
+            .popUpWords()
         }
         .sensoryFeedback(.selection, trigger: store.habits)
-        .tidePopUp()
+        .tidePopUp(title: "")
     }
 
     private func row(_ habit: DailyHabit) -> some View {

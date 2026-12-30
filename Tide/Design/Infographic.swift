@@ -176,7 +176,6 @@ struct ReadingTile<Graphic: View>: View {
 
 /// A larger look at one reading, with the explanation.
 struct ReadingSheet<Graphic: View>: View {
-    @Environment(\.popUp) private var popUp
     let title: String
     let value: String
     let explanation: String
@@ -188,8 +187,6 @@ struct ReadingSheet<Graphic: View>: View {
         ZStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 28) {
-                    SheetHeader(title: title) { popUp.close() }
-
                     graphic
                         .frame(width: 180, height: 180)
                         .frame(maxWidth: .infinity)
@@ -207,9 +204,9 @@ struct ReadingSheet<Graphic: View>: View {
 
                     Prose(title: "today", text: explanation)
                 }
-                .padding(28)
+                .popUpWords()
             }
         }
-        .tidePopUp()
+        .tidePopUp(title: title)
     }
 }

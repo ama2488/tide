@@ -198,7 +198,6 @@ struct WatercolorBloom: View {
 /// The reasoning behind one recommendation.
 struct SupportSheet: View {
     @EnvironmentObject private var store: CycleStore
-    @Environment(\.popUp) private var popUp
 
     let suggestion: Suggestion
     let moment: Moment
@@ -216,8 +215,6 @@ struct SupportSheet: View {
         ZStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 26) {
-                    SheetHeader(title: "\(suggestion.label) · \(moment.name)") { popUp.close() }
-
                     KindIcon(kind: suggestion.kind, size: 64)
 
                     VStack(alignment: .leading, spacing: 10) {
@@ -267,7 +264,7 @@ struct SupportSheet: View {
                         InkLink(title: "edit this ritual") { editingRitual = ritual }
                     }
                 }
-                .padding(28)
+                .popUpWords()
             }
         }
         .sheet(item: $editingRitual) { ritual in
@@ -275,7 +272,7 @@ struct SupportSheet: View {
                 .environmentObject(store)
                 .environment(\.popUp, PopUpActions())
         }
-        .tidePopUp()
+        .tidePopUp(title: "\(suggestion.label) · \(moment.name)")
     }
 }
 

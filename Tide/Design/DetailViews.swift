@@ -204,7 +204,6 @@ struct CycleSparkline: View {
 }
 
 struct SignalSheet: View {
-    @Environment(\.popUp) private var popUp
     let signal: BodySignal
     let page: DayPage
     let calendar: CycleCalendar
@@ -219,7 +218,6 @@ struct SignalSheet: View {
         ZStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 26) {
-                    SheetHeader(title: signal.label) { popUp.close() }
                     VStack(alignment: .leading, spacing: 6) {
                         Text(signal.word(for: v))
                             .font(TideFont.display(36))
@@ -237,10 +235,10 @@ struct SignalSheet: View {
                     }
                     Prose(title: "across your cycle", text: signal.explanation)
                 }
-                .padding(28)
+                .popUpWords()
             }
         }
-        .tidePopUp()
+        .tidePopUp(title: signal.label)
     }
 }
 

@@ -259,7 +259,6 @@ struct LearnedValue: View {
 struct SheetHeader: View {
     let title: String
     let close: () -> Void
-    @Environment(\.popUp) private var popUp
 
     var body: some View {
         HStack {
@@ -275,9 +274,6 @@ struct SheetHeader: View {
             }
             .buttonStyle(.plain)
         }
-        .onGeometryChange(for: CGFloat.self) { proxy in
-            proxy.frame(in: .named(PopUpSpace.name)).minY
-        } action: { popUp.headerMoved($0) }
     }
 }
 

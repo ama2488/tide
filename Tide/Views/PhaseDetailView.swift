@@ -4,7 +4,6 @@ import SwiftUI
 /// moments inside it with what each one calls for.
 struct PhaseDetailView: View {
     @EnvironmentObject private var store: CycleStore
-    @Environment(\.popUp) private var popUp
 
     let phase: Phase
     let calendar: CycleCalendar
@@ -19,8 +18,6 @@ struct PhaseDetailView: View {
         ZStack {
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 40) {
-                    SheetHeader(title: phase.season) { popUp.close() }
-
                     VStack(spacing: 14) {
                         PhaseGlyph(phase).frame(width: 120, height: 120)
                         Text(phase.name)
@@ -65,10 +62,10 @@ struct PhaseDetailView: View {
                         }
                     }
                 }
-                .padding(28)
+                .popUpWords()
             }
         }
-        .tidePopUp()
+        .tidePopUp(title: phase.season)
     }
 
     private func momentBlock(_ moment: Moment) -> some View {

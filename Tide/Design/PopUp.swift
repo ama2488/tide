@@ -10,8 +10,8 @@ import SwiftUI
 struct PopUpActions {
     /// Slides it away. Does nothing outside a pop-up.
     var close: () -> Void = {}
-    /// Where the header is now, so a pull down only closes from the top.
-    var headerMoved: (CGFloat) -> Void = { _ in }
+    /// Where the words are now, so a pull down only closes from the top.
+    var wordsMoved: (CGFloat) -> Void = { _ in }
 }
 
 private struct PopUpActionsKey: EnvironmentKey {
@@ -70,16 +70,16 @@ private struct PopUpLayer<Content: View>: View {
     @State private var isClosing = false
     @State private var expanded = false
     @State private var pulled: CGFloat = 0
-    /// Where the header sits before any scrolling.
-    @State private var headerRest: CGFloat?
-    @State private var headerNow: CGFloat = 0
+    /// Where the words sit before any scrolling.
+    @State private var wordsRest: CGFloat?
+    @State private var wordsNow: CGFloat = 0
     /// Where the latest pull on the words began, and whether they were at the top then.
     @State private var pullStart: CGPoint?
     @State private var pullFromTop = false
 
     private var atTop: Bool {
-        guard let headerRest else { return true }
-        return headerNow >= headerRest - 2
+        guard let wordsRest else { return true }
+        return wordsNow >= wordsRest - 2
     }
 
     var body: some View {
@@ -93,7 +93,7 @@ private struct PopUpLayer<Content: View>: View {
                     .accessibilityHidden(true)
 
                 content()
-                    .environment(\.popUp, PopUpActions(close: close, headerMoved: headerMoved))
+                    .environment(\.popUp, PopUpActions(close: close, wordsMoved: wordsMoved))
                     .coordinateSpace(name: PopUpSpace.name)
                     .simultaneousGesture(pullOnWords)
                     .overlay(alignment: .top) { handle }
@@ -113,7 +113,7 @@ private struct PopUpLayer<Content: View>: View {
     /// The painted top is the handle: pull it down to close, up for more.
     private var handle: some View {
         Color.clear
-            .frame(height: CGFloat(TidePainting.band))
+            .frame(height: CGFloat(TidePainting.dry - 4))
             .contentShape(Rectangle())
             .gesture(
                 DragGesture(minimumDistance: 6, coordinateSpace: .global)
@@ -142,9 +142,9 @@ private struct PopUpLayer<Content: View>: View {
             }
     }
 
-    private func headerMoved(_ y: CGFloat) {
-        if headerRest == nil { headerRest = y }
-        headerNow = y
+    private func wordsMoved(_ y: CGFloat) {
+        if wordsRest == nil { wordsRest = y }
+        wordsNow = y
     }
 
     private func settle(_ move: PopUpLayout.Move) {

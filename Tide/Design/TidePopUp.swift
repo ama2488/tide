@@ -26,6 +26,9 @@ struct TidePainting {
 
     /// Where the words start. The waves are above this, and thin out below it.
     static let band: Double = 58
+    /// Where the close button's tap area starts, so the word itself sits
+    /// below the lowest wave.
+    static let dry: Double = 90
     /// The torn top of the paper stays above this line.
     static let edgeDepth: Double = 60
     /// How far down any paint reaches.
@@ -338,10 +341,72 @@ private struct TidePaper: View {
     }
 }
 
+/// The pop-up's name and its close button. Pinned under the waves, so the
+/// words scroll away beneath it and it never does.
+private struct PopUpHeader: View {
+    @Environment(\.popUp) private var popUp
+    let title: String
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Eyebrow(title)
+            Spacer(minLength: 0)
+            Button { popUp.close() } label: {
+                Text("close")
+                    .font(TideFont.label(12))
+                    .tracking(1.2)
+                    .foregroundStyle(Palette.ink)
+                    .padding(.vertical, 14)
+                    .padding(.leading, 24)
+                    .padding(.trailing, 8)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.horizontal, 28)
+    }
+}
+
+/// The space around a pop-up's words, and word of how far they've scrolled.
+private struct PopUpWords: ViewModifier {
+    @Environment(\.popUp) private var popUp
+
+    func body(content: Content) -> some View {
+        content
+            .padding(.horizontal, 28)
+            .padding(.top, 14)
+            .padding(.bottom, 28)
+            .onGeometryChange(for: CGFloat.self) { proxy in
+                proxy.frame(in: .named(PopUpSpace.name)).minY
+            } action: { popUp.wordsMoved($0) }
+    }
+}
+
 extension View {
-    /// The paper of a pop-up, with the tide along its top edge. The waves draw
-    /// the paper too, so the page itself needs no background. Show the result
-    /// with `popUp(item:)`.
+    /// Goes on what's inside a pop-up's scroll view.
+    func popUpWords() -> some View { modifier(PopUpWords()) }
+
+    /// The paper of a pop-up, with the tide along its top edge and the close
+    /// button under it. The waves draw the paper too, so the page itself needs
+    /// no background. Show the result with `popUp(item:)`.
+    func tidePopUp(title: String) -> some View {
+        VStack(spacing: 0) {
+            PopUpHeader(title: title)
+            self.frame(maxWidth: .infinity, maxHeight: .infinity)
+                // words fade out as they reach the button, rather than being cut
+                .mask {
+                    VStack(spacing: 0) {
+                        LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                            .frame(height: 14)
+                        Color.black.ignoresSafeArea(edges: .bottom)
+                    }
+                }
+        }
+        .padding(.top, CGFloat(TidePainting.dry))
+        .background { TidePaper() }
+    }
+
+    /// The same paper for a short question that has its own buttons.
     func tidePopUp() -> some View {
         frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding(.top, CGFloat(TidePainting.band))
