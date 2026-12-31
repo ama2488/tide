@@ -16,11 +16,7 @@ struct MermaidButton: View {
     private let surfaceDuration = 1.3
 
     var body: some View {
-        WhileSeen { seen in swimmer(moving: seen) }
-    }
-
-    private func swimmer(moving: Bool) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: !moving)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             let d = diveAmount(at: timeline.date)
             let bob = sin(t * 1.1) * 4
@@ -35,7 +31,6 @@ struct MermaidButton: View {
                         .frame(width: 90, height: 24)
                         .offset(x: 26, y: 46)
                     Mermaid(tail: tail, hair: hair)
-                        .equatable()          // she moves, but the drawing never changes
                         .frame(width: 74, height: 88)
                         // a leap up and forward, curving over head-first into the water
                         .rotationEffect(.degrees(sway * (1 - d) + 175 * d))
@@ -145,7 +140,7 @@ struct Splash: View {
 }
 
 /// The drawing: pencil line work with soft watercolor fills.
-struct Mermaid: View, Equatable {
+struct Mermaid: View {
     let tail: Color
     let hair: Color
 

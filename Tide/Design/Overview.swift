@@ -4,32 +4,13 @@ import SwiftUI
 // energy as a pool, attention as a bloom, hormones as two flowing strokes,
 // and the nine body signals as blooms that swell with their level.
 
-/// Tells what's inside whether it's scrolled into view, so moving art can
-/// rest while nobody can see it.
-struct WhileSeen<Content: View>: View {
-    @ViewBuilder let content: (Bool) -> Content
-    @State private var seen = true
-
-    var body: some View {
-        content(seen)
-            .onGeometryChange(for: Bool.self) { proxy in
-                let place = proxy.frame(in: .global)
-                return place.maxY > 0 && place.minY < UIScreen.main.bounds.height
-            } action: { seen = $0 }
-    }
-}
-
 /// Energy as a soft watercolor pool, gently moving.
 struct EnergyOrb: View {
     let level: Double
     var color: Color = Color(hex: 0x5E8C95)
 
     var body: some View {
-        WhileSeen { seen in art(moving: seen) }
-    }
-
-    private func art(moving: Bool) -> some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: !moving)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             Canvas { context, size in
                 let d = Double(min(size.width, size.height))
@@ -139,8 +120,10 @@ struct PaintedReading<Art: View>: View {
             VStack(spacing: 6) {
                 art.frame(width: 84, height: 84)
                     .background {
-                        SoftPaper(opacity: 0.55, blur: 10)
+                        Circle()
+                            .fill(Palette.paper.opacity(0.55))
                             .frame(width: 96, height: 96)
+                            .blur(radius: 10)
                     }
                 Eyebrow(title)
                 Text(value)

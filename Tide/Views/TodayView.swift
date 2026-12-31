@@ -8,7 +8,7 @@ struct TodayView: View {
 
     @State private var today = Date()
     @State private var sheet: TodaySheet?
-    @State private var clock = ClockScroll()
+    @State private var scrolledPastArt = false
     @Environment(\.colorScheme) private var colorScheme
     /// The mermaid's little first-visit guide.
     @AppStorage("tide.seenGuide") private var seenGuide = false
@@ -67,9 +67,6 @@ struct TodayView: View {
     private let artHeight: CGFloat = 476
 
     var body: some View {
-        #if DEBUG
-        let _ = print("tidaily worked out the home page")
-        #endif
         let page = store.page(for: today)
         let accent = page.painting.colors[1]
 
@@ -85,7 +82,7 @@ struct TodayView: View {
                             // the page doesn't count as scrolling
                             proxy.frame(in: .named("todayScroll")).minY < -4
                         } action: { past in
-                            withAnimation(.easeInOut(duration: 0.25)) { clock.past = past }
+                            withAnimation(.easeInOut(duration: 0.25)) { scrolledPastArt = past }
                         }
 
                     VStack(spacing: 0) {
@@ -114,7 +111,7 @@ struct TodayView: View {
             .ignoresSafeArea()
 
             // once you scroll, keep text from sitting sharply under the clock
-            ScrolledClockFade(scroll: clock)
+            ClockFade().opacity(scrolledPastArt ? 1 : 0)
 
             if lookingAhead {
                 LookAheadLayer(today: today, homeMoon: { moonPlace.center }) { lookingAhead = false }
