@@ -31,9 +31,9 @@ final class LookAheadTests: XCTestCase {
         }
     }
 
-    /// The middle of a day's spot on the ring.
+    /// Where a day is on the ring: the end of its color.
     private func spot(_ offset: Int, in a: LookAhead) -> Double {
-        (Double(a.wheelDay(offset: offset)) - 0.5) / Double(a.length)
+        a.mark(ofDay: a.wheelDay(offset: offset))
     }
 
     func testTurningStopsAtTodayAndAtTheLastDay() {
@@ -68,7 +68,7 @@ final class LookAheadTests: XCTestCase {
             }
             XCTAssertEqual(a.offset(tapping: spot(1, in: a), showing: 0), 1)
             // just behind today is a slip, not next month
-            XCTAssertEqual(a.offset(tapping: spot(0, in: a) - 0.8 / 29, showing: 0), 0)
+            XCTAssertEqual(a.offset(tapping: spot(0, in: a) - 0.7 / 29, showing: 0), 0)
         }
     }
 
@@ -91,10 +91,16 @@ final class LookAheadTests: XCTestCase {
 
     func testAPointOnTheRingIsTheDayDrawnThere() {
         let a = ahead(day: 20)
-        for day in 1...29 { XCTAssertEqual(a.day(at: (Double(day) - 0.5) / 29), day) }
-        XCTAssertEqual(a.day(at: 0), 1)
+        for day in 1...29 {
+            XCTAssertEqual(a.day(at: Double(day) / 29), day)
+            XCTAssertEqual(a.day(at: a.mark(ofDay: day)), day)
+            // the mark for a day sits where its color stops
+            XCTAssertEqual(a.mark(ofDay: day), a.filled(upTo: day)?.to)
+        }
+        XCTAssertEqual(a.day(at: 0), 29)            // the lap ends at the top
         XCTAssertEqual(a.day(at: -0.001), 29)
-        XCTAssertEqual(a.day(at: 1), 1)
+        XCTAssertEqual(a.day(at: 1), 29)
+        XCTAssertEqual(a.day(at: 0.6 / 29), 1)
     }
 
     func testTheDaysAheadMatchWhatHomeWillShow() {

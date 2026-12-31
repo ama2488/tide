@@ -26,17 +26,23 @@ struct LookAhead {
         isWaiting ? length : (todayDay - 1 + offset) % length + 1
     }
 
-    /// The day under a point on the wheel. 0 is the top, going clockwise to 1.
+    /// The day nearest a point on the wheel. 0 is the top, going clockwise to 1.
+    /// A day's spot is where its color ends, so that's what you aim for.
     func day(at turn: Double) -> Int {
-        let t = turn - turn.rounded(.down)
-        return min(Int(t * Double(length)) + 1, length)
+        let day = Int(((turn - turn.rounded(.down)) * Double(length)).rounded())
+        return day == 0 ? length : min(day, length)
+    }
+
+    /// Where a day's color ends on the wheel, for the mark that keeps today's place.
+    func mark(ofDay day: Int) -> Double {
+        filled(upTo: day)?.to ?? Double(day) / Double(length)
     }
 
     /// The day a tap on the wheel goes to. Today is easy to hit, so it's never
     /// hard to get back, and a tap just behind it doesn't jump a whole cycle.
     func offset(tapping turn: Double, showing offset: Int) -> Int {
         guard !isWaiting else { return 0 }
-        var apart = turn - (Double(todayDay) - 0.5) / Double(length)
+        var apart = turn - Double(todayDay) / Double(length)
         apart -= apart.rounded()
         let days = apart * Double(length)
         if days >= -1, days <= (offset == 0 ? 0.5 : 1) { return 0 }

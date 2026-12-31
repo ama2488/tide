@@ -76,9 +76,10 @@ struct MoonDial: View {
                              with: paint)
             }
 
-            // while you're on another day, a fine dash keeps today's place
+            // while you're on another day, a fine dash keeps today's
+            // place, right where its color ended
             if offset != 0 {
-                let turn = (Double(ahead.wheelDay(offset: 0)) - 0.5) / Double(ahead.length)
+                let turn = ahead.mark(ofDay: ahead.wheelDay(offset: 0))
                 var dash = Path()
                 dash.move(to: Self.point(turn: turn, center: center, radius: radius - 7))
                 dash.addLine(to: Self.point(turn: turn, center: center, radius: radius + 7))
