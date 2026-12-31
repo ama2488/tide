@@ -27,7 +27,9 @@ struct WatercolorPage: View, Equatable {
     /// Where the moon hangs, for the pages where it's a `MoonDial` of its own.
     /// The painting leaves it out, and keeps its bloom and its light on the water.
     var moon: Moon? = nil
-    /// Hung as a few short sheets instead of one tall one. The same painting.
+    /// For pages that scroll: hung as a few short sheets, the same painting.
+    /// One tall sheet gets painted again and again as it scrolls, and the page
+    /// freezes for a fifth of a second each time (measured on a phone).
     var inPieces = false
 
     struct Moon: Equatable {
@@ -63,9 +65,6 @@ struct WatercolorPage: View, Equatable {
             }
         } else {
             Canvas(rendersAsynchronously: true) { context, size in
-                #if DEBUG
-                ScrollMeter.shared.painted()
-                #endif
                 var painter = WatercolorPainter(state: state, skyHeight: Double(skyHeight), night: night)
                 switch style {
                 case .page: painter.paint(in: &context, size: size, moon: moon)
@@ -100,9 +99,6 @@ private struct PaintedSheet: View, Equatable {
 
     var body: some View {
         Canvas(rendersAsynchronously: true) { context, _ in
-            #if DEBUG
-            ScrollMeter.shared.painted()
-            #endif
             context.translateBy(x: 0, y: -sheet.lowerBound)
             var painter = WatercolorPainter(state: page.state, skyHeight: Double(page.skyHeight), night: page.night)
             painter.showing = Double(sheet.lowerBound)...Double(sheet.upperBound)

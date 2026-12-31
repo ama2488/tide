@@ -322,17 +322,13 @@ struct SupportRow: View {
 
 /// The paper left a little lighter behind lettering, so words read on the paint.
 struct PaperGlow: View {
-    @Environment(\.scrollTest) private var test
-
     var body: some View {
-        if test != .noPatches {
-            Ellipse()
-                .fill(Palette.paper.opacity(0.5))
-                .padding(.horizontal, -10)
-                .padding(.vertical, -14)
-                .blur(radius: 22)
-                .allowsHitTesting(false)
-        }
+        Ellipse()
+            .fill(Palette.paper.opacity(0.5))
+            .padding(.horizontal, -10)
+            .padding(.vertical, -14)
+            .blur(radius: 22)
+            .allowsHitTesting(false)
     }
 }
 
