@@ -211,6 +211,9 @@ struct LookAheadLayer: View {
         return ZStack {
             MoonDial(ahead: ahead, offset: offset, state: page.painting, deepSky: deepSky, scale: scale)
                 .allowsHitTesting(false)
+                // a tap melts into the new day. a drag isn't animated, so it keeps up
+                .id(offset)
+                .transition(.opacity)
 
             Color.clear
                 .frame(width: side + 24, height: side + 24)
@@ -219,7 +222,8 @@ struct LookAheadLayer: View {
                 .highPriorityGesture(
                     DragGesture(minimumDistance: 0)
                         .onChanged { turn($0, side: side + 24, ahead: ahead) }
-                        .onEnded { _ in
+                        .onEnded { touch in
+                            if turning?.from != touch.startLocation { tap(touch, side: side + 24, ahead: ahead) }
                             turning = nil
                             if self.offset != 0, !hasTurned {
                                 withAnimation(.easeInOut(duration: 0.4)) { hasTurned = true }
@@ -251,20 +255,32 @@ struct LookAheadLayer: View {
 
     private func turn(_ touch: DragGesture.Value, side: CGFloat, ahead: LookAhead) {
         guard isOpen, !isClosing, !ahead.isWaiting else { return }
-        func around(_ point: CGPoint) -> Double {
-            let angle: Double = atan2(Double(point.y - side / 2), Double(point.x - side / 2))
-            return (angle + Double.pi / 2) / (2 * Double.pi)
-        }
+        // until it moves it could still be a tap
+        guard turning?.from == touch.startLocation
+                || hypot(touch.translation.width, touch.translation.height) > 8 else { return }
         // a drag that got interrupted never ends, so a new one shows by where it landed
         var ring: RingTurn
         if let turning, turning.from == touch.startLocation {
             ring = turning.turn
         } else {
-            ring = RingTurn(at: around(touch.startLocation), showing: clamped(offset, in: ahead), ahead: ahead)
+            ring = RingTurn(at: Self.around(touch.startLocation, side: side), showing: clamped(offset, in: ahead), ahead: ahead)
         }
-        let next = ring.move(to: around(touch.location))
+        let next = ring.move(to: Self.around(touch.location, side: side))
         turning = (from: touch.startLocation, turn: ring)
         if next != offset { offset = next }
+    }
+
+    private func tap(_ touch: DragGesture.Value, side: CGFloat, ahead: LookAhead) {
+        guard isOpen, !isClosing, !ahead.isWaiting else { return }
+        let next = ahead.offset(tapping: Self.around(touch.startLocation, side: side), showing: clamped(offset, in: ahead))
+        if next != offset { withAnimation(.easeInOut(duration: 0.3)) { offset = next } }
+    }
+
+    /// Where a point is on the ring. 0 is the top, going clockwise to 1.
+    private static func around(_ point: CGPoint, side: CGFloat) -> Double {
+        let angle: Double = atan2(Double(point.y - side / 2), Double(point.x - side / 2))
+        let turn = (angle + Double.pi / 2) / (2 * Double.pi)
+        return turn < 0 ? turn + 1 : turn
     }
 
     // MARK: the day

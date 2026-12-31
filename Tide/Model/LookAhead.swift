@@ -32,6 +32,17 @@ struct LookAhead {
         return min(Int(t * Double(length)) + 1, length)
     }
 
+    /// The day a tap on the wheel goes to. Today is easy to hit, so it's never
+    /// hard to get back, and a tap just behind it doesn't jump a whole cycle.
+    func offset(tapping turn: Double, showing offset: Int) -> Int {
+        guard !isWaiting else { return 0 }
+        var apart = turn - (Double(todayDay) - 0.5) / Double(length)
+        apart -= apart.rounded()
+        let days = apart * Double(length)
+        if days >= -1, days <= (offset == 0 ? 0.5 : 1) { return 0 }
+        return self.offset(forDay: day(at: turn))
+    }
+
     /// Where a phase sits on the wheel, with a small break at each end.
     func arc(of phase: Phase) -> (from: Double, to: Double)? {
         let b = calendar.bounds(of: phase)

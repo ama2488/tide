@@ -59,6 +59,19 @@ final class LookAheadTests: XCTestCase {
         XCTAssertEqual(beside.move(to: spot(28, in: a)), 0)
     }
 
+    func testTappingGoesToTheDayYouTap() {
+        for day in [1, 14, 27, 29] {
+            let a = ahead(day: day)
+            for showing in 0...28 {
+                XCTAssertEqual(a.offset(tapping: spot(0, in: a), showing: showing), 0)      // back to today, from anywhere
+                for offset in 2...27 { XCTAssertEqual(a.offset(tapping: spot(offset, in: a), showing: showing), offset) }
+            }
+            XCTAssertEqual(a.offset(tapping: spot(1, in: a), showing: 0), 1)
+            // just behind today is a slip, not next month
+            XCTAssertEqual(a.offset(tapping: spot(0, in: a) - 0.8 / 29, showing: 0), 0)
+        }
+    }
+
     func testColorFillsThePhaseUpToTheDay() throws {
         for length in [20, 28, 29, 45] {
             let a = ahead(day: 1, length: length)
