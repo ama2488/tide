@@ -62,13 +62,13 @@ struct MoonDial: View {
             for phase in Phase.allCases {
                 guard let (from, to) = ahead.arc(of: phase) else { continue }
                 let stroke = Self.brushstroke(from: from, to: to, center: center, radius: radius, width: 1.4 * scale)
-                context.fill(stroke, with: .color(color(phase).opacity(0.95)))
+                context.fill(stroke, with: .color(color(phase).opacity(0.6)))
             }
 
             let day = ahead.wheelDay(offset: offset)
             if let (from, to) = ahead.filled(upTo: day) {
                 let paint = GraphicsContext.Shading.color(fillColor(ahead.calendar.phase(forDay: day)))
-                let width = 3.2 * scale
+                let width: CGFloat = scale > 1 ? 5.8 : 3.6
                 context.fill(Self.filling(from: from, to: to, center: center, radius: radius, width: width), with: paint)
                 // a rounded end, where the brush stopped
                 let end = Self.point(turn: to, center: center, radius: radius)
@@ -128,15 +128,15 @@ struct MoonDial: View {
         return path
     }
 
-    /// The phase's full color: deep by day, so it holds up on any sky, and
-    /// light at night.
+    /// How far into the phase you are: moonlight on a deep sky, and on a pale
+    /// one the phase's color, muted like the paint around it.
     private func fillColor(_ phase: Phase) -> Color {
-        let night = colorScheme == .dark
+        if deepSky { return Color(hex: PaintingState.mix(Self.quiet(phase), Self.moonWhite, 0.8)) }
         return switch phase {
-        case .menstrual: Color(hex: night ? 0xE58A6E : 0xA3402B)
-        case .follicular: Color(hex: night ? 0xB4CC98 : 0x64804C)
-        case .ovulatory: Color(hex: night ? 0xF0BE58 : 0xC27F12)
-        case .luteal: Color(hex: night ? 0xCBA0BC : 0x74416A)
+        case .menstrual: Color(hex: 0xB5746A)
+        case .follicular: Color(hex: 0x8A9B76)
+        case .ovulatory: Color(hex: 0xC79A55)
+        case .luteal: Color(hex: 0x92769B)
         }
     }
 
@@ -147,12 +147,16 @@ struct MoonDial: View {
     /// Each phase's color, let down until it's only a hint: moonlit on a deep
     /// sky, a little darker on a pale one so the line still shows.
     private func color(_ phase: Phase) -> Color {
-        let quiet: UInt32 = switch phase {
+        let quiet = Self.quiet(phase)
+        return Color(hex: deepSky ? PaintingState.mix(quiet, Self.moonWhite, 0.62) : PaintingState.mix(quiet, 0x5A3C46, 0.22))
+    }
+
+    private static func quiet(_ phase: Phase) -> UInt32 {
+        switch phase {
         case .menstrual: 0xC98B80
         case .follicular: 0xA9B49A
         case .ovulatory: 0xE3C48C
         case .luteal: 0xA893B0
         }
-        return Color(hex: deepSky ? PaintingState.mix(quiet, Self.moonWhite, 0.62) : PaintingState.mix(quiet, 0x5A3C46, 0.22))
     }
 }
