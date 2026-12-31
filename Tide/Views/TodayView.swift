@@ -275,14 +275,6 @@ struct TodayView: View {
                 } action: { moonPlace.center = $0 }
                 // while you look ahead, this moon is the big one
                 .opacity(lookingAhead ? 0 : 1)
-                .overlay(alignment: .bottom) {
-                    Text("look ahead")
-                        .font(TideFont.label(11))
-                        .tracking(1.2)
-                        .fixedSize()
-                        .foregroundStyle(Palette.ink.opacity(0.7))
-                        .offset(y: 13)
-                }
                 .contentShape(Circle().inset(by: -8))
         }
         .buttonStyle(.plain)

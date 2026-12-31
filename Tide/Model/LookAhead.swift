@@ -81,3 +81,33 @@ struct LookAhead {
         return next == 1 ? "\(moment.name), tomorrow" : "\(moment.name), in \(next) days"
     }
 }
+
+/// One drag around the ring. It follows how far your finger goes from where it
+/// landed, and stops at today and at the last day: they sit side by side on
+/// the ring, so a small slip backward would otherwise jump a whole cycle.
+struct RingTurn {
+    private let start: Int
+    private let length: Int
+    private var last: Double
+    private var turned = 0.0
+
+    /// `turn` is where the finger landed: 0 is the top, going clockwise to 1.
+    /// Close to the day that's showing it picks that day up. Anywhere else it
+    /// goes to the day it touched.
+    init(at turn: Double, showing offset: Int, ahead: LookAhead) {
+        let touched = ahead.offset(forDay: ahead.day(at: turn))
+        let apart = abs(touched - offset)
+        start = min(apart, ahead.length - apart) <= 2 ? offset : touched
+        length = ahead.length
+        last = turn
+    }
+
+    /// The day the finger has turned to, in days from today.
+    mutating func move(to turn: Double) -> Int {
+        var step = turn - last
+        step -= step.rounded()          // the short way around, past the top too
+        turned += step
+        last = turn
+        return min(max(start + Int((turned * Double(length)).rounded()), 0), length - 1)
+    }
+}

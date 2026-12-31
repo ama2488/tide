@@ -23,7 +23,7 @@ enum MoonSpot {
         width * CGFloat(0.26 + 0.48 * phase)
     }
 
-    /// High enough for "look ahead" to fit underneath, above the page's words.
+    /// High enough to leave some sky between its ring and the page's words.
     static func home(width: CGFloat, sky: CGFloat, phase: Double) -> CGPoint {
         let low = 1 - CGFloat(sin(Double.pi * phase))
         return CGPoint(x: x(width: width, phase: phase),

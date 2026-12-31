@@ -31,6 +31,34 @@ final class LookAheadTests: XCTestCase {
         }
     }
 
+    /// The middle of a day's spot on the ring.
+    private func spot(_ offset: Int, in a: LookAhead) -> Double {
+        (Double(a.wheelDay(offset: offset)) - 0.5) / Double(a.length)
+    }
+
+    func testTurningStopsAtTodayAndAtTheLastDay() {
+        for day in [1, 14, 27, 29] {
+            let a = ahead(day: day)
+            var back = RingTurn(at: spot(0, in: a), showing: 0, ahead: a)
+            XCTAssertEqual(back.move(to: spot(28, in: a)), 0)           // a slip backward
+            XCTAssertEqual(back.move(to: spot(27, in: a)), 0)
+            XCTAssertEqual(back.move(to: spot(0, in: a)), 0)
+            XCTAssertEqual(back.move(to: spot(1, in: a)), 1)
+
+            var lap = RingTurn(at: spot(0, in: a), showing: 0, ahead: a)
+            for offset in 0...28 { XCTAssertEqual(lap.move(to: spot(offset, in: a)), offset) }
+            XCTAssertEqual(lap.move(to: spot(0, in: a)), 28)            // around past the end
+        }
+    }
+
+    func testTouchingTheRingGoesToThatDayUnlessItsBesideTheOneShowing() {
+        let a = ahead(day: 27)
+        var far = RingTurn(at: spot(10, in: a), showing: 0, ahead: a)
+        XCTAssertEqual(far.move(to: spot(10, in: a)), 10)
+        var beside = RingTurn(at: spot(28, in: a), showing: 0, ahead: a)
+        XCTAssertEqual(beside.move(to: spot(28, in: a)), 0)
+    }
+
     func testColorFillsThePhaseUpToTheDay() throws {
         for length in [20, 28, 29, 45] {
             let a = ahead(day: 1, length: length)
@@ -96,7 +124,7 @@ final class LookAheadTests: XCTestCase {
             for step in 0..<100 {
                 let c = MoonSpot.home(width: width, sky: 476, phase: Double(step) / 100)
                 XCTAssertGreaterThan(c.y - MoonDial.reach, 244)          // under a two-line quote
-                XCTAssertLessThan(c.y + MoonDial.reach + 13, 456)        // "look ahead" clears the page's words
+                XCTAssertLessThan(c.y + MoonDial.reach + 13, 456)        // clear of the page's words
                 XCTAssertGreaterThan(c.x - MoonDial.reach, 16)
                 XCTAssertLessThan(c.x + MoonDial.reach, width - 16)
             }

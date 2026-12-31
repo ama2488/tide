@@ -27,13 +27,17 @@ struct LookAheadLayer: View {
     @State private var scroll = ScrollSpot()
     @State private var selected: Suggestion?
     @State private var showPhase = false
+    /// The drag that's turning the ring, and where it landed.
+    @State private var turning: (from: CGPoint, turn: RingTurn)?
+    /// Said once, until you've turned it.
+    @AppStorage("tide.turnedMoon") private var hasTurned = false
 
     private static let sky: CGFloat = 560
     private static let moonY: CGFloat = 332
     private static let paintingHeight: CGFloat = 2200
 
     /// Kept outside the view's state, so scrolling doesn't redraw the page.
-    private final class ScrollSpot { var y: CGFloat = 0 }
+    private final class ScrollSpot { var y: CGFloat = 0; var width: CGFloat = 0 }
 
     var body: some View {
         let ahead = LookAhead(calendar: store.cycle, today: today, habits: store.habits)
@@ -74,6 +78,9 @@ struct LookAheadLayer: View {
                     let past = y < -4
                     if past != scrolled { withAnimation(.easeInOut(duration: 0.25)) { scrolled = past } }
                 }
+                .onGeometryChange(for: CGFloat.self) { proxy in
+                    proxy.size.width
+                } action: { scroll.width = $0 }
                 .background(alignment: .top) {
                     painting(sky).opacity(isOpen ? 1 : 0)
                 }
@@ -92,11 +99,16 @@ struct LookAheadLayer: View {
             // paint once the finger rests, not for every day it passes
             try? await Task.sleep(for: .milliseconds(180))
             guard !Task.isCancelled, !isClosing else { return }
+            let next = ahead.page(offset: clamped(offset, in: ahead)).painting
+            await PaintingMarks.prepare(PaintingSubject(
+                state: next, skyHeight: Self.sky, night: colorScheme == .dark, moon: Self.moon(width: scroll.width),
+                size: CGSize(width: scroll.width, height: Self.paintingHeight)))
+            guard !Task.isCancelled, !isClosing else { return }
             withAnimation(.easeInOut(duration: 0.45)) {
                 paintings += 1
                 paintedOffset = offset
             }
-            SheetPaint.state = ahead.page(offset: clamped(offset, in: ahead)).painting
+            SheetPaint.state = next
         }
         .onAppear {
             withAnimation(.spring(duration: 0.6, bounce: 0)) { isOpen = true }
@@ -127,12 +139,15 @@ struct LookAheadLayer: View {
 
     // MARK: the sky
 
+    private static func moon(width: CGFloat) -> WatercolorPage.Moon {
+        .init(center: CGPoint(x: width / 2, y: moonY), radius: MoonSpot.radius * MoonSpot.grown)
+    }
+
     private func painting(_ sky: PaintingState) -> some View {
         ZStack(alignment: .top) {
             GeometryReader { geo in
                 WatercolorPage(state: sky, skyHeight: Self.sky, night: colorScheme == .dark,
-                               moon: .init(center: CGPoint(x: geo.size.width / 2, y: Self.moonY),
-                                           radius: MoonSpot.radius * MoonSpot.grown),
+                               moon: Self.moon(width: geo.size.width),
                                inPieces: true)
                     .equatable()
             }
@@ -193,30 +208,23 @@ struct LookAheadLayer: View {
     private func dial(_ page: DayPage, ahead: LookAhead, offset: Int, deepSky: Bool) -> some View {
         let scale = MoonSpot.grown
         let side = MoonDial.reach * scale * 2
-        let now = MoonDial.point(turn: (Double(ahead.wheelDay(offset: 0)) - 0.5) / Double(ahead.length),
-                                 center: .zero, radius: MoonSpot.ring * scale + 26)
         return ZStack {
             MoonDial(ahead: ahead, offset: offset, state: page.painting, deepSky: deepSky, scale: scale)
                 .allowsHitTesting(false)
-
-            if offset != 0 {
-                Text("today")
-                    .font(TideFont.label(11))
-                    .tracking(1.6)
-                    .foregroundStyle((deepSky ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420)).opacity(0.8))
-                    .offset(x: now.x, y: now.y)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
 
             Color.clear
                 .frame(width: side + 24, height: side + 24)
                 // only the ring turns, so the page still scrolls around it
                 .contentShape(RingBand(thickness: 58), eoFill: true)
                 .highPriorityGesture(
-                    DragGesture(minimumDistance: 0).onChanged { touch in
-                        turn(to: touch.location, side: side + 24, ahead: ahead)
-                    }
+                    DragGesture(minimumDistance: 0)
+                        .onChanged { turn($0, side: side + 24, ahead: ahead) }
+                        .onEnded { _ in
+                            turning = nil
+                            if self.offset != 0, !hasTurned {
+                                withAnimation(.easeInOut(duration: 0.4)) { hasTurned = true }
+                            }
+                        }
                 )
                 .accessibilityElement()
                 .accessibilityLabel("look ahead")
@@ -241,11 +249,21 @@ struct LookAheadLayer: View {
         .sensoryFeedback(.selection, trigger: offset)
     }
 
-    private func turn(to point: CGPoint, side: CGFloat, ahead: LookAhead) {
+    private func turn(_ touch: DragGesture.Value, side: CGFloat, ahead: LookAhead) {
         guard isOpen, !isClosing, !ahead.isWaiting else { return }
-        let angle: Double = atan2(Double(point.y - side / 2), Double(point.x - side / 2))
-        let around = (angle + Double.pi / 2) / (2 * Double.pi)
-        let next = ahead.offset(forDay: ahead.day(at: around))
+        func around(_ point: CGPoint) -> Double {
+            let angle: Double = atan2(Double(point.y - side / 2), Double(point.x - side / 2))
+            return (angle + Double.pi / 2) / (2 * Double.pi)
+        }
+        // a drag that got interrupted never ends, so a new one shows by where it landed
+        var ring: RingTurn
+        if let turning, turning.from == touch.startLocation {
+            ring = turning.turn
+        } else {
+            ring = RingTurn(at: around(touch.startLocation), showing: clamped(offset, in: ahead), ahead: ahead)
+        }
+        let next = ring.move(to: around(touch.location))
+        turning = (from: touch.startLocation, turn: ring)
         if next != offset { offset = next }
     }
 
@@ -253,7 +271,7 @@ struct LookAheadLayer: View {
 
     private func words(_ page: DayPage, ahead: LookAhead, offset: Int) -> some View {
         VStack(spacing: 40) {
-            hint(ahead: ahead, offset: offset)
+            hint(ahead: ahead)
 
             VStack(spacing: 6) {
                 small("energy")
@@ -305,9 +323,10 @@ struct LookAheadLayer: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// The first time, how it works. After that the moon is left alone.
     @ViewBuilder
-    private func hint(ahead: LookAhead, offset: Int) -> some View {
-        if offset == 0 {
+    private func hint(ahead: LookAhead) -> some View {
+        if ahead.isWaiting || !hasTurned {
             Text(ahead.isWaiting
                  ? "the days ahead are on hold until your period starts. log it and they'll come back."
                  : "drag around the moon to look ahead")
@@ -318,18 +337,6 @@ struct LookAheadLayer: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.vertical, 8)
                 .background { PaperGlow() }
-        } else {
-            Button(action: close) {
-                Text("← back to today")
-                    .font(TideFont.label(12))
-                    .tracking(1.4)
-                    .foregroundStyle(Palette.ink.opacity(0.85))
-                    .padding(.vertical, 10)
-                    .padding(.horizontal, 14)
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(PressStyle())
-            .background { PaperGlow() }
         }
     }
 

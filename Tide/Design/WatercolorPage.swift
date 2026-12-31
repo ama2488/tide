@@ -55,7 +55,9 @@ struct WatercolorPage: View, Equatable {
             GeometryReader { geo in
                 ZStack(alignment: .topLeading) {
                     ForEach(Self.sheets(height: geo.size.height), id: \.lowerBound) { sheet in
-                        PaintedSheet(page: self, size: geo.size, sheet: sheet)
+                        PaintedSheet(subject: PaintingSubject(state: state, skyHeight: skyHeight, night: night,
+                                                              moon: moon, size: geo.size),
+                                     sheet: sheet)
                             .equatable()
                             .frame(width: geo.size.width, height: sheet.upperBound - sheet.lowerBound)
                             .offset(y: sheet.lowerBound)
@@ -65,11 +67,13 @@ struct WatercolorPage: View, Equatable {
             }
         } else {
             Canvas(rendersAsynchronously: true) { context, size in
+                let brush = Brush()
                 var painter = WatercolorPainter(state: state, skyHeight: Double(skyHeight), night: night)
                 switch style {
-                case .page: painter.paint(in: &context, size: size, moon: moon)
-                case .sheet: painter.paintSheet(in: &context, size: size)
+                case .page: painter.paint(in: brush, size: size, moon: moon)
+                case .sheet: painter.paintSheet(in: brush, size: size)
                 }
+                for mark in brush.marks { mark.draw(in: context) }
             }
         }
     }
@@ -89,21 +93,134 @@ struct WatercolorPage: View, Equatable {
 /// One piece of the page's painting. Compared by what's on it, so it's only
 /// painted again when the day, the size or the light changes.
 private struct PaintedSheet: View, Equatable {
-    let page: WatercolorPage
-    let size: CGSize
+    let subject: PaintingSubject
     let sheet: ClosedRange<CGFloat>
 
     static func == (a: PaintedSheet, b: PaintedSheet) -> Bool {
-        a.page == b.page && a.size == b.size && a.sheet == b.sheet
+        a.subject == b.subject && a.sheet == b.sheet
     }
 
     var body: some View {
         Canvas(rendersAsynchronously: true) { context, _ in
             context.translateBy(x: 0, y: -sheet.lowerBound)
-            var painter = WatercolorPainter(state: page.state, skyHeight: Double(page.skyHeight), night: page.night)
-            painter.showing = Double(sheet.lowerBound)...Double(sheet.upperBound)
-            painter.paint(in: &context, size: size, moon: page.moon)
+            for mark in PaintingMarks.of(subject)
+            where mark.bounds.maxY >= sheet.lowerBound - 1 && mark.bounds.minY <= sheet.upperBound + 1 {
+                mark.draw(in: context)
+            }
         }
+    }
+}
+
+// MARK: - The marks
+
+/// Everything that decides how a page's painting comes out.
+struct PaintingSubject: Equatable {
+    let state: PaintingState
+    let skyHeight: CGFloat
+    let night: Bool
+    let moon: WatercolorPage.Moon?
+    let size: CGSize
+
+    static func == (a: PaintingSubject, b: PaintingSubject) -> Bool {
+        a.state.seed == b.state.seed && a.state.hexes == b.state.hexes && a.state.moonPhase == b.state.moonPhase
+            && a.state.weatherAmount == b.state.weatherAmount
+            && a.skyHeight == b.skyHeight && a.night == b.night && a.moon == b.moon && a.size == b.size
+    }
+}
+
+/// Working out where every mark goes is slow, so the pieces of a painting
+/// share it, and it can be done in the background before the painting is hung.
+enum PaintingMarks {
+    private static let lock = NSLock()
+    private static var kept: [(subject: PaintingSubject, marks: [Mark])] = []
+
+    fileprivate static func of(_ subject: PaintingSubject) -> [Mark] {
+        lock.lock()
+        defer { lock.unlock() }
+        if let made = kept.first(where: { $0.subject == subject }) { return made.marks }
+        let brush = Brush()
+        var painter = WatercolorPainter(state: subject.state, skyHeight: Double(subject.skyHeight), night: subject.night)
+        painter.paint(in: brush, size: subject.size, moon: subject.moon)
+        kept.append((subject: subject, marks: brush.marks))
+        // the home page's, and the last couple of days you looked ahead to
+        if kept.count > 3 { kept.removeFirst() }
+        return brush.marks
+    }
+
+    static func prepare(_ subject: PaintingSubject) async {
+        await Task.detached(priority: .userInitiated) { _ = of(subject) }.value
+    }
+}
+
+/// One touch of the brush.
+private struct Mark {
+    enum Kind {
+        case fill
+        case stroke(width: CGFloat)
+        /// Strongest in the middle, gone by `radius`.
+        case glow(center: CGPoint, radius: CGFloat)
+        /// From nothing at the top of the shape to full at the bottom.
+        case fade
+        /// The paper's grain, inside this shape.
+        case grain(within: Path?)
+    }
+
+    let path: Path
+    let color: RGB
+    let alpha: Double
+    let kind: Kind
+    let bounds: CGRect
+
+    func draw(in context: GraphicsContext) {
+        switch kind {
+        case .fill:
+            context.fill(path, with: .color(color.color(alpha)))
+        case .stroke(let width):
+            context.stroke(path, with: .color(color.color(alpha)), lineWidth: width)
+        case .glow(let center, let radius):
+            context.fill(path, with: .radialGradient(Gradient(colors: [color.color(alpha), color.color(0)]),
+                                                     center: center, startRadius: 0, endRadius: radius))
+        case .fade:
+            context.fill(path, with: .linearGradient(Gradient(colors: [color.color(0), color.color(alpha)]),
+                                                     startPoint: CGPoint(x: 0, y: bounds.minY),
+                                                     endPoint: CGPoint(x: 0, y: bounds.maxY)))
+        case .grain(let shape):
+            var paper = context
+            if let shape { paper.clip(to: shape) }
+            paper.fill(path, with: .tiledImage(PaperGrain.image, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: 1))
+        }
+    }
+}
+
+/// Keeps every mark the painter makes, in order.
+private final class Brush {
+    private(set) var marks: [Mark] = []
+    /// Lifted off the paper: the hand still moves, but nothing's painted.
+    var isLifted = false
+
+    func fill(_ path: Path, _ color: RGB, _ alpha: Double) {
+        add(path, color, alpha, .fill)
+    }
+
+    func stroke(_ path: Path, _ color: RGB, _ alpha: Double, width: CGFloat) {
+        add(path, color, alpha, .stroke(width: width))
+    }
+
+    func glow(_ path: Path, _ color: RGB, _ alpha: Double, center: CGPoint, radius: CGFloat) {
+        add(path, color, alpha, .glow(center: center, radius: radius))
+    }
+
+    func fade(_ rect: CGRect, _ color: RGB) {
+        add(Path(rect), color, 1, .fade)
+    }
+
+    func grain(_ size: CGSize, within shape: Path? = nil) {
+        add(Path(CGRect(origin: .zero, size: size)), RGB(0, 0, 0), 1, .grain(within: shape))
+    }
+
+    private func add(_ path: Path, _ color: RGB, _ alpha: Double, _ kind: Mark.Kind) {
+        guard !isLifted else { return }
+        marks.append(Mark(path: path, color: color, alpha: alpha, kind: kind, bounds: path.boundingRect))
     }
 }
 
@@ -123,8 +240,10 @@ struct PaintedMoon: View, Equatable {
 
     var body: some View {
         Canvas { context, size in
+            let brush = Brush()
             var painter = WatercolorPainter(state: state, skyHeight: 0, night: night)
-            painter.paintMoonAlone(in: &context, size: size, radius: Double(radius))
+            painter.paintMoonAlone(in: brush, size: size, radius: Double(radius))
+            for mark in brush.marks { mark.draw(in: context) }
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -159,9 +278,6 @@ private struct WatercolorPainter {
     /// The paper itself: warm white by day, deep ink-dark at night.
     let paper: RGB
     var rng: SeededRandom
-    /// The part of the page being painted. The brush still makes every move,
-    /// so each part comes out the same, but only lays down paint that shows.
-    var showing: ClosedRange<Double>?
 
     init(state: PaintingState, skyHeight: Double, night: Bool = false) {
         self.state = state
@@ -223,7 +339,7 @@ private struct WatercolorPainter {
     /// Wet washes bleed out softly; dry ones keep a crisper, darker edge.
     /// A melting one is glazed at slightly different sizes, small to large, so
     /// its edges never stack up into one hard line.
-    private mutating func wash(_ context: inout GraphicsContext,
+    private mutating func wash(_ brush: Brush,
                                x cx: Double, y cy: Double, rx: Double, ry: Double,
                                color: RGB, alpha: Double,
                                layers: Int = 22, wet: Bool? = nil, sides: Int = 10, squash: Double = 1, melts: Bool = false) {
@@ -236,40 +352,28 @@ private struct WatercolorPainter {
             base.append(Point(x: cx + cos(t) * rx, y: cy + sin(t) * ry, v: 0.4 + unit() * 0.6))
         }
         base = deform(base, depth: 3, variance: 0.4, squash: squash)
-        let edge = color.mix(RGB(40, 30, 30), 0.15).color(0.06)
+        let edge = color.mix(RGB(40, 30, 30), 0.15)
         for layer in 0..<layers {
             var start = base
             if melts {
                 let size = 0.9 + 0.2 * (Double(layer) + 0.5) / Double(layers)
                 start = base.map { Point(x: cx + ($0.x - cx) * size, y: cy + ($0.y - cy) * size, v: $0.v) }
             }
-            let points = deform(start, depth: isWet ? 3 : 2, variance: isWet ? 0.5 : 0.3, squash: squash)
-            guard shows(points) else { continue }
-            let shape = path(points)
-            context.fill(shape, with: .color(color.color(alpha)))
+            let shape = path(deform(start, depth: isWet ? 3 : 2, variance: isWet ? 0.5 : 0.3, squash: squash))
+            brush.fill(shape, color, alpha)
             if !isWet && layer % 8 == 0 {
-                context.stroke(shape, with: .color(edge), lineWidth: 0.7)
+                brush.stroke(shape, edge, 0.06, width: 0.7)
             }
         }
     }
 
-    private func shows(_ points: [Point]) -> Bool {
-        guard let showing else { return true }
-        var top = Double.infinity, bottom = -Double.infinity
-        for p in points {
-            top = min(top, p.y)
-            bottom = max(bottom, p.y)
-        }
-        return bottom >= showing.lowerBound - 1 && top <= showing.upperBound + 1
-    }
-
     // MARK: paint
 
-    mutating func paint(in context: inout GraphicsContext, size: CGSize, moon: WatercolorPage.Moon? = nil) {
+    mutating func paint(in brush: Brush, size: CGSize, moon: WatercolorPage.Moon? = nil) {
         let w = Double(size.width), h = Double(size.height)
         guard w > 0, h > 0 else { return }
 
-        context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(paper.color(1)))
+        brush.fill(Path(CGRect(origin: .zero, size: size)), paper, 1)
 
         let p = state.hexes.map { RGB(hex: $0) }   // deepest first
         guard p.count >= 4 else { return }
@@ -278,14 +382,14 @@ private struct WatercolorPainter {
         let horizon = Double(MoonSpot.horizon(sky: CGFloat(skyHeight), phase: phase))
 
         // --- sky: deepest at the top, glowing toward the horizon
-        wash(&context, x: w * 0.3, y: 40, rx: 300, ry: 150, color: p[0].mix(paper, 0.15), alpha: 0.05)
-        wash(&context, x: w * 0.8, y: 90, rx: 260, ry: 140, color: p[1].mix(paper, 0.15), alpha: 0.05)
-        wash(&context, x: w * 0.5, y: horizon * 0.55, rx: 320, ry: 120, color: p[2].mix(paper, 0.1), alpha: 0.05)
-        wash(&context, x: w * 0.2, y: horizon - 60, rx: 260, ry: 90, color: p[3].mix(paper, 0.05), alpha: 0.06)
-        wash(&context, x: w * 0.8, y: horizon - 40, rx: 240, ry: 70, color: p[3].mix(paper, 0.05), alpha: 0.05)
+        wash(brush, x: w * 0.3, y: 40, rx: 300, ry: 150, color: p[0].mix(paper, 0.15), alpha: 0.05)
+        wash(brush, x: w * 0.8, y: 90, rx: 260, ry: 140, color: p[1].mix(paper, 0.15), alpha: 0.05)
+        wash(brush, x: w * 0.5, y: horizon * 0.55, rx: 320, ry: 120, color: p[2].mix(paper, 0.1), alpha: 0.05)
+        wash(brush, x: w * 0.2, y: horizon - 60, rx: 260, ry: 90, color: p[3].mix(paper, 0.05), alpha: 0.06)
+        wash(brush, x: w * 0.8, y: horizon - 40, rx: 240, ry: 70, color: p[3].mix(paper, 0.05), alpha: 0.05)
 
         // --- at night, the sky is full of stars
-        if night { paintStars(&context, width: w, bottom: horizon) }
+        if night { paintStars(brush, width: w, bottom: horizon) }
 
         // --- the moon, in your cycle's phase
         let lit = 0.5 - 0.5 * cos(2 * .pi * phase)
@@ -294,16 +398,16 @@ private struct WatercolorPainter {
         if let moon {
             // only the bloom of paint it sits in: the moon itself is a
             // `MoonDial` on top, so it can grow and move
-            paintBloom(&context, x: Double(moon.center.x), y: Double(moon.center.y), r: Double(moon.radius),
+            paintBloom(brush, x: Double(moon.center.x), y: Double(moon.center.y), r: Double(moon.radius),
                        lit: lit, palette: p)
             // still worked out, just not shown: the brush shakes the same way
             // after it, so the sea is the same as when the moon is painted in
-            var unseen = context
-            unseen.opacity = 0
-            paintDisc(&unseen, x: mx, y: my, r: mr, phase: phase, palette: p)
+            brush.isLifted = true
+            paintDisc(brush, x: mx, y: my, r: mr, phase: phase, palette: p)
+            brush.isLifted = false
         } else {
-            paintBloom(&context, x: mx, y: my, r: mr, lit: lit, palette: p)
-            paintDisc(&context, x: mx, y: my, r: mr, phase: phase, palette: p)
+            paintBloom(brush, x: mx, y: my, r: mr, lit: lit, palette: p)
+            paintDisc(brush, x: mx, y: my, r: mr, phase: phase, palette: p)
         }
 
         // --- the sea: long horizontal strokes, deepening, fuller at high tide
@@ -312,116 +416,104 @@ private struct WatercolorPainter {
         for i in 0..<max(rows, 1) {
             let f = rows > 1 ? Double(i) / Double(rows - 1) : 0
             let color = p[order[i % order.count]].mix(Self.sea, 0.2 + 0.45 * f).mix(paper, 0.3)
-            wash(&context, x: w * (0.5 + (unit() - 0.5) * 0.4), y: horizon + 30 + Double(i) * 100,
+            wash(brush, x: w * (0.5 + (unit() - 0.5) * 0.4), y: horizon + 30 + Double(i) * 100,
                  rx: 420, ry: 34 + 26 * tide + 14 * f, color: color, alpha: 0.03, sides: 14, squash: 0.35)
-            wash(&context, x: w * (0.5 + (unit() - 0.5) * 0.8), y: horizon + 80 + Double(i) * 100,
+            wash(brush, x: w * (0.5 + (unit() - 0.5) * 0.8), y: horizon + 80 + Double(i) * 100,
                  rx: 260, ry: 16 + 10 * tide, color: color.mix(Self.sea, 0.3), alpha: 0.026,
                  wet: false, sides: 12, squash: 0.3)
         }
 
         // --- moonlight on the water: broken strokes of bare paper
-        paintReflection(&context, x: moon.map { Double($0.center.x) } ?? mx, horizon: horizon, lit: lit, scale: mr / 24)
+        paintReflection(brush, x: moon.map { Double($0.center.x) } ?? mx, horizon: horizon, lit: lit, scale: mr / 24)
 
         // --- a flick of the brush: pigment drops
         for i in 0..<Int(30 + 30 * state.weatherAmount) {
             let x = unit() * w, y = unit() * h
             let r = unit() < 0.85 ? unit() * 1.4 + 0.4 : unit() * 3 + 1.5
             let c = night || i % 3 == 0 ? Self.moonGlow : p[i % 4]
-            context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
-                         with: .color(c.color(0.35)))
+            brush.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), c, 0.35)
         }
 
         // --- cold-press paper
-        context.fill(Path(CGRect(origin: .zero, size: size)),
-                     with: .tiledImage(PaperGrain.image, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: 1))
+        brush.grain(size)
     }
 
     /// A wash of today's sky across the top of a page that opens over the
     /// painting, fading into bare paper where the words begin.
-    mutating func paintSheet(in context: inout GraphicsContext, size: CGSize) {
+    mutating func paintSheet(in brush: Brush, size: CGSize) {
         let w = Double(size.width), h = Double(size.height)
         guard w > 0, h > 0 else { return }
-        context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(paper.color(1)))
+        brush.fill(Path(CGRect(origin: .zero, size: size)), paper, 1)
 
         let p = state.hexes.map { RGB(hex: $0) }
         guard p.count >= 4 else { return }
         // the lighter colors of the day, so the words on top stay easy to read
-        wash(&context, x: w * 0.25, y: 30, rx: 260, ry: 110, color: p[2].mix(paper, 0.3), alpha: 0.045)
-        wash(&context, x: w * 0.8, y: 60, rx: 240, ry: 100, color: p[1].mix(paper, 0.4), alpha: 0.04)
-        wash(&context, x: w * 0.5, y: 150, rx: 320, ry: 70, color: p[3].mix(paper, 0.2), alpha: 0.05)
-        wash(&context, x: w * 0.6, y: 210, rx: 300, ry: 40, color: p[2].mix(paper, 0.45), alpha: 0.03,
+        wash(brush, x: w * 0.25, y: 30, rx: 260, ry: 110, color: p[2].mix(paper, 0.3), alpha: 0.045)
+        wash(brush, x: w * 0.8, y: 60, rx: 240, ry: 100, color: p[1].mix(paper, 0.4), alpha: 0.04)
+        wash(brush, x: w * 0.5, y: 150, rx: 320, ry: 70, color: p[3].mix(paper, 0.2), alpha: 0.05)
+        wash(brush, x: w * 0.6, y: 210, rx: 300, ry: 40, color: p[2].mix(paper, 0.45), alpha: 0.03,
              sides: 12, squash: 0.4)
 
-        if night { paintStars(&context, width: w, bottom: 220, count: 30) }
+        if night { paintStars(brush, width: w, bottom: 220, count: 30) }
 
         // melt into paper
         let fade = CGRect(x: 0, y: 150, width: w, height: 190)
-        context.fill(Path(fade), with: .linearGradient(
-            Gradient(colors: [paper.color(0), paper.color(1)]),
-            startPoint: CGPoint(x: 0, y: fade.minY), endPoint: CGPoint(x: 0, y: fade.maxY)))
-        context.fill(Path(CGRect(x: 0, y: fade.maxY, width: w, height: max(h - fade.maxY, 0))),
-                     with: .color(paper.color(1)))
+        brush.fade(fade, paper)
+        brush.fill(Path(CGRect(x: 0, y: fade.maxY, width: w, height: max(h - fade.maxY, 0))), paper, 1)
 
         for i in 0..<14 {
             let x = unit() * w, y = unit() * 240
             let r = unit() * 1.3 + 0.4
-            context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
-                         with: .color(p[i % 4].color(0.3)))
+            brush.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), p[i % 4], 0.3)
         }
 
-        context.fill(Path(CGRect(origin: .zero, size: size)),
-                     with: .tiledImage(PaperGrain.image, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: 1))
+        brush.grain(size)
     }
 
     /// Stars dotted in with the tip of a brush, a few with a soft halo.
-    private mutating func paintStars(_ context: inout GraphicsContext, width w: Double, bottom: Double, count: Int = 70) {
+    private mutating func paintStars(_ brush: Brush, width w: Double, bottom: Double, count: Int = 70) {
         let star = Self.moonWhite
         for i in 0..<count {
             let x = unit() * w
             let y = pow(unit(), 1.4) * bottom      // thicker toward the top
             let r = 0.4 + unit() * 1.0
-            context.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)),
-                         with: .color(star.color(0.35 + unit() * 0.55)))
+            brush.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: r * 2, height: r * 2)), star, 0.35 + unit() * 0.55)
             if i % 12 == 0 {
                 let g = r * 6
-                context.fill(Path(ellipseIn: CGRect(x: x - g, y: y - g, width: g * 2, height: g * 2)),
-                             with: .radialGradient(Gradient(colors: [star.color(0.25), star.color(0)]),
-                                                   center: CGPoint(x: x, y: y), startRadius: 0, endRadius: g))
+                brush.glow(Path(ellipseIn: CGRect(x: x - g, y: y - g, width: g * 2, height: g * 2)), star, 0.25,
+                           center: CGPoint(x: x, y: y), radius: g)
             }
         }
     }
 
     /// A soft darker sky around the moon, so the bare paper reads as light.
-    private mutating func paintBloom(_ context: inout GraphicsContext, x mx: Double, y my: Double, r mr: Double,
+    private mutating func paintBloom(_ brush: Brush, x mx: Double, y my: Double, r mr: Double,
                                      lit: Double, palette p: [RGB]) {
         // a big moon's bloom is stretched, so its edges need to melt a little
         let isBig = mr > 40
         let layers = isBig ? 26 : 18, thin = 18 / Double(layers)
         if night {
-            wash(&context, x: mx, y: my, rx: mr * 2.6, ry: mr * 2.4, color: Self.moonGlow,
+            wash(brush, x: mx, y: my, rx: mr * 2.6, ry: mr * 2.4, color: Self.moonGlow,
                  alpha: (0.012 + 0.02 * lit) * thin, layers: layers, wet: true, melts: isBig)
         } else {
-            wash(&context, x: mx, y: my, rx: mr * 2.2, ry: mr * 2.0, color: p[1].mix(p[0], 0.3),
+            wash(brush, x: mx, y: my, rx: mr * 2.2, ry: mr * 2.0, color: p[1].mix(p[0], 0.3),
                  alpha: 0.014 * thin, layers: layers, wet: true, melts: isBig)
         }
-        wash(&context, x: mx, y: my, rx: mr * 3, ry: mr * 2.6, color: Self.moonGlow.mix(p[3], 0.4),
+        wash(brush, x: mx, y: my, rx: mr * 3, ry: mr * 2.6, color: Self.moonGlow.mix(p[3], 0.4),
              alpha: 0.025 * lit, layers: 16, wet: true)
     }
 
     /// Only the moon, for a `PaintedMoon`, on the same paper as the page.
-    mutating func paintMoonAlone(in context: inout GraphicsContext, size: CGSize, radius: Double) {
+    mutating func paintMoonAlone(in brush: Brush, size: CGSize, radius: Double) {
         let p = state.hexes.map { RGB(hex: $0) }
         guard p.count >= 4 else { return }
         rng = SeededRandom(seed: 71)                 // steady, so it doesn't shiver as the days turn
         let mx = Double(size.width) / 2, my = Double(size.height) / 2
-        paintDisc(&context, x: mx, y: my, r: radius, phase: state.moonPhase, palette: p)
-        var grain = context
-        grain.clip(to: Path(ellipseIn: CGRect(x: mx - radius, y: my - radius, width: radius * 2, height: radius * 2)))
-        grain.fill(Path(CGRect(origin: .zero, size: size)),
-                   with: .tiledImage(PaperGrain.image, sourceRect: CGRect(x: 0, y: 0, width: 1, height: 1), scale: 1))
+        paintDisc(brush, x: mx, y: my, r: radius, phase: state.moonPhase, palette: p)
+        brush.grain(size, within: Path(ellipseIn: CGRect(x: mx - radius, y: my - radius, width: radius * 2, height: radius * 2)))
     }
 
-    private mutating func paintDisc(_ context: inout GraphicsContext, x mx: Double, y my: Double, r mr: Double,
+    private mutating func paintDisc(_ brush: Brush, x mx: Double, y my: Double, r mr: Double,
                                     phase: Double, palette p: [RGB]) {
         // few enough corners that it looks cut by hand, not drawn with a compass
         let corners = 16, steps = 14
@@ -431,11 +523,11 @@ private struct WatercolorPainter {
             let t = Double(i) / Double(corners) * 2 * .pi
             disc.append(Point(x: mx + cos(t) * mr, y: my + sin(t) * mr, v: 0.12))
         }
-        let rim = RGB(210, 170, 120).color(0.18)
+        let rim = RGB(210, 170, 120)
         for layer in 0..<18 {
             let shape = path(deform(disc, depth: 3, variance: 0.12))
-            context.fill(shape, with: .color(Self.moonWhite.color(0.16)))
-            if layer % 6 == 0 { context.stroke(shape, with: .color(rim), lineWidth: 0.8) }
+            brush.fill(shape, Self.moonWhite, 0.16)
+            if layer % 6 == 0 { brush.stroke(shape, rim, 0.18, width: 0.8) }
         }
 
         // the shadowed part, glazed in the deep sky color
@@ -453,11 +545,11 @@ private struct WatercolorPainter {
         }
         let shade = night ? Self.nightPaper.mix(p[0], 0.3) : p[1].mix(p[0], 0.4)
         for _ in 0..<14 {
-            context.fill(path(deform(shadow, depth: 3, variance: 0.1)), with: .color(shade.color(night ? 0.09 : 0.05)))
+            brush.fill(path(deform(shadow, depth: 3, variance: 0.1)), shade, night ? 0.09 : 0.05)
         }
     }
 
-    private mutating func paintReflection(_ context: inout GraphicsContext, x mx: Double, horizon: Double, lit: Double, scale: Double) {
+    private mutating func paintReflection(_ brush: Brush, x mx: Double, horizon: Double, lit: Double, scale: Double) {
         for j in 0..<7 {
             let jj = Double(j)
             let y = horizon + 14 + jj * 14 + jj * jj * 2
@@ -470,8 +562,7 @@ private struct WatercolorPainter {
                     let t = Double(i) / 8 * 2 * .pi
                     stroke.append(Point(x: mx + dx + cos(t) * half, y: y + sin(t) * 2.6, v: 0.3))
                 }
-                context.fill(path(deform(stroke, depth: 2, variance: 0.25)),
-                             with: .color(Self.moonGlow.color(0.12 * (1 - jj / 8))))
+                brush.fill(path(deform(stroke, depth: 2, variance: 0.25)), Self.moonGlow, 0.12 * (1 - jj / 8))
             }
         }
     }
