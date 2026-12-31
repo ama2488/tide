@@ -132,7 +132,8 @@ struct LookAheadLayer: View {
             GeometryReader { geo in
                 WatercolorPage(state: sky, skyHeight: Self.sky, night: colorScheme == .dark,
                                moon: .init(center: CGPoint(x: geo.size.width / 2, y: Self.moonY),
-                                           radius: MoonSpot.radius * MoonSpot.grown))
+                                           radius: MoonSpot.radius * MoonSpot.grown),
+                               inPieces: true)
                     .equatable()
             }
             .id(paintings)
