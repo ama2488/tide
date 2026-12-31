@@ -14,11 +14,7 @@ struct TodayView: View {
     @AppStorage("tide.seenGuide") private var seenGuide = false
     @State private var showGuide = false
     @State private var lookingAhead = false
-    @State private var moonPlace = MoonPlace()
 
-    /// Where the moon is on the screen right now. Kept outside the view's
-    /// state, so scrolling doesn't redraw the page.
-    private final class MoonPlace { var center = CGPoint.zero }
     @ObservedObject private var quick = QuickActions.shared
 
     enum Reading: String { case energy, attention, hormones }
@@ -115,7 +111,7 @@ struct TodayView: View {
             ClockFade().opacity(scrolledPastArt ? 1 : 0)
 
             if lookingAhead {
-                LookAheadLayer(today: today, homeMoon: { moonPlace.center }) { lookingAhead = false }
+                LookAheadLayer(today: today) { lookingAhead = false }
                     .zIndex(1)
             }
 
@@ -269,12 +265,6 @@ struct TodayView: View {
         return Button { lookingAhead = true } label: {
             MoonDial(ahead: ahead, offset: 0, state: page.painting,
                      deepSky: page.painting.lightText || colorScheme == .dark)
-                .onGeometryChange(for: CGPoint.self) { proxy in
-                    let frame = proxy.frame(in: .global)
-                    return CGPoint(x: frame.midX, y: frame.midY)
-                } action: { moonPlace.center = $0 }
-                // while you look ahead, this moon is the big one
-                .opacity(lookingAhead ? 0 : 1)
                 .contentShape(Circle().inset(by: -8))
         }
         .buttonStyle(.plain)

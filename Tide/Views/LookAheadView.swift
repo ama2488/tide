@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Looking ahead, right on the home page. The moon grows and comes to the
-/// middle, and the ring around it turns: drag to any day of the next lap and
-/// the page becomes that day, sky and all.
+/// Looking ahead, right on the home page. A big moon with a ring around it
+/// that turns: tap or drag to any day of the next lap and the page becomes
+/// that day, sky and all.
 ///
 /// It's a layer over the home page, not a new layout for it, so the page
 /// underneath keeps its place and its painting.
@@ -11,8 +11,6 @@ struct LookAheadLayer: View {
     @Environment(\.colorScheme) private var colorScheme
 
     let today: Date
-    /// Where the home page's moon is on the screen, asked for when it's needed.
-    let homeMoon: () -> CGPoint
     let onClosed: () -> Void
 
     /// How many days from today is showing.
@@ -24,7 +22,7 @@ struct LookAheadLayer: View {
     @State private var isOpen = false
     @State private var isClosing = false
     @State private var scrolled = false
-    @State private var scroll = ScrollSpot()
+    @State private var width = PageWidth()
     @State private var selected: Suggestion?
     @State private var showPhase = false
     /// The drag that's turning the ring, and where it landed.
@@ -36,8 +34,8 @@ struct LookAheadLayer: View {
     private static let moonY: CGFloat = 332
     private static let paintingHeight: CGFloat = 2200
 
-    /// Kept outside the view's state, so scrolling doesn't redraw the page.
-    private final class ScrollSpot { var y: CGFloat = 0; var width: CGFloat = 0 }
+    /// Kept outside the view's state, so measuring doesn't redraw the page.
+    private final class PageWidth { var points: CGFloat = 0 }
 
     var body: some View {
         let ahead = LookAhead(calendar: store.cycle, today: today, habits: store.habits)
@@ -49,7 +47,6 @@ struct LookAheadLayer: View {
 
         ZStack(alignment: .top) {
             Palette.paper.ignoresSafeArea()
-                .opacity(isOpen ? 1 : 0)
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
@@ -58,38 +55,36 @@ struct LookAheadLayer: View {
                         ZStack(alignment: .top) {
                             title(page, ahead: ahead, offset: shown,
                                   color: deepSky ? Color(hex: 0xFBF4EA) : Color(hex: 0x2A2420))
-                                .opacity(isOpen ? 1 : 0)
                             dial(page, ahead: ahead, offset: shown, deepSky: deepSky)
-                                .modifier(MoonFlight(isOpen: isOpen, away: flight(width: width)))
                                 .position(x: width / 2, y: Self.moonY)
                         }
                     }
                     .frame(height: Self.moonY + MoonDial.reach * MoonSpot.grown + 22)
 
                     words(page, ahead: ahead, offset: shown)
-                        .opacity(isOpen ? 1 : 0)
                         .padding(.horizontal, 20)
                         .padding(.bottom, 80)
                 }
                 .onGeometryChange(for: CGFloat.self) { proxy in
                     proxy.frame(in: .named("lookAhead")).minY
                 } action: { y in
-                    scroll.y = y
                     let past = y < -4
                     if past != scrolled { withAnimation(.easeInOut(duration: 0.25)) { scrolled = past } }
                 }
                 .onGeometryChange(for: CGFloat.self) { proxy in
                     proxy.size.width
-                } action: { scroll.width = $0 }
+                } action: { width.points = $0 }
                 .background(alignment: .top) {
-                    painting(sky).opacity(isOpen ? 1 : 0)
+                    painting(sky)
                 }
             }
             .coordinateSpace(name: "lookAhead")
             .ignoresSafeArea()
 
-            ClockFade().opacity(scrolled && isOpen ? 1 : 0)
+            ClockFade().opacity(scrolled ? 1 : 0)
         }
+        // the whole page fades in over the home page, and out again
+        .opacity(isOpen ? 1 : 0)
         .popUp(item: $selected) { item in
             SupportSheet(suggestion: item, moment: page.moment).environmentObject(store)
         }
@@ -101,8 +96,8 @@ struct LookAheadLayer: View {
             guard !Task.isCancelled, !isClosing else { return }
             let next = ahead.page(offset: clamped(offset, in: ahead)).painting
             await PaintingMarks.prepare(PaintingSubject(
-                state: next, skyHeight: Self.sky, night: colorScheme == .dark, moon: Self.moon(width: scroll.width),
-                size: CGSize(width: scroll.width, height: Self.paintingHeight)))
+                state: next, skyHeight: Self.sky, night: colorScheme == .dark, moon: Self.moon(width: width.points),
+                size: CGSize(width: width.points, height: Self.paintingHeight)))
             guard !Task.isCancelled, !isClosing else { return }
             withAnimation(.easeInOut(duration: 0.45)) {
                 paintings += 1
@@ -111,7 +106,7 @@ struct LookAheadLayer: View {
             SheetPaint.state = next
         }
         .onAppear {
-            withAnimation(.spring(duration: 0.6, bounce: 0)) { isOpen = true }
+            withAnimation(.easeInOut(duration: 0.45)) { isOpen = true }
         }
         .onDisappear { SheetPaint.state = store.page(for: today).painting }
         .accessibilityAddTraits(.isModal)
@@ -122,17 +117,10 @@ struct LookAheadLayer: View {
         ahead.isWaiting ? 0 : min(max(offset, 0), ahead.length - 1)
     }
 
-    /// How far the moon has to go to be back where the home page has it.
-    private func flight(width: CGFloat) -> CGSize {
-        let home = homeMoon()
-        return CGSize(width: home.x - width / 2, height: home.y - Self.moonY - scroll.y)
-    }
-
     private func close() {
         guard !isClosing else { return }
         isClosing = true
-        withAnimation(.spring(duration: 0.5, bounce: 0)) {
-            offset = 0
+        withAnimation(.easeInOut(duration: 0.4)) {
             isOpen = false
         } completion: { onClosed() }
     }
@@ -361,18 +349,6 @@ struct LookAheadLayer: View {
             .font(TideFont.label(11))
             .tracking(2.2)
             .foregroundStyle(Palette.ink.opacity(0.72))
-    }
-}
-
-/// The moon's trip between its spot on the home page and the middle.
-private struct MoonFlight: ViewModifier {
-    let isOpen: Bool
-    let away: CGSize
-
-    func body(content: Content) -> some View {
-        content
-            .scaleEffect(isOpen ? 1 : 1 / MoonSpot.grown)
-            .offset(isOpen ? .zero : away)
     }
 }
 
