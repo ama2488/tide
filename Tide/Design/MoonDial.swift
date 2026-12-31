@@ -128,15 +128,14 @@ struct MoonDial: View {
         return path
     }
 
-    /// How far into the phase you are: moonlight on a deep sky, and on a pale
-    /// one the phase's color, muted like the paint around it.
+    /// How far into the phase you are, in the phase's own color: light on a
+    /// deep sky, and muted like the paint around it on a pale one.
     private func fillColor(_ phase: Phase) -> Color {
-        if deepSky { return Color(hex: PaintingState.mix(Self.quiet(phase), Self.moonWhite, 0.8)) }
-        return switch phase {
-        case .menstrual: Color(hex: 0xB5746A)
-        case .follicular: Color(hex: 0x8A9B76)
-        case .ovulatory: Color(hex: 0xC79A55)
-        case .luteal: Color(hex: 0x92769B)
+        switch phase {
+        case .menstrual: Color(hex: deepSky ? 0xFCD3C6 : 0xB5746A)
+        case .follicular: Color(hex: deepSky ? 0xC9D8B2 : 0x8A9B76)
+        case .ovulatory: Color(hex: deepSky ? 0xF3D397 : 0xC79A55)
+        case .luteal: Color(hex: deepSky ? 0xD2BED6 : 0x92769B)
         }
     }
 
