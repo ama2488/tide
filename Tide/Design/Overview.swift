@@ -13,8 +13,8 @@ struct WhileSeen<Content: View>: View {
     var body: some View {
         content(seen)
             .onGeometryChange(for: Bool.self) { proxy in
-                guard let view = proxy.bounds(of: .scrollView) else { return true }
-                return view.intersects(CGRect(origin: .zero, size: proxy.size))
+                let place = proxy.frame(in: .global)
+                return place.maxY > 0 && place.minY < UIScreen.main.bounds.height
             } action: { seen = $0 }
     }
 }
@@ -139,7 +139,7 @@ struct PaintedReading<Art: View>: View {
             VStack(spacing: 6) {
                 art.frame(width: 84, height: 84)
                     .background {
-                        SoftPaper(shape: Circle(), opacity: 0.55, blur: 10)
+                        SoftPaper(opacity: 0.55, blur: 10)
                             .frame(width: 96, height: 96)
                     }
                 Eyebrow(title)

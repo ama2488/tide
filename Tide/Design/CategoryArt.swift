@@ -323,35 +323,105 @@ struct SupportRow: View {
 /// The paper left a little lighter behind lettering, so words read on the paint.
 struct PaperGlow: View {
     var body: some View {
-        SoftPaper(shape: Ellipse(), opacity: 0.5, blur: 22)
+        SoftPaper(opacity: 0.5, blur: 22)
             .padding(.horizontal, -10)
             .padding(.vertical, -14)
     }
 }
 
-/// A blurred patch of paper, blurred once and kept as a small picture. A live
-/// blur is worked out again on every frame of a scroll, and the page has many.
-/// It's soft enough that a quarter of the size looks the same.
-struct SoftPaper<Patch: Shape>: View {
-    let shape: Patch
+/// A blurred patch of paper, worked out once as a small picture and stretched.
+/// Scrolling only slides the picture along: there's no blur and no drawing to
+/// do again on each frame, and the home page has about ten of these.
+struct SoftPaper: View {
     let opacity: Double
     let blur: CGFloat
 
-    private static var small: CGFloat { 0.25 }
-
     var body: some View {
         GeometryReader { geo in
-            shape
-                .fill(Palette.paper.opacity(opacity))
-                .frame(width: geo.size.width * Self.small, height: geo.size.height * Self.small)
-                .blur(radius: blur * Self.small)
-                // room for the blur, so its edge isn't cut
-                .padding(blur * 3.5 * Self.small)
-                .drawingGroup()
-                .scaleEffect(1 / Self.small)
+            let room = SoftOval.room * blur
+            Image(uiImage: SoftOval.picture(size: geo.size, blur: blur))
+                .resizable()
+                .renderingMode(.template)
+                .foregroundStyle(Palette.paper.opacity(opacity))
+                .frame(width: geo.size.width + room * 2, height: geo.size.height + room * 2)
                 .position(x: geo.size.width / 2, y: geo.size.height / 2)
         }
         .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+}
+
+/// An oval, blurred. It's so soft that a few dozen dots across is plenty.
+enum SoftOval {
+    /// How far past the oval the picture goes, in blurs.
+    static let room: CGFloat = 3.25
+    /// The blur, in dots of the small picture.
+    private static let soft = 2.75
+    private static let made = NSCache<NSString, UIImage>()
+
+    static func picture(size: CGSize, blur: CGFloat) -> UIImage {
+        // close sizes share one, as it's stretched to fit anyway
+        let w = max((size.width / 4).rounded() * 4, 4), h = max((size.height / 4).rounded() * 4, 4)
+        let key = "\(Int(w)) \(Int(h)) \(Int(blur * 10))" as NSString
+        if let kept = made.object(forKey: key) { return kept }
+        let small = soft / Double(blur)
+        let pad = Double(room) * soft
+        let across = Int((Double(w) * small + pad * 2).rounded()), down = Int((Double(h) * small + pad * 2).rounded())
+        let image = draw(dots(across: across, down: down, pad: pad), across: across, down: down) ?? UIImage()
+        made.setObject(image, forKey: key)
+        return image
+    }
+
+    /// How solid each dot is, 0 to 1.
+    static func dots(across: Int, down: Int, pad: Double) -> [Double] {
+        let cx = Double(across) / 2, cy = Double(down) / 2
+        let rx = max(cx - pad, 0.5), ry = max(cy - pad, 0.5)
+        var sharp = [Double](repeating: 0, count: across * down)
+        for y in 0..<down {
+            for x in 0..<across {
+                let u = (Double(x) + 0.5 - cx) / rx, v = (Double(y) + 0.5 - cy) / ry
+                let out = hypot(u, v)
+                // roughly how many dots inside the edge this is
+                let steep = max(hypot(u / rx, v / ry) / max(out, 1e-6), 1e-6)
+                sharp[y * across + x] = min(max(0.5 + (1 - out) / steep, 0), 1)
+            }
+        }
+        let reach = Int((soft * 3).rounded(.up))
+        var brush = (-reach...reach).map { exp(-Double($0 * $0) / (2 * soft * soft)) }
+        let total = brush.reduce(0, +)
+        brush = brush.map { $0 / total }
+
+        var wide = sharp, both = sharp
+        for y in 0..<down {
+            for x in 0..<across {
+                var sum = 0.0
+                for k in max(-reach, -x)...min(reach, across - 1 - x) { sum += sharp[y * across + x + k] * brush[k + reach] }
+                wide[y * across + x] = sum
+            }
+        }
+        for y in 0..<down {
+            for x in 0..<across {
+                var sum = 0.0
+                for k in max(-reach, -y)...min(reach, down - 1 - y) { sum += wide[(y + k) * across + x] * brush[k + reach] }
+                both[y * across + x] = sum
+            }
+        }
+        return both
+    }
+
+    private static func draw(_ dots: [Double], across: Int, down: Int) -> UIImage? {
+        var bytes = [UInt8](repeating: 0, count: dots.count * 4)
+        for (i, dot) in dots.enumerated() {
+            let a = UInt8(min(max(dot * 255, 0), 255).rounded())
+            for c in 0..<4 { bytes[i * 4 + c] = a }          // premultiplied white
+        }
+        let info = CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue)
+        guard let provider = CGDataProvider(data: Data(bytes) as CFData),
+              let image = CGImage(width: across, height: down, bitsPerComponent: 8, bitsPerPixel: 32,
+                                  bytesPerRow: across * 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: info,
+                                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        else { return nil }
+        return UIImage(cgImage: image)
     }
 }
 
