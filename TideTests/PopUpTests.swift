@@ -25,4 +25,25 @@ final class PopUpTests: XCTestCase {
         XCTAssertEqual(PopUpLayout.move(pulled: -80, expanded: false, canGrow: false), .stay)
         XCTAssertEqual(PopUpLayout.move(pulled: -80, expanded: true, canGrow: true), .stay)
     }
+
+    @MainActor
+    func testThePageUnderneathHoldsStillUntilThePopUpGoes() {
+        let window = UIWindow(), sheet = UIView(), page = UIView(), list = UIScrollView()
+        let pull = UIPanGestureRecognizer(), tap = UITapGestureRecognizer(), off = UIPanGestureRecognizer()
+        off.isEnabled = false
+        [pull, tap, off].forEach(sheet.addGestureRecognizer)
+        window.addSubview(sheet)
+        sheet.addSubview(list)
+        list.addSubview(page)
+
+        let hold = PageHoldView()
+        page.addSubview(hold)
+        XCTAssertFalse(pull.isEnabled)
+        XCTAssertTrue(tap.isEnabled)
+        XCTAssertTrue(list.panGestureRecognizer.isEnabled)
+
+        hold.removeFromSuperview()
+        XCTAssertTrue(pull.isEnabled)
+        XCTAssertFalse(off.isEnabled, "it was off before the pop-up came")
+    }
 }

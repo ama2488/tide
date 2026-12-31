@@ -111,6 +111,7 @@ private struct PopUpLayer<Content: View>: View {
             .frame(width: screen.size.width, height: screen.size.height, alignment: .bottom)
         }
         .ignoresSafeArea()
+        .background { PageHold().allowsHitTesting(false).accessibilityHidden(true) }
         .onAppear {
             withAnimation(.spring(duration: 0.42, bounce: 0)) { isUp = true }
         }
@@ -170,6 +171,48 @@ private struct PopUpLayer<Content: View>: View {
         guard !isClosing else { return }
         isClosing = true
         withAnimation(.easeIn(duration: 0.24)) { isUp = false } completion: { onClosed() }
+    }
+}
+
+/// Keeps the page under a pop-up where it is. When that page is a sheet, the
+/// phone lets any pull move it, even one that can't close it, so a pull on the
+/// pop-up took the page along. Its pull is switched off until the pop-up goes.
+private struct PageHold: UIViewRepresentable {
+    func makeUIView(context: Context) -> PageHoldView { PageHoldView() }
+    func updateUIView(_ view: PageHoldView, context: Context) {}
+}
+
+final class PageHoldView: UIView {
+    /// Only the ones this pop-up switched off, so it puts back no others.
+    private var held: [UIGestureRecognizer] = []
+
+    override func willMove(toWindow newWindow: UIWindow?) {
+        super.willMove(toWindow: newWindow)
+        if newWindow == nil { letGo() }
+    }
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        if window != nil { hold() }
+    }
+
+    private func hold() {
+        var above = superview
+        while let view = above, !(view is UIWindow) {
+            // a scroll view's own pan is for scrolling, not for moving the page
+            if !(view is UIScrollView) {
+                for pull in view.gestureRecognizers ?? [] where pull is UIPanGestureRecognizer && pull.isEnabled {
+                    pull.isEnabled = false
+                    held.append(pull)
+                }
+            }
+            above = view.superview
+        }
+    }
+
+    private func letGo() {
+        held.forEach { $0.isEnabled = true }
+        held = []
     }
 }
 
