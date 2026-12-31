@@ -67,6 +67,9 @@ struct TodayView: View {
     private let artHeight: CGFloat = 476
 
     var body: some View {
+        #if DEBUG
+        let _ = print("tidaily worked out the home page")
+        #endif
         let page = store.page(for: today)
         let accent = page.painting.colors[1]
 

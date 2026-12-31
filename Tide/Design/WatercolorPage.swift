@@ -40,15 +40,74 @@ struct WatercolorPage: View, Equatable {
     }
 
     var body: some View {
-        Canvas(rendersAsynchronously: true) { context, size in
-            var painter = WatercolorPainter(state: state, skyHeight: Double(skyHeight), night: night)
-            switch style {
-            case .page: painter.paint(in: &context, size: size, moon: moon)
-            case .sheet: painter.paintSheet(in: &context, size: size)
+        painting
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
+    }
+
+    @ViewBuilder
+    private var painting: some View {
+        switch style {
+        case .page:
+            // the same painting, hung as a few short sheets of paper. As one
+            // very tall picture, the phone painted all of it again on every
+            // step of a scroll
+            GeometryReader { geo in
+                ZStack(alignment: .topLeading) {
+                    ForEach(Self.sheets(height: geo.size.height), id: \.lowerBound) { sheet in
+                        PaintedSheet(page: self, size: geo.size, sheet: sheet)
+                            .equatable()
+                            .frame(width: geo.size.width, height: sheet.upperBound - sheet.lowerBound)
+                            .offset(y: sheet.lowerBound)
+                    }
+                }
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading)
+            }
+        case .sheet:
+            Canvas(rendersAsynchronously: true) { context, size in
+                var painter = WatercolorPainter(state: state, skyHeight: Double(skyHeight), night: night)
+                painter.paintSheet(in: &context, size: size)
             }
         }
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
+    }
+
+    static let sheetHeight: CGFloat = 900
+
+    /// The page from top to bottom, in pieces that each run a little under the
+    /// next, so no line shows where they meet.
+    static func sheets(height: CGFloat) -> [ClosedRange<CGFloat>] {
+        guard height > 0 else { return [] }
+        return stride(from: 0, to: height, by: sheetHeight).map { top in
+            top...min(top + sheetHeight + 2, height)
+        }
+    }
+}
+
+/// One piece of the page's painting. Compared by what's on it, so it's only
+/// painted again when the day, the size or the light changes.
+private struct PaintedSheet: View, Equatable {
+    let page: WatercolorPage
+    let size: CGSize
+    let sheet: ClosedRange<CGFloat>
+
+    static func == (a: PaintedSheet, b: PaintedSheet) -> Bool {
+        a.page == b.page && a.size == b.size && a.sheet == b.sheet
+    }
+
+    var body: some View {
+        Canvas(rendersAsynchronously: true) { context, _ in
+            #if DEBUG
+            let began = Date()
+            #endif
+            context.translateBy(x: 0, y: -sheet.lowerBound)
+            var painter = WatercolorPainter(state: page.state, skyHeight: Double(page.skyHeight), night: page.night)
+            painter.showing = Double(sheet.lowerBound)...Double(sheet.upperBound)
+            painter.paint(in: &context, size: size, moon: page.moon)
+            #if DEBUG
+            // shows in xcode while you run it. it should go quiet once the page is up
+            print("tidaily painted \(Int(sheet.lowerBound)) of \(Int(size.height)), \(Int(Date().timeIntervalSince(began) * 1000)) ms")
+            #endif
+        }
     }
 }
 
@@ -104,6 +163,9 @@ private struct WatercolorPainter {
     /// The paper itself: warm white by day, deep ink-dark at night.
     let paper: RGB
     var rng: SeededRandom
+    /// The part of the page being painted. The brush still makes every move,
+    /// so each part comes out the same, but only lays down paint that shows.
+    var showing: ClosedRange<Double>?
 
     init(state: PaintingState, skyHeight: Double, night: Bool = false) {
         self.state = state
@@ -185,12 +247,24 @@ private struct WatercolorPainter {
                 let size = 0.9 + 0.2 * (Double(layer) + 0.5) / Double(layers)
                 start = base.map { Point(x: cx + ($0.x - cx) * size, y: cy + ($0.y - cy) * size, v: $0.v) }
             }
-            let shape = path(deform(start, depth: isWet ? 3 : 2, variance: isWet ? 0.5 : 0.3, squash: squash))
+            let points = deform(start, depth: isWet ? 3 : 2, variance: isWet ? 0.5 : 0.3, squash: squash)
+            guard shows(points) else { continue }
+            let shape = path(points)
             context.fill(shape, with: .color(color.color(alpha)))
             if !isWet && layer % 8 == 0 {
                 context.stroke(shape, with: .color(edge), lineWidth: 0.7)
             }
         }
+    }
+
+    private func shows(_ points: [Point]) -> Bool {
+        guard let showing else { return true }
+        var top = Double.infinity, bottom = -Double.infinity
+        for p in points {
+            top = min(top, p.y)
+            bottom = max(bottom, p.y)
+        }
+        return bottom >= showing.lowerBound - 1 && top <= showing.upperBound + 1
     }
 
     // MARK: paint
