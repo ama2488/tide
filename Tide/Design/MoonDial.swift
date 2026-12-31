@@ -135,7 +135,9 @@ struct MoonDial: View {
         case .menstrual: Color(hex: deepSky ? 0xFCD3C6 : 0xB5746A)
         case .follicular: Color(hex: deepSky ? 0xC9D8B2 : 0x8A9B76)
         case .ovulatory: Color(hex: deepSky ? 0xF3D397 : 0xC79A55)
-        case .luteal: Color(hex: deepSky ? 0xD2BED6 : 0x92769B)
+        // its sky goes from pale to deep partway through, so by day it's one
+        // mauve that shows on both
+        case .luteal: Color(hex: colorScheme == .dark ? 0xD2BED6 : 0xA588B0)
         }
     }
 
