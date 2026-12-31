@@ -10,13 +10,14 @@ struct MermaidButton: View {
     let action: () -> Void
 
     @State private var diveStart: Date?
+    @Environment(\.scrollTest) private var test
     @State private var surfaceStart: Date?
 
     private let diveDuration = 1.6
     private let surfaceDuration = 1.3
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30.0)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 30.0, paused: test == .stillArt)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             let d = diveAmount(at: timeline.date)
             let bob = sin(t * 1.1) * 4

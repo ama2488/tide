@@ -8,9 +8,10 @@ import SwiftUI
 struct EnergyOrb: View {
     let level: Double
     var color: Color = Color(hex: 0x5E8C95)
+    @Environment(\.scrollTest) private var test
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24.0)) { timeline in
+        TimelineView(.animation(minimumInterval: 1.0 / 24.0, paused: test == .stillArt)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             Canvas { context, size in
                 let d = Double(min(size.width, size.height))
@@ -112,6 +113,7 @@ struct PaintedReading<Art: View>: View {
     let value: String
     let action: () -> Void
     @ViewBuilder let art: Art
+    @Environment(\.scrollTest) private var test
 
     var body: some View {
         Button(action: action) {
@@ -120,10 +122,12 @@ struct PaintedReading<Art: View>: View {
             VStack(spacing: 6) {
                 art.frame(width: 84, height: 84)
                     .background {
-                        Circle()
-                            .fill(Palette.paper.opacity(0.55))
-                            .frame(width: 96, height: 96)
-                            .blur(radius: 10)
+                        if test != .noPatches {
+                            Circle()
+                                .fill(Palette.paper.opacity(0.55))
+                                .frame(width: 96, height: 96)
+                                .blur(radius: 10)
+                        }
                     }
                 Eyebrow(title)
                 Text(value)

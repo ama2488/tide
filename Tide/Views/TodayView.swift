@@ -9,6 +9,7 @@ struct TodayView: View {
     @State private var today = Date()
     @State private var sheet: TodaySheet?
     @State private var scrolledPastArt = false
+    @State private var test = ScrollTest.asIs
     @Environment(\.colorScheme) private var colorScheme
     /// The mermaid's little first-visit guide.
     @AppStorage("tide.seenGuide") private var seenGuide = false
@@ -99,11 +100,7 @@ struct TodayView: View {
                 // the whole page is one painting, scrolling with you from sky to sea
                 .background(alignment: .top) {
                     GeometryReader { geo in
-                        WatercolorPage(state: page.painting, skyHeight: artHeight, night: colorScheme == .dark,
-                                       moon: .init(center: MoonSpot.home(width: geo.size.width, sky: artHeight, phase: page.painting.moonPhase),
-                                                   radius: MoonSpot.radius))
-                            .equatable()
-                            .frame(width: geo.size.width, height: geo.size.height + 400)
+                        if test != .noPainting { painted(page, size: geo.size) }
                     }
                 }
             }
@@ -111,7 +108,7 @@ struct TodayView: View {
             .ignoresSafeArea()
 
             // once you scroll, keep text from sitting sharply under the clock
-            ClockFade().opacity(scrolledPastArt ? 1 : 0)
+            if test != .noFade { ClockFade().opacity(scrolledPastArt ? 1 : 0) }
 
             if lookingAhead {
                 LookAheadLayer(today: today, homeMoon: { moonPlace.center }) { lookingAhead = false }
@@ -129,6 +126,12 @@ struct TodayView: View {
                 .zIndex(2)
             }
         }
+        .environment(\.scrollTest, test)
+        #if DEBUG
+        .overlay(alignment: .bottom) {
+            if sheet == nil, !lookingAhead { ScrollTestButton(test: $test) }
+        }
+        #endif
         .onChange(of: quick.pending, initial: true) { _, type in
             guard type == QuickActions.groceries else { return }
             quick.pending = nil
@@ -184,6 +187,15 @@ struct TodayView: View {
     }
 
     // MARK: - Painting and title
+
+    private func painted(_ page: DayPage, size: CGSize) -> some View {
+        let center = MoonSpot.home(width: size.width, sky: artHeight, phase: page.painting.moonPhase)
+        return WatercolorPage(state: page.painting, skyHeight: artHeight, night: colorScheme == .dark,
+                              moon: .init(center: center, radius: MoonSpot.radius),
+                              inPieces: test == .paintingInPieces)
+            .equatable()
+            .frame(width: size.width, height: size.height + 400)
+    }
 
     private func header(_ page: DayPage) -> some View {
         let painting = page.painting
@@ -256,8 +268,10 @@ struct TodayView: View {
         .frame(height: artHeight, alignment: .top)
         .overlay {
             GeometryReader { geo in
-                moon(page)
-                    .position(MoonSpot.home(width: geo.size.width, sky: artHeight, phase: painting.moonPhase))
+                if test != .noMoon {
+                    moon(page)
+                        .position(MoonSpot.home(width: geo.size.width, sky: artHeight, phase: painting.moonPhase))
+                }
             }
         }
     }
