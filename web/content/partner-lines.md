@@ -609,7 +609,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | Say | Not |
 | --- | --- |
 | that sounds really hard. | it’s just hormones. |
-| we’re good. | what did i do now? |
+| i’m not going anywhere. | what did i do now? |
 | want a hug, or some space? | you need to relax. |
 
 **Coming up:** her period is about {days} days away. for many women, mood lifts once it starts.
