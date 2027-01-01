@@ -28,6 +28,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 
 - **ask how today feels.** the first day can be different every month, so last month’s answer may not fit.
 - **bring her something warm.** heat relaxes the muscle that’s cramping. it really does help.
+- **if yesterday got loud, start over softly.** the day before can turn everything up. a hug is a good first move.
 
 **How she may be doing**
 
@@ -42,7 +43,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | she’s curled up, or holding her stomach | the uterus is a strong muscle, and it’s working today. | a heating pad and ginger tea both ease cramps. |
 | she’s carrying on like nothing’s happening | many women work right through the ache without mentioning it. | ask anyway. it’s nice to be asked. |
 | she wants to be left alone | she may need less noise. it’s rarely about you. | keep the house calm and stay nearby. |
-| she seems lighter than yesterday | mood can lift once bleeding starts. | enjoy it with her. |
+| yesterday was loud, and today is softer | the days before can turn everything up, and it often eases once bleeding starts. what she felt was still real. | let it soften. if something still matters, come back to it when you’re both rested. |
 
 **Three ways to show up**
 
@@ -635,6 +636,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | --- | --- | --- |
 | she’s sad, and nothing happened | hormones are close to their lowest. it often lifts once bleeding starts. | sit with her. it doesn’t need a reason. |
 | she has cramps already | they can start before any bleeding does. | warmth helps. so does ginger tea. |
+| a small thing turns into a squabble | everything can feel louder right now, and softening is harder. | go soft first. who was right can wait a day or two. |
 | she says exactly what she means | feelings can come through with less filter. | take it seriously. it may have been there all month. |
 
 **Three ways to show up**

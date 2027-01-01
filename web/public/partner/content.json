@@ -25,6 +25,10 @@
     {
      "title": "bring her something warm",
      "text": "heat relaxes the muscle that’s cramping. it really does help."
+    },
+    {
+     "title": "if yesterday got loud, start over softly",
+     "text": "the day before can turn everything up. a hug is a good first move."
     }
    ],
    "doing": [
@@ -58,9 +62,9 @@
      "help": "keep the house calm and stay nearby."
     },
     {
-     "see": "she seems lighter than yesterday",
-     "why": "mood can lift once bleeding starts.",
-     "help": "enjoy it with her."
+     "see": "yesterday was loud, and today is softer",
+     "why": "the days before can turn everything up, and it often eases once bleeding starts. what she felt was still real.",
+     "help": "let it soften. if something still matters, come back to it when you’re both rested."
     }
    ],
    "ways": [
@@ -1703,6 +1707,11 @@
      "see": "she has cramps already",
      "why": "they can start before any bleeding does.",
      "help": "warmth helps. so does ginger tea."
+    },
+    {
+     "see": "a small thing turns into a squabble",
+     "why": "everything can feel louder right now, and softening is harder.",
+     "help": "go soft first. who was right can wait a day or two."
     },
     {
      "see": "she says exactly what she means",

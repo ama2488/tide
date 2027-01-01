@@ -43,5 +43,5 @@ test('every "her" and "she" in the lines is one that has been read', () => {
   const his = after('her', (t, m) => !speak(t.slice(m.index), 'he').startsWith('him'));
   const verbs = after('she', (t, m) => speak(t.slice(m.index), 'they').startsWith(`they ${m[1]}`));
   assert.deepEqual([...his].sort(), ['appetite', 'body', 'brain', 'closest', 'clothes', 'energy', 'favorite', 'focus', 'hands', 'hormones', 'lead', 'list', 'load', 'mind', 'mood', 'most', 'own', 'period', 'pick', 'project', 'stomach', 'temperature', 'word']);
-  assert.deepEqual([...verbs].sort(), ['can', 'had', 'handled', 'liked', 'may', 'only']);
+  assert.deepEqual([...verbs].sort(), ['can', 'felt', 'had', 'handled', 'liked', 'may', 'only']);
 });
