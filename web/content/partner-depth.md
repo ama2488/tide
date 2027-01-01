@@ -130,7 +130,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **Mood:** winding down
 **Company:** close and quiet
 **The science:** progesterone has been holding the lining in place. as the last of it goes, prostaglandins build up and the blood vessels in the lining tighten. that’s why cramps can start before any bleeding does.
-**From the inside:** often the hardest day to hold it together. small stuff feels huge, then the guilt hits. it often lifts once her period starts. until then, stay close.
+**From the inside:** often the hardest day to hold it together. small stuff feels huge, then the guilt hits. it often lifts once her period starts. until then, remind her you’re not going anywhere.
 **Energy:** at a low ebb, right before the reset.
 **Attention:** she may want to finish things up and step back from everything else for a bit.
 

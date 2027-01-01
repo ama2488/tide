@@ -2,7 +2,7 @@
 
 // "her" is "him" before these, and at the end of a phrase. Before anything else it's "his".
 const HIM = ['a', 'absorb', 'and', 'at', 'come', 'do', 'flowers', 'full', 'it’s', 'of', 'rebuild', 'she', 'sleep', 'something', 'somewhere',
-  'talk', 'the', 'to', 'warmer', 'well', 'what', 'your'];
+  'talk', 'the', 'to', 'warmer', 'well', 'what', 'you’re', 'your'];
 const HIM_BEFORE = new RegExp(`\\bher\\b(?= (?:${HIM.join('|')})(?![\\w’])|(?! ?[\\w’{]))`, 'g');
 
 const WORDS = {

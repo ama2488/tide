@@ -590,7 +590,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | --- | --- | --- |
 | a feeling comes on fast | falling hormones can turn up the volume. the feeling is still real. | listen first. solving can wait. |
 | a small thing turns into a squabble | everything can feel louder these days, and softening is harder. | a hug before a debate. if it still matters in a few days, talk then. |
-| she says sorry a lot after a hard moment | she may feel guilty about how big it got. | say “we’re good.” then stay close. |
+| she says sorry a lot after a hard moment | she may feel guilty about how big it got. | remind her you’re not going anywhere. |
 | bloating, tender breasts, a headache or cravings | the drop affects fluid, sleep, pain and appetite too. | offer warmth, water and an easy night. |
 | she wants you close, then wants space | both are normal, and it isn’t rejection. | follow her lead. |
 
@@ -609,7 +609,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | Say | Not |
 | --- | --- |
 | that sounds really hard. | it’s just hormones. |
-| i’m not going anywhere. | what did i do now? |
+| we’re good. | what did i do now? |
 | want a hug, or some space? | you need to relax. |
 
 **Coming up:** her period is about {days} days away. for many women, mood lifts once it starts.
@@ -638,7 +638,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | You might notice | Why | What helps |
 | --- | --- | --- |
 | she’s sad, and nothing happened | hormones are close to their lowest. it often lifts once bleeding starts. | sit with her. it doesn’t need a reason. |
-| she says sorry a lot after a hard moment | she may feel guilty about how big it got. | say “we’re good.” then stay close. |
+| she says sorry a lot after a hard moment | she may feel guilty about how big it got. | say “we’re good,” and mean it. |
 | she has cramps already | they can start before any bleeding does. | warmth helps. so does ginger tea. |
 | a small thing turns into a squabble | everything can feel louder right now, and softening is harder. | go soft first. who was right can wait a day or two. |
 | she says exactly what she means | feelings can come through with less filter. | take it seriously. it may have been there all month. |

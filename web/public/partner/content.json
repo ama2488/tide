@@ -1592,7 +1592,7 @@
     {
      "see": "she says sorry a lot after a hard moment",
      "why": "she may feel guilty about how big it got.",
-     "help": "say “we’re good.” then stay close."
+     "help": "remind her you’re not going anywhere."
     },
     {
      "see": "bloating, tender breasts, a headache or cravings",
@@ -1639,7 +1639,7 @@
      "not": "it’s just hormones."
     },
     {
-     "say": "i’m not going anywhere.",
+     "say": "we’re good.",
      "not": "what did i do now?"
     },
     {
@@ -1719,7 +1719,7 @@
     {
      "see": "she says sorry a lot after a hard moment",
      "why": "she may feel guilty about how big it got.",
-     "help": "say “we’re good.” then stay close."
+     "help": "say “we’re good,” and mean it."
     },
     {
      "see": "she has cramps already",
@@ -1787,7 +1787,7 @@
    "mood": "winding down",
    "company": "close and quiet",
    "science": "progesterone has been holding the lining in place. as the last of it goes, prostaglandins build up and the blood vessels in the lining tighten. that’s why cramps can start before any bleeding does.",
-   "inside": "often the hardest day to hold it together. small stuff feels huge, then the guilt hits. it often lifts once her period starts. until then, stay close.",
+   "inside": "often the hardest day to hold it together. small stuff feels huge, then the guilt hits. it often lifts once her period starts. until then, remind her you’re not going anywhere.",
    "energyWhy": "at a low ebb, right before the reset.",
    "attentionWhy": "she may want to finish things up and step back from everything else for a bit.",
    "forecast": {
