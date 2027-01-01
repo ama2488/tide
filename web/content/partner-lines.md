@@ -570,6 +570,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 **Your one move**
 
 - **ask “company or quiet?”** both are good answers.
+- **go soft first.** small things can feel big right now. who was right can wait.
 - **keep the evening simple.** warm food, low lights, nowhere to be.
 - **bring home her favorite treat.** dark chocolate has the most magnesium, but go with what she loves. [food]
 - **do the grocery run.** get the things she’ll want before she has to ask. [list]
@@ -587,6 +588,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | You might notice | Why | What helps |
 | --- | --- | --- |
 | a feeling comes on fast | falling hormones can turn up the volume. the feeling is still real. | listen first. solving can wait. |
+| a small thing turns into a squabble | everything can feel louder these days, and softening is harder. | a hug before a debate. if it still matters in a few days, talk then. |
 | she’s hard on herself | the inner critic is often loudest this week. | remind her of something she handled well. |
 | bloating, tender breasts, a headache or cravings | the drop affects fluid, sleep, pain and appetite too. | offer warmth, water and an easy night. |
 | she wants you close, then wants space | both are normal, and it isn’t rejection. | follow her lead. |
