@@ -120,7 +120,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **Mood:** honest
 **Company:** close and calm
 **The science:** the gland that made progesterone is winding down, so progesterone and estrogen fall together. the brain has been working with both for two weeks, and now it adjusts within days. how strongly she feels that depends a lot on how sensitive her brain is to the change.
-**From the inside:** picture every feeling arriving at full volume: a tone of voice, a dish in the sink, something from last week. she can often tell it’s bigger than usual, and that doesn’t turn it down. staying composed takes real effort, and many women do it all day without mentioning it. then, when something slips out, the guilt arrives. now she’s carrying the feeling, and feeling bad for having it. none of this is an excuse, and she’d likely be the first to say so. but doing it alone is the hardest part, and that’s the part you can change.
+**From the inside:** everything is at full volume. she can tell it’s bigger than usual, but that doesn’t turn it down. holding it together is work, and when it slips, she feels guilty. it’s not an excuse. it’s just a lot to do alone. you don’t have to fix it. just be on her side.
 **Energy:** low, and still dropping toward the period. things that were easy last week can feel like work.
 **Attention:** she may be harder on herself right now. she’s also noticing a lot, and she’s often right.
 
@@ -130,7 +130,7 @@ What “tell me more” opens, and the pages behind each picture. {name} is what
 **Mood:** winding down
 **Company:** close and quiet
 **The science:** progesterone has been holding the lining in place. as the last of it goes, prostaglandins build up and the blood vessels in the lining tighten. that’s why cramps can start before any bleeding does.
-**From the inside:** this can be the hardest day to hold it together. there can be a heaviness, in the body and in the mood, and a sadness that doesn’t match anything in the day. small things can feel huge, and then there’s the guilt for how strong it felt. many women only see it clearly once their period starts, and think “oh, that’s what that was.” it often lifts then. tonight, it helps most to not be alone in it.
+**From the inside:** often the hardest day to hold it together. small stuff feels huge, then the guilt hits. it often lifts once her period starts. until then, stay close.
 **Energy:** at a low ebb, right before the reset.
 **Attention:** she may want to finish things up and step back from everything else for a bit.
 

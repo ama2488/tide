@@ -570,7 +570,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 **Your one move**
 
 - **ask “company or quiet?”** both are good answers.
-- **be on her side tonight.** keeping it together can take everything she has. it’s easier with you next to her.
+- **be on her side tonight.** holding it together is hard right now. it’s easier with you there.
 - **go soft first.** small things can feel big right now. who was right can wait.
 - **keep the evening simple.** warm food, low lights, nowhere to be.
 - **bring home her favorite treat.** dark chocolate has the most magnesium, but go with what she loves. [food]
@@ -590,7 +590,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | --- | --- | --- |
 | a feeling comes on fast | falling hormones can turn up the volume. the feeling is still real. | listen first. solving can wait. |
 | a small thing turns into a squabble | everything can feel louder these days, and softening is harder. | a hug before a debate. if it still matters in a few days, talk then. |
-| she says sorry a lot after a hard moment | there’s often guilt for how strong it all felt, on top of feeling it. | tell her “we’re good.” then stay close. |
+| she says sorry a lot after a hard moment | she may feel guilty about how big it got. | say “we’re good.” then stay close. |
 | bloating, tender breasts, a headache or cravings | the drop affects fluid, sleep, pain and appetite too. | offer warmth, water and an easy night. |
 | she wants you close, then wants space | both are normal, and it isn’t rejection. | follow her lead. |
 
@@ -638,7 +638,7 @@ If she sends an ask, it picks his move for the day, whatever the phase.
 | You might notice | Why | What helps |
 | --- | --- | --- |
 | she’s sad, and nothing happened | hormones are close to their lowest. it often lifts once bleeding starts. | sit with her. it doesn’t need a reason. |
-| she says sorry a lot after a hard moment | there’s often guilt for how strong it all felt, on top of feeling it. | tell her “we’re good.” then stay close. |
+| she says sorry a lot after a hard moment | she may feel guilty about how big it got. | say “we’re good.” then stay close. |
 | she has cramps already | they can start before any bleeding does. | warmth helps. so does ginger tea. |
 | a small thing turns into a squabble | everything can feel louder right now, and softening is harder. | go soft first. who was right can wait a day or two. |
 | she says exactly what she means | feelings can come through with less filter. | take it seriously. it may have been there all month. |
